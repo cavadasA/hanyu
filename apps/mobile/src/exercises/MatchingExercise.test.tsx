@@ -175,4 +175,39 @@ describe('MatchingExercise', () => {
     await fireEvent.press(btnRight);
     expect(onChange).not.toHaveBeenCalled();
   });
+
+  // Antes de comprobar, toda pareja hecha salía con un ✓ verde, fuera correcta
+  // o no, y tras «Comprobar» seguía igual aunque el texto dijera «2 parejas sin
+  // emparejar bien». Ahora una pareja hecha se numera (el mismo número a los
+  // dos lados) sin decir si está bien, y al comprobar se marca cada una.
+  it('numera las parejas hechas sin darlas por buenas antes de comprobar', async () => {
+    const view = await render(
+      <MatchingExercise
+        prompt={prompt}
+        value={{ kind: 'matching', pairs: { 学生: 'teacher' } }}
+        disabled={false}
+        onChange={jest.fn()}
+      />,
+    );
+
+    expect(view.queryByText('✓')).toBeNull();
+    expect(view.getAllByText('1')).toHaveLength(2);
+  });
+
+  it('al comprobar marca aciertos y fallos y enseña la pareja correcta', async () => {
+    const view = await render(
+      <MatchingExercise
+        prompt={prompt}
+        value={{ kind: 'matching', pairs: { 学生: 'teacher', 老师: 'student', 医生: 'doctor' } }}
+        disabled={true}
+        revealed={true}
+        onChange={jest.fn()}
+      />,
+    );
+
+    expect(view.getAllByText('✓')).toHaveLength(1);
+    expect(view.getAllByText('✗')).toHaveLength(2);
+    expect(view.getByText('→ student')).toBeTruthy();
+    expect(view.getByText('→ teacher')).toBeTruthy();
+  });
 });

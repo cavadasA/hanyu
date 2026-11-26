@@ -9,12 +9,13 @@ interface Props {
   exercise: Exercise;
   value: ExerciseAnswer;
   disabled: boolean;
+  revealed?: boolean;
   allowHints?: boolean;
   onChange(value: ExerciseAnswer): void;
   onHintUsed?(): void | Promise<void>;
 }
 
-export function ExerciseRenderer({ exercise, value, disabled, allowHints, onChange, onHintUsed }: Props) {
+export function ExerciseRenderer({ exercise, value, disabled, revealed, allowHints, onChange, onHintUsed }: Props) {
   const shared = { value, disabled, allowHints, onChange, onHintUsed };
 
   switch (exercise.prompt.kind) {
@@ -27,7 +28,7 @@ export function ExerciseRenderer({ exercise, value, disabled, allowHints, onChan
     case 'dictation':
       return <DictationExercise prompt={exercise.prompt} {...shared} />;
     case 'matching':
-      return <MatchingExercise prompt={exercise.prompt} {...shared} />;
+      return <MatchingExercise prompt={exercise.prompt} revealed={revealed} {...shared} />;
     default: {
       const exhaustive: never = exercise.prompt;
       return exhaustive;

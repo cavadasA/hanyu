@@ -94,6 +94,7 @@ export function ExercisesScreen() {
             exercise={session.exercise}
             value={session.draft}
             disabled={session.status !== 'answering'}
+            revealed={Boolean(session.result)}
             onChange={session.setDraft}
             onHintUsed={session.markHintUsed}
           />
