@@ -41,8 +41,13 @@ function clientFor(options: {
   dueStateError?: RpcFailure;
   unitError?: RpcFailure;
   learnQueueError?: RpcFailure;
+  /** Filas de study_units (sólo las unidades incompletas). */
+  studyUnits?: unknown[];
+  studyUnitsError?: RpcFailure;
+  /** Unidades del nivel actual en la tabla unit. */
+  levelUnits?: number;
 } = {}) {
-  const rpc = vi
+  const ordered = vi
     .fn()
     .mockResolvedValueOnce({ data: [{ deck_id: null, count: options.deckSize ?? 150 }], error: null })
     .mockResolvedValueOnce({ data: [{ deck_id: null, count: options.dueCount ?? 3 }], error: null })
@@ -68,6 +73,13 @@ function clientFor(options: {
       data: options.queue ?? [{ is_new: true, fsrs_state: 'new' }],
       error: null,
     });
+
+  const rpc = vi.fn((name: string, args?: unknown) => {
+    if (name === 'study_units') {
+      return Promise.resolve({ data: options.studyUnits ?? [], error: rpcError(options.studyUnitsError) });
+    }
+    return ordered(name, args);
+  });
 
   const from = vi.fn((table: string) => {
     if (table === 'user_settings') {
@@ -110,6 +122,8 @@ function clientFor(options: {
       query.select = vi.fn(() => query);
       query.eq = vi.fn(() => query);
       query.maybeSingle = vi.fn().mockResolvedValue({ data: { title_es: options.unitTitleEs ?? null }, error: null });
+      query.then = (resolve: (value: unknown) => unknown) =>
+        Promise.resolve({ data: null, count: options.levelUnits ?? 0, error: null }).then(resolve);
       return query;
     }
 
@@ -137,6 +151,57 @@ function clientFor(options: {
 
   return client as never;
 }
+
+describe('getToday · objetivo y nivel (Plan 15)', () => {
+  it('con objetivo de examen pasa el nivel y la fecha al paso del simulacro', async () => {
+    const today = await getToday(clientFor({
+      settings: { current_level: 1, goal: 'exam', exam_level: 3, exam_date: '2026-12-17' },
+    }));
+
+    expect(today.profile.current_level).toBe(1);
+    expect(today.steps.find((step) => step.kind === 'exam')).toMatchObject({
+      payload: { exam_date: '2026-12-17', level: 3, purpose: 'exam' },
+    });
+  });
+
+  it('para aprender y al principio del nivel no hay simulacro', async () => {
+    const today = await getToday(clientFor({
+      settings: { current_level: 1, goal: 'learn' },
+      levelUnits: 45,
+      studyUnits: Array.from({ length: 40 }, (_, i) => ({ hsk_level: 1, code: `1.${i}` })),
+    }));
+
+    expect(today.steps.find((step) => step.kind === 'exam')).toBeUndefined();
+  });
+
+  it('para aprender y con el nivel casi completo ofrece la prueba de nivel', async () => {
+    const today = await getToday(clientFor({
+      settings: { current_level: 1, goal: 'learn' },
+      levelUnits: 45,
+      // Sólo cuentan las incompletas del nivel actual: las de HSK 2 no.
+      studyUnits: [
+        { hsk_level: 1, code: '1.44' },
+        { hsk_level: 1, code: '1.45' },
+        { hsk_level: 2, code: '2.1' },
+      ],
+    }));
+
+    expect(today.steps.find((step) => step.kind === 'exam')).toMatchObject({
+      payload: { level: 1, purpose: 'level_check' },
+    });
+  });
+
+  it('si study_units falla, Hoy carga sin simulacro', async () => {
+    const today = await getToday(clientFor({
+      settings: { current_level: 1, goal: 'learn' },
+      levelUnits: 45,
+      studyUnitsError: 'network',
+    }));
+
+    expect(today.steps.find((step) => step.kind === 'exam')).toBeUndefined();
+    expect(today.steps.length).toBeGreaterThan(0);
+  });
+});
 
 const CATALOG = [
   { slug: 'r1', hsk_level: 2, title: 'Té y café', topic: 'compras', format: 'short_text', target_words: [], sentences: [] },
@@ -228,7 +293,7 @@ describe('getToday', () => {
   });
 
   it('incluye el plan diario construido con unidad y cola', async () => {
-    const client = clientFor();
+    const client = clientFor({ settings: { goal: 'exam', exam_level: 2 } });
     const today = await getToday(client);
 
     expect(today.steps.map((step) => step.kind)).toEqual([

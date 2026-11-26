@@ -1,5 +1,5 @@
 import type { HanyuClient } from '../client';
-import { buildDailyPlan, type LearnerModel } from '@hanyu/domain';
+import { buildDailyPlan, type LearnerModel, type LevelProgress } from '@hanyu/domain';
 import type { HskLevel } from '../types';
 import { getReadingPlannerInput } from './readings';
 import { getSettings } from './settings';
@@ -93,10 +93,31 @@ async function loadLearnQueue(client: HanyuClient) {
   });
 }
 
+/**
+ * Unidades del nivel actual asentadas y totales, para saber si el nivel está
+ * casi completo (Plan 15). `study_units()` sólo devuelve las incompletas: las
+ * asentadas son el resto. Si algo falla, null: Hoy no ofrece la prueba de nivel.
+ */
+async function loadLevelProgress(client: HanyuClient, level: number): Promise<LevelProgress | null> {
+  try {
+    const [units, incomplete] = await Promise.all([
+      (client.from as any)('unit').select('code', { count: 'exact', head: true }).eq('hsk_level', level),
+      (client.rpc as any)('study_units', {}),
+    ]);
+    if (units?.error || incomplete?.error || typeof units?.count !== 'number') return null;
+    const rows = (Array.isArray(incomplete?.data) ? incomplete.data : []) as Array<{ hsk_level?: unknown }>;
+    const pending = rows.filter((row) => Number(row.hsk_level) === level).length;
+    return { settled_units: Math.max(0, units.count - pending), total_units: units.count };
+  } catch {
+    return null;
+  }
+}
+
 export async function getToday(client: HanyuClient) {
   const [userId, settings] = await Promise.all([getRequiredUserId(client), getSettings(client)]);
   const today = toDateString();
-  const currentLevel = Number(settings.current_level ?? 2);
+  const currentLevel = Number(settings.current_level ?? 1);
+  const goal = settings.goal === 'exam' ? 'exam' : 'learn';
 
   const [deckSizeRpc, dueRpc, dueStateRpc, statsResult, readingInput, unitData, queueData] = await Promise.all([
     callRpcVariants(client, 'count_deck_cards', [{ p_deck_id: null, p_due_only: false }]),
@@ -107,6 +128,8 @@ export async function getToday(client: HanyuClient) {
     optionalRpc(client, 'active_unit', {}),
     loadLearnQueue(client),
   ]);
+  // Con objetivo de examen el simulacro ya está en el plan: no hace falta medir.
+  const levelProgress = goal === 'exam' ? null : await loadLevelProgress(client, currentLevel);
 
   if (statsResult.error) {
     throw createRepositoryError(statsResult.error, 'No se pudieron cargar las estadísticas del día');
@@ -183,6 +206,10 @@ export async function getToday(client: HanyuClient) {
       target: EXERCISES_TARGET,
     },
     exam_date: (settings as { exam_date?: string | null }).exam_date ?? null,
+    goal,
+    exam_level: settings.exam_level ?? null,
+    current_level: currentLevel,
+    level_progress: levelProgress,
     learner,
   });
 
