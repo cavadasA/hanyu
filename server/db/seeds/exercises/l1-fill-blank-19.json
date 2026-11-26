@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-19",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.9.3",
+  "target_word_id": 107,
+  "prompt": {
+    "sentence": "你是我们的新老师___？",
+    "options": [
+      "吗",
+      "的",
+      "很",
+      "是"
+    ],
+    "correct": "吗"
+  },
+  "explanation": "Una afirmación se convierte en pregunta de sí o no añadiendo «吗» al final: «你是我们的新老师吗？», ¿es usted nuestro nuevo profesor?"
+}
