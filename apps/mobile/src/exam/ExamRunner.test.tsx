@@ -47,9 +47,9 @@ const form = {
     code: 'A',
     level: 2,
     groups: [
-      { slug: 'a-l1', part: 'L1', items: [0, 1, 2].map(index => ({ audio: [], images: [`i${index}a`, `i${index}b`, `i${index}c`] })) },
-      { slug: 'a-r4', part: 'R4', items: [{ passage: p('我在家。'), question: p('★ 他在：'), options: [p('家'), p('学校'), p('商店')] }] },
-      { slug: 'a-w2', part: 'W2', items: [{ sentence: p('我是（ ）生。') }] },
+      { slug: 'a-l1', part: 'L1', kind: 'image_triple', items: [0, 1, 2].map(index => ({ audio: [], images: [`i${index}a`, `i${index}b`, `i${index}c`] })) },
+      { slug: 'a-r4', part: 'R4', kind: 'passage_choice', items: [{ passage: p('我在家。'), question: p('★ 他在：'), options: [p('家'), p('学校'), p('商店')] }] },
+      { slug: 'a-w2', part: 'W2', kind: 'handwrite', items: [{ sentence: p('我是（ ）生。') }] },
     ],
   },
   timeline,
@@ -57,6 +57,15 @@ const form = {
     audio: Object.fromEntries(timeline.map(entry => [entry.clip, { url: `${entry.clip}.m4a`, duration_ms: 5000, path: '' }])),
     images: {},
     characters: {},
+  },
+  structure: {
+    total_minutes: 60,
+    answer_sheet_minutes: 3,
+    sections: [
+      { code: 'listening', title: '听力', minutes: 17 },
+      { code: 'reading', title: '阅读', minutes: 25 },
+      { code: 'writing', title: '书写', minutes: 10 },
+    ],
   },
 };
 
@@ -80,7 +89,7 @@ afterEach(() => {
 });
 
 async function start() {
-  const view = await render(<ExamRunner formCode={null} />);
+  const view = await render(<ExamRunner formCode={null} level={2} />);
   await waitFor(() => expect(screen.getByLabelText('Empezar')).toBeTruthy());
   await fireEvent.press(screen.getByLabelText('Empezar'));
   return view;
@@ -95,7 +104,7 @@ const advance = async (ms: number) => {
 describe('ExamRunner', () => {
   it('con la descarga al 60 % «Empezar» está deshabilitado', async () => {
     mockDownload = { ...mockDownload, progress: 0.6, ready: false };
-    await render(<ExamRunner formCode={null} />);
+    await render(<ExamRunner formCode={null} level={2} />);
     await waitFor(() => expect(screen.getByLabelText('Empezar')).toBeTruthy());
     expect(screen.getByLabelText('Empezar')).toBeDisabled();
     expect(screen.getByText(/60 %/)).toBeTruthy();
@@ -103,7 +112,7 @@ describe('ExamRunner', () => {
 
   // P4: la pantalla previa prepara para casi una hora seguida.
   it('antes de empezar pide auriculares y un sitio tranquilo', async () => {
-    await render(<ExamRunner formCode={null} />);
+    await render(<ExamRunner formCode={null} level={2} />);
     await waitFor(() => expect(screen.getByLabelText('Empezar')).toBeTruthy());
     expect(screen.getByText('Ponte auriculares y busca un sitio tranquilo: son unos 55 minutos seguidos.')).toBeTruthy();
   });
@@ -215,7 +224,7 @@ describe('ExamRunner', () => {
   // «Salir del simulacro», que confirma y deja elegir si se guarda.
   describe('salir del simulacro', () => {
     it('antes de empezar, «Volver» vuelve a Práctica sin preguntar', async () => {
-      await render(<ExamRunner formCode={null} />);
+      await render(<ExamRunner formCode={null} level={2} />);
       await waitFor(() => expect(screen.getByLabelText('Volver')).toBeTruthy());
       await fireEvent.press(screen.getByLabelText('Volver'));
       expect(mockReplace).toHaveBeenCalledWith('/practice');
@@ -271,7 +280,7 @@ describe('ExamRunner', () => {
 
     it('al volver ofrece reanudarlo en su fase, con su reloj', async () => {
       await closeDuringReading();
-      await render(<ExamRunner formCode={null} />);
+      await render(<ExamRunner formCode={null} level={2} />);
       await waitFor(() => expect(screen.getByLabelText('Reanudar')).toBeTruthy());
       expect(screen.getByText(/a medias/)).toBeTruthy();
 
@@ -284,7 +293,7 @@ describe('ExamRunner', () => {
     it('el reloj siguió corriendo mientras estaba cerrada, y se entregan las respuestas de antes', async () => {
       await closeDuringReading();
       await advance(25 * 60_000); // 20 min de 阅读 + 5 de 书写
-      await render(<ExamRunner formCode={null} />);
+      await render(<ExamRunner formCode={null} level={2} />);
       await waitFor(() => expect(screen.getByLabelText('Reanudar')).toBeTruthy());
       await fireEvent.press(screen.getByLabelText('Reanudar'));
       await advance(0);
@@ -299,7 +308,7 @@ describe('ExamRunner', () => {
     it('«Empezar de nuevo» pide confirmación y descarta lo guardado', async () => {
       const alert = jest.spyOn(Alert, 'alert');
       await closeDuringReading();
-      await render(<ExamRunner formCode={null} />);
+      await render(<ExamRunner formCode={null} level={2} />);
       await waitFor(() => expect(screen.getByLabelText('Empezar de nuevo')).toBeTruthy());
       await fireEvent.press(screen.getByLabelText('Empezar de nuevo'));
       expect(screen.queryByText('听力')).toBeNull();
@@ -367,3 +376,91 @@ describe('ExamResult', () => {
     expect(screen.getByText(/ya la habías hecho/)).toBeTruthy();
   });
 });
+
+describe('ExamRunner en otros niveles', () => {
+  const hsk1 = {
+    ...form,
+    level: 1,
+    content: { code: 'A', level: 1, groups: form.content.groups.filter(group => group.part !== 'W2') },
+    structure: {
+      total_minutes: 40,
+      answer_sheet_minutes: 3,
+      sections: [{ code: 'listening', title: '听力', minutes: 12 }, { code: 'reading', title: '阅读', minutes: 20 }],
+    },
+  };
+  const z = (zh: string) => ({ zh });
+  const hsk3 = {
+    ...form,
+    level: 3,
+    content: {
+      code: 'A',
+      level: 3,
+      groups: [
+        form.content.groups[0],
+        {
+          slug: 'a-r3-07', part: 'R3', kind: 'passage_choice', passage: z('我在家看书。'),
+          items: [{ question: z('★ 他在：'), options: [z('家'), z('学校'), z('商店')] }, { question: z('★ 他在做什么？'), options: [z('看书'), z('睡觉'), z('吃饭')] }],
+        },
+        { slug: 'a-w1', part: 'W1', kind: 'handwrite', items: [{ sentence: z('我是（ ）生。'), blank_pinyin: 'xué' }] },
+        { slug: 'a-w2', part: 'W2', kind: 'sentence', example: { word: z('开心'), shown_answer: '他今天很开心。' }, items: [{ word: z('饱') }] },
+      ],
+    },
+    structure: {
+      total_minutes: 83,
+      answer_sheet_minutes: 5,
+      sections: [
+        { code: 'listening', title: '听力', minutes: 23 },
+        { code: 'reading', title: '阅读', minutes: 30 },
+        { code: 'writing', title: '书写', minutes: 20 },
+      ],
+    },
+  };
+
+  const startLevel = async (served: unknown, level: number) => {
+    mockGetExamForm.mockResolvedValue(served);
+    await render(<ExamRunner formCode={null} level={level} />);
+    await waitFor(() => expect(screen.getByLabelText('Empezar')).toBeTruthy());
+    expect(mockGetExamForm).toHaveBeenCalledWith(level, null);
+  };
+
+  it('HSK 1: la pantalla previa da sus minutos y al terminar 阅读 se entrega, sin 书写', async () => {
+    await startLevel(hsk1, 1);
+    expect(screen.getByText('听力 unos 12 min (sin pausas), 3 min de hoja de respuestas y 阅读 20 min. Sin pinyin al tocar ni traducción.')).toBeTruthy();
+    expect(screen.getByText('Ponte auriculares y busca un sitio tranquilo: son unos 35 minutos seguidos.')).toBeTruthy();
+    await fireEvent.press(screen.getByLabelText('Empezar'));
+    await advance(40_000 + 3 * 60_000);
+    expect(screen.getByText('阅读')).toBeTruthy();
+    expect(screen.getByLabelText('Entregar')).toBeTruthy();
+    expect(screen.queryByLabelText('Terminar 阅读')).toBeNull();
+    await advance(20 * 60_000);
+    await waitFor(() => expect(mockSubmit).toHaveBeenCalledWith(expect.objectContaining({ level: 1, answers: { 'a-l1': [null, null, null], 'a-r4': [null] } })));
+  });
+
+  it('HSK 3: hoja de respuestas de 5 min, texto compartido una vez, pinyin sobre el hueco y 造句 escrito', async () => {
+    await startLevel(hsk3, 3);
+    await fireEvent.press(screen.getByLabelText('Empezar'));
+    await advance(40_000 + 3 * 60_000);
+    expect(screen.getByText('Hoja de respuestas de 听力')).toBeTruthy();
+    await advance(2 * 60_000);
+    expect(screen.getByText('阅读')).toBeTruthy();
+    expect(screen.getAllByText('我在家看书。')).toHaveLength(1);
+    expect(screen.getByText('4–5：')).toBeTruthy();
+    await advance(30 * 60_000);
+    expect(screen.getByText('书写')).toBeTruthy();
+    expect(screen.getByText('xué')).toBeTruthy();
+    expect(screen.getByText('他今天很开心。')).toBeTruthy();
+    await fireEvent.changeText(screen.getByLabelText('Pregunta 7, tu frase con 饱'), '我已经吃饱了。');
+    const alert = jest.spyOn(Alert, 'alert');
+    await fireEvent.press(screen.getByLabelText('Entregar'));
+    const buttons = alert.mock.calls[0][2] ?? [];
+    await act(async () => {
+      buttons.find(button => button.style === 'destructive')?.onPress?.();
+    });
+    alert.mockRestore();
+    await waitFor(() => expect(mockSubmit).toHaveBeenCalledWith(expect.objectContaining({
+      level: 3,
+      answers: expect.objectContaining({ 'a-w2': ['我已经吃饱了。'], 'a-r3-07': [null, null] }),
+    })));
+  });
+});
+

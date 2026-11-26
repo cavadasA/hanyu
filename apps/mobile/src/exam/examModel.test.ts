@@ -1,6 +1,14 @@
-import { activeEntryAt, EXAM_MINUTES, listeningEndMs, mediaUrls, questionNumbers } from './examModel';
+import { activeEntryAt, examDefaultLevel, examPhases, parseExamLevel, listeningEndMs, mediaUrls, phaseMinutes, questionNumbers } from './examModel';
 
-const structure = require('../../../../server/db/seeds/exam/hsk2/structure.json');
+// Lo que entrega get_exam_form de la estructura de cada nivel (minutos por sección).
+const served = (level: number) => {
+  const structure = require(`../../../../server/db/seeds/exam/hsk${level}/structure.json`);
+  return {
+    total_minutes: structure.total_minutes,
+    answer_sheet_minutes: structure.answer_sheet_minutes,
+    sections: structure.sections.map((section: any) => ({ code: section.code, title: section.title, minutes: section.minutes })),
+  };
+};
 
 const form: any = {
   level: 2,
@@ -48,9 +56,34 @@ describe('examModel', () => {
     expect(mediaUrls(form).sort()).toEqual(['https://x/a.m4a', 'https://x/b.m4a', 'https://x/c.m4a', 'https://x/i1.webp']);
   });
 
-  it('los minutos de cada fase son los de exam-structure.json', () => {
-    expect(EXAM_MINUTES.answer_sheet).toBe(structure.answer_sheet_minutes);
-    expect(EXAM_MINUTES.reading).toBe(structure.sections.find((s: any) => s.code === 'reading').minutes);
-    expect(EXAM_MINUTES.writing).toBe(structure.sections.find((s: any) => s.code === 'writing').minutes);
+  it('las fases salen de la estructura del nivel: HSK 1 no tiene 书写', () => {
+    expect(examPhases(served(2))).toEqual(['listening', 'answer_sheet', 'reading', 'writing']);
+    expect(examPhases(served(1))).toEqual(['listening', 'answer_sheet', 'reading']);
+    expect(examPhases(served(3))).toEqual(['listening', 'answer_sheet', 'reading', 'writing']);
+  });
+
+  it('los minutos de cada fase son los de su nivel; la hoja de respuestas dura 5 en HSK 3', () => {
+    expect(phaseMinutes(served(2), 'answer_sheet')).toBe(3);
+    expect(phaseMinutes(served(2), 'reading')).toBe(25);
+    expect(phaseMinutes(served(2), 'writing')).toBe(10);
+    expect(phaseMinutes(served(1), 'reading')).toBe(20);
+    expect(phaseMinutes(served(3), 'answer_sheet')).toBe(5);
+    expect(phaseMinutes(served(3), 'writing')).toBe(20);
+  });
+
+  it('el nivel por defecto es el del examen que se prepara, o el actual', () => {
+    const offered = [1, 2, 3];
+    expect(examDefaultLevel({ goal: 'exam', exam_level: 3, current_level: 1 }, offered)).toBe(3);
+    expect(examDefaultLevel({ goal: 'learn', exam_level: null, current_level: 2 }, offered)).toBe(2);
+    expect(examDefaultLevel({ goal: 'exam', exam_level: null, current_level: 2 }, offered)).toBe(2);
+    expect(examDefaultLevel(null, offered)).toBe(1);
+    expect(examDefaultLevel({ current_level: 4 }, offered)).toBe(1);
+  });
+
+  it('el nivel de la ruta solo vale si es uno ofrecido', () => {
+    expect(parseExamLevel('3', [1, 2, 3])).toBe(3);
+    expect(parseExamLevel(['1'], [1, 2, 3])).toBe(1);
+    expect(parseExamLevel('7', [1, 2, 3])).toBeNull();
+    expect(parseExamLevel(undefined, [1, 2, 3])).toBeNull();
   });
 });

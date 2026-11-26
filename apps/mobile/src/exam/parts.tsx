@@ -1,10 +1,12 @@
-// Una vista por tipo de parte del HSK 2 (formato 3.0). Todo texto impreso lleva el pinyin
-// encima, como en el examen, y no hay traducción ni pinyin al tocar. Las opciones van con
-// letra (A–F) igual que en la hoja de respuestas.
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+// Una vista por tipo de parte del simulacro (formato 3.0), para cualquier nivel: el tipo
+// (`kind`) lo declara la estructura del nivel. En HSK 1 y 2 todo texto impreso lleva el
+// pinyin encima, como en el examen; HSK 3 no lo imprime (solo sobre el hueco de 书写 1), y
+// el contenido no lo trae. No hay traducción ni pinyin al tocar. Las opciones van con letra
+// (A–F) igual que en la hoja de respuestas.
+import { Image, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 import type { ExamResponse, ServedExamGroup } from '@hanyu/data';
-import type { Printed as PrintedText } from '@hanyu/domain';
+import type { ExamPartKind, Printed as PrintedText } from '@hanyu/domain';
 import { CharacterWriting } from '../expression/CharacterWriting';
 import { useTheme } from '../theme/ThemeProvider';
 import { questionKey } from './examModel';
@@ -15,8 +17,9 @@ export type OnPick = (slug: string, index: number, value: ExamResponse) => void;
 const LETTERS = 'ABCDEF';
 
 /**
- * Nueva elección en un grupo. En los grupos de banco común (L2, R1, R2, R3, W1) cada opción
- * se usa una vez: si ya la tenía otra pregunta, se le quita.
+ * Nueva elección en un grupo. En los grupos de opciones comunes (EXCLUSIVE_KINDS: imágenes
+ * del grupo, bancos de palabras o componentes) cada opción se usa una vez: si ya la tenía
+ * otra pregunta, se le quita.
  */
 export function pickInGroup(picks: Picks, slug: string, index: number, value: ExamResponse, exclusive: boolean): Picks {
   const group = { ...(picks[slug] ?? {}) };
@@ -32,8 +35,8 @@ export function pickInGroup(picks: Picks, slug: string, index: number, value: Ex
 export function Printed({ text, large = false }: { text: PrintedText; large?: boolean }) {
   const { colors } = useTheme();
   return (
-    <View>
-      <Text style={[styles.pinyin, { color: colors.textMuted }]}>{text.pinyin}</Text>
+    <View style={styles.printed}>
+      {text.pinyin ? <Text style={[styles.pinyin, { color: colors.textMuted }]}>{text.pinyin}</Text> : null}
       <Text style={[large ? styles.hanziLarge : styles.hanzi, { color: colors.text }]}>{text.zh}</Text>
     </View>
   );
@@ -82,16 +85,16 @@ function ExamImage({ imageKey, images, localUri, size }: ImageProps & { imageKey
   return uri ? <Image source={{ uri }} style={{ width: size, height: size, borderRadius: 8 }} resizeMode="contain" /> : <View style={{ width: size, height: size }} />;
 }
 
-interface GroupProps<P extends ServedExamGroup['part']> {
-  group: Extract<ServedExamGroup, { part: P }> & { slug: string };
+interface GroupProps<K extends ExamPartKind> {
+  group: Extract<ServedExamGroup, { kind: K }> & { slug: string };
   numbers: Record<string, number>;
   picks: Picks;
   onPick: OnPick;
   activeIndex?: number | null;
 }
 
-/** L1: una frase en audio y 3 imágenes propias por pregunta. */
-export function ImageTriple({ group, numbers, picks, onPick, images, localUri, activeIndex }: GroupProps<'L1'> & ImageProps) {
+/** image_triple: una frase en audio y 3 imágenes propias por pregunta. */
+export function ImageTriple({ group, numbers, picks, onPick, images, localUri, activeIndex }: GroupProps<'image_triple'> & ImageProps) {
   const { colors } = useTheme();
   return (
     <View style={styles.group}>
@@ -125,8 +128,8 @@ export function ImageTriple({ group, numbers, picks, onPick, images, localUri, a
   );
 }
 
-/** L2 y R1: un grupo de 5–6 imágenes con letra; cada pregunta elige una. */
-export function ImageChoiceGroup({ group, numbers, picks, onPick, images, localUri, activeIndex }: GroupProps<'L2' | 'R1'> & ImageProps) {
+/** image_match: un grupo de 5–6 imágenes con letra; cada pregunta (audio o frase) elige una. */
+export function ImageChoiceGroup({ group, numbers, picks, onPick, images, localUri, activeIndex }: GroupProps<'image_match'> & ImageProps) {
   const { colors } = useTheme();
   const shown = (group.example as { shown_answer?: number } | undefined)?.shown_answer;
   return (
@@ -174,21 +177,34 @@ export function ImageChoiceGroup({ group, numbers, picks, onPick, images, localU
   );
 }
 
-/** L3 y R4: 3 respuestas impresas por pregunta; R4 con su texto y la pregunta ★. */
-export function TextChoice({ group, numbers, picks, onPick, activeIndex }: GroupProps<'L3' | 'R4'>) {
+/**
+ * audio_choice y passage_choice: 3 respuestas impresas por pregunta. En passage_choice cada
+ * pregunta lleva su texto y la pregunta ★, o el grupo comparte un texto que se pinta una vez
+ * arriba. En audio_choice texto y pregunta suenan: solo se ven las respuestas.
+ */
+export function TextChoice({ group, numbers, picks, onPick, activeIndex }: GroupProps<'audio_choice' | 'passage_choice'>) {
   const { colors } = useTheme();
+  const shared = group.kind === 'passage_choice' ? group.passage : undefined;
+  const first = numbers[questionKey(group.slug, 0)];
+  const last = numbers[questionKey(group.slug, group.items.length - 1)];
   return (
     <View style={styles.group}>
+      {shared ? (
+        <View style={styles.column} testID="shared-passage">
+          <Text style={[styles.example, { color: colors.textMuted }]}>{`${first}–${last}：`}</Text>
+          <Printed text={shared} />
+        </View>
+      ) : null}
       {group.items.map((item, index) => {
         const number = numbers[questionKey(group.slug, index)];
         return (
           <View key={index} style={styles.row}>
             <Number_ value={number} active={activeIndex === index} />
             <View style={styles.flex}>
-              {'passage' in item ? (
+              {group.kind === 'passage_choice' ? (
                 <>
-                  <Printed text={item.passage} />
-                  <Printed text={item.question} />
+                  {group.items[index].passage ? <Printed text={group.items[index].passage!} /> : null}
+                  <Printed text={group.items[index].question} />
                 </>
               ) : null}
               {item.options.map((option, choice) => {
@@ -216,15 +232,16 @@ export function TextChoice({ group, numbers, picks, onPick, activeIndex }: Group
 }
 
 /**
- * R2, R3 y W1: un banco común de opciones con letra para todas las preguntas del grupo.
- * En W1 el banco son componentes y cada pregunta muestra su carácter incompleto.
+ * bank_match, bank_fill y component: un banco común de opciones con letra para todas las
+ * preguntas del grupo. En component el banco son componentes y cada pregunta muestra su
+ * carácter incompleto.
  */
-export function BankGroup({ group, numbers, picks, onPick, characters }: GroupProps<'R2' | 'R3' | 'W1'> & { characters: Record<string, string> }) {
+export function BankGroup({ group, numbers, picks, onPick, characters }: GroupProps<'bank_match' | 'bank_fill' | 'component'> & { characters: Record<string, string> }) {
   const { colors } = useTheme();
   const example = group.example as ({ shown_answer?: number } & Record<string, unknown>) | undefined;
   const shown = example?.shown_answer;
   const stimulus = (entry: Record<string, any>, id: string) => {
-    if (group.part === 'W1') {
+    if (group.kind === 'component') {
       return (
         <View style={styles.wordRow}>
           <Text style={[styles.pinyin, { color: colors.textMuted }]}>{entry.word.pinyin}</Text>
@@ -284,14 +301,31 @@ export function BankGroup({ group, numbers, picks, onPick, characters }: GroupPr
   );
 }
 
-/** W2: frase con pinyin completo y un hueco; el carácter se escribe a mano. */
+/** La frase con su hueco; sin pinyin impreso (HSK 3), el del carácter va encima del hueco. */
+function BlankSentence({ sentence, blankPinyin }: { sentence: PrintedText; blankPinyin?: string }) {
+  const { colors } = useTheme();
+  if (!blankPinyin) return <Printed text={sentence} />;
+  const [before, after = ''] = sentence.zh.split(/（\s*）/);
+  return (
+    <View style={styles.blankRow} accessibilityLabel={sentence.zh}>
+      <Text style={[styles.hanzi, styles.shrink, { color: colors.text }]}>{before}</Text>
+      <View style={styles.blank}>
+        <Text style={[styles.pinyin, { color: colors.textMuted }]}>{blankPinyin}</Text>
+        <Text style={[styles.hanzi, { color: colors.text }]}>（　）</Text>
+      </View>
+      <Text style={[styles.hanzi, styles.shrink, { color: colors.text }]}>{after}</Text>
+    </View>
+  );
+}
+
+/** handwrite: frase con un hueco; el carácter se escribe a mano. */
 export function HandwriteBlank({
   group,
   numbers,
   picks,
   onPick,
   onDrawingChange,
-}: GroupProps<'W2'> & { onDrawingChange?: (drawing: boolean) => void }) {
+}: GroupProps<'handwrite'> & { onDrawingChange?: (drawing: boolean) => void }) {
   const { colors } = useTheme();
   return (
     <View style={styles.group}>
@@ -302,7 +336,7 @@ export function HandwriteBlank({
           <View key={index} style={styles.column}>
             <View style={styles.row}>
               <Number_ value={number} />
-              <Printed text={item.sentence} />
+              <BlankSentence sentence={item.sentence} blankPinyin={item.blank_pinyin} />
             </View>
             <Text style={[styles.pinyin, { color: colors.textMuted }]}>
               {typeof written === 'string' ? `Escrito: ${written}` : 'Sin escribir'}
@@ -319,6 +353,54 @@ export function HandwriteBlank({
     </View>
   );
 }
+
+/**
+ * sentence (造句, HSK 3 书写 2): una palabra y un campo para escribir una frase con ella.
+ * Sin ayudas: ni pinyin ni traducción. El ejemplo se ve resuelto, como en el examen.
+ */
+export function SentenceWrite({ group, numbers, picks, onPick }: GroupProps<'sentence'>) {
+  const { colors } = useTheme();
+  const example = group.example as ({ word: PrintedText; shown_answer?: string }) | undefined;
+  return (
+    <View style={styles.group}>
+      {example?.shown_answer ? (
+        <View style={styles.row} accessibilityLabel={`Ejemplo: ${example.word.zh}, ${example.shown_answer}`}>
+          <Text style={[styles.example, { color: colors.textMuted }]}>例如：</Text>
+          <View style={styles.flex}>
+            <Printed text={example.word} large />
+            <Text style={[styles.hanzi, { color: colors.textMuted }]}>{example.shown_answer}</Text>
+          </View>
+        </View>
+      ) : null}
+      {group.items.map((item, index) => {
+        const number = numbers[questionKey(group.slug, index)];
+        const written = picks[group.slug]?.[index];
+        return (
+          <View key={index} style={styles.row}>
+            <Number_ value={number} />
+            <View style={styles.flex}>
+              <Printed text={item.word} large />
+              <TextInput
+                accessibilityLabel={`Pregunta ${number}, tu frase con ${item.word.zh}`}
+                value={typeof written === 'string' ? written : ''}
+                onChangeText={text => onPick(group.slug, index, text.trim() ? text : null)}
+                autoCorrect={false}
+                autoCapitalize="none"
+                multiline
+                placeholder="用这个词写一个句子。"
+                placeholderTextColor={colors.textMuted}
+                style={[styles.sentenceInput, { borderColor: colors.border, color: colors.text }]}
+              />
+            </View>
+          </View>
+        );
+      })}
+    </View>
+  );
+}
+
+/** Tipos en los que cada opción del grupo se usa una vez (los mismos que valida el dominio). */
+export { EXCLUSIVE_KINDS } from '@hanyu/domain';
 
 const styles = StyleSheet.create({
   group: { gap: 16 },
@@ -343,4 +425,9 @@ const styles = StyleSheet.create({
   example: { fontSize: 14 },
   exampleAnswer: { fontSize: 16, fontWeight: '700' },
   wordRow: { gap: 2 },
+  printed: { flexShrink: 1 },
+  blankRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end', flex: 1 },
+  blank: { alignItems: 'center' },
+  shrink: { flexShrink: 1 },
+  sentenceInput: { borderWidth: 1, borderRadius: 10, padding: 10, fontSize: 20, minHeight: 56 },
 });

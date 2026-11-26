@@ -71,13 +71,20 @@ export function ListeningSection({ form, elapsedMs, numbers, picks, onPick, loca
     <View style={styles.wrap}>
       {elapsedMs >= 0 ? <Text style={[styles.now, { color: colors.vermilion }]}>{now}</Text> : null}
       {form.content.groups
-        .filter(group => group.part === 'L1' || group.part === 'L2' || group.part === 'L3')
+        .filter(group => group.part.startsWith('L'))
         .map(group => {
           const activeIndex = item?.slug === group.slug ? item.index : null;
           const common = { numbers, picks, onPick, activeIndex };
-          if (group.part === 'L1') return <ImageTriple key={group.slug} group={group} images={form.media.images} localUri={localUri} {...common} />;
-          if (group.part === 'L2') return <ImageChoiceGroup key={group.slug} group={group} images={form.media.images} localUri={localUri} {...common} />;
-          return <TextChoice key={group.slug} group={group as Extract<typeof group, { part: 'L3' }>} {...common} />;
+          switch (group.kind) {
+            case 'image_triple':
+              return <ImageTriple key={group.slug} group={group} images={form.media.images} localUri={localUri} {...common} />;
+            case 'image_match':
+              return <ImageChoiceGroup key={group.slug} group={group} images={form.media.images} localUri={localUri} {...common} />;
+            case 'audio_choice':
+              return <TextChoice key={group.slug} group={group} {...common} />;
+            default:
+              throw new Error(`听力 no tiene partes de tipo ${group.kind}`);
+          }
         })}
     </View>
   );

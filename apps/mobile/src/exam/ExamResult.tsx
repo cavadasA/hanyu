@@ -1,15 +1,13 @@
 // Resultado del simulacro: porcentaje por sección y total, aciertos por parte y la parte
 // que más arrastra. El HSK 3.0 no ha publicado su escala, así que no hay «aprobado».
+// Con 造句 (HSK 3) enseña cada frase escrita junto a la de referencia y dice cómo se corrige.
 import { StyleSheet, Text, View } from 'react-native';
 import type { ExamAttempt } from '@hanyu/data';
-import type { ExamPartCode } from '@hanyu/domain';
+import { examPartTitle, type ExamPartCode } from '@hanyu/domain';
 import { Button } from '../ui/Button';
 import { useTheme } from '../theme/ThemeProvider';
 
 const SECTION_TITLES = { listening: '听力', reading: '阅读', writing: '书写' } as const;
-const PART_TITLES: Record<ExamPartCode, string> = {
-  L1: '听力 1', L2: '听力 2', L3: '听力 3', R1: '阅读 1', R2: '阅读 2', R3: '阅读 3', R4: '阅读 4', W1: '书写 1', W2: '书写 2',
-};
 
 export function ExamResult({ attempt, onClose }: { attempt: ExamAttempt; onClose(): void }) {
   const { colors } = useTheme();
@@ -21,6 +19,7 @@ export function ExamResult({ attempt, onClose }: { attempt: ExamAttempt; onClose
 
   return (
     <View style={styles.wrap}>
+      <Text style={[styles.heading, { color: colors.textMuted }]}>{`Simulacro HSK ${attempt.level} · forma ${attempt.form_code}`}</Text>
       <Text style={[styles.total, { color: colors.text }]}>{attempt.total_percent} %</Text>
       <Text style={[styles.note, { color: colors.textMuted }]}>
         El HSK 3.0 aún no ha publicado su escala de puntuación; esto es tu porcentaje de aciertos.
@@ -41,12 +40,29 @@ export function ExamResult({ attempt, onClose }: { attempt: ExamAttempt; onClose
       <View style={styles.parts}>
         {parts.map(([part, score]) => (
           <Text key={part} style={[styles.part, { color: colors.textMuted }]}>
-            {PART_TITLES[part]}: {score.correct}/{score.total}
+            {examPartTitle(part)}: {score.correct}/{score.total}
           </Text>
         ))}
       </View>
       {weakest ? (
-        <Text style={[styles.line, { color: colors.vermilion }]}>La parte que más te arrastra: {PART_TITLES[weakest[0]]}</Text>
+        <Text style={[styles.line, { color: colors.vermilion }]}>La parte que más te arrastra: {examPartTitle(weakest[0])}</Text>
+      ) : null}
+      {attempt.sentence_review?.length ? (
+        <View style={styles.review}>
+          <Text style={[styles.line, { color: colors.text }]}>造句: tus frases</Text>
+          <Text style={[styles.note, { color: colors.textMuted }]}>
+            En el examen real las corrige un examinador. Aquí cuenta como bien una frase que usa la palabra, tiene al menos tres caracteres más que ella, acaba en 。, ！ o ？ y está escrita en chino. La de referencia es una entre muchas posibles.
+          </Text>
+          {attempt.sentence_review.map(entry => (
+            <View key={`${entry.slug}:${entry.index}`} style={styles.sentence}>
+              <Text style={[styles.word, { color: colors.text }]}>
+                {entry.word} {entry.correct ? '✓' : '✗'}
+              </Text>
+              <Text style={{ color: colors.text }}>{typeof entry.given === 'string' && entry.given.trim() ? entry.given : 'Sin responder'}</Text>
+              <Text style={{ color: colors.textMuted }}>Referencia: {entry.reference}</Text>
+            </View>
+          ))}
+        </View>
       ) : null}
       <Button label="Cerrar" onPress={onClose} />
     </View>
@@ -60,4 +76,8 @@ const styles = StyleSheet.create({
   line: { fontSize: 17, fontWeight: '600' },
   parts: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   part: { fontSize: 14 },
+  heading: { fontSize: 15, fontWeight: '600' },
+  review: { gap: 10 },
+  sentence: { gap: 2 },
+  word: { fontSize: 18, fontWeight: '700' },
 });

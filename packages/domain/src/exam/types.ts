@@ -197,3 +197,10 @@ export function examPartKind(structure: ExamStructure, part: ExamPartCode): Exam
 export const ABC_KINDS: ExamPartKind[] = ['image_triple', 'audio_choice', 'passage_choice'];
 /** Tipos en los que cada opción del grupo se usa una vez. */
 export const EXCLUSIVE_KINDS: ExamPartKind[] = ['image_match', 'bank_match', 'bank_fill', 'component'];
+
+const SECTION_TITLES: Record<ExamSectionCode, string> = { listening: '听力', reading: '阅读', writing: '书写' };
+
+/** Título de una parte como en el examen: `'R3'` → `'阅读 3'`. */
+export function examPartTitle(part: ExamPartCode): string {
+  return `${SECTION_TITLES[examSectionOf(part)]} ${part.slice(1)}`;
+}

@@ -18,6 +18,7 @@ describe('ImageTriple (L1)', () => {
     const group: any = {
       slug: 'a-l1',
       part: 'L1',
+      kind: 'image_triple',
       items: [{ images: ['i1', 'i2', 'i3'] }, { images: ['i4', 'i5', 'i6'] }],
     };
     const images = Object.fromEntries(['i1', 'i2', 'i3', 'i4', 'i5', 'i6'].map(key => [key, { url: key, path: key }]));
@@ -33,6 +34,7 @@ describe('BankGroup (R3)', () => {
   const group: any = {
     slug: 'a-r3',
     part: 'R3',
+    kind: 'bank_match',
     bank: ['我很好。', '不是。', '在家。', '没有。', '好的。', '明天。'].map(p),
     example: { text: p('你好吗？'), shown_answer: 0 },
     items: ['他是老师吗？', '你在哪儿？', '你有书吗？', '去吗？', '什么时候？'].map(zh => ({ text: p(zh) })),
@@ -73,6 +75,7 @@ describe('BankGroup (W1)', () => {
   const group: any = {
     slug: 'a-w1',
     part: 'W1',
+    kind: 'component',
     bank: ['氵', '扌'],
     example: { word: { pinyin: 'Méiyǒu' }, shown_answer: 0 },
     items: [{ word: { pinyin: 'Dǎchē' } }],

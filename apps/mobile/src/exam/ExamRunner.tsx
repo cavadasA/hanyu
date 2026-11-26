@@ -1,5 +1,6 @@
-// El simulacro HSK 2 (formato 3.0) entero: descarga, 听力 (~17 min, al ritmo del audio),
-// 3 minutos de hoja de respuestas, 阅读 (25 min), 书写 (10 min), entrega y resultado.
+// El simulacro de un nivel (formato 3.0) entero: descarga, 听力 (al ritmo del audio), la
+// hoja de respuestas, 阅读, 书写 si el nivel la tiene (HSK 1 no), entrega y resultado. Las
+// fases y sus minutos los da la estructura del nivel que entrega get_exam_form.
 // Las fases las decide el reloj de pared, no un temporizador que se para en segundo plano.
 // Es el modo Exam: sin ayudas, con tiempo y sin tocar ninguna tarjeta.
 // Quien acaba antes puede cerrar la hoja de respuestas, 阅读 o 书写 (como en el examen por
@@ -16,19 +17,12 @@ import { useTheme } from '../theme/ThemeProvider';
 import { ExamResult } from './ExamResult';
 import { clearExamProgress, loadExamProgress, saveExamProgress, type ExamProgress } from './examProgressStore';
 import { ListeningSection } from './ListeningSection';
-import { EXAM_MINUTES, listeningEndMs, mediaUrls, questionKey, questionNumbers } from './examModel';
-import { BankGroup, HandwriteBlank, ImageChoiceGroup, pickInGroup, TextChoice, type Picks } from './parts';
+import { examPhases, listeningEndMs, mediaUrls, phaseMinutes, questionKey, questionNumbers, type TimedPhase } from './examModel';
+import { BankGroup, EXCLUSIVE_KINDS, HandwriteBlank, ImageChoiceGroup, pickInGroup, SentenceWrite, TextChoice, type Picks } from './parts';
 import { useExamDownload } from './useExamDownload';
 
-type Phase = 'loading' | 'empty' | 'error' | 'ready' | 'listening' | 'answer_sheet' | 'reading' | 'writing' | 'submitting' | 'result';
-type TimedPhase = 'listening' | 'answer_sheet' | 'reading' | 'writing';
+type Phase = 'loading' | 'empty' | 'error' | 'ready' | TimedPhase | 'submitting' | 'result';
 
-const NEXT: Record<TimedPhase, TimedPhase | 'submit'> = {
-  listening: 'answer_sheet',
-  answer_sheet: 'reading',
-  reading: 'writing',
-  writing: 'submit',
-};
 const TITLES: Record<TimedPhase, string> = {
   listening: '听力',
   answer_sheet: 'Hoja de respuestas de 听力',
@@ -37,21 +31,40 @@ const TITLES: Record<TimedPhase, string> = {
 };
 /** Botón para cerrar la fase antes de que acabe su tiempo. 听力 no tiene. */
 const LEAVE_SECTION = 'No podrás volver a esta sección.';
-const FINISH_EARLY: Partial<Record<TimedPhase, { label: string; title: string; warning: string; confirm: string }>> = {
+type FinishCopy = { label: string; title: string; warning: string; confirm: string };
+// Al entregar no hay «sección siguiente»: lo que se pierde es poder cambiar respuestas.
+const SUBMIT: FinishCopy = { label: 'Entregar', title: '¿Entregar el simulacro?', warning: 'No podrás cambiar tus respuestas.', confirm: 'Entregar' };
+const FINISH_EARLY: Partial<Record<TimedPhase, FinishCopy>> = {
   answer_sheet: { label: 'Pasar a 阅读', title: '¿Pasar ya a 阅读?', warning: LEAVE_SECTION, confirm: 'Pasar' },
   reading: { label: 'Terminar 阅读', title: '¿Terminar 阅读?', warning: LEAVE_SECTION, confirm: 'Terminar' },
-  // Al entregar no hay «sección siguiente»: lo que se pierde es poder cambiar respuestas.
-  writing: { label: 'Entregar', title: '¿Entregar el simulacro?', warning: 'No podrás cambiar tus respuestas.', confirm: 'Entregar' },
 };
-/** En los grupos de banco común cada opción se usa una vez. */
-const EXCLUSIVE = new Set(['L2', 'R1', 'R2', 'R3', 'W1']);
+/** La fase que sigue a otra en el examen de este nivel, o la entrega tras la última. */
+const nextOf = (phases: TimedPhase[], phase: TimedPhase): TimedPhase | 'submit' => phases[phases.indexOf(phase) + 1] ?? 'submit';
+const finishCopy = (phases: TimedPhase[], phase: TimedPhase): FinishCopy | null =>
+  phase === 'listening' ? null : nextOf(phases, phase) === 'submit' ? SUBMIT : FINISH_EARLY[phase] ?? null;
+
+const minutesOf = (form: ServedExamForm, code: string) => form.structure.sections.find(section => section.code === code)?.minutes;
+
+/** «听力 unos 12 min (sin pausas), 3 min de hoja de respuestas y 阅读 20 min…», del nivel. */
+function phasesSummary(form: ServedExamForm): string {
+  const rest = form.structure.sections
+    .filter(section => section.code !== 'listening')
+    .map(section => `${section.title} ${section.minutes} min`);
+  const last = rest.pop();
+  const middle = [`${form.structure.answer_sheet_minutes} min de hoja de respuestas`, ...rest].join(', ');
+  return `听力 unos ${minutesOf(form, 'listening')} min (sin pausas), ${middle} y ${last}. Sin pinyin al tocar ni traducción.`;
+}
+
+/** Lo que dura el examen sin los datos personales: secciones y hoja de respuestas. */
+const totalMinutes = (form: ServedExamForm) =>
+  form.structure.sections.reduce((sum, section) => sum + section.minutes, 0) + form.structure.answer_sheet_minutes;
 
 const clock = (ms: number) => {
   const seconds = Math.max(0, Math.ceil(ms / 1000));
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 };
 
-export function ExamRunner({ formCode }: { formCode: string | null }) {
+export function ExamRunner({ formCode, level }: { formCode: string | null; level: number }) {
   const { colors } = useTheme();
   const router = useRouter();
   const userId = useSession().session?.user?.id ?? null;
@@ -75,7 +88,7 @@ export function ExamRunner({ formCode }: { formCode: string | null }) {
   useEffect(() => {
     let cancelled = false;
     getData()
-      .exam.getExamForm(2, formCode)
+      .exam.getExamForm(level, formCode)
       .then(async served => {
         const previous = served && userId ? await loadExamProgress(userId, served.level, served.code) : null;
         if (cancelled) return;
@@ -91,7 +104,7 @@ export function ExamRunner({ formCode }: { formCode: string | null }) {
     return () => {
       cancelled = true;
     };
-  }, [formCode, userId]);
+  }, [formCode, level, userId]);
 
   const running = phase === 'listening' || phase === 'answer_sheet' || phase === 'reading' || phase === 'writing';
   useEffect(() => {
@@ -121,8 +134,12 @@ export function ExamRunner({ formCode }: { formCode: string | null }) {
     });
   }, [running, form, userId, phase, phaseStart, startedAt, picks]);
 
+  const phases = useMemo(() => (form ? examPhases(form.structure) : []), [form]);
   const duration = useCallback(
-    (timed: TimedPhase) => (timed === 'listening' ? (form ? listeningEndMs(form) : 0) : EXAM_MINUTES[timed] * 60_000),
+    (timed: TimedPhase) => {
+      if (!form) return 0;
+      return timed === 'listening' ? listeningEndMs(form) : phaseMinutes(form.structure, timed) * 60_000;
+    },
     [form],
   );
 
@@ -151,7 +168,7 @@ export function ExamRunner({ formCode }: { formCode: string | null }) {
     const timed = phase as TimedPhase;
     const end = phaseStart + duration(timed);
     if (now < end) return;
-    const next = NEXT[timed];
+    const next = nextOf(phases, timed);
     if (next === 'submit') {
       void submit();
       return;
@@ -160,7 +177,7 @@ export function ExamRunner({ formCode }: { formCode: string | null }) {
     // segundo plano, el examen sigue donde tocaría por reloj.
     setPhaseStart(end);
     setPhase(next);
-  }, [now, phase, phaseStart, running, duration, submit]);
+  }, [now, phase, phaseStart, running, duration, submit, phases]);
 
   const begin = () => {
     const at = Date.now();
@@ -187,7 +204,7 @@ export function ExamRunner({ formCode }: { formCode: string | null }) {
 
   // Función normal y no useCallback: así añadirla no cambia la lista de hooks.
   const finishEarly = (timed: TimedPhase) => {
-    const copy = FINISH_EARLY[timed];
+    const copy = finishCopy(phases, timed);
     if (!copy) return;
     Alert.alert(copy.title, copy.warning, [
       { text: 'Seguir', style: 'cancel' },
@@ -195,7 +212,7 @@ export function ExamRunner({ formCode }: { formCode: string | null }) {
         text: copy.confirm,
         style: 'destructive',
         onPress: () => {
-          const next = NEXT[timed];
+          const next = nextOf(phases, timed);
           if (next === 'submit') {
             void submit();
             return;
@@ -236,7 +253,7 @@ export function ExamRunner({ formCode }: { formCode: string | null }) {
   const onPick = useCallback((slug: string, index: number, value: number | string | null) => {
     setPicks(previous => {
       const group = form?.content.groups.find(entry => entry.slug === slug);
-      return pickInGroup(previous, slug, index, value, EXCLUSIVE.has(group?.part ?? ''));
+      return pickInGroup(previous, slug, index, value, group ? EXCLUSIVE_KINDS.includes(group.kind) : false);
     });
   }, [form]);
 
@@ -254,11 +271,9 @@ export function ExamRunner({ formCode }: { formCode: string | null }) {
             <Text style={[styles.topLinkText, { color: colors.vermilion }]}>Volver</Text>
           </Pressable>
           <Text style={[styles.title, { color: colors.text }]}>{`Simulacro HSK ${form.level} · forma ${form.code}`}</Text>
-          <Text style={{ color: colors.textMuted }}>
-            听力 unos 17 min (sin pausas), 3 min de hoja de respuestas, 阅读 25 min y 书写 10 min. Sin pinyin al tocar ni traducción.
-          </Text>
+          <Text style={{ color: colors.textMuted }}>{phasesSummary(form)}</Text>
           <Text style={{ color: colors.text }}>
-            Ponte auriculares y busca un sitio tranquilo: son unos 55 minutos seguidos.
+            {`Ponte auriculares y busca un sitio tranquilo: son unos ${totalMinutes(form)} minutos seguidos.`}
           </Text>
           {form.repeated ? (
             <Text style={{ color: colors.textMuted }}>Ya hiciste esta forma: el resultado no contará como estimación de nivel.</Text>
@@ -336,32 +351,39 @@ export function ExamRunner({ formCode }: { formCode: string | null }) {
             </View>
             {groupsOf('R').map(group => {
               const common = { numbers, picks, onPick };
-              if (group.part === 'R1') return <ImageChoiceGroup key={group.slug} group={group} images={form.media.images} localUri={download.localUri} {...common} />;
-              if (group.part === 'R4') return <TextChoice key={group.slug} group={group} {...common} />;
-              return <BankGroup key={group.slug} group={group as Extract<typeof group, { part: 'R2' | 'R3' }>} characters={form.media.characters} {...common} />;
+              switch (group.kind) {
+                case 'image_match':
+                  return <ImageChoiceGroup key={group.slug} group={group} images={form.media.images} localUri={download.localUri} {...common} />;
+                case 'passage_choice':
+                  return <TextChoice key={group.slug} group={group} {...common} />;
+                case 'bank_match':
+                case 'bank_fill':
+                  return <BankGroup key={group.slug} group={group} characters={form.media.characters} {...common} />;
+                default:
+                  throw new Error(`阅读 no tiene partes de tipo ${group.kind}`);
+              }
             })}
           </>
         ) : null}
 
         {timed === 'writing'
-          ? groupsOf('W').map(group =>
-              group.part === 'W1' ? (
-                <BankGroup key={group.slug} group={group} characters={form.media.characters} numbers={numbers} picks={picks} onPick={onPick} />
-              ) : (
-                <HandwriteBlank
-                  key={group.slug}
-                  group={group as Extract<typeof group, { part: 'W2' }>}
-                  numbers={numbers}
-                  picks={picks}
-                  onPick={onPick}
-                  onDrawingChange={setDrawing}
-                />
-              ),
-            )
+          ? groupsOf('W').map(group => {
+              const common = { numbers, picks, onPick };
+              switch (group.kind) {
+                case 'component':
+                  return <BankGroup key={group.slug} group={group} characters={form.media.characters} {...common} />;
+                case 'handwrite':
+                  return <HandwriteBlank key={group.slug} group={group} onDrawingChange={setDrawing} {...common} />;
+                case 'sentence':
+                  return <SentenceWrite key={group.slug} group={group} {...common} />;
+                default:
+                  throw new Error(`书写 no tiene partes de tipo ${group.kind}`);
+              }
+            })
           : null}
 
-        {FINISH_EARLY[timed] ? (
-          <Button label={FINISH_EARLY[timed]!.label} variant="outline" onPress={() => finishEarly(timed)} />
+        {finishCopy(phases, timed) ? (
+          <Button label={finishCopy(phases, timed)!.label} variant="outline" onPress={() => finishEarly(timed)} />
         ) : null}
       </View>
     </Screen>
