@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-17",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.9.1",
+  "target_word_id": 347,
+  "prompt": {
+    "sentence": "我___他是高中同学。",
+    "options": [
+      "跟",
+      "对",
+      "往",
+      "从"
+    ],
+    "correct": "跟"
+  },
+  "explanation": "«跟» une a dos personas, como «和»: «我跟他是高中同学», él y yo fuimos compañeros en el instituto."
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-19",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.10.1",
+  "target_word_id": 336,
+  "prompt": {
+    "sentence": "她游泳游___很好。",
+    "options": [
+      "得",
+      "的",
+      "地",
+      "了"
+    ],
+    "correct": "得"
+  },
+  "explanation": "Para valorar cómo se hace una acción, detrás del verbo va «得»: «游得很好», nada muy bien. «的» va delante de un nombre y «地» delante de un verbo."
+}

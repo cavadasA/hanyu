@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-20",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.10.3",
+  "target_word_id": 304,
+  "prompt": {
+    "sentence": "我想喝红茶，那你___？",
+    "options": [
+      "呢",
+      "吗",
+      "吧",
+      "的"
+    ],
+    "correct": "呢"
+  },
+  "explanation": "«呢» detrás de un nombre o pronombre devuelve la pregunta: «那你呢？», ¿y tú? Con «吗» haría falta una frase completa."
+}

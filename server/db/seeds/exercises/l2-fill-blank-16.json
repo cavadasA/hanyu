@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-16",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.8.4",
+  "target_word_id": 476,
+  "prompt": {
+    "sentence": "___今天是阴天，所以我们不出门了。",
+    "options": [
+      "因为",
+      "但是",
+      "虽然",
+      "还是"
+    ],
+    "correct": "因为"
+  },
+  "explanation": "«因为» presenta la causa y «所以» la consecuencia: como hoy está nublado, ya no salimos de casa."
+}

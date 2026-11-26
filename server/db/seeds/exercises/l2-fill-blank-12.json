@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-12",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.6.2",
+  "target_word_id": 326,
+  "prompt": {
+    "sentence": "这个词我写了三___，还是写错了。",
+    "options": [
+      "次",
+      "个",
+      "本",
+      "条"
+    ],
+    "correct": "次"
+  },
+  "explanation": "«次» cuenta las veces que se hace algo y va detrás del verbo: «写了三次», lo escribí tres veces."
+}

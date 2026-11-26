@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-11",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.6.1",
+  "target_word_id": 389,
+  "prompt": {
+    "sentence": "我要买一___裤子。",
+    "options": [
+      "条",
+      "本",
+      "口",
+      "位"
+    ],
+    "correct": "条"
+  },
+  "explanation": "«条» es el clasificador de cosas largas y estrechas, como unos pantalones, una calle o un pez: «一条裤子»."
+}

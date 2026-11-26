@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-10",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.3.3",
+  "target_word_id": 400,
+  "prompt": {
+    "sentence": "他走路___慢，我们等等他吧。",
+    "options": [
+      "这么",
+      "这些",
+      "这里",
+      "这个"
+    ],
+    "correct": "这么"
+  },
+  "explanation": "«这么» delante de un adjetivo marca el grado, como «tan»: «这么慢», tan despacio. «这些», «这里» y «这个» señalan cosas o lugares."
+}

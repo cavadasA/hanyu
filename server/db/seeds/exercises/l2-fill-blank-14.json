@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-14",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.8.2",
+  "target_word_id": 453,
+  "prompt": {
+    "sentence": "别忘了，到了路口___右走。",
+    "options": [
+      "往",
+      "在",
+      "从",
+      "对"
+    ],
+    "correct": "往"
+  },
+  "explanation": "«往» + dirección indica hacia dónde se mueve uno: «往右走», ve hacia la derecha."
+}

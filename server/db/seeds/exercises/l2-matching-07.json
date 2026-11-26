@@ -1,0 +1,28 @@
+{
+  "slug": "l2-matching-07",
+  "type": "matching",
+  "hsk_level": 2,
+  "unit_code": "2.1.1",
+  "target_word_id": 502,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "左边",
+        "right": "a la izquierda"
+      },
+      {
+        "left": "右边",
+        "right": "a la derecha"
+      },
+      {
+        "left": "前面",
+        "right": "delante"
+      },
+      {
+        "left": "后面",
+        "right": "detrás"
+      }
+    ]
+  },
+  "explanation": "Los cuatro sitúan algo respecto a otra cosa: «左» y «右» son los lados, y «前» y «后» lo que queda delante y detrás."
+}

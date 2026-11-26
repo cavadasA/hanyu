@@ -1,0 +1,25 @@
+{
+  "slug": "l2-reorder-07",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "2.8.1",
+  "target_word_id": 328,
+  "prompt": {
+    "words": [
+      "开始",
+      "八点",
+      "我们",
+      "从",
+      "上课"
+    ],
+    "correct_order": [
+      "我们",
+      "从",
+      "八点",
+      "开始",
+      "上课"
+    ],
+    "translation": "我们从八点开始上课"
+  },
+  "explanation": "«从» + momento marca desde cuándo empieza algo y va antes del verbo: «我们从八点开始上课», empezamos las clases a las ocho."
+}

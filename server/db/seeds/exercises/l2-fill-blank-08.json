@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-08",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.2.3",
+  "target_word_id": 309,
+  "prompt": {
+    "sentence": "你能帮我一个___吗？",
+    "options": [
+      "忙",
+      "事",
+      "人",
+      "次"
+    ],
+    "correct": "忙"
+  },
+  "explanation": "«帮忙» es un verbo separable: la persona y el número se meten en medio, «帮我一个忙», hazme un favor."
+}

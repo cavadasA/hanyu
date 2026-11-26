@@ -1,0 +1,23 @@
+{
+  "slug": "l2-reorder-08",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "6.3.5",
+  "target_word_id": 297,
+  "prompt": {
+    "words": [
+      "来的",
+      "坐飞机",
+      "我",
+      "是"
+    ],
+    "correct_order": [
+      "我",
+      "是",
+      "坐飞机",
+      "来的"
+    ],
+    "translation": "我是坐飞机来的"
+  },
+  "explanation": "«是…的» destaca cómo se hizo algo que ya ha pasado: «我是坐飞机来的», vine en avión, precisamente de esa manera."
+}

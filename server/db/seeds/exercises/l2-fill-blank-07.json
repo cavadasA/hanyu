@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-07",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "1.1",
+  "target_word_id": 405,
+  "prompt": {
+    "sentence": "门票在书包里___。",
+    "options": [
+      "面",
+      "们",
+      "家",
+      "的"
+    ],
+    "correct": "面"
+  },
+  "explanation": "«面» se añade a palabras de lugar como «里», «前» o «上» para formar un sustantivo: «书包里面» es dentro de la mochila."
+}

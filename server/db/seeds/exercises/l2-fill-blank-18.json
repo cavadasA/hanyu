@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-18",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.9.2",
+  "target_word_id": 441,
+  "prompt": {
+    "sentence": "___外面很冷，但是我还想出去跑步。",
+    "options": [
+      "虽然",
+      "因为",
+      "所以",
+      "还是"
+    ],
+    "correct": "虽然"
+  },
+  "explanation": "«虽然…但是…» presenta una concesión: aunque fuera hace frío, aun así quiero salir a correr."
+}
