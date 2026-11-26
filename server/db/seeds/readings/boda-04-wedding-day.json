@@ -1,0 +1,122 @@
+{
+  "slug": "boda-04-wedding-day",
+  "title": "结婚那天",
+  "title_es": "El día de la boda",
+  "hsk_level": 3,
+  "format": "short_text",
+  "topic": "eventos",
+  "series": "boda",
+  "series_index": 4,
+  "target_words": [
+    "客人",
+    "照相",
+    "妻子",
+    "终于"
+  ],
+  "target_grammar": [
+    {
+      "code": "5.3.4",
+      "level": 3
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "结婚那天，天气特别好，太阳很大。",
+      "pinyin": "Jiéhūn nà tiān, tiānqì tèbié hǎo, tàiyáng hěn dà.",
+      "es": "El día de la boda hace un tiempo estupendo y luce el sol."
+    },
+    {
+      "zh": "饭店里来了一百多位客人，有家人，也有朋友和同事。",
+      "pinyin": "Fàndiàn lǐ lái le yìbǎi duō wèi kèrén, yǒu jiārén, yě yǒu péngyou hé tóngshì.",
+      "es": "Al restaurante vienen más de cien invitados: familia, amigos y compañeros de trabajo."
+    },
+    {
+      "zh": "哥哥大海穿着我们选的衣服，看起来很不错。",
+      "pinyin": "Gēge Dàhǎi chuān zhe wǒmen xuǎn de yīfu, kàn qǐlái hěn búcuò.",
+      "es": "Mi hermano Dahai lleva la ropa que elegimos y está muy guapo."
+    },
+    {
+      "zh": "他的妻子笑得特别开心。",
+      "pinyin": "Tā de qīzi xiào de tèbié kāixīn.",
+      "es": "Su mujer sonríe feliz."
+    },
+    {
+      "zh": "很多客人跟他们照相，我也拍了很多照片。",
+      "pinyin": "Hěn duō kèrén gēn tāmen zhàoxiàng, wǒ yě pāi le hěn duō zhàopiàn.",
+      "es": "Muchos invitados se hacen fotos con ellos y yo también hago muchas."
+    },
+    {
+      "zh": "吃饭的时候，哥哥的同事们为他们唱歌。",
+      "pinyin": "Chī fàn de shíhou, gēge de tóngshìmen wèi tāmen chàng gē.",
+      "es": "Durante la comida, los compañeros de mi hermano les cantan."
+    },
+    {
+      "zh": "爸爸妈妈也很高兴，爸爸喝了不少酒。",
+      "pinyin": "Bàba māma yě hěn gāoxìng, bàba hē le bù shǎo jiǔ.",
+      "es": "Papá y mamá también están muy contentos; papá bebe bastante."
+    },
+    {
+      "zh": "晚上回家的时候，妈妈说她终于放心了。",
+      "pinyin": "Wǎnshang huí jiā de shíhou, māma shuō tā zhōngyú fàngxīn le.",
+      "es": "Por la noche, al volver a casa, mamá dice que por fin está tranquila."
+    },
+    {
+      "zh": "第二天，哥哥和他的妻子去南方旅游了。",
+      "pinyin": "Dì-èr tiān, gēge hé tā de qīzi qù nánfāng lǚyóu le.",
+      "es": "Al día siguiente, mi hermano y su mujer se van de viaje al sur."
+    },
+    {
+      "zh": "他们说回来以后，要请我去他们的新家吃饭。",
+      "pinyin": "Tāmen shuō huílái yǐhòu, yào qǐng wǒ qù tāmen de xīn jiā chī fàn.",
+      "es": "Dicen que, cuando vuelvan, me invitarán a comer a su casa nueva."
+    }
+  ],
+  "senses": [],
+  "questions": [
+    {
+      "prompt": "结婚那天天气怎么样？",
+      "options": [
+        "下雨了",
+        "很好",
+        "很冷"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 0
+    },
+    {
+      "prompt": "一共来了多少客人？",
+      "options": [
+        "一百多位",
+        "五十位",
+        "二十位"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 1
+    },
+    {
+      "prompt": "谁为哥哥和他的妻子唱歌？",
+      "options": [
+        "爸爸妈妈",
+        "哥哥的同事们",
+        "小芳"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 5
+    },
+    {
+      "kind": "inferential",
+      "prompt": "妈妈为什么说她终于放心了？",
+      "options": [
+        "哥哥结婚了，有了自己的家",
+        "爸爸不喝酒了",
+        "客人都走了"
+      ],
+      "answer_index": 0,
+      "evidence_sentences": [
+        3,
+        7
+      ],
+      "rationale_es": "Su hijo ya se ha casado y está feliz: la preocupación de su madre ha terminado."
+    }
+  ]
+}

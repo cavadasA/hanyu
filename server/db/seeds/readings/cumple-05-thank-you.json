@@ -1,0 +1,119 @@
+{
+  "slug": "cumple-05-thank-you",
+  "title": "谢谢你们",
+  "title_es": "Gracias",
+  "hsk_level": 1,
+  "format": "dialogue",
+  "topic": "eventos",
+  "series": "cumple",
+  "series_index": 5,
+  "target_words": [
+    "谢谢",
+    "不客气",
+    "明年"
+  ],
+  "target_grammar": [
+    {
+      "code": "5.2.4",
+      "level": 1
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "妈妈：小月，今天你高兴吗？",
+      "pinyin": "Māma: Xiǎoyuè, jīntiān nǐ gāoxìng ma?",
+      "es": "Mamá: Xiaoyue, ¿estás contenta hoy?"
+    },
+    {
+      "zh": "小月：非常高兴！同学们都说饺子很好吃。",
+      "pinyin": "Xiǎoyuè: Fēicháng gāoxìng! Tóngxuémen dōu shuō jiǎozi hěn hǎochī.",
+      "es": "Xiaoyue: ¡Muchísimo! Todas dicen que los jiaozi estaban muy buenos."
+    },
+    {
+      "zh": "爸爸：她们也喜欢我做的面条儿吗？",
+      "pinyin": "Bàba: Tāmen yě xǐhuan wǒ zuò de miàntiáor ma?",
+      "es": "Papá: ¿Y les gustaron también mis fideos?"
+    },
+    {
+      "zh": "小月：喜欢！她们说明年还想来。",
+      "pinyin": "Xiǎoyuè: Xǐhuan! Tāmen shuō míngnián hái xiǎng lái.",
+      "es": "Xiaoyue: ¡Sí! Dicen que el año que viene quieren volver."
+    },
+    {
+      "zh": "妈妈：好，明年我们再请她们来。",
+      "pinyin": "Māma: Hǎo, míngnián wǒmen zài qǐng tāmen lái.",
+      "es": "Mamá: Muy bien; el año que viene las volvemos a invitar."
+    },
+    {
+      "zh": "小月：爸爸，妈妈，谢谢你们！",
+      "pinyin": "Xiǎoyuè: Bàba, māma, xièxie nǐmen!",
+      "es": "Xiaoyue: ¡Papá, mamá, gracias!"
+    },
+    {
+      "zh": "爸爸：不客气。现在九点了，你要睡觉了。",
+      "pinyin": "Bàba: Bú kèqi. Xiànzài jiǔ diǎn le, nǐ yào shuìjiào le.",
+      "es": "Papá: De nada. Ya son las nueve; tienes que irte a dormir."
+    },
+    {
+      "zh": "小月：好，爸爸妈妈，明天见！",
+      "pinyin": "Xiǎoyuè: Hǎo, bàba māma, míngtiān jiàn!",
+      "es": "Xiaoyue: Vale. ¡Papá, mamá, hasta mañana!"
+    }
+  ],
+  "senses": [
+    {
+      "sentence": 6,
+      "hanzi": "点",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "同学们说什么好吃？",
+      "options": [
+        "饺子",
+        "面条儿",
+        "苹果"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 1
+    },
+    {
+      "prompt": "现在几点了？",
+      "options": [
+        "八点",
+        "十点",
+        "九点"
+      ],
+      "answer_index": 2,
+      "evidence_sentence": 6
+    },
+    {
+      "prompt": "爸爸说小月现在要做什么？",
+      "options": [
+        "睡觉",
+        "吃饭",
+        "唱歌"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 6
+    },
+    {
+      "kind": "inferential",
+      "prompt": "明年小月的同学们会来吗？",
+      "options": [
+        "不会来",
+        "会来",
+        "不知道"
+      ],
+      "answer_index": 1,
+      "evidence_sentences": [
+        3,
+        4
+      ],
+      "rationale_es": "Las compañeras quieren volver el año que viene y mamá dice que las invitarán: lo más probable es que vengan."
+    }
+  ]
+}

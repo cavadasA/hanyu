@@ -1,0 +1,101 @@
+{
+  "slug": "amigos-01-new-classmate",
+  "title": "我的新同学",
+  "title_es": "Mi nueva compañera",
+  "hsk_level": 1,
+  "format": "short_text",
+  "topic": "comunicación interpersonal",
+  "series": "amigos",
+  "series_index": 1,
+  "target_words": [
+    "认识",
+    "名字",
+    "同学"
+  ],
+  "target_grammar": [
+    {
+      "code": "2.3.2",
+      "level": 1
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "我叫小高，是大学生。",
+      "pinyin": "Wǒ jiào Xiǎogāo, shì dàxuéshēng.",
+      "es": "Me llamo Xiaogao y soy universitario."
+    },
+    {
+      "zh": "今天我认识了一个新同学，她的名字叫田田。",
+      "pinyin": "Jīntiān wǒ rènshi le yí gè xīn tóngxué, tā de míngzi jiào Tiántian.",
+      "es": "Hoy he conocido a una compañera nueva; se llama Tiantian."
+    },
+    {
+      "zh": "田田二十岁，她家不在这里，她住在学校里。",
+      "pinyin": "Tiántian èrshí suì, tā jiā bú zài zhèlǐ, tā zhù zài xuéxiào lǐ.",
+      "es": "Tiantian tiene veinte años; su familia no vive aquí y ella vive en la residencia."
+    },
+    {
+      "zh": "她喜欢唱歌，也喜欢看书。",
+      "pinyin": "Tā xǐhuan chàng gē, yě xǐhuan kàn shū.",
+      "es": "Le gusta cantar y también leer."
+    },
+    {
+      "zh": "我们都喜欢看电影。",
+      "pinyin": "Wǒmen dōu xǐhuan kàn diànyǐng.",
+      "es": "A los dos nos gusta el cine."
+    },
+    {
+      "zh": "明天下课后，我想请她去看电影。",
+      "pinyin": "Míngtiān xiàkè hòu, wǒ xiǎng qǐng tā qù kàn diànyǐng.",
+      "es": "Mañana, después de clase, quiero invitarla al cine."
+    }
+  ],
+  "senses": [],
+  "questions": [
+    {
+      "prompt": "新同学叫什么名字？",
+      "options": [
+        "小高",
+        "田田",
+        "小美"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 1
+    },
+    {
+      "prompt": "田田喜欢做什么？",
+      "options": [
+        "唱歌和看书",
+        "开车",
+        "做饭"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 3
+    },
+    {
+      "prompt": "田田多大？",
+      "options": [
+        "二十岁",
+        "十八岁",
+        "二十二岁"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 2
+    },
+    {
+      "kind": "inferential",
+      "prompt": "小高觉得田田怎么样？",
+      "options": [
+        "很想和她做朋友",
+        "不喜欢她",
+        "不认识她"
+      ],
+      "answer_index": 0,
+      "evidence_sentences": [
+        4,
+        5
+      ],
+      "rationale_es": "Le cuenta lo que le gusta a Tiantian y ya piensa invitarla al cine: quiere hacerse amigo suyo."
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "kind": "neural",
+  "owner": "readings/ciudad-04-one-month",
+  "produced_by": "edge-tts:zh-CN-YunyangNeural",
+  "license": "provisional: edge-tts, no apto para publicar",
+  "provisional": true,
+  "clips": [
+    {
+      "key": "00",
+      "file": "00.m4a",
+      "duration_ms": 2419,
+      "voice": "zh-CN-YunyangNeural",
+      "source_hash": "9ff7c7b8e6402939445004665e111cda4b8db3f337a638054c99e63e3a449f24"
+    },
+    {
+      "key": "01",
+      "file": "01.m4a",
+      "duration_ms": 3283,
+      "voice": "zh-CN-YunyangNeural",
+      "source_hash": "fd969fcc90c9c1f452223bf21332cb5f4c196ab768c65562cf4ed7779949bb89"
+    },
+    {
+      "key": "02",
+      "file": "02.m4a",
+      "duration_ms": 3547,
+      "voice": "zh-CN-YunyangNeural",
+      "source_hash": "431c1d8aa246a89a38faa756f78d58b8e6d26f19bce7ba7e98eebd3ed16904ae"
+    },
+    {
+      "key": "03",
+      "file": "03.m4a",
+      "duration_ms": 3643,
+      "voice": "zh-CN-YunyangNeural",
+      "source_hash": "b554869fc4bc10a7c2089d7c08c5c041588a280b5f27642e994c3299fcf9182b"
+    },
+    {
+      "key": "04",
+      "file": "04.m4a",
+      "duration_ms": 3187,
+      "voice": "zh-CN-YunyangNeural",
+      "source_hash": "cf956e9538f59cb3f95e4990b6bb375efedfbe075f034d77f33df059ec42ca39"
+    },
+    {
+      "key": "05",
+      "file": "05.m4a",
+      "duration_ms": 3475,
+      "voice": "zh-CN-YunyangNeural",
+      "source_hash": "3b2f757db0aa99e716c8b81b4e5b6be447705748a48b6ea37216009d499041ca"
+    },
+    {
+      "key": "06",
+      "file": "06.m4a",
+      "duration_ms": 2947,
+      "voice": "zh-CN-YunyangNeural",
+      "source_hash": "4ce9e4e5d8a7161b4c08495b048e30ed28415abe6bdafc95a390605c650bb7e7"
+    }
+  ]
+}

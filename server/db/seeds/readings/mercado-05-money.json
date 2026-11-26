@@ -1,0 +1,106 @@
+{
+  "slug": "mercado-05-money",
+  "title": "小丽的钱",
+  "title_es": "El dinero de Xiaoli",
+  "hsk_level": 1,
+  "format": "short_text",
+  "topic": "compras",
+  "series": "mercado",
+  "series_index": 5,
+  "target_words": [
+    "钱",
+    "买",
+    "手机"
+  ],
+  "target_grammar": [
+    {
+      "code": "7.1",
+      "level": 1
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "小丽是大学生，她一个月有一千五百块钱。",
+      "pinyin": "Xiǎolì shì dàxuéshēng, tā yí gè yuè yǒu yìqiānwǔbǎi kuài qián.",
+      "es": "Xiaoli es universitaria y tiene mil quinientos yuanes al mes."
+    },
+    {
+      "zh": "她吃饭要八百块，买书要两百块。",
+      "pinyin": "Tā chī fàn yào bābǎi kuài, mǎi shū yào liǎng bǎi kuài.",
+      "es": "En comida gasta ochocientos y en libros doscientos."
+    },
+    {
+      "zh": "她也喜欢买衣服，一个月买一两件。",
+      "pinyin": "Tā yě xǐhuan mǎi yīfu, yí gè yuè mǎi yì liǎng jiàn.",
+      "es": "También le gusta comprar ropa: una o dos prendas al mes."
+    },
+    {
+      "zh": "星期六，她和同学去看电影，要四十块钱。",
+      "pinyin": "Xīngqīliù, tā hé tóngxué qù kàn diànyǐng, yào sìshí kuài qián.",
+      "es": "El sábado va al cine con sus compañeros; cuesta cuarenta yuanes."
+    },
+    {
+      "zh": "这个月，她买了一个新手机，钱不多了。",
+      "pinyin": "Zhège yuè, tā mǎi le yí gè xīn shǒujī, qián bù duō le.",
+      "es": "Este mes se ha comprado un móvil nuevo y le queda poco dinero."
+    },
+    {
+      "zh": "她给妈妈打电话，妈妈给了她三百块。",
+      "pinyin": "Tā gěi māma dǎ diànhuà, māma gěi le tā sānbǎi kuài.",
+      "es": "Llama a su madre y su madre le da trescientos yuanes."
+    },
+    {
+      "zh": "小丽说，下个月她不买衣服了。",
+      "pinyin": "Xiǎolì shuō, xià gè yuè tā bù mǎi yīfu le.",
+      "es": "Xiaoli dice que el mes que viene no comprará ropa."
+    }
+  ],
+  "senses": [],
+  "questions": [
+    {
+      "prompt": "小丽一个月有多少钱？",
+      "options": [
+        "一千块",
+        "一千五百块",
+        "五百块"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 0
+    },
+    {
+      "prompt": "妈妈给了小丽多少钱？",
+      "options": [
+        "三百块",
+        "八百块",
+        "两百块"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 5
+    },
+    {
+      "prompt": "小丽一个月买书要多少钱？",
+      "options": [
+        "八百块",
+        "两百块",
+        "四十块"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 1
+    },
+    {
+      "kind": "inferential",
+      "prompt": "小丽为什么下个月不买衣服了？",
+      "options": [
+        "衣服太贵了",
+        "她不喜欢衣服了",
+        "这个月买了手机，钱少了"
+      ],
+      "answer_index": 2,
+      "evidence_sentences": [
+        4,
+        5
+      ],
+      "rationale_es": "Este mes se ha quedado casi sin dinero por el móvil y ha tenido que pedir a su madre: el mes que viene quiere gastar menos."
+    }
+  ]
+}

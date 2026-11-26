@@ -1,0 +1,126 @@
+{
+  "slug": "enfermo-02-hospital",
+  "title": "去医院",
+  "title_es": "Al hospital",
+  "hsk_level": 1,
+  "format": "story",
+  "topic": "salud",
+  "series": "enfermo",
+  "series_index": 2,
+  "target_words": [
+    "医院",
+    "医生",
+    "出租车"
+  ],
+  "target_grammar": [
+    {
+      "code": "5.3.4",
+      "level": 1
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "星期三上午，妈妈和小东坐出租车去医院。",
+      "pinyin": "Xīngqīsān shàngwǔ, māma hé Xiǎodōng zuò chūzūchē qù yīyuàn.",
+      "es": "El miércoles por la mañana, su madre y Xiaodong van al hospital en taxi."
+    },
+    {
+      "zh": "医院里人很多，他们九点到，十点半看见了医生。",
+      "pinyin": "Yīyuàn lǐ rén hěn duō, tāmen jiǔ diǎn dào, shí diǎn bàn kànjiàn le yīshēng.",
+      "es": "El hospital está lleno; llegan a las nueve y ven a la médica a las diez y media."
+    },
+    {
+      "zh": "医生是一个女士，她叫李医生。",
+      "pinyin": "Yīshēng shì yí gè nǚshì, tā jiào Lǐ yīshēng.",
+      "es": "La médica es una señora; se llama doctora Li."
+    },
+    {
+      "zh": "李医生问小东怎么了。",
+      "pinyin": "Lǐ yīshēng wèn Xiǎodōng zěnme le.",
+      "es": "La doctora Li le pregunta a Xiaodong qué le pasa."
+    },
+    {
+      "zh": "小东说他很冷，不想吃饭，也睡不好。",
+      "pinyin": "Xiǎodōng shuō tā hěn lěng, bù xiǎng chī fàn, yě shuì bù hǎo.",
+      "es": "Xiaodong dice que tiene frío, no tiene hambre y duerme mal."
+    },
+    {
+      "zh": "李医生看了一下，说没什么大问题。",
+      "pinyin": "Lǐ yīshēng kàn le yíxià, shuō méi shénme dà wèntí.",
+      "es": "La doctora lo examina y dice que no es nada grave."
+    },
+    {
+      "zh": "她说小东要多喝水，多睡觉，三天不能去学校。",
+      "pinyin": "Tā shuō Xiǎodōng yào duō hē shuǐ, duō shuìjiào, sān tiān bù néng qù xuéxiào.",
+      "es": "Dice que Xiaodong tiene que beber mucha agua, dormir mucho y no ir a clase durante tres días."
+    },
+    {
+      "zh": "小东听了很高兴，他想在家看电视！",
+      "pinyin": "Xiǎodōng tīng le hěn gāoxìng, tā xiǎng zài jiā kàn diànshì!",
+      "es": "Al oírlo, Xiaodong se pone muy contento: ¡quiere quedarse en casa viendo la tele!"
+    }
+  ],
+  "senses": [
+    {
+      "sentence": 1,
+      "hanzi": "点",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    },
+    {
+      "sentence": 1,
+      "hanzi": "点",
+      "occurrence": 1,
+      "hsk_level": 1,
+      "sense_index": 1
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "他们怎么去医院？",
+      "options": [
+        "坐出租车",
+        "开车",
+        "坐火车"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 0
+    },
+    {
+      "prompt": "医生叫什么？",
+      "options": [
+        "张医生",
+        "李医生",
+        "王医生"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 2
+    },
+    {
+      "prompt": "小东几天不能去学校？",
+      "options": [
+        "一天",
+        "三天",
+        "两天"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 6
+    },
+    {
+      "kind": "inferential",
+      "prompt": "小东为什么很高兴？",
+      "options": [
+        "他的病好了",
+        "他三天可以在家",
+        "他喜欢医院"
+      ],
+      "answer_index": 1,
+      "evidence_sentences": [
+        6,
+        7
+      ],
+      "rationale_es": "La médica le dice que no vaya a clase en tres días, y él solo piensa en quedarse en casa viendo la tele."
+    }
+  ]
+}

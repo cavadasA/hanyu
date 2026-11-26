@@ -165,5 +165,175 @@
       { "name": "安娜", "role_es": "viaja por el sur de China", "voice": "zh-CN-XiaoyiNeural" },
       { "name": "王明", "role_es": "amigo de Ana; viaja con ella", "voice": "zh-CN-YunxiNeural" }
     ]
+  },
+  {
+    "code": "medico",
+    "hsk_level": 1,
+    "title": "张医生",
+    "topic": "trabajo",
+    "planned_episodes": 6,
+    "narrator_voice": "zh-CN-YunjianNeural",
+    "characters": [
+      { "name": "张医生", "role_es": "médico en un hospital", "voice": "zh-CN-YunjianNeural" },
+      { "name": "小白", "role_es": "paciente joven", "voice": "zh-CN-YunxiNeural" }
+    ]
+  },
+  {
+    "code": "cumple",
+    "hsk_level": 1,
+    "title": "小月八岁了",
+    "topic": "eventos",
+    "planned_episodes": 5,
+    "narrator_voice": "zh-CN-XiaoyiNeural",
+    "characters": [
+      { "name": "小月", "role_es": "niña que cumple años; cuenta la historia", "voice": "zh-CN-XiaoyiNeural" },
+      { "name": "妈妈", "role_es": "la madre de Xiaoyue", "voice": "zh-CN-XiaoxiaoNeural" },
+      { "name": "爸爸", "role_es": "el padre de Xiaoyue", "voice": "zh-CN-YunjianNeural" }
+    ]
+  },
+  {
+    "code": "ciudad",
+    "hsk_level": 1,
+    "title": "大卫去哪儿",
+    "topic": "lugares",
+    "planned_episodes": 5,
+    "narrator_voice": "zh-CN-YunyangNeural",
+    "characters": [
+      { "name": "大卫", "role_es": "estudiante extranjero", "voice": "zh-CN-YunjianNeural" },
+      { "name": "小王", "role_es": "amigo chino de David", "voice": "zh-CN-YunxiNeural" }
+    ]
+  },
+  {
+    "code": "mercado",
+    "hsk_level": 1,
+    "title": "买东西",
+    "topic": "compras",
+    "planned_episodes": 5,
+    "narrator_voice": "zh-CN-XiaoxiaoNeural",
+    "characters": [
+      { "name": "小丽", "role_es": "va de compras", "voice": "zh-CN-XiaoyiNeural" },
+      { "name": "王先生", "role_es": "tiene una tienda", "voice": "zh-CN-YunjianNeural" }
+    ]
+  },
+  {
+    "code": "enfermo",
+    "hsk_level": 1,
+    "title": "小东生病了",
+    "topic": "salud",
+    "planned_episodes": 5,
+    "narrator_voice": "zh-CN-YunxiNeural",
+    "characters": [
+      { "name": "小东", "role_es": "estudiante; se pone enfermo", "voice": "zh-CN-YunxiNeural" },
+      { "name": "李医生", "role_es": "médica", "voice": "zh-CN-XiaoxiaoNeural" }
+    ]
+  },
+  {
+    "code": "domingo",
+    "hsk_level": 1,
+    "title": "星期天",
+    "topic": "ocio",
+    "planned_episodes": 5,
+    "narrator_voice": "zh-CN-XiaoyiNeural",
+    "characters": [
+      { "name": "小美", "role_es": "estudiante", "voice": "zh-CN-XiaoyiNeural" },
+      { "name": "大明", "role_es": "amigo de Xiaomei", "voice": "zh-CN-YunjianNeural" }
+    ]
+  },
+  {
+    "code": "amigos",
+    "hsk_level": 1,
+    "title": "新朋友",
+    "topic": "comunicación interpersonal",
+    "planned_episodes": 5,
+    "narrator_voice": "zh-CN-YunxiNeural",
+    "characters": [
+      { "name": "小高", "role_es": "estudiante nuevo en la residencia", "voice": "zh-CN-YunxiNeural" },
+      { "name": "田田", "role_es": "compañera de Xiaogao", "voice": "zh-CN-XiaoyiNeural" }
+    ]
+  },
+  {
+    "code": "mudanza",
+    "hsk_level": 3,
+    "title": "搬家",
+    "topic": "vida diaria",
+    "planned_episodes": 6,
+    "narrator_voice": "zh-CN-XiaoyiNeural",
+    "characters": [
+      { "name": "小周", "role_es": "se muda a un piso nuevo; cuenta la historia", "voice": "zh-CN-XiaoyiNeural" },
+      { "name": "周妈妈", "role_es": "la madre de Xiaozhou", "voice": "zh-CN-XiaoxiaoNeural" },
+      { "name": "大伟", "role_es": "amigo de Xiaozhou", "voice": "zh-CN-YunjianNeural" }
+    ]
+  },
+  {
+    "code": "examen",
+    "hsk_level": 3,
+    "title": "准备考试",
+    "topic": "estudio",
+    "planned_episodes": 5,
+    "narrator_voice": "zh-CN-YunxiNeural",
+    "characters": [
+      { "name": "李华", "role_es": "estudiante de secundaria", "voice": "zh-CN-YunxiNeural" },
+      { "name": "刘老师", "role_es": "profesora de Li Hua", "voice": "zh-CN-XiaoxiaoNeural" }
+    ]
+  },
+  {
+    "code": "boda",
+    "hsk_level": 3,
+    "title": "哥哥结婚",
+    "topic": "eventos",
+    "planned_episodes": 5,
+    "narrator_voice": "zh-CN-XiaoyiNeural",
+    "characters": [
+      { "name": "小芳", "role_es": "hermana pequeña del novio; cuenta la historia", "voice": "zh-CN-XiaoyiNeural" },
+      { "name": "大海", "role_es": "hermano mayor de Xiaofang", "voice": "zh-CN-YunjianNeural" }
+    ]
+  },
+  {
+    "code": "tienda3",
+    "hsk_level": 3,
+    "title": "在网上买东西",
+    "topic": "compras",
+    "planned_episodes": 5,
+    "narrator_voice": "zh-CN-XiaoxiaoNeural",
+    "characters": [
+      { "name": "小雨", "role_es": "compra a menudo por internet", "voice": "zh-CN-XiaoyiNeural" },
+      { "name": "小雨妈妈", "role_es": "la madre de Xiaoyu", "voice": "zh-CN-XiaoxiaoNeural" }
+    ]
+  },
+  {
+    "code": "deporte",
+    "hsk_level": 3,
+    "title": "锻炼身体",
+    "topic": "salud",
+    "planned_episodes": 5,
+    "narrator_voice": "zh-CN-YunyangNeural",
+    "characters": [
+      { "name": "老张", "role_es": "empleado de cincuenta años", "voice": "zh-CN-YunyangNeural" },
+      { "name": "小李", "role_es": "compañero joven de Lao Zhang", "voice": "zh-CN-YunxiNeural" }
+    ]
+  },
+  {
+    "code": "finde",
+    "hsk_level": 3,
+    "title": "周末去哪儿",
+    "topic": "ocio",
+    "planned_episodes": 5,
+    "narrator_voice": "zh-CN-XiaoyiNeural",
+    "characters": [
+      { "name": "小美", "role_es": "aficionada a la fotografía", "voice": "zh-CN-XiaoyiNeural" },
+      { "name": "阿明", "role_es": "amigo de Xiaomei", "voice": "zh-CN-YunxiNeural" }
+    ]
+  },
+  {
+    "code": "vecinos3",
+    "hsk_level": 3,
+    "title": "新邻居",
+    "topic": "comunicación interpersonal",
+    "planned_episodes": 5,
+    "narrator_voice": "zh-CN-XiaoxiaoNeural",
+    "characters": [
+      { "name": "王阿姨", "role_es": "vecina mayor", "voice": "zh-CN-XiaoxiaoNeural" },
+      { "name": "小刘", "role_es": "vecino nuevo", "voice": "zh-CN-YunxiNeural" }
+    ]
   }
 ]

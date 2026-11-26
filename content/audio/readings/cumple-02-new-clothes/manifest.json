@@ -1,0 +1,58 @@
+{
+  "kind": "neural",
+  "owner": "readings/cumple-02-new-clothes",
+  "produced_by": "edge-tts:zh-CN-XiaoyiNeural",
+  "license": "provisional: edge-tts, no apto para publicar",
+  "provisional": true,
+  "clips": [
+    {
+      "key": "00",
+      "file": "00.m4a",
+      "duration_ms": 3787,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "b06bccc7d2965f07bc3c36fe78d788b42668a9ad37b284e86d9cfee4f2e1c0c2"
+    },
+    {
+      "key": "01",
+      "file": "01.m4a",
+      "duration_ms": 3019,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "fc8d84464cbe4f89a85c00814954cabaf471e7ad7701abb84c62918a859d20da"
+    },
+    {
+      "key": "02",
+      "file": "02.m4a",
+      "duration_ms": 4291,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "46bbab9573e588de9237c57608f07da273a498a0aa4c63759ff2695ee967e096"
+    },
+    {
+      "key": "03",
+      "file": "03.m4a",
+      "duration_ms": 4363,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "b65812e09582fa1f4a69dc78f5a57c9ef5ee63516098f1fe2a5a7993f5b18321"
+    },
+    {
+      "key": "04",
+      "file": "04.m4a",
+      "duration_ms": 3523,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "cfa73b8fe401b4bf09e8c7be0220d301bd17651c8f706301b7d36ca1c8e343f9"
+    },
+    {
+      "key": "05",
+      "file": "05.m4a",
+      "duration_ms": 2995,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "25a57dad74a779ace5212d60f23d87b4ca6425c7652878789a1ed2cc0bdb46a7"
+    },
+    {
+      "key": "06",
+      "file": "06.m4a",
+      "duration_ms": 3763,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "91d86644f775741012da42c7dbb1e76d04709536f95cc5f067732e924dfaf0f0"
+    }
+  ]
+}

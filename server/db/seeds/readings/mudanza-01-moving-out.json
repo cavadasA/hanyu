@@ -1,0 +1,117 @@
+{
+  "slug": "mudanza-01-moving-out",
+  "title": "我要搬家了",
+  "title_es": "Me mudo",
+  "hsk_level": 3,
+  "format": "short_text",
+  "topic": "vida diaria",
+  "series": "mudanza",
+  "series_index": 1,
+  "target_words": [
+    "搬家",
+    "房子",
+    "附近",
+    "方便"
+  ],
+  "target_grammar": [
+    {
+      "code": "6.3.5",
+      "level": 3
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "我叫小周，在一家公司上班，今年二十五岁。",
+      "pinyin": "Wǒ jiào Xiǎozhōu, zài yì jiā gōngsī shàngbān, jīnnián èrshíwǔ suì.",
+      "es": "Me llamo Xiaozhou, trabajo en una empresa y tengo veinticinco años."
+    },
+    {
+      "zh": "以前我和爸爸妈妈住在一起，家离公司很远。",
+      "pinyin": "Yǐqián wǒ hé bàba māma zhù zài yìqǐ, jiā lí gōngsī hěn yuǎn.",
+      "es": "Antes vivía con mis padres, y la casa estaba muy lejos de la empresa."
+    },
+    {
+      "zh": "每天坐地铁要一个半小时，我觉得太累了。",
+      "pinyin": "Měi tiān zuò dìtiě yào yí gè bàn xiǎoshí, wǒ juéde tài lèi le.",
+      "es": "Cada día tardaba hora y media en metro, y me parecía agotador."
+    },
+    {
+      "zh": "上个月，我在公司附近找到了一个小房子。",
+      "pinyin": "Shàng gè yuè, wǒ zài gōngsī fùjìn zhǎo dào le yí gè xiǎo fángzi.",
+      "es": "El mes pasado encontré un piso pequeño cerca de la empresa."
+    },
+    {
+      "zh": "房子不大，只有一个房间，但是很干净，也很安静。",
+      "pinyin": "Fángzi bú dà, zhǐyǒu yí gè fángjiān, dànshì hěn gānjìng, yě hěn ānjìng.",
+      "es": "No es grande, solo tiene una habitación, pero está muy limpio y es muy tranquilo."
+    },
+    {
+      "zh": "从那儿走路去公司只要十分钟，非常方便。",
+      "pinyin": "Cóng nàr zǒulù qù gōngsī zhǐyào shí fēnzhōng, fēicháng fāngbiàn.",
+      "es": "Desde allí se tarda diez minutos andando a la empresa: es muy cómodo."
+    },
+    {
+      "zh": "妈妈开始不太同意，她担心我一个人照顾不好自己。",
+      "pinyin": "Māma kāishǐ bú tài tóngyì, tā dānxīn wǒ yí gè rén zhàogù bù hǎo zìjǐ.",
+      "es": "Al principio mi madre no estaba muy de acuerdo: le preocupaba que no supiera cuidarme sola."
+    },
+    {
+      "zh": "后来她来看了房子，觉得还不错，就同意了。",
+      "pinyin": "Hòulái tā lái kàn le fángzi, juéde hái búcuò, jiù tóngyì le.",
+      "es": "Luego vino a ver el piso, le pareció bastante bien y aceptó."
+    },
+    {
+      "zh": "这个星期六，我就要搬家了。",
+      "pinyin": "Zhège xīngqīliù, wǒ jiù yào bānjiā le.",
+      "es": "Este sábado me mudo."
+    }
+  ],
+  "senses": [],
+  "questions": [
+    {
+      "prompt": "以前小周坐地铁上班要多长时间？",
+      "options": [
+        "十分钟",
+        "一个半小时",
+        "一个小时"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 2
+    },
+    {
+      "prompt": "新房子有几个房间？",
+      "options": [
+        "一个",
+        "两个",
+        "三个"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 4
+    },
+    {
+      "prompt": "从新房子走路去公司要多长时间？",
+      "options": [
+        "十分钟",
+        "一个半小时",
+        "半个小时"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 5
+    },
+    {
+      "kind": "inferential",
+      "prompt": "妈妈为什么后来同意了？",
+      "options": [
+        "小周哭了",
+        "她看了以后觉得房子不错",
+        "爸爸让她同意"
+      ],
+      "answer_index": 1,
+      "evidence_sentences": [
+        6,
+        7
+      ],
+      "rationale_es": "Al principio le preocupaba, pero al ver el piso le pareció bien: por eso acaba aceptando."
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "kind": "neural",
+  "owner": "readings/vecinos3-01-mrs-wang",
+  "produced_by": "edge-tts:zh-CN-XiaoxiaoNeural",
+  "license": "provisional: edge-tts, no apto para publicar",
+  "provisional": true,
+  "clips": [
+    {
+      "key": "00",
+      "file": "00.m4a",
+      "duration_ms": 3355,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "source_hash": "e8e57c65416aabb64ad99e398436015a5248067ac20cd8522104c2254ae3b3a6"
+    },
+    {
+      "key": "01",
+      "file": "01.m4a",
+      "duration_ms": 5299,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "source_hash": "61b9e545d19c9a39eb6bac819d028a87c18ce8b8c4e12bb6abdf8de30332c4e7"
+    },
+    {
+      "key": "02",
+      "file": "02.m4a",
+      "duration_ms": 5059,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "source_hash": "643dc319700b899464fad9e927e5327d44f571f67020bb178e0d46d8b4da9855"
+    },
+    {
+      "key": "03",
+      "file": "03.m4a",
+      "duration_ms": 4531,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "source_hash": "2fb1cd63326003d462f83a03c54d9898c899c0b547edfa5cd5dbb6e4bf3214cf"
+    },
+    {
+      "key": "04",
+      "file": "04.m4a",
+      "duration_ms": 4987,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "source_hash": "017dbf647a54c7d688b7bd765a46fef8a5c0758f2282e04c5319768e6e3319bf"
+    },
+    {
+      "key": "05",
+      "file": "05.m4a",
+      "duration_ms": 5563,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "source_hash": "8e8d5db7062474a91c58378551a2885343d732daf7f8f125e8b49c7b005542ab"
+    },
+    {
+      "key": "06",
+      "file": "06.m4a",
+      "duration_ms": 5179,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "source_hash": "f121e0dc085e691013357eb858f5ecd26f1273c99fbdd57e9a1269807f418140"
+    },
+    {
+      "key": "07",
+      "file": "07.m4a",
+      "duration_ms": 3259,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "source_hash": "95bab05731addf3bdd2a4c3660530287275ba9be68536f5ffedceacc0be50738"
+    }
+  ]
+}

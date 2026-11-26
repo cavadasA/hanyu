@@ -1,0 +1,106 @@
+{
+  "slug": "cumple-01-eight",
+  "title": "小月八岁了",
+  "title_es": "Xiaoyue cumple ocho años",
+  "hsk_level": 1,
+  "format": "short_text",
+  "topic": "eventos",
+  "series": "cumple",
+  "series_index": 1,
+  "target_words": [
+    "岁",
+    "高兴",
+    "朋友"
+  ],
+  "target_grammar": [
+    {
+      "code": "6.1.2",
+      "level": 1
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "我叫小月，明天我八岁了。",
+      "pinyin": "Wǒ jiào Xiǎoyuè, míngtiān wǒ bā suì le.",
+      "es": "Me llamo Xiaoyue y mañana cumplo ocho años."
+    },
+    {
+      "zh": "我家有三口人：爸爸、妈妈和我。",
+      "pinyin": "Wǒ jiā yǒu sān kǒu rén: Bàba, māma hé wǒ.",
+      "es": "En mi casa somos tres: papá, mamá y yo."
+    },
+    {
+      "zh": "爸爸是老师，妈妈在一家公司工作。",
+      "pinyin": "Bàba shì lǎoshī, māma zài yì jiā gōngsī gōngzuò.",
+      "es": "Papá es profesor y mamá trabaja en una empresa."
+    },
+    {
+      "zh": "明天是星期六，爸爸妈妈都不上班。",
+      "pinyin": "Míngtiān shì xīngqīliù, bàba māma dōu bú shàngbān.",
+      "es": "Mañana es sábado y ni papá ni mamá trabajan."
+    },
+    {
+      "zh": "妈妈说，明天我可以请同学来家里玩。",
+      "pinyin": "Māma shuō, míngtiān wǒ kěyǐ qǐng tóngxué lái jiā lǐ wán.",
+      "es": "Mamá dice que mañana puedo invitar a mis compañeras a jugar a casa."
+    },
+    {
+      "zh": "我想请五个同学，她们都是我的好朋友。",
+      "pinyin": "Wǒ xiǎng qǐng wǔ gè tóngxué, tāmen dōu shì wǒ de hǎo péngyou.",
+      "es": "Quiero invitar a cinco compañeras; todas son buenas amigas mías."
+    },
+    {
+      "zh": "我今天非常高兴，晚上我不想睡觉！",
+      "pinyin": "Wǒ jīntiān fēicháng gāoxìng, wǎnshang wǒ bù xiǎng shuìjiào!",
+      "es": "Hoy estoy contentísima: ¡esta noche no quiero dormir!"
+    }
+  ],
+  "senses": [],
+  "questions": [
+    {
+      "prompt": "小月明天多大？",
+      "options": [
+        "七岁",
+        "八岁",
+        "九岁"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 0
+    },
+    {
+      "prompt": "小月的爸爸做什么工作？",
+      "options": [
+        "在公司工作",
+        "医生",
+        "老师"
+      ],
+      "answer_index": 2,
+      "evidence_sentence": 2
+    },
+    {
+      "prompt": "明天是星期几？",
+      "options": [
+        "星期五",
+        "星期六",
+        "星期天"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 3
+    },
+    {
+      "kind": "inferential",
+      "prompt": "明天小月家会有几个小朋友？",
+      "options": [
+        "五个",
+        "六个",
+        "三个"
+      ],
+      "answer_index": 1,
+      "evidence_sentences": [
+        0,
+        5
+      ],
+      "rationale_es": "Vienen cinco compañeras y además está Xiaoyue: seis niñas en total."
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "slug": "tienda3-01-online",
+  "title": "又在网上买东西了",
+  "title_es": "Otra compra por internet",
+  "hsk_level": 3,
+  "format": "dialogue",
+  "topic": "compras",
+  "series": "tienda3",
+  "series_index": 1,
+  "target_words": [
+    "网上",
+    "鞋",
+    "方便",
+    "需要"
+  ],
+  "target_grammar": [
+    {
+      "code": "2.5.4",
+      "level": 3
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "小雨妈妈：小雨，门口又有你的箱子，你又在网上买东西了？",
+      "pinyin": "Xiǎoyǔ māma: Xiǎoyǔ, ménkǒu yòu yǒu nǐ de xiāngzi, nǐ yòu zài wǎngshang mǎi dōngxi le?",
+      "es": "Madre de Xiaoyu: Xiaoyu, otra vez hay una caja tuya en la puerta, ¿has vuelto a comprar por internet?"
+    },
+    {
+      "zh": "小雨：对，是一双运动鞋，网上比商场便宜一百块。",
+      "pinyin": "Xiǎoyǔ: Duì, shì yì shuāng yùndòng xié, wǎngshang bǐ shāngchǎng piányi yìbǎi kuài.",
+      "es": "Xiaoyu: Sí, unas zapatillas de deporte; en internet son cien yuanes más baratas que en el centro comercial."
+    },
+    {
+      "zh": "小雨妈妈：可是在网上买，你不能先试一试。",
+      "pinyin": "Xiǎoyǔ māma: Kěshì zài wǎngshang mǎi, nǐ bù néng xiān shì yi shì.",
+      "es": "Madre: Pero en internet no puedes probártelas antes."
+    },
+    {
+      "zh": "小雨：不合适的话，可以换，也很方便。",
+      "pinyin": "Xiǎoyǔ: Bù héshì dehuà, kěyǐ huàn, yě hěn fāngbiàn.",
+      "es": "Xiaoyu: Si no me valen, las puedo cambiar; es muy cómodo."
+    },
+    {
+      "zh": "小雨妈妈：你这个月已经买了五次了。",
+      "pinyin": "Xiǎoyǔ māma: Nǐ zhège yuè yǐjīng mǎi le wǔ cì le.",
+      "es": "Madre: Este mes ya has comprado cinco veces."
+    },
+    {
+      "zh": "小雨：都是需要的东西，妈妈，您放心。",
+      "pinyin": "Xiǎoyǔ: Dōu shì xūyào de dōngxi, māma, nín fàngxīn.",
+      "es": "Xiaoyu: Todo son cosas que necesito, mamá, tranquila."
+    },
+    {
+      "zh": "小雨妈妈：好吧，你帮我也看看，我想买一个新的冰箱。",
+      "pinyin": "Xiǎoyǔ māma: Hǎo ba, nǐ bāng wǒ yě kànkan, wǒ xiǎng mǎi yí gè xīn de bīngxiāng.",
+      "es": "Madre: Bueno, mírame tú también; quiero comprar una nevera nueva."
+    },
+    {
+      "zh": "小雨：没问题！我现在就帮您找。",
+      "pinyin": "Xiǎoyǔ: Méi wèntí! Wǒ xiànzài jiù bāng nín zhǎo.",
+      "es": "Xiaoyu: ¡Sin problema! Te la busco ahora mismo."
+    },
+    {
+      "zh": "小雨妈妈：要大一点儿的，我们家的太旧了。",
+      "pinyin": "Xiǎoyǔ māma: Yào dà yìdiǎnr de, wǒmen jiā de tài jiù le.",
+      "es": "Madre: Que sea algo más grande; la nuestra está muy vieja."
+    },
+    {
+      "zh": "小雨：好，我找到了就给您看。",
+      "pinyin": "Xiǎoyǔ: Hǎo, wǒ zhǎo dào le jiù gěi nín kàn.",
+      "es": "Xiaoyu: Vale, en cuanto la encuentre te la enseño."
+    }
+  ],
+  "senses": [],
+  "questions": [
+    {
+      "prompt": "小雨买了什么？",
+      "options": [
+        "一双运动鞋",
+        "一个冰箱",
+        "一件衬衫"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 1
+    },
+    {
+      "prompt": "这个月小雨在网上买了几次？",
+      "options": [
+        "三次",
+        "五次",
+        "十次"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 4
+    },
+    {
+      "prompt": "网上的鞋比商场便宜多少？",
+      "options": [
+        "一百块",
+        "五十块",
+        "两百块"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 1
+    },
+    {
+      "kind": "inferential",
+      "prompt": "妈妈后来对网上买东西有什么想法？",
+      "options": [
+        "自己也想试试",
+        "非常生气",
+        "不让小雨买了"
+      ],
+      "answer_index": 0,
+      "evidence_sentences": [
+        6,
+        7
+      ],
+      "rationale_es": "Después de quejarse, le pide a su hija que le busque una nevera por internet: ella también quiere probarlo."
+    }
+  ]
+}

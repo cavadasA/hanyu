@@ -1,0 +1,127 @@
+{
+  "slug": "mudanza-05-air-con",
+  "title": "空调坏了",
+  "title_es": "El aire acondicionado no funciona",
+  "hsk_level": 3,
+  "format": "story",
+  "topic": "vida diaria",
+  "series": "mudanza",
+  "series_index": 5,
+  "target_words": [
+    "空调",
+    "坏",
+    "发现",
+    "检查"
+  ],
+  "target_grammar": [
+    {
+      "code": "6.3.1",
+      "level": 3
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "七月的一个晚上，天气特别热。",
+      "pinyin": "Qī yuè de yí gè wǎnshang, tiānqì tèbié rè.",
+      "es": "Una noche de julio hace muchísimo calor."
+    },
+    {
+      "zh": "小周回到家，发现空调坏了。",
+      "pinyin": "Xiǎozhōu huí dào jiā, fāxiàn kōngtiáo huài le.",
+      "es": "Xiaozhou llega a casa y se da cuenta de que el aire acondicionado no funciona."
+    },
+    {
+      "zh": "房间里非常热，她没有办法睡觉。",
+      "pinyin": "Fángjiān lǐ fēicháng rè, tā méiyǒu bànfǎ shuìjiào.",
+      "es": "En la habitación hace un calor horrible y no hay manera de dormir."
+    },
+    {
+      "zh": "她给大伟打电话，问他怎么办。",
+      "pinyin": "Tā gěi Dàwěi dǎ diànhuà, wèn tā zěnmebàn.",
+      "es": "Llama a Dawei y le pregunta qué hacer."
+    },
+    {
+      "zh": "大伟说他明天下班以后可以过来看看。",
+      "pinyin": "Dàwěi shuō tā míngtiān xiàbān yǐhòu kěyǐ guòlái kànkan.",
+      "es": "Dawei le dice que mañana, al salir del trabajo, puede pasar a echarle un vistazo."
+    },
+    {
+      "zh": "那天晚上，小周去妈妈家住了。",
+      "pinyin": "Nà tiān wǎnshang, Xiǎozhōu qù māma jiā zhù le.",
+      "es": "Esa noche, Xiaozhou se va a dormir a casa de su madre."
+    },
+    {
+      "zh": "第二天，大伟来了，他检查了一下，发现是电的问题。",
+      "pinyin": "Dì-èr tiān, Dàwěi lái le, tā jiǎnchá le yíxià, fāxiàn shì diàn de wèntí.",
+      "es": "Al día siguiente viene Dawei, lo revisa y descubre que era un problema eléctrico."
+    },
+    {
+      "zh": "半个小时以后，空调又可以用了。",
+      "pinyin": "Bàn gè xiǎoshí yǐhòu, kōngtiáo yòu kěyǐ yòng le.",
+      "es": "Media hora después, el aire acondicionado vuelve a funcionar."
+    },
+    {
+      "zh": "小周请他吃了一个冰激凌。",
+      "pinyin": "Xiǎozhōu qǐng tā chī le yí gè bīngjīlíng.",
+      "es": "Xiaozhou lo invita a un helado."
+    },
+    {
+      "zh": "小周说，以后家里的东西坏了，第一个就给他打电话。",
+      "pinyin": "Xiǎozhōu shuō, yǐhòu jiā lǐ de dōngxi huài le, dì-yī gè jiù gěi tā dǎ diànhuà.",
+      "es": "Xiaozhou le dice que, a partir de ahora, cuando se le estropee algo en casa, lo llamará a él el primero."
+    },
+    {
+      "zh": "大伟笑着说，那他要多吃几个冰激凌了。",
+      "pinyin": "Dàwěi xiào zhe shuō, nà tā yào duō chī jǐ gè bīngjīlíng le.",
+      "es": "Dawei le responde riendo que entonces tendrá que comer unos cuantos helados más."
+    }
+  ],
+  "senses": [],
+  "questions": [
+    {
+      "prompt": "小周家里什么东西坏了？",
+      "options": [
+        "冰箱",
+        "空调",
+        "电视"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 1
+    },
+    {
+      "prompt": "那天晚上小周去哪儿了？",
+      "options": [
+        "妈妈家",
+        "大伟家",
+        "宾馆"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 5
+    },
+    {
+      "prompt": "空调是什么问题？",
+      "options": [
+        "电的问题",
+        "太旧了",
+        "没有问题"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 6
+    },
+    {
+      "kind": "inferential",
+      "prompt": "小周为什么给大伟打电话？",
+      "options": [
+        "她觉得大伟能帮她",
+        "大伟是她的邻居",
+        "她想请大伟吃饭"
+      ],
+      "answer_index": 0,
+      "evidence_sentences": [
+        3,
+        6
+      ],
+      "rationale_es": "Recurre a Dawei porque confía en que sepa arreglarlo, y en efecto él encuentra el problema y lo resuelve."
+    }
+  ]
+}

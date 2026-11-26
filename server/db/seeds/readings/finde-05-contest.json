@@ -1,0 +1,122 @@
+{
+  "slug": "finde-05-contest",
+  "title": "照片比赛",
+  "title_es": "El concurso de fotos",
+  "hsk_level": 3,
+  "format": "dialogue",
+  "topic": "ocio",
+  "series": "finde",
+  "series_index": 5,
+  "target_words": [
+    "比赛",
+    "参加",
+    "得到",
+    "城市"
+  ],
+  "target_grammar": [
+    {
+      "code": "5.3.4",
+      "level": 3
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "阿明：小美，你看，网上有一个照片比赛！",
+      "pinyin": "Ā Míng: Xiǎoměi, nǐ kàn, wǎngshang yǒu yí gè zhàopiàn bǐsài!",
+      "es": "A Ming: Xiaomei, mira, ¡hay un concurso de fotos en internet!"
+    },
+    {
+      "zh": "小美：真的吗？比赛要照什么？",
+      "pinyin": "Xiǎoměi: Zhēn de ma? Bǐsài yào zhào shénme?",
+      "es": "Xiaomei: ¿De verdad? ¿Qué hay que fotografiar?"
+    },
+    {
+      "zh": "阿明：要照我们的城市，最好的照片可以得到一个新相机。",
+      "pinyin": "Ā Míng: Yào zhào wǒmen de chéngshì, zuìhǎo de zhàopiàn kěyǐ dédào yí gè xīn xiàngjī.",
+      "es": "A Ming: Nuestra ciudad; la mejor foto gana una cámara nueva."
+    },
+    {
+      "zh": "小美：太好了！我上个月在老街照了很多照片。",
+      "pinyin": "Xiǎoměi: Tài hǎo le! Wǒ shàng gè yuè zài lǎo jiē zhào le hěn duō zhàopiàn.",
+      "es": "Xiaomei: ¡Genial! El mes pasado hice muchas fotos en las calles antiguas."
+    },
+    {
+      "zh": "阿明：你选一张最好的，我也想参加。",
+      "pinyin": "Ā Míng: Nǐ xuǎn yì zhāng zuìhǎo de, wǒ yě xiǎng cānjiā.",
+      "es": "A Ming: Elige la mejor; yo también quiero participar."
+    },
+    {
+      "zh": "小美：你用手机照的也可以吗？",
+      "pinyin": "Xiǎoměi: Nǐ yòng shǒujī zhào de yě kěyǐ ma?",
+      "es": "Xiaomei: ¿También vale una foto hecha con el móvil?"
+    },
+    {
+      "zh": "阿明：可以。我用那本书里的方法照了一张，你帮我看看。",
+      "pinyin": "Ā Míng: Kěyǐ. Wǒ yòng nà běn shū lǐ de fāngfǎ zhào le yì zhāng, nǐ bāng wǒ kànkan.",
+      "es": "A Ming: Sí. He hecho una con las técnicas del libro; mírala tú."
+    },
+    {
+      "zh": "小美：照得不错！我们一起努力吧！",
+      "pinyin": "Xiǎoměi: Zhào de búcuò! Wǒmen yìqǐ nǔlì ba!",
+      "es": "Xiaomei: ¡Te ha quedado bien! ¡A por ello los dos!"
+    },
+    {
+      "zh": "阿明：如果我们两个人都得到了新相机，怎么办？",
+      "pinyin": "Ā Míng: Rúguǒ wǒmen liǎng gè rén dōu dédào le xīn xiàngjī, zěnmebàn?",
+      "es": "A Ming: ¿Y si los dos ganamos una cámara nueva?"
+    },
+    {
+      "zh": "小美：那你就把一个送给我妈妈吧！",
+      "pinyin": "Xiǎoměi: Nà nǐ jiù bǎ yí gè sòng gěi wǒ māma ba!",
+      "es": "Xiaomei: ¡Pues le regalas una a mi madre!"
+    }
+  ],
+  "senses": [],
+  "questions": [
+    {
+      "prompt": "比赛要照什么？",
+      "options": [
+        "我们的家",
+        "我们的城市",
+        "我们的朋友"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 2
+    },
+    {
+      "prompt": "最好的照片可以得到什么？",
+      "options": [
+        "一个新相机",
+        "一本书",
+        "一个手机"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 2
+    },
+    {
+      "prompt": "小美上个月在哪儿照了很多照片？",
+      "options": [
+        "老街",
+        "海边",
+        "公园"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 3
+    },
+    {
+      "kind": "inferential",
+      "prompt": "阿明照相的水平怎么样？",
+      "options": [
+        "比以前好了",
+        "一点儿也不好",
+        "比小美好很多"
+      ],
+      "answer_index": 0,
+      "evidence_sentences": [
+        6,
+        7
+      ],
+      "rationale_es": "Ha aplicado lo que aprendió en el libro y Xiaomei le dice que le ha quedado bien: ha mejorado."
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "kind": "neural",
+  "owner": "readings/examen-01-one-month",
+  "produced_by": "edge-tts:zh-CN-YunxiNeural",
+  "license": "provisional: edge-tts, no apto para publicar",
+  "provisional": true,
+  "clips": [
+    {
+      "key": "00",
+      "file": "00.m4a",
+      "duration_ms": 4075,
+      "voice": "zh-CN-YunxiNeural",
+      "source_hash": "3a97c700e5d2528b80188d46ad4a0f941d5cd95e9625271bcafbec18a453dafa"
+    },
+    {
+      "key": "01",
+      "file": "01.m4a",
+      "duration_ms": 5203,
+      "voice": "zh-CN-YunxiNeural",
+      "source_hash": "e7733129abf2f9148b9019a90956b8e7afbc448905d5d14d779fafed0f31dff6"
+    },
+    {
+      "key": "02",
+      "file": "02.m4a",
+      "duration_ms": 3403,
+      "voice": "zh-CN-YunxiNeural",
+      "source_hash": "1626039325eaab6c3e57afc5dab9d6c36d80c291646106a0322016b9ba0553b1"
+    },
+    {
+      "key": "03",
+      "file": "03.m4a",
+      "duration_ms": 5971,
+      "voice": "zh-CN-YunxiNeural",
+      "source_hash": "fe0d24a91f188ecc86090609e07e37ae168d567a7b0cc609652e8a1dbbfe0391"
+    },
+    {
+      "key": "04",
+      "file": "04.m4a",
+      "duration_ms": 5875,
+      "voice": "zh-CN-YunxiNeural",
+      "source_hash": "c3edc55ce221382a8f1016868cfad78d6d4cdb4061c7ae35a419e1b0a889d6f7"
+    },
+    {
+      "key": "05",
+      "file": "05.m4a",
+      "duration_ms": 3163,
+      "voice": "zh-CN-YunxiNeural",
+      "source_hash": "6d638ae361d6094731576ec43752ffa3328dba6fe94cc7441b3509a90c85adff"
+    },
+    {
+      "key": "06",
+      "file": "06.m4a",
+      "duration_ms": 5443,
+      "voice": "zh-CN-YunxiNeural",
+      "source_hash": "e58c0d4b99b717c434bebd846224668a956fdfeb039428f9afc5f461e5a6ad6f"
+    },
+    {
+      "key": "07",
+      "file": "07.m4a",
+      "duration_ms": 4555,
+      "voice": "zh-CN-YunxiNeural",
+      "source_hash": "9a790dcdfb17f5dac5d102c7315ec40b5f32ce2a517bdd6f6be08235cb641207"
+    },
+    {
+      "key": "08",
+      "file": "08.m4a",
+      "duration_ms": 4507,
+      "voice": "zh-CN-YunxiNeural",
+      "source_hash": "b3f5c21c3ff5bbcf8e293ec8e063956947d8bb03a7ebb851a58bb2c130ce166a"
+    }
+  ]
+}

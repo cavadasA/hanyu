@@ -1,0 +1,133 @@
+{
+  "slug": "medico-02-busy-day",
+  "title": "忙的一天",
+  "title_es": "Un día ajetreado",
+  "hsk_level": 1,
+  "format": "story",
+  "topic": "trabajo",
+  "series": "medico",
+  "series_index": 2,
+  "target_words": [
+    "忙",
+    "看病",
+    "午饭"
+  ],
+  "target_grammar": [
+    {
+      "code": "6.1.1",
+      "level": 1
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "今天是星期一，医院里的人非常多。",
+      "pinyin": "Jīntiān shì xīngqīyī, yīyuàn lǐ de rén fēicháng duō.",
+      "es": "Hoy es lunes y en el hospital hay muchísima gente."
+    },
+    {
+      "zh": "张医生上午看了三十个人。",
+      "pinyin": "Zhāng yīshēng shàngwǔ kàn le sānshí gè rén.",
+      "es": "Por la mañana, el doctor Zhang atiende a treinta personas."
+    },
+    {
+      "zh": "中午十二点，他还没吃午饭。",
+      "pinyin": "Zhōngwǔ shí'èr diǎn, tā hái méi chī wǔfàn.",
+      "es": "A las doce del mediodía todavía no ha comido."
+    },
+    {
+      "zh": "小白来看病，给他买了两个包子。",
+      "pinyin": "Xiǎobái lái kànbìng, gěi tā mǎi le liǎng gè bāozi.",
+      "es": "Xiaobai viene a consulta y le trae dos baozi."
+    },
+    {
+      "zh": "张医生很高兴，对小白说谢谢。",
+      "pinyin": "Zhāng yīshēng hěn gāoxìng, duì Xiǎobái shuō xièxie.",
+      "es": "El doctor Zhang se pone muy contento y le da las gracias a Xiaobai."
+    },
+    {
+      "zh": "下午，张医生看了二十个人。",
+      "pinyin": "Xiàwǔ, Zhāng yīshēng kàn le èrshí gè rén.",
+      "es": "Por la tarde, el doctor Zhang atiende a veinte personas."
+    },
+    {
+      "zh": "晚上七点，他回家了。",
+      "pinyin": "Wǎnshang qī diǎn, tā huí jiā le.",
+      "es": "A las siete de la tarde vuelve a casa."
+    },
+    {
+      "zh": "他觉得今天太忙了，吃了晚饭，九点睡觉了。",
+      "pinyin": "Tā juéde jīntiān tài máng le, chī le wǎnfàn, jiǔ diǎn shuìjiào le.",
+      "es": "Le parece que hoy ha sido un día muy ajetreado; cena y a las nueve se va a dormir."
+    }
+  ],
+  "senses": [
+    {
+      "sentence": 2,
+      "hanzi": "点",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    },
+    {
+      "sentence": 6,
+      "hanzi": "点",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    },
+    {
+      "sentence": 7,
+      "hanzi": "点",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "张医生上午看了多少人？",
+      "options": [
+        "二十个",
+        "三十个",
+        "五十个"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 1
+    },
+    {
+      "prompt": "小白给张医生买了什么？",
+      "options": [
+        "两个包子",
+        "面条儿",
+        "水果"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 3
+    },
+    {
+      "prompt": "晚上张医生几点回家？",
+      "options": [
+        "七点",
+        "九点",
+        "五点"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 6
+    },
+    {
+      "kind": "inferential",
+      "prompt": "张医生今天一共看了多少人？",
+      "options": [
+        "三十个",
+        "二十个",
+        "五十个"
+      ],
+      "answer_index": 2,
+      "evidence_sentences": [
+        1,
+        5
+      ],
+      "rationale_es": "Treinta personas por la mañana y veinte por la tarde: cincuenta en total."
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "slug": "tienda3-03-wrong-colour",
+  "title": "颜色不对",
+  "title_es": "El color equivocado",
+  "hsk_level": 3,
+  "format": "story",
+  "topic": "compras",
+  "series": "tienda3",
+  "series_index": 3,
+  "target_words": [
+    "收到",
+    "颜色",
+    "换",
+    "发现"
+  ],
+  "target_grammar": [
+    {
+      "code": "6.3.5",
+      "level": 3
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "小雨在网上买了一件红色的上衣，想送给妈妈。",
+      "pinyin": "Xiǎoyǔ zài wǎngshang mǎi le yí jiàn hóngsè de shàngyī, xiǎng sòng gěi māma.",
+      "es": "Xiaoyu compra por internet una chaqueta roja para regalársela a su madre."
+    },
+    {
+      "zh": "三天以后，她收到了。",
+      "pinyin": "Sān tiān yǐhòu, tā shōudào le.",
+      "es": "Tres días después la recibe."
+    },
+    {
+      "zh": "打开箱子，她发现衣服的颜色和网上的不一样。",
+      "pinyin": "Dǎkāi xiāngzi, tā fāxiàn yīfu de yánsè hé wǎngshang de bù yíyàng.",
+      "es": "Al abrir la caja descubre que el color no es el mismo que en internet."
+    },
+    {
+      "zh": "网上是红色，收到的是黄色的。",
+      "pinyin": "Wǎngshang shì hóngsè, shōudào de shì huángsè de.",
+      "es": "En internet era roja, pero la que le llega es amarilla."
+    },
+    {
+      "zh": "而且衣服也太小了，妈妈穿着不合适。",
+      "pinyin": "Érqiě yīfu yě tài xiǎo le, māma chuān zhe bù héshì.",
+      "es": "Y además es demasiado pequeña: a su madre no le queda bien."
+    },
+    {
+      "zh": "小雨马上给商店打电话，说要换一件。",
+      "pinyin": "Xiǎoyǔ mǎshàng gěi shāngdiàn dǎ diànhuà, shuō yào huàn yí jiàn.",
+      "es": "Xiaoyu llama enseguida a la tienda para cambiarla."
+    },
+    {
+      "zh": "商店说没问题，他们会让人来拿。",
+      "pinyin": "Shāngdiàn shuō méi wèntí, tāmen huì ràng rén lái ná.",
+      "es": "La tienda le dice que no hay problema, que mandarán a alguien a recogerla."
+    },
+    {
+      "zh": "一个星期以后，她终于收到了对的衣服，妈妈非常喜欢。",
+      "pinyin": "Yí gè xīngqī yǐhòu, tā zhōngyú shōudào le duì de yīfu, māma fēicháng xǐhuan.",
+      "es": "Una semana después, por fin le llega la chaqueta correcta y a su madre le encanta."
+    },
+    {
+      "zh": "小雨觉得，在网上买东西方便是方便，但是也有问题。",
+      "pinyin": "Xiǎoyǔ juéde, zài wǎngshang mǎi dōngxi fāngbiàn shì fāngbiàn, dànshì yě yǒu wèntí.",
+      "es": "Xiaoyu piensa que comprar por internet es cómodo, sí, pero también tiene sus problemas."
+    },
+    {
+      "zh": "以后给别人买衣服，她想先去商场看一看。",
+      "pinyin": "Yǐhòu gěi biérén mǎi yīfu, tā xiǎng xiān qù shāngchǎng kàn yi kàn.",
+      "es": "La próxima vez que compre ropa para alguien, quiere ir antes a verla en una tienda."
+    }
+  ],
+  "senses": [
+    {
+      "sentence": 6,
+      "hanzi": "会",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "小雨给谁买衣服？",
+      "options": [
+        "自己",
+        "妈妈",
+        "同事"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 0
+    },
+    {
+      "prompt": "收到的衣服是什么颜色？",
+      "options": [
+        "黄色",
+        "红色",
+        "黑色"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 3
+    },
+    {
+      "prompt": "小雨过了几天收到第一件衣服？",
+      "options": [
+        "三天",
+        "一个星期",
+        "两天"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 1
+    },
+    {
+      "kind": "inferential",
+      "prompt": "小雨一共等了多长时间才拿到对的衣服？",
+      "options": [
+        "三天",
+        "一个星期",
+        "十天左右"
+      ],
+      "answer_index": 2,
+      "evidence_sentences": [
+        1,
+        7
+      ],
+      "rationale_es": "Tardó tres días en llegarle la primera y otra semana en recibir la buena: unos diez días en total."
+    }
+  ]
+}

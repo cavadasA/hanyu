@@ -1,0 +1,72 @@
+{
+  "kind": "neural",
+  "owner": "readings/boda-01-getting-married",
+  "produced_by": "edge-tts:zh-CN-XiaoyiNeural",
+  "license": "provisional: edge-tts, no apto para publicar",
+  "provisional": true,
+  "clips": [
+    {
+      "key": "00",
+      "file": "00.m4a",
+      "duration_ms": 3979,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "e291cd2d7c0dfa89af056100e2e6dac3248b5e1d4501114ab5beb1d5e0b43c6a"
+    },
+    {
+      "key": "01",
+      "file": "01.m4a",
+      "duration_ms": 5395,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "42e66c39bf9c1dd7d3959da2c6c14b33cc61f0bc5198f0bbf325fee3af9c8304"
+    },
+    {
+      "key": "02",
+      "file": "02.m4a",
+      "duration_ms": 6091,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "a6c7aa1f0e1adb27e876d8323b52ebcd7179c1ac5d8fa8bc4a3369c5116854be"
+    },
+    {
+      "key": "03",
+      "file": "03.m4a",
+      "duration_ms": 3451,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "0c47c6fb0f973d3a2ed90fa4d56ce25e75555aac69bea2f80b4c4ef97cffb1c9"
+    },
+    {
+      "key": "04",
+      "file": "04.m4a",
+      "duration_ms": 4411,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "af081fa343aebe1307a97628be828950f037951c127ac48870f6dbd173d13e1d"
+    },
+    {
+      "key": "05",
+      "file": "05.m4a",
+      "duration_ms": 4795,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "3c7c74527fb2907b292f7e40d010fe91cc6ed65007ddc54fce1d94e763e1a24f"
+    },
+    {
+      "key": "06",
+      "file": "06.m4a",
+      "duration_ms": 3931,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "d933fe6bfdfef1a316ba1f3613922c659d7f554c0c3df7174b21e7d75ae7ae7a"
+    },
+    {
+      "key": "07",
+      "file": "07.m4a",
+      "duration_ms": 3427,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "a8871a857b28df2ed8c22b13df268579ae60f89606f0691c1932b0d62bab924f"
+    },
+    {
+      "key": "08",
+      "file": "08.m4a",
+      "duration_ms": 4195,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "14eb67af97540f49412ca847254d57736aa0c4adcc6497df4b31846b02b46ea9"
+    }
+  ]
+}

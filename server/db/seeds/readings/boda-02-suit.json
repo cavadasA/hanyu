@@ -1,0 +1,137 @@
+{
+  "slug": "boda-02-suit",
+  "title": "选衣服",
+  "title_es": "Eligiendo el traje",
+  "hsk_level": 3,
+  "format": "story",
+  "topic": "eventos",
+  "series": "boda",
+  "series_index": 2,
+  "target_words": [
+    "衬衫",
+    "合适",
+    "试",
+    "选择"
+  ],
+  "target_grammar": [
+    {
+      "code": "6.3.1",
+      "level": 3
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "星期六，我和哥哥大海去商场给他买结婚穿的衣服。",
+      "pinyin": "Xīngqīliù, wǒ hé gēge Dàhǎi qù shāngchǎng gěi tā mǎi jiéhūn chuān de yīfu.",
+      "es": "El sábado voy con mi hermano Dahai al centro comercial a comprar la ropa para su boda."
+    },
+    {
+      "zh": "商场里的衣服很多，哥哥不知道怎么选择。",
+      "pinyin": "Shāngchǎng lǐ de yīfu hěn duō, gēge bù zhīdào zěnme xuǎnzé.",
+      "es": "En el centro comercial hay muchísima ropa y mi hermano no sabe cómo elegir."
+    },
+    {
+      "zh": "他先试了一件黑色的，有一点儿大。",
+      "pinyin": "Tā xiān shì le yí jiàn hēisè de, yǒu yìdiǎnr dà.",
+      "es": "Primero se prueba una chaqueta negra, que le queda un poco grande."
+    },
+    {
+      "zh": "然后又试了一件蓝的，太短了。",
+      "pinyin": "Ránhòu yòu shì le yí jiàn lán de, tài duǎn le.",
+      "es": "Luego se prueba una azul, demasiado corta."
+    },
+    {
+      "zh": "最后，我帮他选了一件黑色的上衣和一件白色的衬衫。",
+      "pinyin": "Zuìhòu, wǒ bāng tā xuǎn le yí jiàn hēisè de shàngyī hé yí jiàn báisè de chènshān.",
+      "es": "Al final le ayudo a elegir una chaqueta negra y una camisa blanca."
+    },
+    {
+      "zh": "他穿上以后，看起来非常合适。",
+      "pinyin": "Tā chuān shàng yǐhòu, kàn qǐlái fēicháng héshì.",
+      "es": "Cuando se lo pone, le queda perfecto."
+    },
+    {
+      "zh": "一共花了两千多块钱，哥哥觉得有一点儿贵。",
+      "pinyin": "Yígòng huā le liǎng qiān duō kuài qián, gēge juéde yǒu yìdiǎnr guì.",
+      "es": "Se gastan más de dos mil yuanes en total; a mi hermano le parece un poco caro."
+    },
+    {
+      "zh": "我说结婚只有一次，贵一点儿也没关系。",
+      "pinyin": "Wǒ shuō jiéhūn zhǐyǒu yí cì, guì yìdiǎnr yě méi guānxi.",
+      "es": "Le digo que uno solo se casa una vez, así que no importa que sea algo caro."
+    },
+    {
+      "zh": "哥哥说，以后我结婚的时候，他也会帮我选衣服。",
+      "pinyin": "Gēge shuō, yǐhòu wǒ jiéhūn de shíhou, tā yě huì bāng wǒ xuǎn yīfu.",
+      "es": "Mi hermano dice que, cuando me case yo, también me ayudará a elegir la ropa."
+    },
+    {
+      "zh": "我笑着说，那还早呢！",
+      "pinyin": "Wǒ xiào zhe shuō, nà hái zǎo ne!",
+      "es": "Le respondo riendo que para eso aún falta mucho."
+    }
+  ],
+  "senses": [
+    {
+      "sentence": 6,
+      "hanzi": "花",
+      "occurrence": 0,
+      "hsk_level": 2,
+      "sense_index": 2
+    },
+    {
+      "sentence": 8,
+      "hanzi": "会",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "他们去哪儿买衣服？",
+      "options": [
+        "商场",
+        "网上",
+        "小商店"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 0
+    },
+    {
+      "prompt": "第一件黑色的为什么不行？",
+      "options": [
+        "太短了",
+        "有一点儿大",
+        "太贵了"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 2
+    },
+    {
+      "prompt": "买衣服一共花了多少钱？",
+      "options": [
+        "两千多块",
+        "一千块",
+        "五百块"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 6
+    },
+    {
+      "kind": "inferential",
+      "prompt": "最后哥哥买了几件衣服？",
+      "options": [
+        "一件",
+        "两件",
+        "三件"
+      ],
+      "answer_index": 1,
+      "evidence_sentences": [
+        4,
+        5
+      ],
+      "rationale_es": "Xiaofang le elige una chaqueta y una camisa, y con eso le queda perfecto: compra dos prendas."
+    }
+  ]
+}

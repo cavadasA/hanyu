@@ -1,0 +1,147 @@
+{
+  "slug": "mudanza-06-treat",
+  "title": "我请客",
+  "title_es": "Te invito",
+  "hsk_level": 3,
+  "format": "dialogue",
+  "topic": "vida diaria",
+  "series": "mudanza",
+  "series_index": 6,
+  "target_words": [
+    "请客",
+    "尝",
+    "水平",
+    "一般"
+  ],
+  "target_grammar": [
+    {
+      "code": "6.3.2",
+      "level": 3
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "小周：大伟，这个月你帮了我很多，周末我想请你吃饭。",
+      "pinyin": "Xiǎozhōu: Dàwěi, zhège yuè nǐ bāng le wǒ hěn duō, zhōumò wǒ xiǎng qǐng nǐ chī fàn.",
+      "es": "Xiaozhou: Dawei, este mes me has ayudado mucho; el fin de semana quiero invitarte a comer."
+    },
+    {
+      "zh": "大伟：别这么说，我们是好朋友。",
+      "pinyin": "Dàwěi: Bié zhème shuō, wǒmen shì hǎo péngyou.",
+      "es": "Dawei: No digas eso, somos buenos amigos."
+    },
+    {
+      "zh": "小周：我一定要请客。你想去饭馆，还是来我家？",
+      "pinyin": "Xiǎozhōu: Wǒ yídìng yào qǐngkè. Nǐ xiǎng qù fànguǎn, háishi lái wǒ jiā?",
+      "es": "Xiaozhou: Insisto en invitarte. ¿Prefieres ir a un restaurante o venir a mi casa?"
+    },
+    {
+      "zh": "大伟：去你家吧，我想尝尝你做的菜。",
+      "pinyin": "Dàwěi: Qù nǐ jiā ba, wǒ xiǎng chángchang nǐ zuò de cài.",
+      "es": "Dawei: A tu casa; quiero probar tu comida."
+    },
+    {
+      "zh": "小周：我做饭的水平一般，你别笑我。",
+      "pinyin": "Xiǎozhōu: Wǒ zuò fàn de shuǐpíng yìbān, nǐ bié xiào wǒ.",
+      "es": "Xiaozhou: Cocino regular, no te rías de mí."
+    },
+    {
+      "zh": "大伟：不会的。要我带什么吗？",
+      "pinyin": "Dàwěi: Bú huì de. Yào wǒ dài shénme ma?",
+      "es": "Dawei: Claro que no. ¿Quieres que lleve algo?"
+    },
+    {
+      "zh": "小周：你带一些水果就行了。",
+      "pinyin": "Xiǎozhōu: Nǐ dài yìxiē shuǐguǒ jiù xíng le.",
+      "es": "Xiaozhou: Con que traigas un poco de fruta, basta."
+    },
+    {
+      "zh": "大伟：好，星期六晚上六点，我一定到。",
+      "pinyin": "Dàwěi: Hǎo, xīngqīliù wǎnshang liù diǎn, wǒ yídìng dào.",
+      "es": "Dawei: Vale, el sábado a las seis estoy allí sin falta."
+    },
+    {
+      "zh": "小周：你喜欢吃鱼还是吃肉？",
+      "pinyin": "Xiǎozhōu: Nǐ xǐhuan chī yú háishi chī ròu?",
+      "es": "Xiaozhou: ¿Te gusta más el pescado o la carne?"
+    },
+    {
+      "zh": "大伟：我都喜欢，你做什么我吃什么。",
+      "pinyin": "Dàwěi: Wǒ dōu xǐhuan, nǐ zuò shénme wǒ chī shénme.",
+      "es": "Dawei: Me gusta todo; como lo que hagas."
+    },
+    {
+      "zh": "小周：那我做一个鱼，再做两个菜。",
+      "pinyin": "Xiǎozhōu: Nà wǒ zuò yí gè yú, zài zuò liǎng gè cài.",
+      "es": "Xiaozhou: Entonces hago pescado y un par de platos más."
+    },
+    {
+      "zh": "大伟：太好了，我已经饿了！",
+      "pinyin": "Dàwěi: Tài hǎo le, wǒ yǐjīng è le!",
+      "es": "Dawei: ¡Genial, ya me ha entrado hambre!"
+    }
+  ],
+  "senses": [
+    {
+      "sentence": 5,
+      "hanzi": "会",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    },
+    {
+      "sentence": 7,
+      "hanzi": "点",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "小周为什么想请大伟吃饭？",
+      "options": [
+        "大伟帮了她很多",
+        "大伟过生日",
+        "大伟要搬家"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 0
+    },
+    {
+      "prompt": "他们在哪儿吃饭？",
+      "options": [
+        "饭馆",
+        "小周家",
+        "大伟家"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 3
+    },
+    {
+      "prompt": "大伟要带什么？",
+      "options": [
+        "一些水果",
+        "一些花",
+        "饮料"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 6
+    },
+    {
+      "kind": "inferential",
+      "prompt": "小周觉得自己做饭怎么样？",
+      "options": [
+        "做得特别好",
+        "不太好，很一般",
+        "一点儿也不会"
+      ],
+      "answer_index": 1,
+      "evidence_sentences": [
+        3,
+        4
+      ],
+      "rationale_es": "Dice que su nivel de cocina es normalito y le pide a Dawei que no se ría: no cree que cocine especialmente bien."
+    }
+  ]
+}

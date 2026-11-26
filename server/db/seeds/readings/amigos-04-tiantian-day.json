@@ -1,0 +1,137 @@
+{
+  "slug": "amigos-04-tiantian-day",
+  "title": "田田的一天",
+  "title_es": "Un día de Tiantian",
+  "hsk_level": 1,
+  "format": "short_text",
+  "topic": "comunicación interpersonal",
+  "series": "amigos",
+  "series_index": 4,
+  "target_words": [
+    "早上",
+    "上课",
+    "晚上"
+  ],
+  "target_grammar": [
+    {
+      "code": "7.2",
+      "level": 1
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "田田早上七点起床，七点半吃早饭。",
+      "pinyin": "Tiántian zǎoshang qī diǎn qǐchuáng, qī diǎn bàn chī zǎofàn.",
+      "es": "Tiantian se levanta a las siete y desayuna a las siete y media."
+    },
+    {
+      "zh": "她上午八点到十二点上课。",
+      "pinyin": "Tā shàngwǔ bā diǎn dào shí'èr diǎn shàngkè.",
+      "es": "Tiene clase de ocho a doce."
+    },
+    {
+      "zh": "中午她和小高在学校吃饭。",
+      "pinyin": "Zhōngwǔ tā hé Xiǎogāo zài xuéxiào chī fàn.",
+      "es": "A mediodía come con Xiaogao en la escuela."
+    },
+    {
+      "zh": "下午她在学校的书店工作三个小时。",
+      "pinyin": "Xiàwǔ tā zài xuéxiào de shūdiàn gōngzuò sān gè xiǎoshí.",
+      "es": "Por la tarde trabaja tres horas en la librería de la escuela."
+    },
+    {
+      "zh": "晚上她看书，有的时候给家里打电话。",
+      "pinyin": "Wǎnshang tā kàn shū, yǒude shíhou gěi jiā lǐ dǎ diànhuà.",
+      "es": "Por la noche lee y a veces llama a casa."
+    },
+    {
+      "zh": "她十一点半睡觉。",
+      "pinyin": "Tā shíyī diǎn bàn shuìjiào.",
+      "es": "Se acuesta a las once y media."
+    }
+  ],
+  "senses": [
+    {
+      "sentence": 0,
+      "hanzi": "点",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    },
+    {
+      "sentence": 0,
+      "hanzi": "点",
+      "occurrence": 1,
+      "hsk_level": 1,
+      "sense_index": 1
+    },
+    {
+      "sentence": 1,
+      "hanzi": "点",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    },
+    {
+      "sentence": 1,
+      "hanzi": "点",
+      "occurrence": 1,
+      "hsk_level": 1,
+      "sense_index": 1
+    },
+    {
+      "sentence": 5,
+      "hanzi": "点",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "田田几点起床？",
+      "options": [
+        "七点",
+        "七点半",
+        "八点"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 0
+    },
+    {
+      "prompt": "下午田田做什么？",
+      "options": [
+        "上课",
+        "睡觉",
+        "在书店工作"
+      ],
+      "answer_index": 2,
+      "evidence_sentence": 3
+    },
+    {
+      "prompt": "中午田田和谁吃饭？",
+      "options": [
+        "小高",
+        "她哥哥",
+        "老师"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 2
+    },
+    {
+      "kind": "inferential",
+      "prompt": "田田一天睡几个小时？",
+      "options": [
+        "七个半小时",
+        "八个小时",
+        "六个小时"
+      ],
+      "answer_index": 0,
+      "evidence_sentences": [
+        0,
+        5
+      ],
+      "rationale_es": "Se acuesta a las once y media y se levanta a las siete: duerme siete horas y media."
+    }
+  ]
+}

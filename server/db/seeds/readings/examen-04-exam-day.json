@@ -1,0 +1,144 @@
+{
+  "slug": "examen-04-exam-day",
+  "title": "考试那天",
+  "title_es": "El día del examen",
+  "hsk_level": 3,
+  "format": "story",
+  "topic": "estudio",
+  "series": "examen",
+  "series_index": 4,
+  "target_words": [
+    "考试",
+    "安静",
+    "题",
+    "结束"
+  ],
+  "target_grammar": [
+    {
+      "code": "2.5.3",
+      "level": 3
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "考试那天，李华五点半就起床了。",
+      "pinyin": "Kǎoshì nà tiān, Lǐ Huá wǔ diǎn bàn jiù qǐchuáng le.",
+      "es": "El día del examen, Li Hua se levanta a las cinco y media."
+    },
+    {
+      "zh": "妈妈给他做了鸡蛋和面条儿，可是他吃不下。",
+      "pinyin": "Māma gěi tā zuò le jīdàn hé miàntiáor, kěshì tā chī bú xià.",
+      "es": "Su madre le prepara huevos y fideos, pero él no consigue comer nada."
+    },
+    {
+      "zh": "七点，爸爸开车送他去考试的学校。",
+      "pinyin": "Qī diǎn, bàba kāichē sòng tā qù kǎoshì de xuéxiào.",
+      "es": "A las siete, su padre lo lleva en coche al centro del examen."
+    },
+    {
+      "zh": "学校门口有很多学生，大家都很安静。",
+      "pinyin": "Xuéxiào ménkǒu yǒu hěn duō xuéshēng, dàjiā dōu hěn ānjìng.",
+      "es": "En la puerta hay muchos estudiantes y todos están muy callados."
+    },
+    {
+      "zh": "上午考数学，题不太难，他很快就做完了。",
+      "pinyin": "Shàngwǔ kǎo shùxué, tí bú tài nán, tā hěn kuài jiù zuò wán le.",
+      "es": "Por la mañana es el de matemáticas; las preguntas no son muy difíciles y termina enseguida."
+    },
+    {
+      "zh": "下午考外语，有一段对话他没听清楚。",
+      "pinyin": "Xiàwǔ kǎo wàiyǔ, yǒu yí duàn duìhuà tā méi tīng qīngchu.",
+      "es": "Por la tarde es el de idioma; hay un diálogo que no entiende bien."
+    },
+    {
+      "zh": "他有一点儿着急，但是他马上开始做下一题。",
+      "pinyin": "Tā yǒu yìdiǎnr zháojí, dànshì tā mǎshàng kāishǐ zuò xià yì tí.",
+      "es": "Se pone un poco nervioso, pero enseguida pasa a la siguiente pregunta."
+    },
+    {
+      "zh": "五点，考试结束了。李华走出学校，觉得特别累，也特别开心。",
+      "pinyin": "Wǔ diǎn, kǎoshì jiéshù le. Lǐ Huá zǒu chū xuéxiào, juéde tèbié lèi, yě tèbié kāixīn.",
+      "es": "A las cinco termina el examen. Li Hua sale cansadísimo y muy contento."
+    },
+    {
+      "zh": "回到家，妈妈问他考得怎么样。",
+      "pinyin": "Huí dào jiā, māma wèn tā kǎo de zěnmeyàng.",
+      "es": "Al llegar a casa, su madre le pregunta cómo le ha ido."
+    },
+    {
+      "zh": "他说他已经努力了，现在只能等成绩了。",
+      "pinyin": "Tā shuō tā yǐjīng nǔlì le, xiànzài zhǐ néng děng chéngjì le.",
+      "es": "Él dice que ya se ha esforzado y que ahora solo queda esperar las notas."
+    }
+  ],
+  "senses": [
+    {
+      "sentence": 0,
+      "hanzi": "点",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    },
+    {
+      "sentence": 2,
+      "hanzi": "点",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    },
+    {
+      "sentence": 7,
+      "hanzi": "点",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "考试那天李华几点起床？",
+      "options": [
+        "五点半",
+        "七点",
+        "六点"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 0
+    },
+    {
+      "prompt": "下午考什么？",
+      "options": [
+        "数学",
+        "外语",
+        "历史"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 5
+    },
+    {
+      "prompt": "谁开车送李华去考试？",
+      "options": [
+        "妈妈",
+        "爸爸",
+        "刘老师"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 2
+    },
+    {
+      "kind": "inferential",
+      "prompt": "早上李华为什么吃不下饭？",
+      "options": [
+        "饭不好吃",
+        "他太着急了",
+        "他不饿"
+      ],
+      "answer_index": 1,
+      "evidence_sentences": [
+        0,
+        1
+      ],
+      "rationale_es": "Es el día del examen, se levanta muy temprano y está tan nervioso que no le entra nada."
+    }
+  ]
+}

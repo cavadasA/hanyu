@@ -1,0 +1,125 @@
+{
+  "slug": "deporte-01-weight",
+  "title": "老张胖了",
+  "title_es": "Lao Zhang ha engordado",
+  "hsk_level": 3,
+  "format": "short_text",
+  "topic": "salud",
+  "series": "deporte",
+  "series_index": 1,
+  "target_words": [
+    "胖",
+    "公斤",
+    "健康",
+    "必须"
+  ],
+  "target_grammar": [
+    {
+      "code": "6.3.1",
+      "level": 3
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "老张今年五十岁，在一家公司做经理。",
+      "pinyin": "Lǎo Zhāng jīnnián wǔshí suì, zài yì jiā gōngsī zuò jīnglǐ.",
+      "es": "Lao Zhang tiene cincuenta años y es director en una empresa."
+    },
+    {
+      "zh": "他工作很忙，每天坐在办公室里，很少运动。",
+      "pinyin": "Tā gōngzuò hěn máng, měi tiān zuò zài bàngōngshì lǐ, hěn shǎo yùndòng.",
+      "es": "Trabaja muchísimo, pasa el día sentado en la oficina y casi no hace ejercicio."
+    },
+    {
+      "zh": "晚上他常常和客人吃饭、喝酒，回家已经很晚了。",
+      "pinyin": "Wǎnshang tā chángcháng hé kèrén chī fàn, hē jiǔ, huí jiā yǐjīng hěn wǎn le.",
+      "es": "Por la noche suele cenar y beber con clientes, y llega a casa muy tarde."
+    },
+    {
+      "zh": "这两年他胖了十公斤，走几层楼梯就觉得累。",
+      "pinyin": "Zhè liǎng nián tā pàng le shí gōngjīn, zǒu jǐ céng lóutī jiù juéde lèi.",
+      "es": "En los dos últimos años ha engordado diez kilos y se cansa al subir unos pocos pisos."
+    },
+    {
+      "zh": "上个月他去医院检查身体，医生说他必须注意健康。",
+      "pinyin": "Shàng gè yuè tā qù yīyuàn jiǎnchá shēntǐ, yīshēng shuō tā bìxū zhùyì jiànkāng.",
+      "es": "El mes pasado fue a hacerse un chequeo y el médico le dijo que tenía que cuidar su salud."
+    },
+    {
+      "zh": "医生让他少喝酒，多锻炼，每天最好走一个小时的路。",
+      "pinyin": "Yīshēng ràng tā shǎo hē jiǔ, duō duànliàn, měi tiān zuìhǎo zǒu yí gè xiǎoshí de lù.",
+      "es": "El médico le pidió que bebiera menos, hiciera más ejercicio y, a ser posible, caminara una hora al día."
+    },
+    {
+      "zh": "老张听了有一点儿害怕，他决定从下个星期开始锻炼。",
+      "pinyin": "Lǎo Zhāng tīng le yǒu yìdiǎnr hàipà, tā juédìng cóng xià gè xīngqī kāishǐ duànliàn.",
+      "es": "Lao Zhang se asustó un poco y decidió empezar a hacer ejercicio la semana siguiente."
+    },
+    {
+      "zh": "他的妻子说，她会每天早上叫他起床。",
+      "pinyin": "Tā de qīzi shuō, tā huì měi tiān zǎoshang jiào tā qǐchuáng.",
+      "es": "Su mujer le dice que lo despertará cada mañana."
+    },
+    {
+      "zh": "老张说，这次他一定要坚持下去。",
+      "pinyin": "Lǎo Zhāng shuō, zhè cì tā yídìng yào jiānchí xiàqù.",
+      "es": "Lao Zhang dice que esta vez piensa aguantar sin falta."
+    }
+  ],
+  "senses": [
+    {
+      "sentence": 7,
+      "hanzi": "会",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "老张多大？",
+      "options": [
+        "四十岁",
+        "五十岁",
+        "六十岁"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 0
+    },
+    {
+      "prompt": "这两年老张胖了多少？",
+      "options": [
+        "十公斤",
+        "五公斤",
+        "二十公斤"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 3
+    },
+    {
+      "prompt": "医生让老张每天最好走多长时间的路？",
+      "options": [
+        "一个小时",
+        "半个小时",
+        "两个小时"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 5
+    },
+    {
+      "kind": "inferential",
+      "prompt": "老张为什么胖了？",
+      "options": [
+        "吃得太少",
+        "很少运动，还常常喝酒",
+        "他生病了"
+      ],
+      "answer_index": 1,
+      "evidence_sentences": [
+        1,
+        2
+      ],
+      "rationale_es": "Se pasa el día sentado sin hacer ejercicio y por las noches cena y bebe con clientes: por eso ha engordado."
+    }
+  ]
+}

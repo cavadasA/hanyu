@@ -1,0 +1,122 @@
+{
+  "slug": "finde-04-rainy-weekend",
+  "title": "下雨的周末",
+  "title_es": "Un fin de semana de lluvia",
+  "hsk_level": 3,
+  "format": "story",
+  "topic": "ocio",
+  "series": "finde",
+  "series_index": 4,
+  "target_words": [
+    "游戏",
+    "关于",
+    "方法",
+    "教"
+  ],
+  "target_grammar": [
+    {
+      "code": "6.3.6",
+      "level": 3
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "这个周末一直下雨，小美和阿明不能出去拍照。",
+      "pinyin": "Zhège zhōumò yìzhí xià yǔ, Xiǎoměi hé Ā Míng bù néng chūqù pāizhào.",
+      "es": "Este fin de semana no para de llover y Xiaomei y A Ming no pueden salir a hacer fotos."
+    },
+    {
+      "zh": "阿明说，他们可以在家玩游戏。",
+      "pinyin": "Ā Míng shuō, tāmen kěyǐ zài jiā wán yóuxì.",
+      "es": "A Ming dice que pueden jugar a juegos en casa."
+    },
+    {
+      "zh": "小美觉得玩游戏没意思，她更想去图书馆。",
+      "pinyin": "Xiǎoměi juéde wán yóuxì méi yìsi, tā gèng xiǎng qù túshūguǎn.",
+      "es": "A Xiaomei los juegos le parecen aburridos; prefiere ir a la biblioteca."
+    },
+    {
+      "zh": "最后他们决定一起去图书馆旁边的书店。",
+      "pinyin": "Zuìhòu tāmen juédìng yìqǐ qù túshūguǎn pángbiān de shūdiàn.",
+      "es": "Al final deciden ir juntos a la librería que hay al lado de la biblioteca."
+    },
+    {
+      "zh": "书店里很安静，有很多关于拍照的书。",
+      "pinyin": "Shūdiàn lǐ hěn ānjìng, yǒu hěn duō guānyú pāizhào de shū.",
+      "es": "La librería está muy tranquila y tiene muchos libros de fotografía."
+    },
+    {
+      "zh": "小美看了一下午，学到了很多拍照的方法。",
+      "pinyin": "Xiǎoměi kàn le yíxià wǔ, xué dào le hěn duō pāizhào de fāngfǎ.",
+      "es": "Xiaomei pasa la tarde leyendo y aprende muchas técnicas de fotografía."
+    },
+    {
+      "zh": "阿明也买了一本书，他说想学习用相机拍照。",
+      "pinyin": "Ā Míng yě mǎi le yì běn shū, tā shuō xiǎng xuéxí yòng xiàngjī pāizhào.",
+      "es": "A Ming también se compra un libro: dice que quiere aprender a hacer fotos con cámara."
+    },
+    {
+      "zh": "小美听了很高兴，说下个周末可以教他。",
+      "pinyin": "Xiǎoměi tīng le hěn gāoxìng, shuō xià gè zhōumò kěyǐ jiāo tā.",
+      "es": "Xiaomei se alegra al oírlo y le dice que el fin de semana que viene puede enseñarle."
+    },
+    {
+      "zh": "下雨的周末，也可以过得很有意思。",
+      "pinyin": "Xià yǔ de zhōumò, yě kěyǐ guò de hěn yǒu yìsi.",
+      "es": "Un fin de semana de lluvia también puede ser muy interesante."
+    },
+    {
+      "zh": "小美觉得，今天学到的东西比照一天的照片还多。",
+      "pinyin": "Xiǎoměi juéde, jīntiān xué dào de dōngxi bǐ zhào yì tiān de zhàopiàn hái duō.",
+      "es": "A Xiaomei le parece que hoy ha aprendido más que en todo un día haciendo fotos."
+    }
+  ],
+  "senses": [],
+  "questions": [
+    {
+      "prompt": "这个周末天气怎么样？",
+      "options": [
+        "一直下雨",
+        "很热",
+        "下雪了"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 0
+    },
+    {
+      "prompt": "他们最后去了哪儿？",
+      "options": [
+        "家里",
+        "书店",
+        "公园"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 3
+    },
+    {
+      "prompt": "小美觉得玩游戏怎么样？",
+      "options": [
+        "没意思",
+        "很好玩儿",
+        "太难了"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 2
+    },
+    {
+      "kind": "inferential",
+      "prompt": "阿明以后可能会做什么？",
+      "options": [
+        "买一个相机",
+        "不再拍照",
+        "只玩游戏"
+      ],
+      "answer_index": 0,
+      "evidence_sentences": [
+        6,
+        7
+      ],
+      "rationale_es": "Se compra un libro para aprender a usar la cámara y Xiaomei le enseñará: lo más probable es que acabe usando una cámara."
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "slug": "examen-05-results",
+  "title": "成绩出来了",
+  "title_es": "Ya están las notas",
+  "hsk_level": 3,
+  "format": "dialogue",
+  "topic": "estudio",
+  "series": "examen",
+  "series_index": 5,
+  "target_words": [
+    "成绩",
+    "坚持",
+    "主要",
+    "自己"
+  ],
+  "target_grammar": [
+    {
+      "code": "6.2.4",
+      "level": 3
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "刘老师：李华，你的成绩出来了，你想知道吗？",
+      "pinyin": "Liú lǎoshī: Lǐ Huá, nǐ de chéngjì chūlái le, nǐ xiǎng zhīdào ma?",
+      "es": "Profesora Liu: Li Hua, ya han salido tus notas, ¿quieres saberlas?"
+    },
+    {
+      "zh": "李华：想！老师，我的外语考得怎么样？",
+      "pinyin": "Lǐ Huá: Xiǎng! Lǎoshī, wǒ de wàiyǔ kǎo de zěnmeyàng?",
+      "es": "Li Hua: ¡Sí! Profesora, ¿qué tal me ha ido en el idioma?"
+    },
+    {
+      "zh": "刘老师：你外语考了九十分，比上次高了十五分。",
+      "pinyin": "Liú lǎoshī: Nǐ wàiyǔ kǎo le jiǔshí fēn, bǐ shàng cì gāo le shíwǔ fēn.",
+      "es": "Profesora Liu: Has sacado un noventa, quince puntos más que la última vez."
+    },
+    {
+      "zh": "李华：真的吗？太好了！数学呢？",
+      "pinyin": "Lǐ Huá: Zhēn de ma? Tài hǎo le! Shùxué ne?",
+      "es": "Li Hua: ¿De verdad? ¡Genial! ¿Y las matemáticas?"
+    },
+    {
+      "zh": "刘老师：数学九十八分，你是班里第一。",
+      "pinyin": "Liú lǎoshī: Shùxué jiǔshíbā fēn, nǐ shì bān lǐ dì-yī.",
+      "es": "Profesora Liu: Un noventa y ocho en matemáticas; eres el primero de la clase."
+    },
+    {
+      "zh": "李华：这都是因为您一直帮助我。",
+      "pinyin": "Lǐ Huá: Zhè dōu shì yīnwèi nín yìzhí bāngzhù wǒ.",
+      "es": "Li Hua: Todo es gracias a que usted siempre me ha ayudado."
+    },
+    {
+      "zh": "刘老师：主要是你自己努力。上了大学以后，也要坚持学外语。",
+      "pinyin": "Liú lǎoshī: Zhǔyào shì nǐ zìjǐ nǔlì. Shàng le dàxué yǐhòu, yě yào jiānchí xué wàiyǔ.",
+      "es": "Profesora Liu: Sobre todo es por tu esfuerzo. Cuando estés en la universidad, sigue estudiando idiomas."
+    },
+    {
+      "zh": "李华：我一定会的！谢谢刘老师！",
+      "pinyin": "Lǐ Huá: Wǒ yídìng huì de! Xièxie Liú lǎoshī!",
+      "es": "Li Hua: ¡Lo haré! ¡Gracias, profesora Liu!"
+    },
+    {
+      "zh": "刘老师：我相信你。有时间回来看看我们。",
+      "pinyin": "Liú lǎoshī: Wǒ xiāngxìn nǐ. Yǒu shíjiān huílái kànkan wǒmen.",
+      "es": "Profesora Liu: Confío en ti. Cuando tengas tiempo, vuelve a visitarnos."
+    },
+    {
+      "zh": "李华：好的，我会常常回来的。",
+      "pinyin": "Lǐ Huá: Hǎo de, wǒ huì chángcháng huílái de.",
+      "es": "Li Hua: Claro, vendré a menudo."
+    },
+    {
+      "zh": "刘老师：快去告诉你爸爸妈妈吧，他们一定很高兴。",
+      "pinyin": "Liú lǎoshī: Kuài qù gàosu nǐ bàba māma ba, tāmen yídìng hěn gāoxìng.",
+      "es": "Profesora Liu: Corre a contárselo a tus padres; seguro que se alegran mucho."
+    }
+  ],
+  "senses": [
+    {
+      "sentence": 7,
+      "hanzi": "会",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    },
+    {
+      "sentence": 9,
+      "hanzi": "会",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "李华外语考了多少分？",
+      "options": [
+        "九十八分",
+        "九十分",
+        "七十五分"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 2
+    },
+    {
+      "prompt": "李华的数学怎么样？",
+      "options": [
+        "班里第一",
+        "不太好",
+        "班里第十"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 4
+    },
+    {
+      "prompt": "刘老师说上了大学以后要做什么？",
+      "options": [
+        "坚持学外语",
+        "多玩游戏",
+        "多学数学"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 6
+    },
+    {
+      "kind": "inferential",
+      "prompt": "李华上次外语考了多少分？",
+      "options": [
+        "七十五分",
+        "九十分",
+        "一百零五分"
+      ],
+      "answer_index": 0,
+      "evidence_sentences": [
+        1,
+        2
+      ],
+      "rationale_es": "Ahora ha sacado noventa, quince más que la vez anterior: la última vez sacó setenta y cinco."
+    }
+  ]
+}

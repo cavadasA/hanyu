@@ -1,0 +1,111 @@
+{
+  "slug": "ciudad-03-baozi",
+  "title": "吃什么？",
+  "title_es": "¿Qué comemos?",
+  "hsk_level": 1,
+  "format": "dialogue",
+  "topic": "lugares",
+  "series": "ciudad",
+  "series_index": 3,
+  "target_words": [
+    "包子",
+    "饭店",
+    "水"
+  ],
+  "target_grammar": [
+    {
+      "code": "5.2.2",
+      "level": 1
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "小王：大卫，你想吃中国菜吗？",
+      "pinyin": "Xiǎowáng: Dàwèi, nǐ xiǎng chī Zhōngguó cài ma?",
+      "es": "Xiaowang: David, ¿te apetece comida china?"
+    },
+    {
+      "zh": "大卫：想！我很喜欢中国菜，你说吃什么？",
+      "pinyin": "Dàwèi: Xiǎng! Wǒ hěn xǐhuan Zhōngguó cài, nǐ shuō chī shénme?",
+      "es": "David: ¡Sí! Me encanta la comida china. ¿Qué dices que comamos?"
+    },
+    {
+      "zh": "小王：这个饭店的包子很好吃，我们要十个吧。",
+      "pinyin": "Xiǎowáng: Zhège fàndiàn de bāozi hěn hǎochī, wǒmen yào shí gè ba.",
+      "es": "Xiaowang: Los baozi de este restaurante están muy buenos; pidamos diez."
+    },
+    {
+      "zh": "大卫：十个？太多了吧！",
+      "pinyin": "Dàwèi: Shí gè? Tài duō le ba!",
+      "es": "David: ¿Diez? ¡Son demasiados!"
+    },
+    {
+      "zh": "小王：不多，我们两个人吃。你还想吃什么？",
+      "pinyin": "Xiǎowáng: Bù duō, wǒmen liǎng gè rén chī. Nǐ hái xiǎng chī shénme?",
+      "es": "Xiaowang: No son tantos, somos dos. ¿Qué más te apetece?"
+    },
+    {
+      "zh": "大卫：我还想吃米饭和鸡蛋。",
+      "pinyin": "Dàwèi: Wǒ hái xiǎng chī mǐfàn hé jīdàn.",
+      "es": "David: También quiero arroz y huevo."
+    },
+    {
+      "zh": "小王：好。你喝茶吗？",
+      "pinyin": "Xiǎowáng: Hǎo. Nǐ hē chá ma?",
+      "es": "Xiaowang: Vale. ¿Tomas té?"
+    },
+    {
+      "zh": "大卫：我不喝茶，请给我一些水。",
+      "pinyin": "Dàwèi: Wǒ bù hē chá, qǐng gěi wǒ yìxiē shuǐ.",
+      "es": "David: No tomo té; un poco de agua, por favor."
+    }
+  ],
+  "senses": [],
+  "questions": [
+    {
+      "prompt": "小王想要几个包子？",
+      "options": [
+        "五个",
+        "十个",
+        "二十个"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 2
+    },
+    {
+      "prompt": "大卫喝什么？",
+      "options": [
+        "水",
+        "茶",
+        "牛奶"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 7
+    },
+    {
+      "prompt": "大卫还想吃什么？",
+      "options": [
+        "米饭和鸡蛋",
+        "面条儿",
+        "饺子"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 5
+    },
+    {
+      "kind": "inferential",
+      "prompt": "一个人吃几个包子？",
+      "options": [
+        "五个",
+        "十个",
+        "两个"
+      ],
+      "answer_index": 0,
+      "evidence_sentences": [
+        2,
+        4
+      ],
+      "rationale_es": "Piden diez baozi para los dos: tocan a cinco cada uno."
+    }
+  ]
+}

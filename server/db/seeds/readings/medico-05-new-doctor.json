@@ -1,0 +1,119 @@
+{
+  "slug": "medico-05-new-doctor",
+  "title": "新医生",
+  "title_es": "Una médica nueva",
+  "hsk_level": 1,
+  "format": "story",
+  "topic": "trabajo",
+  "series": "medico",
+  "series_index": 5,
+  "target_words": [
+    "新",
+    "中国",
+    "汉语"
+  ],
+  "target_grammar": [
+    {
+      "code": "2.2.1",
+      "level": 1
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "星期三上午，医院里来了一个新医生。",
+      "pinyin": "Xīngqīsān shàngwǔ, yīyuàn lǐ lái le yí gè xīn yīshēng.",
+      "es": "El miércoles por la mañana llega al hospital una médica nueva."
+    },
+    {
+      "zh": "她不是中国人，她会说一点儿汉语。",
+      "pinyin": "Tā bú shì Zhōngguó rén, tā huì shuō yìdiǎnr Hànyǔ.",
+      "es": "No es china; habla un poco de chino."
+    },
+    {
+      "zh": "张医生给她看了医院里的房间。",
+      "pinyin": "Zhāng yīshēng gěi tā kàn le yīyuàn lǐ de fángjiān.",
+      "es": "El doctor Zhang le enseña las salas del hospital."
+    },
+    {
+      "zh": "中午，他们在医院的饭店里吃饭。",
+      "pinyin": "Zhōngwǔ, tāmen zài yīyuàn de fàndiàn lǐ chī fàn.",
+      "es": "A mediodía comen en el restaurante del hospital."
+    },
+    {
+      "zh": "新医生很喜欢中国菜，她吃了很多饺子。",
+      "pinyin": "Xīn yīshēng hěn xǐhuan Zhōngguó cài, tā chī le hěn duō jiǎozi.",
+      "es": "A la médica nueva le encanta la comida china y come muchos jiaozi."
+    },
+    {
+      "zh": "下午，小白来医院看病。",
+      "pinyin": "Xiàwǔ, Xiǎobái lái yīyuàn kànbìng.",
+      "es": "Por la tarde, Xiaobai viene a consulta."
+    },
+    {
+      "zh": "小白听见新医生说汉语，觉得很好玩儿。",
+      "pinyin": "Xiǎobái tīngjiàn xīn yīshēng shuō Hànyǔ, juéde hěn hǎowánr.",
+      "es": "Xiaobai oye hablar chino a la médica nueva y le hace mucha gracia."
+    },
+    {
+      "zh": "新医生想多学汉语，张医生说可以和她说汉语。",
+      "pinyin": "Xīn yīshēng xiǎng duō xué Hànyǔ, Zhāng yīshēng shuō kěyǐ hé tā shuō Hànyǔ.",
+      "es": "La médica nueva quiere aprender más chino, y el doctor Zhang se ofrece a hablar en chino con ella."
+    }
+  ],
+  "senses": [
+    {
+      "sentence": 1,
+      "hanzi": "会",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "新医生什么时候来医院？",
+      "options": [
+        "星期一上午",
+        "星期三上午",
+        "星期三下午"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 0
+    },
+    {
+      "prompt": "中午新医生吃了什么？",
+      "options": [
+        "饺子",
+        "面条儿",
+        "米饭"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 4
+    },
+    {
+      "prompt": "小白听见新医生说汉语，觉得怎么样？",
+      "options": [
+        "很好玩儿",
+        "不好听",
+        "不高兴"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 6
+    },
+    {
+      "kind": "inferential",
+      "prompt": "新医生的汉语怎么样？",
+      "options": [
+        "很好",
+        "不太好",
+        "一点儿也不会"
+      ],
+      "answer_index": 1,
+      "evidence_sentences": [
+        1,
+        7
+      ],
+      "rationale_es": "Habla solo un poco de chino y quiere aprender más: todavía no lo domina."
+    }
+  ]
+}

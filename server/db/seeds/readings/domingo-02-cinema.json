@@ -1,0 +1,128 @@
+{
+  "slug": "domingo-02-cinema",
+  "title": "看电影",
+  "title_es": "En el cine",
+  "hsk_level": 1,
+  "format": "story",
+  "topic": "ocio",
+  "series": "domingo",
+  "series_index": 2,
+  "target_words": [
+    "电影院",
+    "好看",
+    "汉语"
+  ],
+  "target_grammar": [
+    {
+      "code": "7.2",
+      "level": 1
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "星期天下午，小美和大明去电影院看电影。",
+      "pinyin": "Xīngqītiān xiàwǔ, Xiǎoměi hé Dàmíng qù diànyǐngyuàn kàn diànyǐng.",
+      "es": "El domingo por la tarde, Xiaomei y Daming van al cine."
+    },
+    {
+      "zh": "电影是下午三点的，他们两点半到了。",
+      "pinyin": "Diànyǐng shì xiàwǔ sān diǎn de, tāmen liǎng diǎn bàn dào le.",
+      "es": "La película es a las tres y llegan a las dos y media."
+    },
+    {
+      "zh": "大明去买了一些吃的东西。",
+      "pinyin": "Dàmíng qù mǎi le yìxiē chī de dōngxi.",
+      "es": "Daming va a comprar algo de comer."
+    },
+    {
+      "zh": "这是一个中国电影，说的都是汉语。",
+      "pinyin": "Zhè shì yí gè Zhōngguó diànyǐng, shuō de dōu shì Hànyǔ.",
+      "es": "Es una película china, toda en chino."
+    },
+    {
+      "zh": "有些汉字小美不认识，她问了大明。",
+      "pinyin": "Yǒuxiē Hànzì Xiǎoměi bú rènshi, tā wèn le Dàmíng.",
+      "es": "Hay caracteres que Xiaomei no conoce y se los pregunta a Daming."
+    },
+    {
+      "zh": "五点，他们回家了。",
+      "pinyin": "Wǔ diǎn, tāmen huí jiā le.",
+      "es": "A las cinco vuelven a casa."
+    },
+    {
+      "zh": "小美说电影很好看，下个星期还想来。",
+      "pinyin": "Xiǎoměi shuō diànyǐng hěn hǎokàn, xià gè xīngqī hái xiǎng lái.",
+      "es": "Xiaomei dice que la película es muy buena y que la semana que viene quiere volver."
+    }
+  ],
+  "senses": [
+    {
+      "sentence": 1,
+      "hanzi": "点",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    },
+    {
+      "sentence": 1,
+      "hanzi": "点",
+      "occurrence": 1,
+      "hsk_level": 1,
+      "sense_index": 1
+    },
+    {
+      "sentence": 5,
+      "hanzi": "点",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "电影是几点的？",
+      "options": [
+        "两点半",
+        "三点",
+        "五点"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 1
+    },
+    {
+      "prompt": "电影里说的是什么话？",
+      "options": [
+        "汉语",
+        "不说话",
+        "很少说话"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 3
+    },
+    {
+      "prompt": "大明去买了什么？",
+      "options": [
+        "一些吃的东西",
+        "书",
+        "衣服"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 2
+    },
+    {
+      "kind": "inferential",
+      "prompt": "这个电影有多长时间？",
+      "options": [
+        "一个小时",
+        "两个小时",
+        "三个小时"
+      ],
+      "answer_index": 1,
+      "evidence_sentences": [
+        1,
+        5
+      ],
+      "rationale_es": "La película empieza a las tres y a las cinco ya vuelven a casa: dura unas dos horas."
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "slug": "finde-03-concert",
+  "title": "看表演",
+  "title_es": "¿Vamos al concierto?",
+  "hsk_level": 3,
+  "format": "dialogue",
+  "topic": "ocio",
+  "series": "finde",
+  "series_index": 3,
+  "target_words": [
+    "表演",
+    "音乐",
+    "有名",
+    "门票"
+  ],
+  "target_grammar": [
+    {
+      "code": "6.1.1",
+      "level": 3
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "阿明：小美，这个周末公园里有音乐表演，你想去看吗？",
+      "pinyin": "Ā Míng: Xiǎoměi, zhège zhōumò gōngyuán lǐ yǒu yīnyuè biǎoyǎn, nǐ xiǎng qù kàn ma?",
+      "es": "A Ming: Xiaomei, este fin de semana hay un concierto en el parque, ¿quieres ir?"
+    },
+    {
+      "zh": "小美：好啊！是什么音乐？",
+      "pinyin": "Xiǎoměi: Hǎo a! Shì shénme yīnyuè?",
+      "es": "Xiaomei: ¡Claro! ¿Qué música es?"
+    },
+    {
+      "zh": "阿明：听说是几个年轻人唱歌，很有名。",
+      "pinyin": "Ā Míng: Tīngshuō shì jǐ gè niánqīng rén chàng gē, hěn yǒumíng.",
+      "es": "A Ming: Dicen que cantan unos chicos jóvenes muy conocidos."
+    },
+    {
+      "zh": "小美：要买门票吗？",
+      "pinyin": "Xiǎoměi: Yào mǎi ménpiào ma?",
+      "es": "Xiaomei: ¿Hay que comprar entrada?"
+    },
+    {
+      "zh": "阿明：不用，大家都可以去。",
+      "pinyin": "Ā Míng: Búyòng, dàjiā dōu kěyǐ qù.",
+      "es": "A Ming: No, puede ir cualquiera."
+    },
+    {
+      "zh": "小美：那人一定很多，我们早一点儿去吧。",
+      "pinyin": "Xiǎoměi: Nà rén yídìng hěn duō, wǒmen zǎo yìdiǎnr qù ba.",
+      "es": "Xiaomei: Entonces habrá muchísima gente; vamos un poco antes."
+    },
+    {
+      "zh": "阿明：表演晚上七点开始，我们六点在公园门口见。",
+      "pinyin": "Ā Míng: Biǎoyǎn wǎnshang qī diǎn kāishǐ, wǒmen liù diǎn zài gōngyuán ménkǒu jiàn.",
+      "es": "A Ming: El concierto empieza a las siete; quedamos a las seis en la puerta del parque."
+    },
+    {
+      "zh": "小美：好，我带相机去，给他们拍照。",
+      "pinyin": "Xiǎoměi: Hǎo, wǒ dài xiàngjī qù, gěi tāmen pāizhào.",
+      "es": "Xiaomei: Vale, llevo la cámara para hacerles fotos."
+    },
+    {
+      "zh": "阿明：好啊。你也带一件衣服，晚上可能会冷。",
+      "pinyin": "Ā Míng: Hǎo a. Nǐ yě dài yí jiàn yīfu, wǎnshang kěnéng huì lěng.",
+      "es": "A Ming: Muy bien. Lleva también algo de abrigo, que por la noche puede hacer frío."
+    },
+    {
+      "zh": "小美：放心吧。我们看完表演以后去吃什么？",
+      "pinyin": "Xiǎoměi: Fàngxīn ba. Wǒmen kàn wán biǎoyǎn yǐhòu qù chī shénme?",
+      "es": "Xiaomei: Tranquilo. ¿Qué comemos después del concierto?"
+    },
+    {
+      "zh": "阿明：公园旁边有一家面条儿店，很好吃。",
+      "pinyin": "Ā Míng: Gōngyuán pángbiān yǒu yì jiā miàntiáor diàn, hěn hǎochī.",
+      "es": "A Ming: Al lado del parque hay un sitio de fideos muy bueno."
+    }
+  ],
+  "senses": [
+    {
+      "sentence": 6,
+      "hanzi": "点",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    },
+    {
+      "sentence": 6,
+      "hanzi": "点",
+      "occurrence": 1,
+      "hsk_level": 1,
+      "sense_index": 1
+    },
+    {
+      "sentence": 8,
+      "hanzi": "会",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "公园里有什么？",
+      "options": [
+        "音乐表演",
+        "运动会",
+        "电影"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 0
+    },
+    {
+      "prompt": "表演几点开始？",
+      "options": [
+        "六点",
+        "七点",
+        "八点"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 6
+    },
+    {
+      "prompt": "他们在哪儿见面？",
+      "options": [
+        "公园门口",
+        "学校门口",
+        "饭馆"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 6
+    },
+    {
+      "kind": "inferential",
+      "prompt": "他们为什么六点就见面？",
+      "options": [
+        "表演六点开始",
+        "人会很多，要早一点儿去",
+        "阿明六点下班"
+      ],
+      "answer_index": 1,
+      "evidence_sentences": [
+        5,
+        6
+      ],
+      "rationale_es": "Como es gratis y los cantantes son famosos, habrá mucha gente: por eso quedan una hora antes."
+    }
+  ]
+}

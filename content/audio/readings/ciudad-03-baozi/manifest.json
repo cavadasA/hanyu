@@ -1,0 +1,65 @@
+{
+  "kind": "neural",
+  "owner": "readings/ciudad-03-baozi",
+  "produced_by": "edge-tts:zh-CN-YunjianNeural+zh-CN-YunxiNeural",
+  "license": "provisional: edge-tts, no apto para publicar",
+  "provisional": true,
+  "clips": [
+    {
+      "key": "00",
+      "file": "00.m4a",
+      "duration_ms": 3235,
+      "voice": "zh-CN-YunxiNeural",
+      "source_hash": "a3614578530da1ac7851d3ac2f53280cf0b0adf6437ab797f8fbcabe000fa548"
+    },
+    {
+      "key": "01",
+      "file": "01.m4a",
+      "duration_ms": 4507,
+      "voice": "zh-CN-YunjianNeural",
+      "source_hash": "9fa6796e22173e51452fc3d1ceaaf6b44dd5b9bec8f3a0d7276af620f164b6b2"
+    },
+    {
+      "key": "02",
+      "file": "02.m4a",
+      "duration_ms": 3955,
+      "voice": "zh-CN-YunxiNeural",
+      "source_hash": "041a461d1199055c59733aa4abb268be07d19d2c6ead3f55131f2a135061f220"
+    },
+    {
+      "key": "03",
+      "file": "03.m4a",
+      "duration_ms": 3187,
+      "voice": "zh-CN-YunjianNeural",
+      "source_hash": "a3554b4eefcc4d1cb1f610d88d6d5210de7c15f143ef0592e14c8b20d8b2065e"
+    },
+    {
+      "key": "04",
+      "file": "04.m4a",
+      "duration_ms": 4243,
+      "voice": "zh-CN-YunxiNeural",
+      "source_hash": "0134686fbf0de28f7120f6adee94542c95ad974c57e59604936f1e261e9c3851"
+    },
+    {
+      "key": "05",
+      "file": "05.m4a",
+      "duration_ms": 2731,
+      "voice": "zh-CN-YunjianNeural",
+      "source_hash": "6e4cc32689dbfa4900104732a4dc2c44a3a43ab915500404a4c1f53de72534ad"
+    },
+    {
+      "key": "06",
+      "file": "06.m4a",
+      "duration_ms": 3091,
+      "voice": "zh-CN-YunxiNeural",
+      "source_hash": "d0e103459e932fe467af478e6a0fb92a2e65bae329c57106a455696e1787cb60"
+    },
+    {
+      "key": "07",
+      "file": "07.m4a",
+      "duration_ms": 2971,
+      "voice": "zh-CN-YunjianNeural",
+      "source_hash": "9b01ef20848ff0e130c28aa7326ad2eb39c327aa6099b113e78a58fdc5513242"
+    }
+  ]
+}

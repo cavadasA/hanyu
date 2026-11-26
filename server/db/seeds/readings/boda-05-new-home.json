@@ -1,0 +1,142 @@
+{
+  "slug": "boda-05-new-home",
+  "title": "哥哥的新家",
+  "title_es": "La casa nueva de mi hermano",
+  "hsk_level": 3,
+  "format": "dialogue",
+  "topic": "eventos",
+  "series": "boda",
+  "series_index": 5,
+  "target_words": [
+    "环境",
+    "礼物",
+    "洗衣机",
+    "安静"
+  ],
+  "target_grammar": [
+    {
+      "code": "2.6.2",
+      "level": 3
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "大海：小芳，周末来我们的新家吃饭吧！",
+      "pinyin": "Dàhǎi: Xiǎofāng, zhōumò lái wǒmen de xīn jiā chī fàn ba!",
+      "es": "Dahai: Xiaofang, ¡ven a comer a nuestra casa nueva el fin de semana!"
+    },
+    {
+      "zh": "小芳：好啊！你们的新家在哪儿？",
+      "pinyin": "Xiǎofāng: Hǎo a! Nǐmen de xīn jiā zài nǎr?",
+      "es": "Xiaofang: ¡Vale! ¿Dónde está vuestra casa nueva?"
+    },
+    {
+      "zh": "大海：在公园东边，坐地铁三站就到。",
+      "pinyin": "Dàhǎi: Zài gōngyuán dōngbian, zuò dìtiě sān zhàn jiù dào.",
+      "es": "Dahai: Al este del parque; tres paradas en metro."
+    },
+    {
+      "zh": "小芳：房子大吗？",
+      "pinyin": "Xiǎofāng: Fángzi dà ma?",
+      "es": "Xiaofang: ¿Es grande?"
+    },
+    {
+      "zh": "大海：不太大，两个房间，但是很安静，环境也很好。",
+      "pinyin": "Dàhǎi: Bú tài dà, liǎng gè fángjiān, dànshì hěn ānjìng, huánjìng yě hěn hǎo.",
+      "es": "Dahai: No mucho, dos habitaciones, pero es muy tranquila y la zona es muy buena."
+    },
+    {
+      "zh": "小芳：我给你们带什么礼物好呢？",
+      "pinyin": "Xiǎofāng: Wǒ gěi nǐmen dài shénme lǐwù hǎo ne?",
+      "es": "Xiaofang: ¿Qué regalo os llevo?"
+    },
+    {
+      "zh": "大海：什么都不用带，人来就行了。",
+      "pinyin": "Dàhǎi: Shénme dōu búyòng dài, rén lái jiù xíng le.",
+      "es": "Dahai: No traigas nada; con que vengas es suficiente."
+    },
+    {
+      "zh": "小芳：那不行。我听说你们想要一个洗衣机，我送你们吧！",
+      "pinyin": "Xiǎofāng: Nà bùxíng. Wǒ tīngshuō nǐmen xiǎng yào yí gè xǐyījī, wǒ sòng nǐmen ba!",
+      "es": "Xiaofang: Eso no. He oído que queréis una lavadora; ¡os la regalo yo!"
+    },
+    {
+      "zh": "大海：太好了！那我们星期六中午见。",
+      "pinyin": "Dàhǎi: Tài hǎo le! Nà wǒmen xīngqīliù zhōngwǔ jiàn.",
+      "es": "Dahai: ¡Estupendo! Pues nos vemos el sábado a mediodía."
+    },
+    {
+      "zh": "小芳：好，我会带上相机，给你们照几张照片。",
+      "pinyin": "Xiǎofāng: Hǎo, wǒ huì dài shàng xiàngjī, gěi nǐmen zhào jǐ zhāng zhàopiàn.",
+      "es": "Xiaofang: Vale, llevaré la cámara para haceros unas fotos."
+    },
+    {
+      "zh": "大海：好啊，我们还没有在新家照过相呢。",
+      "pinyin": "Dàhǎi: Hǎo a, wǒmen hái méiyǒu zài xīn jiā zhào guò xiāng ne.",
+      "es": "Dahai: Genial; todavía no nos hemos hecho ninguna foto en la casa nueva."
+    }
+  ],
+  "senses": [
+    {
+      "sentence": 2,
+      "hanzi": "站",
+      "occurrence": 0,
+      "hsk_level": 2,
+      "sense_index": 1
+    },
+    {
+      "sentence": 9,
+      "hanzi": "会",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "大海的新家在哪儿？",
+      "options": [
+        "公园东边",
+        "公司旁边",
+        "学校后面"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 2
+    },
+    {
+      "prompt": "新家有几个房间？",
+      "options": [
+        "一个",
+        "两个",
+        "三个"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 4
+    },
+    {
+      "prompt": "去大海的新家要坐几站地铁？",
+      "options": [
+        "三站",
+        "五站",
+        "一站"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 2
+    },
+    {
+      "kind": "inferential",
+      "prompt": "小芳会送什么？",
+      "options": [
+        "洗衣服用的东西",
+        "什么也不送",
+        "一些水果"
+      ],
+      "answer_index": 0,
+      "evidence_sentences": [
+        6,
+        7
+      ],
+      "rationale_es": "Dahai dice que no hace falta, pero Xiaofang insiste y se ofrece a regalarles la lavadora que querían."
+    }
+  ]
+}

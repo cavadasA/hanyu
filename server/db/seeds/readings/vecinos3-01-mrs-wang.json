@@ -1,0 +1,112 @@
+{
+  "slug": "vecinos3-01-mrs-wang",
+  "title": "楼上的王阿姨",
+  "title_es": "La señora Wang de arriba",
+  "hsk_level": 3,
+  "format": "short_text",
+  "topic": "comunicación interpersonal",
+  "series": "vecinos3",
+  "series_index": 1,
+  "target_words": [
+    "邻居",
+    "热情",
+    "外地",
+    "习惯"
+  ],
+  "target_grammar": [
+    {
+      "code": "6.2.5",
+      "level": 3
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "小刘上个月搬到了一个新的小区。",
+      "pinyin": "Xiǎoliú shàng gè yuè bān dào le yí gè xīn de xiǎoqū.",
+      "es": "Xiaoliu se mudó el mes pasado a una urbanización nueva."
+    },
+    {
+      "zh": "他住在三层，楼上住着一位老人，大家都叫她王阿姨。",
+      "pinyin": "Tā zhù zài sān céng, lóu shàng zhù zhe yí wèi lǎorén, dàjiā dōu jiào tā Wáng āyí.",
+      "es": "Vive en el tercero; arriba vive una señora mayor a la que todos llaman señora Wang."
+    },
+    {
+      "zh": "王阿姨六十多岁，一个人住，她的孩子都在外地工作。",
+      "pinyin": "Wáng āyí liùshí duō suì, yí gè rén zhù, tā de háizi dōu zài wàidì gōngzuò.",
+      "es": "La señora Wang tiene sesenta y tantos años y vive sola; sus hijos trabajan en otras ciudades."
+    },
+    {
+      "zh": "她对邻居特别热情，常常请大家去她家喝茶。",
+      "pinyin": "Tā duì línjū tèbié rèqíng, chángcháng qǐng dàjiā qù tā jiā hē chá.",
+      "es": "Es muy amable con los vecinos y a menudo los invita a tomar té en su casa."
+    },
+    {
+      "zh": "小刘第一次见到她的时候，她就给了他一些自己做的包子。",
+      "pinyin": "Xiǎoliú dì-yī cì jiàn dào tā de shíhou, tā jiù gěi le tā yìxiē zìjǐ zuò de bāozi.",
+      "es": "La primera vez que Xiaoliu la vio, le regaló unos baozi hechos por ella."
+    },
+    {
+      "zh": "她还告诉小刘，附近哪个超市的东西新鲜，哪个饭馆好吃。",
+      "pinyin": "Tā hái gàosu Xiǎoliú, fùjìn nǎge chāoshì de dōngxi xīnxiān, nǎge fànguǎn hǎochī.",
+      "es": "También le contó qué súper de la zona tiene la comida más fresca y qué restaurante es bueno."
+    },
+    {
+      "zh": "小刘觉得，有这样的邻居，他很快就习惯了新的生活。",
+      "pinyin": "Xiǎoliú juéde, yǒu zhèyàng de línjū, tā hěn kuài jiù xíguàn le xīn de shēnghuó.",
+      "es": "Xiaoliu piensa que, con una vecina así, se ha acostumbrado enseguida a su nueva vida."
+    },
+    {
+      "zh": "他想找时间请王阿姨吃一次饭。",
+      "pinyin": "Tā xiǎng zhǎo shíjiān qǐng Wáng āyí chī yí cì fàn.",
+      "es": "Quiere buscar un momento para invitar a comer a la señora Wang."
+    }
+  ],
+  "senses": [],
+  "questions": [
+    {
+      "prompt": "小刘住在几层？",
+      "options": [
+        "三层",
+        "四层",
+        "六层"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 1
+    },
+    {
+      "prompt": "王阿姨的孩子在哪儿工作？",
+      "options": [
+        "附近",
+        "外地",
+        "她家旁边"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 2
+    },
+    {
+      "prompt": "王阿姨第一次见小刘的时候给了他什么？",
+      "options": [
+        "一些包子",
+        "一些茶",
+        "一碗面条儿"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 4
+    },
+    {
+      "kind": "inferential",
+      "prompt": "王阿姨为什么常常请邻居喝茶？",
+      "options": [
+        "她一个人住，喜欢和人聊天儿",
+        "她要卖茶",
+        "她的孩子让她这样做"
+      ],
+      "answer_index": 0,
+      "evidence_sentences": [
+        2,
+        3
+      ],
+      "rationale_es": "Vive sola, con los hijos lejos, y disfruta de la compañía de los vecinos: por eso los invita tan a menudo."
+    }
+  ]
+}

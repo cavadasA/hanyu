@@ -1,0 +1,163 @@
+{
+  "slug": "boda-03-day-before",
+  "title": "明天就结婚了",
+  "title_es": "Mañana es la boda",
+  "hsk_level": 3,
+  "format": "dialogue",
+  "topic": "eventos",
+  "series": "boda",
+  "series_index": 3,
+  "target_words": [
+    "担心",
+    "客人",
+    "照顾",
+    "欢迎"
+  ],
+  "target_grammar": [
+    {
+      "code": "2.5.7",
+      "level": 3
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "小芳：哥哥，明天你就要结婚了，你担心吗？",
+      "pinyin": "Xiǎofāng: Gēge, míngtiān nǐ jiù yào jiéhūn le, nǐ dānxīn ma?",
+      "es": "Xiaofang: Hermano, mañana te casas, ¿estás nervioso?"
+    },
+    {
+      "zh": "大海：有一点儿。我怕明天会出什么问题。",
+      "pinyin": "Dàhǎi: Yǒu yìdiǎnr. Wǒ pà míngtiān huì chū shénme wèntí.",
+      "es": "Dahai: Un poco. Me da miedo que mañana salga algo mal."
+    },
+    {
+      "zh": "小芳：别担心，我们都准备好了。",
+      "pinyin": "Xiǎofāng: Bié dānxīn, wǒmen dōu zhǔnbèi hǎo le.",
+      "es": "Xiaofang: No te preocupes, lo tenemos todo preparado."
+    },
+    {
+      "zh": "大海：你明天几点到饭店？",
+      "pinyin": "Dàhǎi: Nǐ míngtiān jǐ diǎn dào fàndiàn?",
+      "es": "Dahai: ¿A qué hora llegas mañana al restaurante?"
+    },
+    {
+      "zh": "小芳：我和爸爸妈妈十点到，帮你们欢迎客人。",
+      "pinyin": "Xiǎofāng: Wǒ hé bàba māma shí diǎn dào, bāng nǐmen huānyíng kèrén.",
+      "es": "Xiaofang: Papá, mamá y yo llegamos a las diez para ayudaros a recibir a los invitados."
+    },
+    {
+      "zh": "大海：谢谢你，妹妹。这几个月你帮了我很多。",
+      "pinyin": "Dàhǎi: Xièxie nǐ, mèimei. Zhè jǐ gè yuè nǐ bāng le wǒ hěn duō.",
+      "es": "Dahai: Gracias, hermanita. Estos meses me has ayudado mucho."
+    },
+    {
+      "zh": "小芳：不客气！以后你要好好照顾她。",
+      "pinyin": "Xiǎofāng: Bú kèqi! Yǐhòu nǐ yào hǎohǎo zhàogù tā.",
+      "es": "Xiaofang: ¡De nada! A partir de ahora, cuídala bien."
+    },
+    {
+      "zh": "大海：我一定会的。早一点儿睡吧，明天会很累。",
+      "pinyin": "Dàhǎi: Wǒ yídìng huì de. Zǎo yìdiǎnr shuì ba, míngtiān huì hěn lèi.",
+      "es": "Dahai: Lo haré. Vete a dormir pronto; mañana será un día muy cansado."
+    },
+    {
+      "zh": "小芳：对了，你的衣服和鞋都放好了吗？",
+      "pinyin": "Xiǎofāng: Duì le, nǐ de yīfu hé xié dōu fàng hǎo le ma?",
+      "es": "Xiaofang: Por cierto, ¿tienes la ropa y los zapatos preparados?"
+    },
+    {
+      "zh": "大海：都放在门口的箱子里了，放心吧。",
+      "pinyin": "Dàhǎi: Dōu fàng zài ménkǒu de xiāngzi lǐ le, fàngxīn ba.",
+      "es": "Dahai: Están en la caja de la entrada, tranquila."
+    },
+    {
+      "zh": "小芳：好，那你也早一点儿休息。",
+      "pinyin": "Xiǎofāng: Hǎo, nà nǐ yě zǎo yìdiǎnr xiūxi.",
+      "es": "Xiaofang: Bien, pues descansa tú también pronto."
+    }
+  ],
+  "senses": [
+    {
+      "sentence": 1,
+      "hanzi": "会",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    },
+    {
+      "sentence": 3,
+      "hanzi": "点",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    },
+    {
+      "sentence": 4,
+      "hanzi": "点",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    },
+    {
+      "sentence": 7,
+      "hanzi": "会",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    },
+    {
+      "sentence": 7,
+      "hanzi": "会",
+      "occurrence": 1,
+      "hsk_level": 1,
+      "sense_index": 1
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "大海担心什么？",
+      "options": [
+        "明天会出问题",
+        "没有钱",
+        "客人太多"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 1
+    },
+    {
+      "prompt": "小芳明天几点到饭店？",
+      "options": [
+        "八点",
+        "十点",
+        "十二点"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 4
+    },
+    {
+      "prompt": "大海的衣服和鞋放在哪儿？",
+      "options": [
+        "门口的箱子里",
+        "饭店里",
+        "房间里"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 9
+    },
+    {
+      "kind": "inferential",
+      "prompt": "大海觉得这几个月小芳怎么样？",
+      "options": [
+        "很帮忙，他很感动",
+        "一点儿也不帮忙",
+        "总是生气"
+      ],
+      "answer_index": 0,
+      "evidence_sentences": [
+        2,
+        5
+      ],
+      "rationale_es": "Xiaofang lo ha dejado todo preparado y él le da las gracias por toda su ayuda de estos meses."
+    }
+  ]
+}

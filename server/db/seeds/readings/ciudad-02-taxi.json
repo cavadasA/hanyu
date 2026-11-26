@@ -1,0 +1,106 @@
+{
+  "slug": "ciudad-02-taxi",
+  "title": "坐出租车",
+  "title_es": "En taxi",
+  "hsk_level": 1,
+  "format": "story",
+  "topic": "lugares",
+  "series": "ciudad",
+  "series_index": 2,
+  "target_words": [
+    "出租车",
+    "下雨",
+    "哪儿"
+  ],
+  "target_grammar": [
+    {
+      "code": "5.3.4",
+      "level": 1
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "星期天上午下雨了，大卫和小王坐出租车去商店。",
+      "pinyin": "Xīngqītiān shàngwǔ xià yǔ le, Dàwèi hé Xiǎowáng zuò chūzūchē qù shāngdiàn.",
+      "es": "El domingo por la mañana llueve, y David y Xiaowang van en taxi a una tienda."
+    },
+    {
+      "zh": "开车的先生问他们去哪儿。",
+      "pinyin": "Kāichē de xiānsheng wèn tāmen qù nǎr.",
+      "es": "El señor que conduce les pregunta adónde van."
+    },
+    {
+      "zh": "大卫说了商店的名字，开车的先生没听见。",
+      "pinyin": "Dàwèi shuō le shāngdiàn de míngzi, kāichē de xiānsheng méi tīngjiàn.",
+      "es": "David dice el nombre de la tienda, pero el conductor no lo oye."
+    },
+    {
+      "zh": "小王再说了一下，先生知道了。",
+      "pinyin": "Xiǎowáng zài shuō le yíxià, xiānsheng zhīdào le.",
+      "es": "Xiaowang lo repite y el conductor lo entiende."
+    },
+    {
+      "zh": "二十分钟后，他们到了商店。",
+      "pinyin": "Èrshí fēnzhōng hòu, tāmen dào le shāngdiàn.",
+      "es": "Veinte minutos después llegan a la tienda."
+    },
+    {
+      "zh": "出租车钱是三十五块，小王给了钱。",
+      "pinyin": "Chūzūchē qián shì sānshíwǔ kuài, Xiǎowáng gěi le qián.",
+      "es": "El taxi cuesta treinta y cinco yuanes y paga Xiaowang."
+    },
+    {
+      "zh": "大卫说回家的时候他给钱。",
+      "pinyin": "Dàwèi shuō huí jiā de shíhou tā gěi qián.",
+      "es": "David dice que a la vuelta paga él."
+    }
+  ],
+  "senses": [],
+  "questions": [
+    {
+      "prompt": "今天天气怎么样？",
+      "options": [
+        "很热",
+        "下雨了",
+        "下雪了"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 0
+    },
+    {
+      "prompt": "出租车钱是多少？",
+      "options": [
+        "三十五块",
+        "二十五块",
+        "五十三块"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 5
+    },
+    {
+      "prompt": "谁给了出租车钱？",
+      "options": [
+        "大卫",
+        "小王",
+        "开车的先生"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 5
+    },
+    {
+      "kind": "inferential",
+      "prompt": "大卫的汉语怎么样？",
+      "options": [
+        "很好",
+        "还不太好",
+        "不会说汉语"
+      ],
+      "answer_index": 1,
+      "evidence_sentences": [
+        2,
+        3
+      ],
+      "rationale_es": "El conductor no entiende el nombre que dice David y Xiaowang tiene que repetirlo: su chino todavía no es muy bueno."
+    }
+  ]
+}

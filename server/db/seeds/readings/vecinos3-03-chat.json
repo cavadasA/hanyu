@@ -1,0 +1,122 @@
+{
+  "slug": "vecinos3-03-chat",
+  "title": "聊天儿",
+  "title_es": "Charlando",
+  "hsk_level": 3,
+  "format": "dialogue",
+  "topic": "comunicación interpersonal",
+  "series": "vecinos3",
+  "series_index": 3,
+  "target_words": [
+    "聊天儿",
+    "过节",
+    "北方",
+    "跳舞"
+  ],
+  "target_grammar": [
+    {
+      "code": "6.1.1",
+      "level": 3
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "王阿姨：小刘，你是哪里人？来这儿多久了？",
+      "pinyin": "Wáng āyí: Xiǎoliú, nǐ shì nǎlǐ rén? Lái zhèr duō jiǔ le?",
+      "es": "Señora Wang: Xiaoliu, ¿de dónde eres? ¿Cuánto llevas aquí?"
+    },
+    {
+      "zh": "小刘：我是南方人，来这儿工作两年了。",
+      "pinyin": "Xiǎoliú: Wǒ shì nánfāng rén, lái zhèr gōngzuò liǎng nián le.",
+      "es": "Xiaoliu: Soy del sur; llevo dos años trabajando aquí."
+    },
+    {
+      "zh": "王阿姨：一个人在外地，想家吗？",
+      "pinyin": "Wáng āyí: Yí gè rén zài wàidì, xiǎng jiā ma?",
+      "es": "Señora Wang: Solo, lejos de casa, ¿echas de menos a tu familia?"
+    },
+    {
+      "zh": "小刘：有时候想，特别是过节的时候。",
+      "pinyin": "Xiǎoliú: Yǒushíhou xiǎng, tèbié shì guòjié de shíhou.",
+      "es": "Xiaoliu: A veces, sobre todo en las fiestas."
+    },
+    {
+      "zh": "王阿姨：我儿子也是这样，他在北方工作，一年只回来一次。",
+      "pinyin": "Wáng āyí: Wǒ érzi yě shì zhèyàng, tā zài běifāng gōngzuò, yì nián zhī huílái yí cì.",
+      "es": "Señora Wang: A mi hijo le pasa igual; trabaja en el norte y solo vuelve una vez al año."
+    },
+    {
+      "zh": "小刘：您一个人住，平时做什么呢？",
+      "pinyin": "Xiǎoliú: Nín yí gè rén zhù, píngshí zuò shénme ne?",
+      "es": "Xiaoliu: Usted, que vive sola, ¿qué suele hacer?"
+    },
+    {
+      "zh": "王阿姨：早上去公园跳舞，下午看看书，晚上和儿子打电话聊天儿。",
+      "pinyin": "Wáng āyí: Zǎoshang qù gōngyuán tiàowǔ, xiàwǔ kànkan shū, wǎnshang hé érzi dǎ diànhuà liáotiānr.",
+      "es": "Señora Wang: Por la mañana voy a bailar al parque, por la tarde leo un poco y por la noche hablo por teléfono con mi hijo."
+    },
+    {
+      "zh": "小刘：过节的时候，您来我这儿一起吃饭吧！",
+      "pinyin": "Xiǎoliú: Guòjié de shíhou, nín lái wǒ zhèr yìqǐ chī fàn ba!",
+      "es": "Xiaoliu: ¡En las fiestas venga a comer conmigo!"
+    },
+    {
+      "zh": "王阿姨：好啊，我给你做饺子！",
+      "pinyin": "Wáng āyí: Hǎo a, wǒ gěi nǐ zuò jiǎozi!",
+      "es": "Señora Wang: ¡Claro, te haré jiaozi!"
+    },
+    {
+      "zh": "小刘：太好了！我最爱吃饺子。",
+      "pinyin": "Xiǎoliú: Tài hǎo le! Wǒ zuì ài chī jiǎozi.",
+      "es": "Xiaoliu: ¡Genial! Los jiaozi son mi comida favorita."
+    }
+  ],
+  "senses": [],
+  "questions": [
+    {
+      "prompt": "小刘来这儿多长时间了？",
+      "options": [
+        "一年",
+        "两年",
+        "三年"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 1
+    },
+    {
+      "prompt": "王阿姨早上做什么？",
+      "options": [
+        "去公园跳舞",
+        "看书",
+        "打电话"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 6
+    },
+    {
+      "prompt": "王阿姨的儿子一年回来几次？",
+      "options": [
+        "一次",
+        "两次",
+        "三次"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 4
+    },
+    {
+      "kind": "inferential",
+      "prompt": "过节的时候，小刘和王阿姨会怎么样？",
+      "options": [
+        "一起吃饭，不再一个人",
+        "都回家了",
+        "都去旅游"
+      ],
+      "answer_index": 0,
+      "evidence_sentences": [
+        7,
+        8
+      ],
+      "rationale_es": "Los dos están lejos de su familia en las fiestas, así que Xiaoliu la invita y ella se ofrece a cocinar: las pasarán juntos."
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "kind": "neural",
+  "owner": "readings/enfermo-05-better",
+  "produced_by": "edge-tts:zh-CN-YunxiNeural",
+  "license": "provisional: edge-tts, no apto para publicar",
+  "provisional": true,
+  "clips": [
+    {
+      "key": "00",
+      "file": "00.m4a",
+      "duration_ms": 4363,
+      "voice": "zh-CN-YunxiNeural",
+      "source_hash": "0376d538f8f90de50f1cb0ee0673056f12207dc864532ccf305bb76f96b0a039"
+    },
+    {
+      "key": "01",
+      "file": "01.m4a",
+      "duration_ms": 3307,
+      "voice": "zh-CN-YunxiNeural",
+      "source_hash": "fe6e810832126414e6eb2264928ec1dac95691d8d4e2dbe045dcfb4b6fcaafac"
+    },
+    {
+      "key": "02",
+      "file": "02.m4a",
+      "duration_ms": 3475,
+      "voice": "zh-CN-YunxiNeural",
+      "source_hash": "40663073cb5c836854710c1210cdf4702d414cda3a4993b43bf6d4707e1e1acf"
+    },
+    {
+      "key": "03",
+      "file": "03.m4a",
+      "duration_ms": 4651,
+      "voice": "zh-CN-YunxiNeural",
+      "source_hash": "6790f6898d459dae776be357d9913f7059bd9f8aa279b26ab58feecc8069ab54"
+    },
+    {
+      "key": "04",
+      "file": "04.m4a",
+      "duration_ms": 3475,
+      "voice": "zh-CN-YunxiNeural",
+      "source_hash": "13efb9afb4125c2fc554b176902dfce00e95d302cbf6f286dbc6397bd4ae40c4"
+    },
+    {
+      "key": "05",
+      "file": "05.m4a",
+      "duration_ms": 4939,
+      "voice": "zh-CN-YunxiNeural",
+      "source_hash": "952f0b6359c4b7928ad799433f9d8f351a9b23a73e284bb0e6230e9c556d5fcd"
+    }
+  ]
+}

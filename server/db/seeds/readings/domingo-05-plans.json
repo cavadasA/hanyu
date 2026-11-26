@@ -1,0 +1,126 @@
+{
+  "slug": "domingo-05-plans",
+  "title": "去哪儿玩",
+  "title_es": "¿Adónde vamos?",
+  "hsk_level": 1,
+  "format": "dialogue",
+  "topic": "ocio",
+  "series": "domingo",
+  "series_index": 5,
+  "target_words": [
+    "饺子",
+    "饭店",
+    "做"
+  ],
+  "target_grammar": [
+    {
+      "code": "5.2.2",
+      "level": 1
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "小美：大明，下个星期天我们去哪儿玩？",
+      "pinyin": "Xiǎoměi: Dàmíng, xià gè xīngqītiān wǒmen qù nǎr wán?",
+      "es": "Xiaomei: Daming, ¿adónde vamos el domingo que viene?"
+    },
+    {
+      "zh": "大明：我想去看电影。",
+      "pinyin": "Dàmíng: Wǒ xiǎng qù kàn diànyǐng.",
+      "es": "Daming: Yo quiero ir al cine."
+    },
+    {
+      "zh": "小美：我们这个星期看了。我想去吃饭，你想吃什么？",
+      "pinyin": "Xiǎoměi: Wǒmen zhège xīngqī kàn le. Wǒ xiǎng qù chī fàn, nǐ xiǎng chī shénme?",
+      "es": "Xiaomei: Ya fuimos esta semana. Yo quiero ir a comer; ¿qué te apetece?"
+    },
+    {
+      "zh": "大明：我想吃饺子。学校前边的饭店怎么样？",
+      "pinyin": "Dàmíng: Wǒ xiǎng chī jiǎozi. Xuéxiào qiánbian de fàndiàn zěnmeyàng?",
+      "es": "Daming: Me apetecen jiaozi. ¿Qué tal el restaurante de delante de la escuela?"
+    },
+    {
+      "zh": "小美：那个饭店的饺子不太好吃。",
+      "pinyin": "Xiǎoměi: Nàge fàndiàn de jiǎozi bú tài hǎochī.",
+      "es": "Xiaomei: Los jiaozi de ese restaurante no están muy buenos."
+    },
+    {
+      "zh": "大明：那我们在我家做饺子吧！我妈妈会做。",
+      "pinyin": "Dàmíng: Nà wǒmen zài wǒ jiā zuò jiǎozi ba! Wǒ māma huì zuò.",
+      "es": "Daming: ¡Pues hagamos jiaozi en mi casa! Mi madre sabe hacerlos."
+    },
+    {
+      "zh": "小美：太好了！我也想学做饺子。",
+      "pinyin": "Xiǎoměi: Tài hǎo le! Wǒ yě xiǎng xué zuò jiǎozi.",
+      "es": "Xiaomei: ¡Genial! Yo también quiero aprender a hacer jiaozi."
+    },
+    {
+      "zh": "大明：好，星期天上午十点来我家吧。",
+      "pinyin": "Dàmíng: Hǎo, xīngqītiān shàngwǔ shí diǎn lái wǒ jiā ba.",
+      "es": "Daming: Vale, ven a mi casa el domingo a las diez."
+    }
+  ],
+  "senses": [
+    {
+      "sentence": 5,
+      "hanzi": "会",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    },
+    {
+      "sentence": 7,
+      "hanzi": "点",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "大明想吃什么？",
+      "options": [
+        "饺子",
+        "面条儿",
+        "包子"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 3
+    },
+    {
+      "prompt": "小美几点去大明家？",
+      "options": [
+        "九点",
+        "十点",
+        "十二点"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 7
+    },
+    {
+      "prompt": "小美觉得学校前边饭店的饺子怎么样？",
+      "options": [
+        "很好吃",
+        "不太好吃",
+        "太贵了"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 4
+    },
+    {
+      "kind": "inferential",
+      "prompt": "下个星期天谁做饺子？",
+      "options": [
+        "学校前边的饭店",
+        "大明的妈妈和小美",
+        "小美一个人"
+      ],
+      "answer_index": 1,
+      "evidence_sentences": [
+        5,
+        6
+      ],
+      "rationale_es": "La madre de Daming sabe hacerlos y Xiaomei quiere aprender: los harán en casa de Daming, con su madre."
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "slug": "tienda3-02-habits",
+  "title": "小雨的习惯",
+  "title_es": "Las costumbres de Xiaoyu",
+  "hsk_level": 3,
+  "format": "short_text",
+  "topic": "compras",
+  "series": "tienda3",
+  "series_index": 2,
+  "target_words": [
+    "习惯",
+    "选择",
+    "而且",
+    "决定"
+  ],
+  "target_grammar": [
+    {
+      "code": "6.3.4",
+      "level": 3
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "小雨二十三岁，在一家银行工作。",
+      "pinyin": "Xiǎoyǔ èrshísān suì, zài yì jiā yínháng gōngzuò.",
+      "es": "Xiaoyu tiene veintitrés años y trabaja en un banco."
+    },
+    {
+      "zh": "她平时很忙，没有时间去商场。",
+      "pinyin": "Tā píngshí hěn máng, méiyǒu shíjiān qù shāngchǎng.",
+      "es": "Normalmente está muy ocupada y no tiene tiempo para ir al centro comercial."
+    },
+    {
+      "zh": "所以她习惯在网上买东西，衣服、鞋和书她都在网上买。",
+      "pinyin": "Suǒyǐ tā xíguàn zài wǎngshang mǎi dōngxi, yīfu, xié hé shū tā dōu zài wǎngshang mǎi.",
+      "es": "Por eso tiene la costumbre de comprar por internet: ropa, zapatos y libros, todo lo compra en internet."
+    },
+    {
+      "zh": "她觉得网上的东西多，选择也多，而且常常比商场便宜。",
+      "pinyin": "Tā juéde wǎngshang de dōngxi duō, xuǎnzé yě duō, érqiě chángcháng bǐ shāngchǎng piányi.",
+      "es": "Le parece que en internet hay más cosas donde elegir y además suelen ser más baratas que en las tiendas."
+    },
+    {
+      "zh": "每天晚上睡觉以前，她都要看一看手机上的商店。",
+      "pinyin": "Měi tiān wǎnshang shuìjiào yǐqián, tā dōu yào kàn yi kàn shǒujī shàng de shāngdiàn.",
+      "es": "Cada noche, antes de dormir, echa un vistazo a las tiendas del móvil."
+    },
+    {
+      "zh": "有时候，她会买一些不需要的东西。",
+      "pinyin": "Yǒushíhou, tā huì mǎi yìxiē bù xūyào de dōngxi.",
+      "es": "A veces compra cosas que no necesita."
+    },
+    {
+      "zh": "上个月，她发现自己花了三千多块钱。",
+      "pinyin": "Shàng gè yuè, tā fāxiàn zìjǐ huā le sānqiān duō kuài qián.",
+      "es": "El mes pasado se dio cuenta de que se había gastado más de tres mil yuanes."
+    },
+    {
+      "zh": "她决定以后买东西以前，先想一想是不是真的需要。",
+      "pinyin": "Tā juédìng yǐhòu mǎi dōngxi yǐqián, xiān xiǎng yi xiǎng shì bu shì zhēn de xūyào.",
+      "es": "Decidió que, antes de comprar algo, primero pensaría si de verdad lo necesita."
+    },
+    {
+      "zh": "她觉得，这样做可以少花很多钱。",
+      "pinyin": "Tā juéde, zhèyàng zuò kěyǐ shǎo huā hěn duō qián.",
+      "es": "Cree que así gastará mucho menos."
+    },
+    {
+      "zh": "她的同事听了，也想这样做。",
+      "pinyin": "Tā de tóngshì tīng le, yě xiǎng zhèyàng zuò.",
+      "es": "Sus compañeros, al oírlo, también quieren hacer lo mismo."
+    }
+  ],
+  "senses": [
+    {
+      "sentence": 5,
+      "hanzi": "会",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    },
+    {
+      "sentence": 6,
+      "hanzi": "花",
+      "occurrence": 0,
+      "hsk_level": 2,
+      "sense_index": 2
+    },
+    {
+      "sentence": 8,
+      "hanzi": "花",
+      "occurrence": 0,
+      "hsk_level": 2,
+      "sense_index": 2
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "小雨在哪儿工作？",
+      "options": [
+        "银行",
+        "商场",
+        "学校"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 0
+    },
+    {
+      "prompt": "小雨什么时候看手机上的商店？",
+      "options": [
+        "上班的时候",
+        "睡觉以前",
+        "吃饭的时候"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 4
+    },
+    {
+      "prompt": "小雨多大？",
+      "options": [
+        "二十三岁",
+        "二十五岁",
+        "三十岁"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 0
+    },
+    {
+      "kind": "inferential",
+      "prompt": "小雨为什么做了这个决定？",
+      "options": [
+        "她花的钱太多了",
+        "她不喜欢网上的东西了",
+        "妈妈生气了"
+      ],
+      "answer_index": 0,
+      "evidence_sentences": [
+        5,
+        6
+      ],
+      "rationale_es": "Compraba cosas que no necesitaba y un mes se gastó más de tres mil yuanes: quiere controlar el gasto."
+    }
+  ]
+}

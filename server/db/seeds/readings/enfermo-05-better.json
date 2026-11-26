@@ -1,0 +1,109 @@
+{
+  "slug": "enfermo-05-better",
+  "title": "病好了",
+  "title_es": "Ya estoy bien",
+  "hsk_level": 1,
+  "format": "short_text",
+  "topic": "salud",
+  "series": "enfermo",
+  "series_index": 5,
+  "target_words": [
+    "学校",
+    "同学",
+    "问题"
+  ],
+  "target_grammar": [
+    {
+      "code": "6.1.2",
+      "level": 1
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "星期一，小东的病好了，他去学校上课了。",
+      "pinyin": "Xīngqīyī, Xiǎodōng de bìng hǎo le, tā qù xuéxiào shàngkè le.",
+      "es": "El lunes, Xiaodong ya está curado y vuelve a clase."
+    },
+    {
+      "zh": "同学们看见他，都非常高兴。",
+      "pinyin": "Tóngxuémen kànjiàn tā, dōu fēicháng gāoxìng.",
+      "es": "Sus compañeros se alegran mucho de verlo."
+    },
+    {
+      "zh": "他的好朋友给他看了老师写的字。",
+      "pinyin": "Tā de hǎo péngyou gěi tā kàn le lǎoshī xiě de zì.",
+      "es": "Su mejor amigo le enseña lo que escribió el profesor."
+    },
+    {
+      "zh": "上课的时候，老师问了他两个问题，他都会。",
+      "pinyin": "Shàngkè de shíhou, lǎoshī wèn le tā liǎng gè wèntí, tā dōu huì.",
+      "es": "En clase, el profesor le hace dos preguntas y sabe responder las dos."
+    },
+    {
+      "zh": "中午，他吃了很多米饭和菜。",
+      "pinyin": "Zhōngwǔ, tā chī le hěn duō mǐfàn hé cài.",
+      "es": "A mediodía come mucho arroz y verdura."
+    },
+    {
+      "zh": "他说，生病不好玩儿，他想多吃饭，多睡觉。",
+      "pinyin": "Tā shuō, shēngbìng bù hǎowánr, tā xiǎng duō chī fàn, duō shuìjiào.",
+      "es": "Dice que estar enfermo no tiene ninguna gracia; quiere comer bien y dormir mucho."
+    }
+  ],
+  "senses": [
+    {
+      "sentence": 3,
+      "hanzi": "会",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "小东星期几去学校了？",
+      "options": [
+        "星期一",
+        "星期二",
+        "星期三"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 0
+    },
+    {
+      "prompt": "老师问了他几个问题？",
+      "options": [
+        "一个",
+        "三个",
+        "两个"
+      ],
+      "answer_index": 2,
+      "evidence_sentence": 3
+    },
+    {
+      "prompt": "同学们看见小东怎么样？",
+      "options": [
+        "都很高兴",
+        "不高兴",
+        "不认识他"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 1
+    },
+    {
+      "kind": "inferential",
+      "prompt": "中午小东想吃饭吗？",
+      "options": [
+        "很想吃",
+        "不想吃",
+        "只喝水"
+      ],
+      "answer_index": 0,
+      "evidence_sentences": [
+        4,
+        5
+      ],
+      "rationale_es": "Come mucho arroz y verdura y dice que quiere comer bien: ha recuperado el apetito."
+    }
+  ]
+}

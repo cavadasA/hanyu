@@ -1,0 +1,65 @@
+{
+  "kind": "neural",
+  "owner": "readings/domingo-03-songs",
+  "produced_by": "edge-tts:zh-CN-XiaoyiNeural+zh-CN-YunjianNeural",
+  "license": "provisional: edge-tts, no apto para publicar",
+  "provisional": true,
+  "clips": [
+    {
+      "key": "00",
+      "file": "00.m4a",
+      "duration_ms": 2803,
+      "voice": "zh-CN-YunjianNeural",
+      "source_hash": "5281152e5ce57e5d3f44ba9822b8d92e98d193ef57708b28edd5789256c7f5e8"
+    },
+    {
+      "key": "01",
+      "file": "01.m4a",
+      "duration_ms": 2971,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "00b127b793bd00e94e639d0e8f86cedeb115fdb7eaa5d9f72b56c68baa1b55fb"
+    },
+    {
+      "key": "02",
+      "file": "02.m4a",
+      "duration_ms": 2587,
+      "voice": "zh-CN-YunjianNeural",
+      "source_hash": "89dccf382241f553cced6393df132f584ff6d448c985b53d108f9dc915dc0c6b"
+    },
+    {
+      "key": "03",
+      "file": "03.m4a",
+      "duration_ms": 3355,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "f4d79b3a34336d07f907bc00f16d20cb5e01e315c1f6fe46d2aef90334db1d4f"
+    },
+    {
+      "key": "04",
+      "file": "04.m4a",
+      "duration_ms": 4027,
+      "voice": "zh-CN-YunjianNeural",
+      "source_hash": "e45cfdf0b86d1bbabf861f01b777b875148569cb47108a3639c5271a7d99a52d"
+    },
+    {
+      "key": "05",
+      "file": "05.m4a",
+      "duration_ms": 2803,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "2660e5c580d6ab1d0d9ce98103f1085b2f3385973ad8e892fb0caa08cf444739"
+    },
+    {
+      "key": "06",
+      "file": "06.m4a",
+      "duration_ms": 3091,
+      "voice": "zh-CN-YunjianNeural",
+      "source_hash": "c3930fa126aea9ed862d35f0c82ee0d3a680db7e5eacb94cd2a653eba661a8d1"
+    },
+    {
+      "key": "07",
+      "file": "07.m4a",
+      "duration_ms": 3955,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "fc46fffefb848318a9cba505c56675fb11071a0ce298336cf1b52482bc3ab671"
+    }
+  ]
+}

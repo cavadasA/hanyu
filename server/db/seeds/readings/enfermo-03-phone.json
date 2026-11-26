@@ -1,0 +1,111 @@
+{
+  "slug": "enfermo-03-phone",
+  "title": "多喝水",
+  "title_es": "Bebe mucha agua",
+  "hsk_level": 1,
+  "format": "dialogue",
+  "topic": "salud",
+  "series": "enfermo",
+  "series_index": 3,
+  "target_words": [
+    "喝",
+    "水",
+    "休息"
+  ],
+  "target_grammar": [
+    {
+      "code": "5.2.3",
+      "level": 1
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "李医生：喂，是小东吗？我是李医生。",
+      "pinyin": "Lǐ yīshēng: Wèi, shì Xiǎodōng ma? Wǒ shì Lǐ yīshēng.",
+      "es": "Doctora Li: ¿Diga? ¿Eres Xiaodong? Soy la doctora Li."
+    },
+    {
+      "zh": "小东：李医生，您好！",
+      "pinyin": "Xiǎodōng: Lǐ yīshēng, nín hǎo!",
+      "es": "Xiaodong: ¡Hola, doctora Li!"
+    },
+    {
+      "zh": "李医生：你今天怎么样？还冷吗？",
+      "pinyin": "Lǐ yīshēng: Nǐ jīntiān zěnmeyàng? Hái lěng ma?",
+      "es": "Doctora Li: ¿Qué tal estás hoy? ¿Sigues teniendo frío?"
+    },
+    {
+      "zh": "小东：不冷了。我想吃饭了！",
+      "pinyin": "Xiǎodōng: Bù lěng le. Wǒ xiǎng chī fàn le!",
+      "es": "Xiaodong: Ya no tengo frío. ¡Ya tengo ganas de comer!"
+    },
+    {
+      "zh": "李医生：太好了。你今天喝了多少水？",
+      "pinyin": "Lǐ yīshēng: Tài hǎo le. Nǐ jīntiān hē le duōshao shuǐ?",
+      "es": "Doctora Li: Estupendo. ¿Cuánta agua has bebido hoy?"
+    },
+    {
+      "zh": "小东：我喝了很多水，还睡了十个小时。",
+      "pinyin": "Xiǎodōng: Wǒ hē le hěn duō shuǐ, hái shuì le shí gè xiǎoshí.",
+      "es": "Xiaodong: He bebido mucha agua y he dormido diez horas."
+    },
+    {
+      "zh": "李医生：很好。不要看太多电视，要多休息。",
+      "pinyin": "Lǐ yīshēng: Hěn hǎo. Búyào kàn tài duō diànshì, yào duō xiūxi.",
+      "es": "Doctora Li: Muy bien. No veas demasiada tele; descansa mucho."
+    },
+    {
+      "zh": "小东：好的，谢谢李医生！",
+      "pinyin": "Xiǎodōng: Hǎo de, xièxie Lǐ yīshēng!",
+      "es": "Xiaodong: Vale, ¡gracias, doctora Li!"
+    }
+  ],
+  "senses": [],
+  "questions": [
+    {
+      "prompt": "小东今天还冷吗？",
+      "options": [
+        "还冷",
+        "不冷了",
+        "有一点儿冷"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 3
+    },
+    {
+      "prompt": "小东睡了几个小时？",
+      "options": [
+        "十个",
+        "八个",
+        "五个"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 5
+    },
+    {
+      "prompt": "谁给小东打电话？",
+      "options": [
+        "李医生",
+        "妈妈",
+        "同学"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 0
+    },
+    {
+      "kind": "inferential",
+      "prompt": "小东的病现在怎么样？",
+      "options": [
+        "好一些了",
+        "还很不好",
+        "更不好了"
+      ],
+      "answer_index": 0,
+      "evidence_sentences": [
+        3,
+        5
+      ],
+      "rationale_es": "Ya no tiene frío, vuelve a tener hambre y ha descansado mucho: está mejorando."
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "slug": "mudanza-04-new-life",
+  "title": "我的新生活",
+  "title_es": "Mi nueva vida",
+  "hsk_level": 3,
+  "format": "short_text",
+  "topic": "vida diaria",
+  "series": "mudanza",
+  "series_index": 4,
+  "target_words": [
+    "生活",
+    "打扫",
+    "周末",
+    "新闻"
+  ],
+  "target_grammar": [
+    {
+      "code": "6.3.3",
+      "level": 3
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "我是小周，搬到新家已经一个月了，我慢慢习惯了一个人的生活。",
+      "pinyin": "Wǒ shì Xiǎozhōu, bān dào xīn jiā yǐjīng yí gè yuè le, wǒ màn màn xíguàn le yí gè rén de shēnghuó.",
+      "es": "Soy Xiaozhou; hace ya un mes que me mudé, y poco a poco me he acostumbrado a vivir sola."
+    },
+    {
+      "zh": "每天下班以后，我先去附近的超市买菜。",
+      "pinyin": "Měi tiān xiàbān yǐhòu, wǒ xiān qù fùjìn de chāoshì mǎi cài.",
+      "es": "Cada día, al salir del trabajo, primero voy al súper de al lado a comprar."
+    },
+    {
+      "zh": "然后回家做饭，一边吃饭一边看新闻。",
+      "pinyin": "Ránhòu huí jiā zuò fàn, yìbiān chī fàn yìbiān kàn xīnwén.",
+      "es": "Luego vuelvo a casa, cocino y como mientras veo las noticias."
+    },
+    {
+      "zh": "周末我一般打扫房间，洗衣服，或者去公园走走。",
+      "pinyin": "Zhōumò wǒ yìbān dǎsǎo fángjiān, xǐ yīfu, huòzhě qù gōngyuán zǒuzou.",
+      "es": "Los fines de semana normalmente limpio la casa, lavo la ropa o voy a dar un paseo por el parque."
+    },
+    {
+      "zh": "以前在家的时候，这些事情都是妈妈做的。",
+      "pinyin": "Yǐqián zài jiā de shíhou, zhèxiē shìqing dōu shì māma zuò de.",
+      "es": "Antes, cuando vivía en casa, todo esto lo hacía mi madre."
+    },
+    {
+      "zh": "现在我才知道，妈妈每天有多累。",
+      "pinyin": "Xiànzài wǒ cái zhīdào, māma měi tiān yǒu duō lèi.",
+      "es": "Ahora por fin me doy cuenta de lo cansada que acababa mi madre cada día."
+    },
+    {
+      "zh": "上个星期天回家的时候，我给妈妈买了一些花。",
+      "pinyin": "Shàng gè xīngqītiān huí jiā de shíhou, wǒ gěi māma mǎi le yìxiē huā.",
+      "es": "El domingo pasado, al volver a casa, le compré unas flores a mi madre."
+    },
+    {
+      "zh": "妈妈很开心，说我长大了。",
+      "pinyin": "Māma hěn kāixīn, shuō wǒ zhǎng dà le.",
+      "es": "Mi madre se puso muy contenta y dijo que me había hecho mayor."
+    },
+    {
+      "zh": "我觉得一个人住虽然有时候有一点儿累，但是学到了很多。",
+      "pinyin": "Wǒ juéde yí gè rén zhù suīrán yǒushíhou yǒu yìdiǎnr lèi, dànshì xué dào le hěn duō.",
+      "es": "Creo que vivir sola, aunque a veces cansa un poco, me ha enseñado mucho."
+    },
+    {
+      "zh": "我想，以后我会常常回家看看他们。",
+      "pinyin": "Wǒ xiǎng, yǐhòu wǒ huì chángcháng huí jiā kànkan tāmen.",
+      "es": "Pienso que a partir de ahora iré a menudo a casa a verlos."
+    }
+  ],
+  "senses": [
+    {
+      "sentence": 6,
+      "hanzi": "花",
+      "occurrence": 0,
+      "hsk_level": 2,
+      "sense_index": 1
+    },
+    {
+      "sentence": 9,
+      "hanzi": "会",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "下班以后小周先去哪儿？",
+      "options": [
+        "公园",
+        "超市",
+        "妈妈家"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 1
+    },
+    {
+      "prompt": "周末小周一般做什么？",
+      "options": [
+        "打扫房间，洗衣服",
+        "去上班",
+        "去看电影"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 3
+    },
+    {
+      "prompt": "小周一边吃饭一边做什么？",
+      "options": [
+        "看新闻",
+        "打电话",
+        "听音乐"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 2
+    },
+    {
+      "kind": "inferential",
+      "prompt": "小周为什么给妈妈买花？",
+      "options": [
+        "那天是妈妈的生日",
+        "她知道了妈妈以前很累",
+        "妈妈让她买"
+      ],
+      "answer_index": 1,
+      "evidence_sentences": [
+        5,
+        6
+      ],
+      "rationale_es": "Al hacer ella misma las tareas de casa se da cuenta de lo mucho que trabajaba su madre, y le compra flores para agradecérselo."
+    }
+  ]
+}

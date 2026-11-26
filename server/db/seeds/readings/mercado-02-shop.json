@@ -1,0 +1,121 @@
+{
+  "slug": "mercado-02-shop",
+  "title": "王先生的商店",
+  "title_es": "La tienda del señor Wang",
+  "hsk_level": 1,
+  "format": "short_text",
+  "topic": "compras",
+  "series": "mercado",
+  "series_index": 2,
+  "target_words": [
+    "商店",
+    "卖",
+    "东西"
+  ],
+  "target_grammar": [
+    {
+      "code": "2.1.1",
+      "level": 1
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "王先生有一个小商店，在学校前边。",
+      "pinyin": "Wáng xiānsheng yǒu yí gè xiǎo shāngdiàn, zài xuéxiào qiánbian.",
+      "es": "El señor Wang tiene una tiendecita delante de la escuela."
+    },
+    {
+      "zh": "商店里卖水果、面包、牛奶和很多东西。",
+      "pinyin": "Shāngdiàn lǐ mài shuǐguǒ, miànbāo, niúnǎi hé hěn duō dōngxi.",
+      "es": "En la tienda vende fruta, pan, leche y muchas otras cosas."
+    },
+    {
+      "zh": "王先生早上六点到商店，晚上十点回家。",
+      "pinyin": "Wáng xiānsheng zǎoshang liù diǎn dào shāngdiàn, wǎnshang shí diǎn huí jiā.",
+      "es": "El señor Wang llega a la tienda a las seis de la mañana y vuelve a casa a las diez de la noche."
+    },
+    {
+      "zh": "学生们下课的时候，都来他的商店买东西。",
+      "pinyin": "Xuéshēngmen xiàkè de shíhou, dōu lái tā de shāngdiàn mǎi dōngxi.",
+      "es": "Cuando los estudiantes salen de clase, todos van a su tienda a comprar."
+    },
+    {
+      "zh": "小丽是这个学校的学生，她天天来。",
+      "pinyin": "Xiǎolì shì zhège xuéxiào de xuéshēng, tā tiāntiān lái.",
+      "es": "Xiaoli estudia en esa escuela y va todos los días."
+    },
+    {
+      "zh": "王先生知道她喜欢喝牛奶，吃苹果。",
+      "pinyin": "Wáng xiānsheng zhīdào tā xǐhuan hē niúnǎi, chī píngguǒ.",
+      "es": "El señor Wang sabe que le gusta beber leche y comer manzanas."
+    },
+    {
+      "zh": "他觉得小丽是一个很好的小朋友。",
+      "pinyin": "Tā juéde Xiǎolì shì yí gè hěn hǎo de xiǎopéngyǒu.",
+      "es": "Le parece que Xiaoli es una niña muy maja."
+    }
+  ],
+  "senses": [
+    {
+      "sentence": 2,
+      "hanzi": "点",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    },
+    {
+      "sentence": 2,
+      "hanzi": "点",
+      "occurrence": 1,
+      "hsk_level": 1,
+      "sense_index": 1
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "王先生的商店在哪儿？",
+      "options": [
+        "学校前边",
+        "医院后边",
+        "大学里"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 0
+    },
+    {
+      "prompt": "王先生几点回家？",
+      "options": [
+        "六点",
+        "十点",
+        "八点"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 2
+    },
+    {
+      "prompt": "王先生几点到商店？",
+      "options": [
+        "六点",
+        "十点",
+        "八点"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 2
+    },
+    {
+      "kind": "inferential",
+      "prompt": "王先生为什么知道小丽喜欢什么？",
+      "options": [
+        "他是小丽的爸爸",
+        "小丽天天来买东西",
+        "他问了小丽的老师"
+      ],
+      "answer_index": 1,
+      "evidence_sentences": [
+        4,
+        5
+      ],
+      "rationale_es": "Xiaoli va a la tienda todos los días, así que el señor Wang ya sabe lo que suele comprar."
+    }
+  ]
+}

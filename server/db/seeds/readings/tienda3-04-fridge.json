@@ -1,0 +1,137 @@
+{
+  "slug": "tienda3-04-fridge",
+  "title": "妈妈的冰箱",
+  "title_es": "La nevera de mamá",
+  "hsk_level": 3,
+  "format": "dialogue",
+  "topic": "compras",
+  "series": "tienda3",
+  "series_index": 4,
+  "target_words": [
+    "冰箱",
+    "旧",
+    "放",
+    "颜色"
+  ],
+  "target_grammar": [
+    {
+      "code": "6.2.1",
+      "level": 3
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "小雨：妈妈，您看这个冰箱怎么样？三千二百块。",
+      "pinyin": "Xiǎoyǔ: Māma, nín kàn zhège bīngxiāng zěnmeyàng? Sānqiān'èrbǎi kuài.",
+      "es": "Xiaoyu: Mamá, ¿qué te parece esta nevera? Tres mil doscientos yuanes."
+    },
+    {
+      "zh": "小雨妈妈：太大了，我们家放不下。",
+      "pinyin": "Xiǎoyǔ māma: Tài dà le, wǒmen jiā fàng bú xià.",
+      "es": "Madre: Es demasiado grande; no cabe en casa."
+    },
+    {
+      "zh": "小雨：那这个小一点儿的呢？两千五百块。",
+      "pinyin": "Xiǎoyǔ: Nà zhège xiǎo yìdiǎnr de ne? Liǎng qiānwǔbǎi kuài.",
+      "es": "Xiaoyu: ¿Y esta más pequeña? Dos mil quinientos."
+    },
+    {
+      "zh": "小雨妈妈：大小合适，但是颜色我不太喜欢。",
+      "pinyin": "Xiǎoyǔ māma: Dàxiǎo héshì, dànshì yánsè wǒ bú tài xǐhuan.",
+      "es": "Madre: El tamaño está bien, pero el color no me gusta mucho."
+    },
+    {
+      "zh": "小雨：它还有白色的，也是两千五百块。",
+      "pinyin": "Xiǎoyǔ: Tā hái yǒu báisè de, yě shì liǎng qiānwǔbǎi kuài.",
+      "es": "Xiaoyu: También la tienen en blanco, al mismo precio."
+    },
+    {
+      "zh": "小雨妈妈：白色的好。网上买的冰箱，怎么送到家里？",
+      "pinyin": "Xiǎoyǔ māma: Báisè de hǎo. Wǎngshang mǎi de bīngxiāng, zěnme sòng dào jiā lǐ?",
+      "es": "Madre: La blanca está bien. Si se compra por internet, ¿quién la trae a casa?"
+    },
+    {
+      "zh": "小雨：商店会送，还会帮我们把旧冰箱拿走。",
+      "pinyin": "Xiǎoyǔ: Shāngdiàn huì sòng, hái huì bāng wǒmen bǎ jiù bīngxiāng ná zǒu.",
+      "es": "Xiaoyu: La tienda la trae y además se lleva la vieja."
+    },
+    {
+      "zh": "小雨妈妈：这么方便！那就买这个吧。",
+      "pinyin": "Xiǎoyǔ māma: Zhème fāngbiàn! Nà jiù mǎi zhège ba.",
+      "es": "Madre: ¡Qué cómodo! Pues compremos esta."
+    },
+    {
+      "zh": "小雨：好，我马上就买。三天以后就能送到。",
+      "pinyin": "Xiǎoyǔ: Hǎo, wǒ mǎshàng jiù mǎi. Sān tiān yǐhòu jiù néng sòng dào.",
+      "es": "Xiaoyu: Vale, la compro ahora mismo. En tres días la traen."
+    },
+    {
+      "zh": "小雨妈妈：谢谢你，你真是我的好女儿。",
+      "pinyin": "Xiǎoyǔ māma: Xièxie nǐ, nǐ zhēn shì wǒ de hǎo nǚ'ér.",
+      "es": "Madre: Gracias, eres una hija estupenda."
+    }
+  ],
+  "senses": [
+    {
+      "sentence": 6,
+      "hanzi": "会",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    },
+    {
+      "sentence": 6,
+      "hanzi": "会",
+      "occurrence": 1,
+      "hsk_level": 1,
+      "sense_index": 1
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "第一个冰箱为什么不行？",
+      "options": [
+        "太贵了",
+        "太大了",
+        "颜色不好"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 1
+    },
+    {
+      "prompt": "小一点儿的冰箱多少钱？",
+      "options": [
+        "两千五百块",
+        "三千二百块",
+        "两千块"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 2
+    },
+    {
+      "prompt": "白色的冰箱多少钱？",
+      "options": [
+        "两千五百块",
+        "三千二百块",
+        "两千块"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 4
+    },
+    {
+      "kind": "inferential",
+      "prompt": "旧冰箱以后会怎么样？",
+      "options": [
+        "小雨拿走",
+        "商店的人拿走",
+        "还放在家里"
+      ],
+      "answer_index": 1,
+      "evidence_sentences": [
+        6,
+        7
+      ],
+      "rationale_es": "La tienda trae la nevera nueva y se lleva la vieja, y por eso la madre se decide a comprar."
+    }
+  ]
+}

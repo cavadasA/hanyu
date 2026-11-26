@@ -3,6 +3,57 @@
 Generado por `npm run synthesize-audio`. edge-tts no acepta `<phoneme>`, así que la voz
 elige la lectura de estos hanzi. Cada frase se escucha y se compara con su pinyin.
 
+## amigos-01-new-classmate
+
+- [ ] `01` 今天我认识了一个新同学，她的名字叫田田。 — Jīntiān wǒ rènshi le yí gè xīn tóngxué, tā de míngzi jiào Tiántian. — 了 = le 5
+
+## amigos-02-cinema
+
+- [ ] `02` 他们晚上七点到了电影院。 — Tāmen wǎnshang qī diǎn dào le diànyǐngyuàn. — 了 = le 5
+- [ ] `05` 看了电影，他们去饭店吃了面条儿。 — Kàn le diànyǐng, tāmen qù fàndiàn chī le miàntiáor. — 了 = le 5, 了 = le 5
+
+## amigos-04-tiantian-day
+
+- [ ] `05` 她十一点半睡觉。 — Tā shíyī diǎn bàn shuìjiào. — 觉 = jiao 4
+
+## amigos-05-goodbye
+
+- [ ] `00` 一月，学校没有课了。 — Yī yuè, xuéxiào méiyǒu kè le. — 了 = le 5
+- [ ] `03` 田田给了小高一本书，她很喜欢这本书。 — Tiántian gěi le Xiǎogāo yì běn shū, tā hěn xǐhuan zhè běn shū. — 了 = le 5
+- [ ] `06` 他们说了再见，田田上了飞机。 — Tāmen shuō le zàijiàn, Tiántian shàng le fēijī. — 了 = le 5, 了 = le 5
+- [ ] `07` 小高觉得一个月的时间太多了。 — Xiǎogāo juéde yí gè yuè de shíjiān tài duō le. — 觉 = jue 2, 得 = de 5, 了 = le 5
+
+## ciudad-01-arrival
+
+- [ ] `01` 他坐了十二个小时飞机，来中国学习汉语。 — Tā zuò le shí'èr gè xiǎoshí fēijī, lái Zhōngguó xuéxí Hànyǔ. — 了 = le 5
+
+## ciudad-02-taxi
+
+- [ ] `00` 星期天上午下雨了，大卫和小王坐出租车去商店。 — Xīngqītiān shàngwǔ xià yǔ le, Dàwèi hé Xiǎowáng zuò chūzūchē qù shāngdiàn. — 了 = le 5
+- [ ] `02` 大卫说了商店的名字，开车的先生没听见。 — Dàwèi shuō le shāngdiàn de míngzi, kāichē de xiānsheng méi tīngjiàn. — 了 = le 5
+- [ ] `03` 小王再说了一下，先生知道了。 — Xiǎowáng zài shuō le yíxià, xiānsheng zhīdào le. — 了 = le 5, 了 = le 5
+- [ ] `04` 二十分钟后，他们到了商店。 — Èrshí fēnzhōng hòu, tāmen dào le shāngdiàn. — 了 = le 5
+- [ ] `05` 出租车钱是三十五块，小王给了钱。 — Chūzūchē qián shì sānshíwǔ kuài, Xiǎowáng gěi le qián. — 了 = le 5
+
+## ciudad-03-baozi
+
+- [ ] `03` 大卫：十个？太多了吧！ — Dàwèi: Shí gè? Tài duō le ba! — 了 = le 5
+- [ ] `04` 小王：不多，我们两个人吃。你还想吃什么？ — Xiǎowáng: Bù duō, wǒmen liǎng gè rén chī. Nǐ hái xiǎng chī shénme? — 还 = hai 2
+- [ ] `05` 大卫：我还想吃米饭和鸡蛋。 — Dàwèi: Wǒ hái xiǎng chī mǐfàn hé jīdàn. — 还 = hai 2
+
+## ciudad-04-one-month
+
+- [ ] `00` 大卫来中国一个月了。 — Dàwèi lái Zhōngguó yí gè yuè le. — 了 = le 5
+- [ ] `01` 他去了书店、超市和电影院。 — Tā qù le shūdiàn, chāoshì hé diànyǐngyuàn. — 了 = le 5
+- [ ] `02` 书店里的书很多，他买了两本汉语书。 — Shūdiàn lǐ de shū hěn duō, tā mǎi le liǎng běn Hànyǔ shū. — 了 = le 5
+- [ ] `03` 超市里的东西很便宜，水果也很好吃。 — Chāoshì lǐ de dōngxi hěn piányi, shuǐguǒ yě hěn hǎochī. — 便 = pian 2
+- [ ] `04` 大卫在电影院看了一个中国电影。 — Dàwèi zài diànyǐngyuàn kàn le yí gè Zhōngguó diànyǐng. — 了 = le 5
+- [ ] `05` 他觉得中国很好玩儿，他很喜欢这里。 — Tā juéde Zhōngguó hěn hǎowánr, tā hěn xǐhuan zhèlǐ. — 觉 = jue 2, 得 = de 5
+
+## ciudad-05-snow
+
+- [ ] `06` 大卫：二十个小时太多了，我们坐飞机吧。 — Dàwèi: Èrshí gè xiǎoshí tài duō le, wǒmen zuò fēijī ba. — 了 = le 5
+
 ## clase-02-characters
 
 - [ ] `00` 今天的汉语课上，李老师写了十个汉字。 — Jīntiān de Hànyǔ kè shàng, Lǐ lǎoshī xiě le shí gè Hànzì. — 了 = le 5
@@ -20,6 +71,103 @@ elige la lectura de estos hanzi. Cada frase se escucha y se compara con su pinyi
 - [ ] `05` 小学生的书很便宜，一本十块钱。 — Xiǎoxuéshēng de shū hěn piányi, yì běn shí kuài qián. — 便 = pian 2
 - [ ] `06` 大山买了四本，安娜也买了两本。 — Dàshān mǎi le sì běn, Ānnà yě mǎi le liǎng běn. — 了 = le 5, 了 = le 5
 - [ ] `07` 他们觉得今天买的书都很好。 — Tāmen juéde jīntiān mǎi de shū dōu hěn hǎo. — 觉 = jue 2, 得 = de 5
+
+## cumple-01-eight
+
+- [ ] `00` 我叫小月，明天我八岁了。 — Wǒ jiào Xiǎoyuè, míngtiān wǒ bā suì le. — 了 = le 5
+- [ ] `06` 我今天非常高兴，晚上我不想睡觉！ — Wǒ jīntiān fēicháng gāoxìng, wǎnshang wǒ bù xiǎng shuìjiào! — 觉 = jiao 4
+
+## cumple-02-new-clothes
+
+- [ ] `03` 小月看见了一件很漂亮的衣服，她非常喜欢。 — Xiǎoyuè kànjiàn le yí jiàn hěn piàoliang de yīfu, tā fēicháng xǐhuan. — 了 = le 5
+- [ ] `05` 妈妈想了一下，给她买了。 — Māma xiǎng le yíxià, gěi tā mǎi le. — 了 = le 5, 了 = le 5
+- [ ] `06` 小月很高兴，下午穿上了新衣服。 — Xiǎoyuè hěn gāoxìng, xiàwǔ chuān shàng le xīn yīfu. — 了 = le 5
+
+## cumple-03-what-to-cook
+
+- [ ] `03` 爸爸：我会。小朋友们还想喝什么？ — Bàba: Wǒ huì. Xiǎopéngyǒumen hái xiǎng hē shénme? — 还 = hai 2
+
+## cumple-04-friends-come
+
+- [ ] `00` 星期六下午两点，小月的同学们来了。 — Xīngqīliù xiàwǔ liǎng diǎn, Xiǎoyuè de tóngxuémen lái le. — 了 = le 5
+- [ ] `01` 她们都穿了漂亮的衣服。 — Tāmen dōu chuān le piàoliang de yīfu. — 了 = le 5
+- [ ] `02` 妈妈做的饺子非常好吃，小朋友们吃了很多。 — Māma zuò de jiǎozi fēicháng hǎochī, xiǎopéngyǒumen chī le hěn duō. — 了 = le 5
+- [ ] `04` 吃了饭，她们在房间里唱歌，玩了很多东西。 — Chī le fàn, tāmen zài fángjiān lǐ chàng gē, wán le hěn duō dōngxi. — 了 = le 5, 了 = le 5
+- [ ] `06` 五点，同学们回家了。 — Wǔ diǎn, tóngxuémen huí jiā le. — 了 = le 5
+- [ ] `07` 小月觉得今天真好玩儿。 — Xiǎoyuè juéde jīntiān zhēn hǎowánr. — 觉 = jue 2, 得 = de 5
+
+## cumple-05-thank-you
+
+- [ ] `03` 小月：喜欢！她们说明年还想来。 — Xiǎoyuè: Xǐhuan! Tāmen shuō míngnián hái xiǎng lái. — 还 = hai 2
+- [ ] `06` 爸爸：不客气。现在九点了，你要睡觉了。 — Bàba: Bú kèqi. Xiànzài jiǔ diǎn le, nǐ yào shuìjiào le. — 了 = le 5, 觉 = jiao 4, 了 = le 5
+
+## domingo-01-sunday
+
+- [ ] `05` 晚上她在家做饭，吃了晚饭，看一点儿电视。 — Wǎnshang tā zài jiā zuò fàn, chī le wǎnfàn, kàn yìdiǎnr diànshì. — 了 = le 5
+- [ ] `06` 小美觉得星期天太好了。 — Xiǎoměi juéde xīngqītiān tài hǎo le. — 觉 = jue 2, 得 = de 5, 了 = le 5
+
+## domingo-02-cinema
+
+- [ ] `01` 电影是下午三点的，他们两点半到了。 — Diànyǐng shì xiàwǔ sān diǎn de, tāmen liǎng diǎn bàn dào le. — 了 = le 5
+- [ ] `02` 大明去买了一些吃的东西。 — Dàmíng qù mǎi le yìxiē chī de dōngxi. — 了 = le 5
+- [ ] `04` 有些汉字小美不认识，她问了大明。 — Yǒuxiē Hànzì Xiǎoměi bú rènshi, tā wèn le Dàmíng. — 了 = le 5
+- [ ] `05` 五点，他们回家了。 — Wǔ diǎn, tāmen huí jiā le. — 了 = le 5
+- [ ] `06` 小美说电影很好看，下个星期还想来。 — Xiǎoměi shuō diànyǐng hěn hǎokàn, xià gè xīngqī hái xiǎng lái. — 还 = hai 2
+
+## domingo-03-songs
+
+- [ ] `05` 小美：太好了！你唱吧。 — Xiǎoměi: Tài hǎo le! Nǐ chàng ba. — 了 = le 5
+- [ ] `06` 大明：好了。现在你来唱。 — Dàmíng: Hǎo le. Xiànzài nǐ lái chàng. — 了 = le 5
+
+## domingo-04-snow
+
+- [ ] `00` 十二月的一个星期天，外边下雪了。 — Shí'èr yuè de yí gè xīngqītiān, wàibian xià xuě le. — 了 = le 5
+- [ ] `03` 大明说外边太冷了，他想在家看电视。 — Dàmíng shuō wàibian tài lěng le, tā xiǎng zài jiā kàn diànshì. — 了 = le 5
+- [ ] `05` 下午，大明穿了很多衣服，来了。 — Xiàwǔ, Dàmíng chuān le hěn duō yīfu, lái le. — 了 = le 5, 了 = le 5
+- [ ] `06` 他们在外边玩了两个小时，都很高兴。 — Tāmen zài wàibian wán le liǎng gè xiǎoshí, dōu hěn gāoxìng. — 了 = le 5
+
+## domingo-05-plans
+
+- [ ] `02` 小美：我们这个星期看了。我想去吃饭，你想吃什么？ — Xiǎoměi: Wǒmen zhège xīngqī kàn le. Wǒ xiǎng qù chī fàn, nǐ xiǎng chī shénme? — 了 = le 5
+- [ ] `06` 小美：太好了！我也想学做饺子。 — Xiǎoměi: Tài hǎo le! Wǒ yě xiǎng xué zuò jiǎozi. — 了 = le 5
+
+## enfermo-01-no-appetite
+
+- [ ] `01` 星期二早上，他起床的时候觉得很冷。 — Xīngqīèr zǎoshang, tā qǐchuáng de shíhou juéde hěn lěng. — 觉 = jue 2, 得 = de 5
+- [ ] `03` 妈妈说他生病了，给他的老师打电话。 — Māma shuō tā shēngbìng le, gěi tā de lǎoshī dǎ diànhuà. — 了 = le 5
+- [ ] `04` 小东喝了一些热水，睡了一个上午。 — Xiǎodōng hē le yìxiē rè shuǐ, shuì le yí gè shàngwǔ. — 了 = le 5, 了 = le 5
+- [ ] `05` 中午，他吃了一点儿面条儿。 — Zhōngwǔ, tā chī le yìdiǎnr miàntiáor. — 了 = le 5
+
+## enfermo-02-hospital
+
+- [ ] `01` 医院里人很多，他们九点到，十点半看见了医生。 — Yīyuàn lǐ rén hěn duō, tāmen jiǔ diǎn dào, shí diǎn bàn kànjiàn le yīshēng. — 了 = le 5
+- [ ] `03` 李医生问小东怎么了。 — Lǐ yīshēng wèn Xiǎodōng zěnme le. — 了 = le 5
+- [ ] `05` 李医生看了一下，说没什么大问题。 — Lǐ yīshēng kàn le yíxià, shuō méi shénme dà wèntí. — 了 = le 5
+- [ ] `06` 她说小东要多喝水，多睡觉，三天不能去学校。 — Tā shuō Xiǎodōng yào duō hē shuǐ, duō shuìjiào, sān tiān bù néng qù xuéxiào. — 觉 = jiao 4
+- [ ] `07` 小东听了很高兴，他想在家看电视！ — Xiǎodōng tīng le hěn gāoxìng, tā xiǎng zài jiā kàn diànshì! — 了 = le 5
+
+## enfermo-03-phone
+
+- [ ] `02` 李医生：你今天怎么样？还冷吗？ — Lǐ yīshēng: Nǐ jīntiān zěnmeyàng? Hái lěng ma? — 还 = hai 2
+- [ ] `03` 小东：不冷了。我想吃饭了！ — Xiǎodōng: Bù lěng le. Wǒ xiǎng chī fàn le! — 了 = le 5, 了 = le 5
+- [ ] `04` 李医生：太好了。你今天喝了多少水？ — Lǐ yīshēng: Tài hǎo le. Nǐ jīntiān hē le duōshao shuǐ? — 了 = le 5, 了 = le 5
+- [ ] `05` 小东：我喝了很多水，还睡了十个小时。 — Xiǎodōng: Wǒ hē le hěn duō shuǐ, hái shuì le shí gè xiǎoshí. — 了 = le 5, 还 = hai 2, 了 = le 5
+
+## enfermo-04-at-home
+
+- [ ] `00` 小东在家休息了三天。 — Xiǎodōng zài jiā xiūxi le sān tiān. — 了 = le 5
+- [ ] `01` 第一天，他睡了一天。 — Dì-yī tiān, tā shuì le yì tiān. — 了 = le 5
+- [ ] `02` 第二天，他看了五个小时电视。 — Dì-èr tiān, tā kàn le wǔ gè xiǎoshí diànshì. — 了 = le 5
+- [ ] `03` 妈妈说电视看太多不好，给了他一些书。 — Māma shuō diànshì kàn tài duō bù hǎo, gěi le tā yìxiē shū. — 了 = le 5
+- [ ] `04` 第三天，他在房间里读书，还写了一些汉字。 — Dì-sān tiān, tā zài fángjiān lǐ dúshū, hái xiě le yìxiē Hànzì. — 还 = hai 2, 了 = le 5
+
+## enfermo-05-better
+
+- [ ] `00` 星期一，小东的病好了，他去学校上课了。 — Xīngqīyī, Xiǎodōng de bìng hǎo le, tā qù xuéxiào shàngkè le. — 了 = le 5, 了 = le 5
+- [ ] `02` 他的好朋友给他看了老师写的字。 — Tā de hǎo péngyou gěi tā kàn le lǎoshī xiě de zì. — 了 = le 5
+- [ ] `03` 上课的时候，老师问了他两个问题，他都会。 — Shàngkè de shíhou, lǎoshī wèn le tā liǎng gè wèntí, tā dōu huì. — 了 = le 5
+- [ ] `04` 中午，他吃了很多米饭和菜。 — Zhōngwǔ, tā chī le hěn duō mǐfàn hé cài. — 了 = le 5
+- [ ] `05` 他说，生病不好玩儿，他想多吃饭，多睡觉。 — Tā shuō, shēngbìng bù hǎowánr, tā xiǎng duō chī fàn, duō shuìjiào. — 觉 = jiao 4
 
 ## hola-02-dumplings
 
@@ -50,6 +198,66 @@ elige la lectura de estos hanzi. Cada frase se escucha y se compara con su pinyi
 - [ ] `02` 安娜：太贵了！那边的苹果呢？ — Ānnà: Tài guì le! Nàbiān de píngguǒ ne? — 了 = le 5
 - [ ] `03` 王明：那边的苹果便宜，一个两块。 — Wáng Míng: Nàbiān de píngguǒ piányi, yí gè liǎng kuài. — 便 = pian 2
 - [ ] `07` 王明：好，买了东西我们回家做饭。 — Wáng Míng: Hǎo, mǎi le dōngxi wǒmen huí jiā zuò fàn. — 了 = le 5
+
+## medico-01-doctor
+
+- [ ] `01` 我今年四十五岁，做医生做了二十年。 — Wǒ jīnnián sìshíwǔ suì, zuò yīshēng zuò le èrshí nián. — 了 = le 5
+
+## medico-02-busy-day
+
+- [ ] `01` 张医生上午看了三十个人。 — Zhāng yīshēng shàngwǔ kàn le sānshí gè rén. — 了 = le 5
+- [ ] `02` 中午十二点，他还没吃午饭。 — Zhōngwǔ shí'èr diǎn, tā hái méi chī wǔfàn. — 还 = hai 2
+- [ ] `03` 小白来看病，给他买了两个包子。 — Xiǎobái lái kànbìng, gěi tā mǎi le liǎng gè bāozi. — 了 = le 5
+- [ ] `05` 下午，张医生看了二十个人。 — Xiàwǔ, Zhāng yīshēng kàn le èrshí gè rén. — 了 = le 5
+- [ ] `06` 晚上七点，他回家了。 — Wǎnshang qī diǎn, tā huí jiā le. — 了 = le 5
+- [ ] `07` 他觉得今天太忙了，吃了晚饭，九点睡觉了。 — Tā juéde jīntiān tài máng le, chī le wǎnfàn, jiǔ diǎn shuìjiào le. — 觉 = jue 2, 得 = de 5, 了 = le 5, 了 = le 5, 觉 = jiao 4, 了 = le 5
+
+## medico-03-what-happened
+
+- [ ] `00` 张医生：你好，请坐。你怎么了？ — Zhāng yīshēng: Nǐ hǎo, qǐng zuò. Nǐ zěnme le? — 了 = le 5
+- [ ] `01` 小白：医生，我昨天晚上没睡觉，今天也不想吃饭。 — Xiǎobái: Yīshēng, wǒ zuótiān wǎnshang méi shuìjiào, jīntiān yě bù xiǎng chī fàn. — 觉 = jiao 4
+- [ ] `04` 张医生：昨天下雨了，你穿的衣服太少了。 — Zhāng yīshēng: Zuótiān xià yǔ le, nǐ chuān de yīfu tài shǎo le. — 了 = le 5, 了 = le 5
+- [ ] `05` 小白：对，昨天我在外边玩了两个小时。 — Xiǎobái: Duì, zuótiān wǒ zài wàibian wán le liǎng gè xiǎoshí. — 了 = le 5
+
+## medico-04-family
+
+- [ ] `03` 他们还有一只小狗，名字叫“米饭”。 — Tāmen hái yǒu yì zhī xiǎo gǒu, míngzi jiào “mǐfàn”. — 还 = hai 2
+
+## medico-05-new-doctor
+
+- [ ] `00` 星期三上午，医院里来了一个新医生。 — Xīngqīsān shàngwǔ, yīyuàn lǐ lái le yí gè xīn yīshēng. — 了 = le 5
+- [ ] `02` 张医生给她看了医院里的房间。 — Zhāng yīshēng gěi tā kàn le yīyuàn lǐ de fángjiān. — 了 = le 5
+- [ ] `04` 新医生很喜欢中国菜，她吃了很多饺子。 — Xīn yīshēng hěn xǐhuan Zhōngguó cài, tā chī le hěn duō jiǎozi. — 了 = le 5
+- [ ] `06` 小白听见新医生说汉语，觉得很好玩儿。 — Xiǎobái tīngjiàn xīn yīshēng shuō Hànyǔ, juéde hěn hǎowánr. — 觉 = jue 2, 得 = de 5
+
+## medico-06-invitation
+
+- [ ] `02` 小白：我好了，今天上午去学校了。 — Xiǎobái: Wǒ hǎo le, jīntiān shàngwǔ qù xuéxiào le. — 了 = le 5, 了 = le 5
+- [ ] `03` 张医生：太好了！你给我打电话有什么事？ — Zhāng yīshēng: Tài hǎo le! Nǐ gěi wǒ dǎ diànhuà yǒu shénme shì? — 了 = le 5
+- [ ] `06` 小白：我家在医院后边，您下了班来吧。 — Xiǎobái: Wǒ jiā zài yīyuàn hòu biān, nín xià le bān lái ba. — 了 = le 5
+
+## mercado-02-shop
+
+- [ ] `06` 他觉得小丽是一个很好的小朋友。 — Tā juéde Xiǎolì shì yí gè hěn hǎo de xiǎopéngyǒu. — 觉 = jue 2, 得 = de 5
+
+## mercado-03-too-expensive
+
+- [ ] `01` 星期天，她和哥哥去了一个大商店。 — Xīngqītiān, tā hé gēge qù le yí gè dà shāngdiàn. — 了 = le 5
+- [ ] `04` 她觉得太贵了，她的钱不多。 — Tā juéde tài guì le, tā de qián bù duō. — 觉 = jue 2, 得 = de 5, 了 = le 5
+- [ ] `05` 哥哥说，王先生的商店里也卖电脑，有的很便宜。 — Gēge shuō, Wáng xiānsheng de shāngdiàn lǐ yě mài diànnǎo, yǒude hěn piányi. — 便 = pian 2
+- [ ] `06` 他们去了王先生的商店，看见了一个三千块的电脑。 — Tāmen qù le Wáng xiānsheng de shāngdiàn, kànjiàn le yí gè sānqiān kuài de diànnǎo. — 了 = le 5, 了 = le 5
+- [ ] `07` 小丽很喜欢，买了这个电脑。 — Xiǎolì hěn xǐhuan, mǎi le zhège diànnǎo. — 了 = le 5
+
+## mercado-04-this-one
+
+- [ ] `02` 小丽：天气冷了，我想买一件大一点儿的。 — Xiǎolì: Tiānqì lěng le, wǒ xiǎng mǎi yí jiàn dà yìdiǎnr de. — 了 = le 5
+- [ ] `06` 小丽：太好了，我要这件，今天我想穿。 — Xiǎolì: Tài hǎo le, wǒ yào zhè jiàn, jīntiān wǒ xiǎng chuān. — 了 = le 5
+
+## mercado-05-money
+
+- [ ] `04` 这个月，她买了一个新手机，钱不多了。 — Zhège yuè, tā mǎi le yí gè xīn shǒujī, qián bù duō le. — 了 = le 5, 了 = le 5
+- [ ] `05` 她给妈妈打电话，妈妈给了她三百块。 — Tā gěi māma dǎ diànhuà, māma gěi le tā sānbǎi kuài. — 了 = le 5
+- [ ] `06` 小丽说，下个月她不买衣服了。 — Xiǎolì shuō, xià gè yuè tā bù mǎi yīfu le. — 了 = le 5
 
 ## home-01-morning
 
@@ -401,6 +609,213 @@ elige la lectura de estos hanzi. Cada frase se escucha y se compara con su pinyi
 - [ ] `06` 在机场，大山说他很喜欢中国，明年还想来。 — Zài jīchǎng, Dàshān shuō tā hěn xǐhuan Zhōngguó, míngnián hái xiǎng lái. — 还 = hai 2
 - [ ] `08` 大山进去后，小月一个人坐地铁回家了。 — Dàshān jìnqù hòu, Xiǎoyuè yī gè rén zuò dìtiě huí jiā le. — 地 = di 4, 了 = le 5
 
+## boda-01-getting-married
+
+- [ ] `00` 我叫小芳，我哥哥大海下个月要结婚了。 — Wǒ jiào Xiǎofāng, wǒ gēge Dàhǎi xià gè yuè yào jiéhūn le. — 了 = le 5
+- [ ] `02` 他们认识八年了，去年在海边，哥哥问她愿意不愿意跟他结婚。 — Tāmen rènshi bā nián le, qùnián zài hǎi biān, gēge wèn tā yuànyì bú yuànyì gēn tā jiéhūn. — 了 = le 5
+- [ ] `04` 爸爸妈妈去找吃饭的地方，我帮哥哥选衣服。 — Bàba māma qù zhǎo chī fàn de dìfang, wǒ bāng gēge xuǎn yīfu. — 地 = di 4
+- [ ] `05` 上个星期，哥哥和他女朋友去照了很多照片。 — Shàng gè xīngqī, gēge hé tā nǚpéngyou qù zhào le hěn duō zhàopiàn. — 了 = le 5
+- [ ] `06` 照片照得特别好看，我们都很满意。 — Zhàopiàn zhào de tèbié hǎokàn, wǒmen dōu hěn mǎnyì. — 得 = de 5
+
+## boda-02-suit
+
+- [ ] `02` 他先试了一件黑色的，有一点儿大。 — Tā xiān shì le yí jiàn hēisè de, yǒu yìdiǎnr dà. — 了 = le 5
+- [ ] `03` 然后又试了一件蓝的，太短了。 — Ránhòu yòu shì le yí jiàn lán de, tài duǎn le. — 了 = le 5, 了 = le 5
+- [ ] `04` 最后，我帮他选了一件黑色的上衣和一件白色的衬衫。 — Zuìhòu, wǒ bāng tā xuǎn le yí jiàn hēisè de shàngyī hé yí jiàn báisè de chènshān. — 了 = le 5
+- [ ] `06` 一共花了两千多块钱，哥哥觉得有一点儿贵。 — Yígòng huā le liǎng qiān duō kuài qián, gēge juéde yǒu yìdiǎnr guì. — 了 = le 5, 觉 = jue 2, 得 = de 5
+- [ ] `09` 我笑着说，那还早呢！ — Wǒ xiào zhe shuō, nà hái zǎo ne! — 着 = zhe 5, 还 = hai 2
+
+## boda-03-day-before
+
+- [ ] `00` 小芳：哥哥，明天你就要结婚了，你担心吗？ — Xiǎofāng: Gēge, míngtiān nǐ jiù yào jiéhūn le, nǐ dānxīn ma? — 了 = le 5
+- [ ] `02` 小芳：别担心，我们都准备好了。 — Xiǎofāng: Bié dānxīn, wǒmen dōu zhǔnbèi hǎo le. — 了 = le 5
+- [ ] `05` 大海：谢谢你，妹妹。这几个月你帮了我很多。 — Dàhǎi: Xièxie nǐ, mèimei. Zhè jǐ gè yuè nǐ bāng le wǒ hěn duō. — 了 = le 5
+- [ ] `08` 小芳：对了，你的衣服和鞋都放好了吗？ — Xiǎofāng: Duì le, nǐ de yīfu hé xié dōu fàng hǎo le ma? — 了 = le 5, 了 = le 5
+- [ ] `09` 大海：都放在门口的箱子里了，放心吧。 — Dàhǎi: Dōu fàng zài ménkǒu de xiāngzi lǐ le, fàngxīn ba. — 了 = le 5
+
+## boda-04-wedding-day
+
+- [ ] `01` 饭店里来了一百多位客人，有家人，也有朋友和同事。 — Fàndiàn lǐ lái le yìbǎi duō wèi kèrén, yǒu jiārén, yě yǒu péngyou hé tóngshì. — 了 = le 5
+- [ ] `02` 哥哥大海穿着我们选的衣服，看起来很不错。 — Gēge Dàhǎi chuān zhe wǒmen xuǎn de yīfu, kàn qǐlái hěn búcuò. — 着 = zhe 5
+- [ ] `03` 他的妻子笑得特别开心。 — Tā de qīzi xiào de tèbié kāixīn. — 得 = de 5
+- [ ] `04` 很多客人跟他们照相，我也拍了很多照片。 — Hěn duō kèrén gēn tāmen zhàoxiàng, wǒ yě pāi le hěn duō zhàopiàn. — 了 = le 5
+- [ ] `06` 爸爸妈妈也很高兴，爸爸喝了不少酒。 — Bàba māma yě hěn gāoxìng, bàba hē le bù shǎo jiǔ. — 了 = le 5
+- [ ] `07` 晚上回家的时候，妈妈说她终于放心了。 — Wǎnshang huí jiā de shíhou, māma shuō tā zhōngyú fàngxīn le. — 了 = le 5
+- [ ] `08` 第二天，哥哥和他的妻子去南方旅游了。 — Dì-èr tiān, gēge hé tā de qīzi qù nánfāng lǚyóu le. — 了 = le 5
+
+## boda-05-new-home
+
+- [ ] `02` 大海：在公园东边，坐地铁三站就到。 — Dàhǎi: Zài gōngyuán dōngbian, zuò dìtiě sān zhàn jiù dào. — 地 = di 4
+- [ ] `06` 大海：什么都不用带，人来就行了。 — Dàhǎi: Shénme dōu búyòng dài, rén lái jiù xíng le. — 行 = xing 2, 了 = le 5
+- [ ] `07` 小芳：那不行。我听说你们想要一个洗衣机，我送你们吧！ — Xiǎofāng: Nà bùxíng. Wǒ tīngshuō nǐmen xiǎng yào yí gè xǐyījī, wǒ sòng nǐmen ba! — 行 = xing 2
+- [ ] `08` 大海：太好了！那我们星期六中午见。 — Dàhǎi: Tài hǎo le! Nà wǒmen xīngqīliù zhōngwǔ jiàn. — 了 = le 5
+- [ ] `10` 大海：好啊，我们还没有在新家照过相呢。 — Dàhǎi: Hǎo a, wǒmen hái méiyǒu zài xīn jiā zhào guò xiāng ne. — 还 = hai 2
+
+## deporte-01-weight
+
+- [ ] `02` 晚上他常常和客人吃饭、喝酒，回家已经很晚了。 — Wǎnshang tā chángcháng hé kèrén chī fàn, hē jiǔ, huí jiā yǐjīng hěn wǎn le. — 了 = le 5
+- [ ] `03` 这两年他胖了十公斤，走几层楼梯就觉得累。 — Zhè liǎng nián tā pàng le shí gōngjīn, zǒu jǐ céng lóutī jiù juéde lèi. — 了 = le 5, 觉 = jue 2, 得 = de 5
+- [ ] `06` 老张听了有一点儿害怕，他决定从下个星期开始锻炼。 — Lǎo Zhāng tīng le yǒu yìdiǎnr hàipà, tā juédìng cóng xià gè xīngqī kāishǐ duànliàn. — 了 = le 5
+
+## deporte-02-first-run
+
+- [ ] `01` 公园里已经有很多人了，有的跑步，有的跳舞。 — Gōngyuán lǐ yǐjīng yǒu hěn duō rén le, yǒude pǎobù, yǒude tiàowǔ. — 了 = le 5
+- [ ] `02` 他跑了五分钟，就跑不动了。 — Tā pǎo le wǔ fēnzhōng, jiù pǎo bú dòng le. — 了 = le 5, 了 = le 5
+- [ ] `03` 这时候，他看见了公司的同事小李。 — Zhè shíhou, tā kànjiàn le gōngsī de tóngshì Xiǎolǐ. — 了 = le 5
+- [ ] `05` 小李告诉他，开始的时候不要跑得太快，可以跑一会儿，走一会儿。 — Xiǎolǐ gàosu tā, kāishǐ de shíhou búyào pǎo de tài kuài, kěyǐ pǎo yíhuìr, zǒu yíhuìr. — 得 = de 5
+- [ ] `06` 老张用小李的办法，坚持了半个小时。 — Lǎo Zhāng yòng Xiǎolǐ de bànfǎ, jiānchí le bàn gè xiǎoshí. — 了 = le 5
+- [ ] `09` 老张马上就同意了。 — Lǎo Zhāng mǎshàng jiù tóngyì le. — 了 = le 5
+- [ ] `10` 他觉得有人一起锻炼，更容易坚持。 — Tā juéde yǒu rén yìqǐ duànliàn, gèng róngyì jiānchí. — 觉 = jue 2, 得 = de 5
+
+## deporte-03-food
+
+- [ ] `05` 小李：晚饭最好七点以前吃，不要吃得太饱。 — Xiǎolǐ: Wǎnfàn zuìhǎo qī diǎn yǐqián chī, búyào chī de tài bǎo. — 得 = de 5
+- [ ] `06` 老张：还有呢？ — Lǎo Zhāng: Hái yǒu ne? — 还 = hai 2
+- [ ] `07` 小李：少喝啤酒，多喝水，睡觉以前不要看手机。 — Xiǎolǐ: Shǎo hē píjiǔ, duō hē shuǐ, shuìjiào yǐqián búyào kàn shǒujī. — 觉 = jiao 4
+- [ ] `10` 老张：太好了，我回家就放在冰箱上。 — Lǎo Zhāng: Tài hǎo le, wǒ huí jiā jiù fàng zài bīngxiāng shàng. — 了 = le 5
+
+## deporte-04-one-month
+
+- [ ] `00` 老张坚持锻炼已经一个月了。 — Lǎo Zhāng jiānchí duànliàn yǐjīng yí gè yuè le. — 了 = le 5
+- [ ] `01` 每天早上他和小李一起去公园跑步，周末还去爬山。 — Měi tiān zǎoshang tā hé Xiǎolǐ yìqǐ qù gōngyuán pǎobù, zhōumò hái qù pá shān. — 还 = hai 2
+- [ ] `02` 他也很少喝酒了，晚上十点就睡觉。 — Tā yě hěn shǎo hē jiǔ le, wǎnshang shí diǎn jiù shuìjiào. — 了 = le 5, 觉 = jiao 4
+- [ ] `03` 这个月他瘦了四公斤，同事们都说他看起来年轻了。 — Zhège yuè tā shòu le sì gōngjīn, tóngshìmen dōu shuō tā kàn qǐlái niánqīng le. — 了 = le 5, 了 = le 5
+- [ ] `04` 以前走楼梯觉得累，现在他每天走楼梯到办公室，一点儿也不累。 — Yǐqián zǒu lóutī juéde lèi, xiànzài tā měi tiān zǒu lóutī dào bàngōngshì, yìdiǎnr yě bú lèi. — 觉 = jue 2, 得 = de 5
+- [ ] `07` 以前他买衣服总是买大的，现在可以穿以前的衣服了。 — Yǐqián tā mǎi yīfu zǒngshì mǎi dà de, xiànzài kěyǐ chuān yǐqián de yīfu le. — 了 = le 5
+- [ ] `08` 他觉得自己又回到了三十岁。 — Tā juéde zìjǐ yòu huí dào le sānshí suì. — 觉 = jue 2, 得 = de 5, 了 = le 5
+- [ ] `09` 小李说他做得很好。 — Xiǎolǐ shuō tā zuò de hěn hǎo. — 得 = de 5
+
+## deporte-05-check-up
+
+- [ ] `02` 他说老张的身体比以前健康了很多。 — Tā shuō Lǎo Zhāng de shēntǐ bǐ yǐqián jiànkāng le hěn duō. — 了 = le 5
+- [ ] `03` 老张一共瘦了九公斤，现在走路、爬楼梯都不觉得累。 — Lǎo Zhāng yígòng shòu le jiǔ gōngjīn, xiànzài zǒulù, pá lóutī dōu bù juéde lèi. — 了 = le 5, 觉 = jue 2, 得 = de 5
+- [ ] `09` 现在公司里有很多同事也开始跟他们一起跑步了。 — Xiànzài gōngsī lǐ yǒu hěn duō tóngshì yě kāishǐ gēn tāmen yìqǐ pǎobù le. — 了 = le 5
+
+## examen-01-one-month
+
+- [ ] `00` 李华在高中学习，还有一个月就要考试了。 — Lǐ Huá zài gāozhōng xuéxí, hái yǒu yí gè yuè jiù yào kǎoshì le. — 还 = hai 2, 了 = le 5
+- [ ] `06` 他觉得很累，但是他相信，只要努力，就一定能考好。 — Tā juéde hěn lèi, dànshì tā xiāngxìn, zhǐyào nǔlì, jiù yídìng néng kǎo hǎo. — 觉 = jue 2, 得 = de 5
+- [ ] `08` 李华告诉自己，还有一个月，一定要坚持。 — Lǐ Huá gàosu zìjǐ, hái yǒu yí gè yuè, yídìng yào jiānchí. — 还 = hai 2
+
+## examen-02-story
+
+- [ ] `01` 李华很着急，因为他说外语的时候总是很慢。 — Lǐ Huá hěn zháojí, yīnwèi tā shuō wàiyǔ de shíhou zǒngshì hěn màn. — 着 = zhao 2
+- [ ] `02` 到了李华，他站起来，不知道说什么好。 — Dào le Lǐ Huá, tā zhàn qǐlái, bù zhīdào shuō shénme hǎo. — 了 = le 5
+- [ ] `03` 刘老师让他别着急，先说一个简单的句子。 — Liú lǎoshī ràng tā bié zháojí, xiān shuō yí gè jiǎndān de jùzi. — 着 = zhao 2
+- [ ] `04` 李华说了第一句，然后第二句，最后讲完了这个故事。 — Lǐ Huá shuō le dì-yī jù, ránhòu dì-èr jù, zuìhòu jiǎng wán le zhège gùshi. — 了 = le 5, 了 = le 5
+- [ ] `05` 虽然他讲得很慢，但是没有一个错。 — Suīrán tā jiǎng de hěn màn, dànshì méiyǒu yí gè cuò. — 得 = de 5
+- [ ] `06` 下课以后，刘老师说他讲得比以前好。 — Xiàkè yǐhòu, Liú lǎoshī shuō tā jiǎng de bǐ yǐqián hǎo. — 得 = de 5
+- [ ] `08` 回家以后，他把这个故事讲给妈妈听了。 — Huí jiā yǐhòu, tā bǎ zhège gùshi jiǎng gěi māma tīng le. — 了 = le 5
+
+## examen-03-forgetting
+
+- [ ] `00` 李华：刘老师，我记了很多词，可是过几天就忘了，怎么办？ — Lǐ Huá: Liú lǎoshī, wǒ jì le hěn duō cí, kěshì guò jǐ tiān jiù wàng le, zěnmebàn? — 了 = le 5, 了 = le 5
+- [ ] `05` 刘老师：可以。还有，第二天、第三天和一个星期以后，都要再复习一遍。 — Liú lǎoshī: Kěyǐ. Hái yǒu, dì-èr tiān, dì-sān tiān hé yí gè xīngqī yǐhòu, dōu yào zài fùxí yí biàn. — 还 = hai 2
+- [ ] `06` 李华：我明白了，复习的时间很重要。 — Lǐ Huá: Wǒ míngbai le, fùxí de shíjiān hěn zhòngyào. — 了 = le 5
+- [ ] `07` 刘老师：对。不要着急，慢慢来，一定会有用的。 — Liú lǎoshī: Duì. Búyào zháojí, màn màn lái, yídìng huì yǒuyòng de. — 着 = zhao 2
+
+## examen-04-exam-day
+
+- [ ] `00` 考试那天，李华五点半就起床了。 — Kǎoshì nà tiān, Lǐ Huá wǔ diǎn bàn jiù qǐchuáng le. — 了 = le 5
+- [ ] `01` 妈妈给他做了鸡蛋和面条儿，可是他吃不下。 — Māma gěi tā zuò le jīdàn hé miàntiáor, kěshì tā chī bú xià. — 了 = le 5
+- [ ] `04` 上午考数学，题不太难，他很快就做完了。 — Shàngwǔ kǎo shùxué, tí bú tài nán, tā hěn kuài jiù zuò wán le. — 了 = le 5
+- [ ] `06` 他有一点儿着急，但是他马上开始做下一题。 — Tā yǒu yìdiǎnr zháojí, dànshì tā mǎshàng kāishǐ zuò xià yì tí. — 着 = zhao 2
+- [ ] `07` 五点，考试结束了。李华走出学校，觉得特别累，也特别开心。 — Wǔ diǎn, kǎoshì jiéshù le. Lǐ Huá zǒu chū xuéxiào, juéde tèbié lèi, yě tèbié kāixīn. — 了 = le 5, 觉 = jue 2, 得 = de 5
+- [ ] `08` 回到家，妈妈问他考得怎么样。 — Huí dào jiā, māma wèn tā kǎo de zěnmeyàng. — 得 = de 5
+- [ ] `09` 他说他已经努力了，现在只能等成绩了。 — Tā shuō tā yǐjīng nǔlì le, xiànzài zhǐ néng děng chéngjì le. — 了 = le 5, 了 = le 5
+
+## examen-05-results
+
+- [ ] `00` 刘老师：李华，你的成绩出来了，你想知道吗？ — Liú lǎoshī: Lǐ Huá, nǐ de chéngjì chūlái le, nǐ xiǎng zhīdào ma? — 了 = le 5
+- [ ] `01` 李华：想！老师，我的外语考得怎么样？ — Lǐ Huá: Xiǎng! Lǎoshī, wǒ de wàiyǔ kǎo de zěnmeyàng? — 得 = de 5
+- [ ] `02` 刘老师：你外语考了九十分，比上次高了十五分。 — Liú lǎoshī: Nǐ wàiyǔ kǎo le jiǔshí fēn, bǐ shàng cì gāo le shíwǔ fēn. — 了 = le 5, 了 = le 5
+- [ ] `03` 李华：真的吗？太好了！数学呢？ — Lǐ Huá: Zhēn de ma? Tài hǎo le! Shùxué ne? — 了 = le 5
+- [ ] `06` 刘老师：主要是你自己努力。上了大学以后，也要坚持学外语。 — Liú lǎoshī: Zhǔyào shì nǐ zìjǐ nǔlì. Shàng le dàxué yǐhòu, yě yào jiānchí xué wàiyǔ. — 了 = le 5
+
+## finde-01-photos
+
+- [ ] `01` 去年她用自己的钱买了一个相机。 — Qùnián tā yòng zìjǐ de qián mǎi le yí gè xiàngjī. — 了 = le 5
+- [ ] `02` 每个周末，她都带着相机出去，照花、照树，也照城市里的人。 — Měi gè zhōumò, tā dōu dài zhe xiàngjī chūqù, zhào huā, zhào shù, yě zhào chéngshì lǐ de rén. — 着 = zhe 5
+- [ ] `04` 阿明说手机方便，小美说相机照得更清楚。 — Ā Míng shuō shǒujī fāngbiàn, Xiǎoměi shuō xiàngjī zhào de gèng qīngchu. — 便 = bian 4, 得 = de 5
+- [ ] `08` 上个月，她的一张照片还上了一个有名的网站。 — Shàng gè yuè, tā de yì zhāng zhàopiàn hái shàng le yí gè yǒumíng de wǎngzhàn. — 还 = hai 2, 了 = le 5
+- [ ] `09` 阿明说，他也想买一个相机了。 — Ā Míng shuō, tā yě xiǎng mǎi yí gè xiàngjī le. — 了 = le 5
+
+## finde-02-beach
+
+- [ ] `02` 他们先坐船在海上玩了一个小时。 — Tāmen xiān zuò chuán zài hǎi shàng wán le yí gè xiǎoshí. — 了 = le 5
+- [ ] `03` 小美照了很多照片，有蓝蓝的海，也有飞来飞去的鸟。 — Xiǎoměi zhào le hěn duō zhàopiàn, yǒu lán lán de hǎi, yě yǒu fēi lái fēi qù de niǎo. — 了 = le 5
+- [ ] `04` 中午，他们在一家小饭馆吃了新鲜的鱼。 — Zhōngwǔ, tāmen zài yì jiā xiǎo fànguǎn chī le xīnxiān de yú. — 了 = le 5
+- [ ] `09` 她已经开始想下次去哪儿玩了。 — Tā yǐjīng kāishǐ xiǎng xià cì qù nǎr wán le. — 了 = le 5
+
+## finde-03-concert
+
+- [ ] `00` 阿明：小美，这个周末公园里有音乐表演，你想去看吗？ — Ā Míng: Xiǎoměi, zhège zhōumò gōngyuán lǐ yǒu yīnyuè biǎoyǎn, nǐ xiǎng qù kàn ma? — 乐 = yue 4
+- [ ] `01` 小美：好啊！是什么音乐？ — Xiǎoměi: Hǎo a! Shì shénme yīnyuè? — 乐 = yue 4
+
+## finde-04-rainy-weekend
+
+- [ ] `02` 小美觉得玩游戏没意思，她更想去图书馆。 — Xiǎoměi juéde wán yóuxì méi yìsi, tā gèng xiǎng qù túshūguǎn. — 觉 = jue 2, 得 = de 5
+- [ ] `05` 小美看了一下午，学到了很多拍照的方法。 — Xiǎoměi kàn le yíxià wǔ, xué dào le hěn duō pāizhào de fāngfǎ. — 了 = le 5, 了 = le 5
+- [ ] `06` 阿明也买了一本书，他说想学习用相机拍照。 — Ā Míng yě mǎi le yì běn shū, tā shuō xiǎng xuéxí yòng xiàngjī pāizhào. — 了 = le 5
+- [ ] `07` 小美听了很高兴，说下个周末可以教他。 — Xiǎoměi tīng le hěn gāoxìng, shuō xià gè zhōumò kěyǐ jiāo tā. — 了 = le 5
+- [ ] `08` 下雨的周末，也可以过得很有意思。 — Xià yǔ de zhōumò, yě kěyǐ guò de hěn yǒu yìsi. — 得 = de 5
+- [ ] `09` 小美觉得，今天学到的东西比照一天的照片还多。 — Xiǎoměi juéde, jīntiān xué dào de dōngxi bǐ zhào yì tiān de zhàopiàn hái duō. — 觉 = jue 2, 得 = de 5, 还 = hai 2
+
+## finde-05-contest
+
+- [ ] `02` 阿明：要照我们的城市，最好的照片可以得到一个新相机。 — Ā Míng: Yào zhào wǒmen de chéngshì, zuìhǎo de zhàopiàn kěyǐ dédào yí gè xīn xiàngjī. — 得 = de 2
+- [ ] `03` 小美：太好了！我上个月在老街照了很多照片。 — Xiǎoměi: Tài hǎo le! Wǒ shàng gè yuè zài lǎo jiē zhào le hěn duō zhàopiàn. — 了 = le 5, 了 = le 5
+- [ ] `06` 阿明：可以。我用那本书里的方法照了一张，你帮我看看。 — Ā Míng: Kěyǐ. Wǒ yòng nà běn shū lǐ de fāngfǎ zhào le yì zhāng, nǐ bāng wǒ kànkan. — 了 = le 5
+- [ ] `07` 小美：照得不错！我们一起努力吧！ — Xiǎoměi: Zhào de búcuò! Wǒmen yìqǐ nǔlì ba! — 得 = de 5
+- [ ] `08` 阿明：如果我们两个人都得到了新相机，怎么办？ — Ā Míng: Rúguǒ wǒmen liǎng gè rén dōu dédào le xīn xiàngjī, zěnmebàn? — 得 = de 2, 了 = le 5
+
+## mudanza-01-moving-out
+
+- [ ] `02` 每天坐地铁要一个半小时，我觉得太累了。 — Měi tiān zuò dìtiě yào yí gè bàn xiǎoshí, wǒ juéde tài lèi le. — 地 = di 4, 觉 = jue 2, 得 = de 5, 了 = le 5
+- [ ] `03` 上个月，我在公司附近找到了一个小房子。 — Shàng gè yuè, wǒ zài gōngsī fùjìn zhǎo dào le yí gè xiǎo fángzi. — 了 = le 5
+- [ ] `05` 从那儿走路去公司只要十分钟，非常方便。 — Cóng nàr zǒulù qù gōngsī zhǐyào shí fēnzhōng, fēicháng fāngbiàn. — 便 = bian 4
+- [ ] `07` 后来她来看了房子，觉得还不错，就同意了。 — Hòulái tā lái kàn le fángzi, juéde hái búcuò, jiù tóngyì le. — 了 = le 5, 觉 = jue 2, 得 = de 5, 还 = hai 2, 了 = le 5
+- [ ] `08` 这个星期六，我就要搬家了。 — Zhège xīngqīliù, wǒ jiù yào bānjiā le. — 了 = le 5
+
+## mudanza-02-moving-day
+
+- [ ] `04` 搬了两个小时，他们都又饿又累。 — Bān le liǎng gè xiǎoshí, tāmen dōu yòu è yòu lèi. — 了 = le 5
+- [ ] `05` 小周叫了外卖，请大伟吃饭。 — Xiǎozhōu jiào le wàimài, qǐng Dàwěi chī fàn. — 了 = le 5
+- [ ] `07` 晚上，房间终于干净了。 — Wǎnshang, fángjiān zhōngyú gānjìng le. — 了 = le 5
+- [ ] `08` 小周觉得，有一个好朋友真好。 — Xiǎozhōu juéde, yǒu yí gè hǎo péngyou zhēn hǎo. — 觉 = jue 2, 得 = de 5
+- [ ] `10` 小周笑了，说她最近不会再搬家了。 — Xiǎozhōu xiào le, shuō tā zuìjìn bú huì zài bānjiā le. — 了 = le 5, 了 = le 5
+
+## mudanza-03-mum-calls
+
+- [ ] `06` 周妈妈：那我就放心了。周末回家吃饭吧，我给你做鱼。 — Zhōu māma: Nà wǒ jiù fàngxīn le. Zhōumò huí jiā chī fàn ba, wǒ gěi nǐ zuò yú. — 了 = le 5
+- [ ] `10` 周妈妈：知道了，你早一点儿睡吧。 — Zhōu māma: Zhīdào le, nǐ zǎo yìdiǎnr shuì ba. — 了 = le 5
+
+## mudanza-04-new-life
+
+- [ ] `00` 我是小周，搬到新家已经一个月了，我慢慢习惯了一个人的生活。 — Wǒ shì Xiǎozhōu, bān dào xīn jiā yǐjīng yí gè yuè le, wǒ màn màn xíguàn le yí gè rén de shēnghuó. — 了 = le 5, 了 = le 5
+- [ ] `06` 上个星期天回家的时候，我给妈妈买了一些花。 — Shàng gè xīngqītiān huí jiā de shíhou, wǒ gěi māma mǎi le yìxiē huā. — 了 = le 5
+- [ ] `07` 妈妈很开心，说我长大了。 — Māma hěn kāixīn, shuō wǒ zhǎng dà le. — 长 = zhang 3, 了 = le 5
+- [ ] `08` 我觉得一个人住虽然有时候有一点儿累，但是学到了很多。 — Wǒ juéde yí gè rén zhù suīrán yǒushíhou yǒu yìdiǎnr lèi, dànshì xué dào le hěn duō. — 觉 = jue 2, 得 = de 5, 了 = le 5
+
+## mudanza-05-air-con
+
+- [ ] `01` 小周回到家，发现空调坏了。 — Xiǎozhōu huí dào jiā, fāxiàn kōngtiáo huài le. — 了 = le 5
+- [ ] `02` 房间里非常热，她没有办法睡觉。 — Fángjiān lǐ fēicháng rè, tā méiyǒu bànfǎ shuìjiào. — 觉 = jiao 4
+- [ ] `05` 那天晚上，小周去妈妈家住了。 — Nà tiān wǎnshang, Xiǎozhōu qù māma jiā zhù le. — 了 = le 5
+- [ ] `06` 第二天，大伟来了，他检查了一下，发现是电的问题。 — Dì-èr tiān, Dàwěi lái le, tā jiǎnchá le yíxià, fāxiàn shì diàn de wèntí. — 了 = le 5, 了 = le 5
+- [ ] `07` 半个小时以后，空调又可以用了。 — Bàn gè xiǎoshí yǐhòu, kōngtiáo yòu kěyǐ yòng le. — 了 = le 5
+- [ ] `08` 小周请他吃了一个冰激凌。 — Xiǎozhōu qǐng tā chī le yí gè bīngjīlíng. — 了 = le 5
+- [ ] `09` 小周说，以后家里的东西坏了，第一个就给他打电话。 — Xiǎozhōu shuō, yǐhòu jiā lǐ de dōngxi huài le, dì-yī gè jiù gěi tā dǎ diànhuà. — 了 = le 5
+- [ ] `10` 大伟笑着说，那他要多吃几个冰激凌了。 — Dàwěi xiào zhe shuō, nà tā yào duō chī jǐ gè bīngjīlíng le. — 着 = zhe 5, 了 = le 5
+
+## mudanza-06-treat
+
+- [ ] `00` 小周：大伟，这个月你帮了我很多，周末我想请你吃饭。 — Xiǎozhōu: Dàwěi, zhège yuè nǐ bāng le wǒ hěn duō, zhōumò wǒ xiǎng qǐng nǐ chī fàn. — 了 = le 5
+- [ ] `02` 小周：我一定要请客。你想去饭馆，还是来我家？ — Xiǎozhōu: Wǒ yídìng yào qǐngkè. Nǐ xiǎng qù fànguǎn, háishi lái wǒ jiā? — 还 = hai 2
+- [ ] `06` 小周：你带一些水果就行了。 — Xiǎozhōu: Nǐ dài yìxiē shuǐguǒ jiù xíng le. — 行 = xing 2, 了 = le 5
+- [ ] `08` 小周：你喜欢吃鱼还是吃肉？ — Xiǎozhōu: Nǐ xǐhuan chī yú háishi chī ròu? — 还 = hai 2
+- [ ] `11` 大伟：太好了，我已经饿了！ — Dàwěi: Tài hǎo le, wǒ yǐjīng è le! — 了 = le 5, 了 = le 5
+
 ## practicas-01-new-job
 
 - [ ] `00` 我叫安娜，在中国学习了三年汉语以后，我终于找到了一个工作。 — Wǒ jiào Ānnà, zài Zhōngguó xuéxí le sān nián Hànyǔ yǐhòu, wǒ zhōngyú zhǎo dào le yí gè gōngzuò. — 了 = le 5, 了 = le 5
@@ -507,3 +922,89 @@ elige la lectura de estos hanzi. Cada frase se escucha y se compara con su pinyi
 - [ ] `06` 安娜：机场的东西太贵了。我们现在去附近的商店看看吧。 — Ānnà: Jīchǎng de dōngxi tài guì le. Wǒmen xiànzài qù fùjìn de shāngdiàn kànkan ba. — 了 = le 5
 - [ ] `07` 王明：好。你记得把护照放好，明天别忘了。 — Wáng Míng: Hǎo. Nǐ jìde bǎ hùzhào fàng hǎo, míngtiān bié wàng le. — 得 = de 5, 了 = le 5
 - [ ] `08` 安娜：放心吧，我已经放在箱子里了。 — Ānnà: Fàngxīn ba, wǒ yǐjīng fàng zài xiāngzi lǐ le. — 了 = le 5
+
+## tienda3-01-online
+
+- [ ] `00` 小雨妈妈：小雨，门口又有你的箱子，你又在网上买东西了？ — Xiǎoyǔ māma: Xiǎoyǔ, ménkǒu yòu yǒu nǐ de xiāngzi, nǐ yòu zài wǎngshang mǎi dōngxi le? — 了 = le 5
+- [ ] `01` 小雨：对，是一双运动鞋，网上比商场便宜一百块。 — Xiǎoyǔ: Duì, shì yì shuāng yùndòng xié, wǎngshang bǐ shāngchǎng piányi yìbǎi kuài. — 便 = pian 2
+- [ ] `03` 小雨：不合适的话，可以换，也很方便。 — Xiǎoyǔ: Bù héshì dehuà, kěyǐ huàn, yě hěn fāngbiàn. — 便 = bian 4
+- [ ] `04` 小雨妈妈：你这个月已经买了五次了。 — Xiǎoyǔ māma: Nǐ zhège yuè yǐjīng mǎi le wǔ cì le. — 了 = le 5, 了 = le 5
+- [ ] `08` 小雨妈妈：要大一点儿的，我们家的太旧了。 — Xiǎoyǔ māma: Yào dà yìdiǎnr de, wǒmen jiā de tài jiù le. — 了 = le 5
+- [ ] `09` 小雨：好，我找到了就给您看。 — Xiǎoyǔ: Hǎo, wǒ zhǎo dào le jiù gěi nín kàn. — 了 = le 5
+
+## tienda3-02-habits
+
+- [ ] `00` 小雨二十三岁，在一家银行工作。 — Xiǎoyǔ èrshísān suì, zài yì jiā yínháng gōngzuò. — 行 = hang 2
+- [ ] `03` 她觉得网上的东西多，选择也多，而且常常比商场便宜。 — Tā juéde wǎngshang de dōngxi duō, xuǎnzé yě duō, érqiě chángcháng bǐ shāngchǎng piányi. — 觉 = jue 2, 得 = de 5, 便 = pian 2
+- [ ] `04` 每天晚上睡觉以前，她都要看一看手机上的商店。 — Měi tiān wǎnshang shuìjiào yǐqián, tā dōu yào kàn yi kàn shǒujī shàng de shāngdiàn. — 觉 = jiao 4
+- [ ] `06` 上个月，她发现自己花了三千多块钱。 — Shàng gè yuè, tā fāxiàn zìjǐ huā le sānqiān duō kuài qián. — 了 = le 5
+- [ ] `08` 她觉得，这样做可以少花很多钱。 — Tā juéde, zhèyàng zuò kěyǐ shǎo huā hěn duō qián. — 觉 = jue 2, 得 = de 5
+- [ ] `09` 她的同事听了，也想这样做。 — Tā de tóngshì tīng le, yě xiǎng zhèyàng zuò. — 了 = le 5
+
+## tienda3-03-wrong-colour
+
+- [ ] `00` 小雨在网上买了一件红色的上衣，想送给妈妈。 — Xiǎoyǔ zài wǎngshang mǎi le yí jiàn hóngsè de shàngyī, xiǎng sòng gěi māma. — 了 = le 5
+- [ ] `01` 三天以后，她收到了。 — Sān tiān yǐhòu, tā shōudào le. — 了 = le 5
+- [ ] `04` 而且衣服也太小了，妈妈穿着不合适。 — Érqiě yīfu yě tài xiǎo le, māma chuān zhe bù héshì. — 了 = le 5, 着 = zhe 5
+- [ ] `07` 一个星期以后，她终于收到了对的衣服，妈妈非常喜欢。 — Yí gè xīngqī yǐhòu, tā zhōngyú shōudào le duì de yīfu, māma fēicháng xǐhuan. — 了 = le 5
+- [ ] `08` 小雨觉得，在网上买东西方便是方便，但是也有问题。 — Xiǎoyǔ juéde, zài wǎngshang mǎi dōngxi fāngbiàn shì fāngbiàn, dànshì yě yǒu wèntí. — 觉 = jue 2, 得 = de 5, 便 = bian 4, 便 = bian 4
+
+## tienda3-04-fridge
+
+- [ ] `01` 小雨妈妈：太大了，我们家放不下。 — Xiǎoyǔ māma: Tài dà le, wǒmen jiā fàng bú xià. — 了 = le 5
+- [ ] `04` 小雨：它还有白色的，也是两千五百块。 — Xiǎoyǔ: Tā hái yǒu báisè de, yě shì liǎng qiānwǔbǎi kuài. — 还 = hai 2
+- [ ] `06` 小雨：商店会送，还会帮我们把旧冰箱拿走。 — Xiǎoyǔ: Shāngdiàn huì sòng, hái huì bāng wǒmen bǎ jiù bīngxiāng ná zǒu. — 还 = hai 2
+- [ ] `07` 小雨妈妈：这么方便！那就买这个吧。 — Xiǎoyǔ māma: Zhème fāngbiàn! Nà jiù mǎi zhège ba. — 便 = bian 4
+
+## tienda3-05-notebook
+
+- [ ] `00` 上次花了三千多块以后，小雨有了很大的变化。 — Shàng cì huā le sānqiān duō kuài yǐhòu, Xiǎoyǔ yǒu le hěn dà de biànhuà. — 了 = le 5, 了 = le 5
+- [ ] `01` 她买了一个小本子，把每天花的钱都记下来。 — Tā mǎi le yí gè xiǎo běnzi, bǎ měi tiān huā de qián dōu jì xiàlái. — 了 = le 5
+- [ ] `02` 吃饭用了多少，坐车用了多少，买东西用了多少，都写得很清楚。 — Chī fàn yòng le duōshao, zuò chē yòng le duōshao, mǎi dōngxi yòng le duōshao, dōu xiě de hěn qīngchu. — 了 = le 5, 了 = le 5, 了 = le 5, 得 = de 5
+- [ ] `03` 一个月以后，她发现自己只花了一千八百块。 — Yí gè yuè yǐhòu, tā fāxiàn zìjǐ zhī huā le yìqiānbābǎi kuài. — 了 = le 5
+- [ ] `04` 她把多出来的钱放进了银行。 — Tā bǎ duō chūlái de qián fàng jìn le yínháng. — 了 = le 5, 行 = hang 2
+- [ ] `06` 妈妈听了很开心，说小雨长大了。 — Māma tīng le hěn kāixīn, shuō Xiǎoyǔ zhǎng dà le. — 了 = le 5, 长 = zhang 3, 了 = le 5
+- [ ] `08` 她还让妈妈也试一试，妈妈说她太老了，记不住。 — Tā hái ràng māma yě shì yi shì, māma shuō tā tài lǎo le, jì bú zhù. — 还 = hai 2, 了 = le 5
+
+## vecinos3-01-mrs-wang
+
+- [ ] `00` 小刘上个月搬到了一个新的小区。 — Xiǎoliú shàng gè yuè bān dào le yí gè xīn de xiǎoqū. — 了 = le 5
+- [ ] `01` 他住在三层，楼上住着一位老人，大家都叫她王阿姨。 — Tā zhù zài sān céng, lóu shàng zhù zhe yí wèi lǎorén, dàjiā dōu jiào tā Wáng āyí. — 着 = zhe 5
+- [ ] `02` 王阿姨六十多岁，一个人住，她的孩子都在外地工作。 — Wáng āyí liùshí duō suì, yí gè rén zhù, tā de háizi dōu zài wàidì gōngzuò. — 地 = di 4
+- [ ] `04` 小刘第一次见到她的时候，她就给了他一些自己做的包子。 — Xiǎoliú dì-yī cì jiàn dào tā de shíhou, tā jiù gěi le tā yìxiē zìjǐ zuò de bāozi. — 了 = le 5
+- [ ] `05` 她还告诉小刘，附近哪个超市的东西新鲜，哪个饭馆好吃。 — Tā hái gàosu Xiǎoliú, fùjìn nǎge chāoshì de dōngxi xīnxiān, nǎge fànguǎn hǎochī. — 还 = hai 2
+- [ ] `06` 小刘觉得，有这样的邻居，他很快就习惯了新的生活。 — Xiǎoliú juéde, yǒu zhèyàng de línjū, tā hěn kuài jiù xíguàn le xīn de shēnghuó. — 觉 = jue 2, 得 = de 5, 了 = le 5
+
+## vecinos3-02-boxes
+
+- [ ] `00` 一个星期六下午，小刘下楼的时候，看见王阿姨在楼下站着。 — Yí gè xīngqīliù xiàwǔ, Xiǎoliú xià lóu de shíhou, kànjiàn Wáng āyí zài lóu xià zhàn zhe. — 着 = zhe 5
+- [ ] `01` 她旁边有两个很大的箱子，是她儿子从外地给她买的东西。 — Tā pángbiān yǒu liǎng gè hěn dà de xiāngzi, shì tā érzi cóng wàidì gěi tā mǎi de dōngxi. — 地 = di 4
+- [ ] `02` 楼里没有电梯，她一个人搬不上去，非常着急。 — Lóu lǐ méiyǒu diàntī, tā yí gè rén bān bú shàngqù, fēicháng zháojí. — 着 = zhao 2
+- [ ] `04` 箱子很大，小刘搬了三次，才把东西都放进她家。 — Xiāngzi hěn dà, Xiǎoliú bān le sān cì, cái bǎ dōngxi dōu fàng jìn tā jiā. — 了 = le 5
+- [ ] `06` 搬完以后，小刘已经很累了。 — Bān wán yǐhòu, Xiǎoliú yǐjīng hěn lèi le. — 了 = le 5
+- [ ] `07` 王阿姨请他坐下，给他做了一碗面条儿。 — Wáng āyí qǐng tā zuò xià, gěi tā zuò le yì wǎn miàntiáor. — 了 = le 5
+- [ ] `09` 王阿姨听了特别高兴。 — Wáng āyí tīng le tèbié gāoxìng. — 了 = le 5
+- [ ] `10` 她说她的儿子知道了也会很高兴。 — Tā shuō tā de érzi zhīdào le yě huì hěn gāoxìng. — 了 = le 5
+
+## vecinos3-03-chat
+
+- [ ] `00` 王阿姨：小刘，你是哪里人？来这儿多久了？ — Wáng āyí: Xiǎoliú, nǐ shì nǎlǐ rén? Lái zhèr duō jiǔ le? — 了 = le 5
+- [ ] `01` 小刘：我是南方人，来这儿工作两年了。 — Xiǎoliú: Wǒ shì nánfāng rén, lái zhèr gōngzuò liǎng nián le. — 了 = le 5
+- [ ] `02` 王阿姨：一个人在外地，想家吗？ — Wáng āyí: Yí gè rén zài wàidì, xiǎng jiā ma? — 地 = di 4
+- [ ] `09` 小刘：太好了！我最爱吃饺子。 — Xiǎoliú: Tài hǎo le! Wǒ zuì ài chī jiǎozi. — 了 = le 5
+
+## vecinos3-04-neighbours
+
+- [ ] `00` 以前小刘住的地方，邻居们见面也不说话。 — Yǐqián Xiǎoliú zhù de dìfang, línjūmen jiànmiàn yě bù shuōhuà. — 地 = di 4
+- [ ] `01` 在这个小区，因为王阿姨，他认识了很多邻居。 — Zài zhège xiǎoqū, yīnwèi Wáng āyí, tā rènshi le hěn duō línjū. — 了 = le 5
+- [ ] `02` 二层住着一位司机，他常常开车带小刘去地铁站。 — Èr céng zhù zhe yí wèi sījī, tā chángcháng kāichē dài Xiǎoliú qù dìtiě zhàn. — 着 = zhe 5, 地 = di 4
+- [ ] `05` 小刘觉得，和邻居的关系好，生活也会更开心。 — Xiǎoliú juéde, hé línjū de guānxì hǎo, shēnghuó yě huì gèng kāixīn. — 觉 = jue 2, 得 = de 5
+- [ ] `07` 有时候，他觉得这里就像他的第二个家。 — Yǒushíhou, tā juéde zhèlǐ jiù xiàng tā de dì-èr gè jiā. — 觉 = jue 2, 得 = de 5
+
+## vecinos3-05-hospital
+
+- [ ] `01` 他去她家看了看，发现她发烧了。 — Tā qù tā jiā kàn le kàn, fāxiàn tā fāshāo le. — 了 = le 5, 了 = le 5
+- [ ] `02` 小刘马上打车送她去了医院。 — Xiǎoliú mǎshàng dǎchē sòng tā qù le yīyuàn. — 了 = le 5
+- [ ] `06` 王阿姨的儿子回来以后，请邻居们吃了饭。 — Wáng āyí de érzi huílái yǐhòu, qǐng línjūmen chī le fàn. — 了 = le 5
+- [ ] `08` 两个星期以后，王阿姨又去公园跳舞了。 — Liǎng gè xīngqī yǐhòu, Wáng āyí yòu qù gōngyuán tiàowǔ le. — 了 = le 5
+- [ ] `09` 她说，她要跳得比以前更好。 — Tā shuō, tā yào tiào de bǐ yǐqián gèng hǎo. — 得 = de 5

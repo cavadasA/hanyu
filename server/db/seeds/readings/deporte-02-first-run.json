@@ -1,0 +1,135 @@
+{
+  "slug": "deporte-02-first-run",
+  "title": "第一次跑步",
+  "title_es": "Primera vez corriendo",
+  "hsk_level": 3,
+  "format": "story",
+  "topic": "salud",
+  "series": "deporte",
+  "series_index": 2,
+  "target_words": [
+    "跑步",
+    "公园",
+    "坚持",
+    "办法"
+  ],
+  "target_grammar": [
+    {
+      "code": "5.3.3",
+      "level": 3
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "星期一早上六点，老张来到公园跑步。",
+      "pinyin": "Xīngqīyī zǎoshang liù diǎn, Lǎo Zhāng lái dào gōngyuán pǎobù.",
+      "es": "El lunes a las seis de la mañana, Lao Zhang va al parque a correr."
+    },
+    {
+      "zh": "公园里已经有很多人了，有的跑步，有的跳舞。",
+      "pinyin": "Gōngyuán lǐ yǐjīng yǒu hěn duō rén le, yǒude pǎobù, yǒude tiàowǔ.",
+      "es": "En el parque ya hay mucha gente: unos corren y otros bailan."
+    },
+    {
+      "zh": "他跑了五分钟，就跑不动了。",
+      "pinyin": "Tā pǎo le wǔ fēnzhōng, jiù pǎo bú dòng le.",
+      "es": "Corre cinco minutos y ya no puede más."
+    },
+    {
+      "zh": "这时候，他看见了公司的同事小李。",
+      "pinyin": "Zhè shíhou, tā kànjiàn le gōngsī de tóngshì Xiǎolǐ.",
+      "es": "En ese momento ve a Xiaoli, un compañero de la empresa."
+    },
+    {
+      "zh": "小李二十八岁，每天早上都来这里跑步。",
+      "pinyin": "Xiǎolǐ èrshíbā suì, měi tiān zǎoshang dōu lái zhèlǐ pǎobù.",
+      "es": "Xiaoli tiene veintiocho años y viene a correr aquí todas las mañanas."
+    },
+    {
+      "zh": "小李告诉他，开始的时候不要跑得太快，可以跑一会儿，走一会儿。",
+      "pinyin": "Xiǎolǐ gàosu tā, kāishǐ de shíhou búyào pǎo de tài kuài, kěyǐ pǎo yíhuìr, zǒu yíhuìr.",
+      "es": "Xiaoli le dice que al principio no corra demasiado rápido: que corra un rato y ande otro."
+    },
+    {
+      "zh": "老张用小李的办法，坚持了半个小时。",
+      "pinyin": "Lǎo Zhāng yòng Xiǎolǐ de bànfǎ, jiānchí le bàn gè xiǎoshí.",
+      "es": "Lao Zhang sigue el consejo de Xiaoli y aguanta media hora."
+    },
+    {
+      "zh": "回家的时候他很累，但是心里很高兴。",
+      "pinyin": "Huí jiā de shíhou tā hěn lèi, dànshì xīnlǐ hěn gāoxìng.",
+      "es": "Vuelve a casa muy cansado, pero contento."
+    },
+    {
+      "zh": "小李说，明天早上他们可以一起跑。",
+      "pinyin": "Xiǎolǐ shuō, míngtiān zǎoshang tāmen kěyǐ yìqǐ pǎo.",
+      "es": "Xiaoli le dice que mañana por la mañana pueden correr juntos."
+    },
+    {
+      "zh": "老张马上就同意了。",
+      "pinyin": "Lǎo Zhāng mǎshàng jiù tóngyì le.",
+      "es": "Lao Zhang acepta enseguida."
+    },
+    {
+      "zh": "他觉得有人一起锻炼，更容易坚持。",
+      "pinyin": "Tā juéde yǒu rén yìqǐ duànliàn, gèng róngyì jiānchí.",
+      "es": "Le parece que con alguien al lado es más fácil no abandonar."
+    }
+  ],
+  "senses": [
+    {
+      "sentence": 0,
+      "hanzi": "点",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "老张几点去公园？",
+      "options": [
+        "五点",
+        "六点",
+        "七点"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 0
+    },
+    {
+      "prompt": "小李多大？",
+      "options": [
+        "二十八岁",
+        "三十八岁",
+        "十八岁"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 4
+    },
+    {
+      "prompt": "公园里的人在做什么？",
+      "options": [
+        "有的跑步，有的跳舞",
+        "都在睡觉",
+        "都在吃饭"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 1
+    },
+    {
+      "kind": "inferential",
+      "prompt": "小李的办法对老张有帮助吗？",
+      "options": [
+        "有帮助",
+        "没有帮助",
+        "不知道"
+      ],
+      "answer_index": 0,
+      "evidence_sentences": [
+        2,
+        6
+      ],
+      "rationale_es": "Sin el método solo aguantó cinco minutos; corriendo y andando a ratos aguanta media hora: el consejo le ayuda."
+    }
+  ]
+}

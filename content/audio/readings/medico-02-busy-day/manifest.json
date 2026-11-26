@@ -1,0 +1,65 @@
+{
+  "kind": "neural",
+  "owner": "readings/medico-02-busy-day",
+  "produced_by": "edge-tts:zh-CN-YunjianNeural",
+  "license": "provisional: edge-tts, no apto para publicar",
+  "provisional": true,
+  "clips": [
+    {
+      "key": "00",
+      "file": "00.m4a",
+      "duration_ms": 3811,
+      "voice": "zh-CN-YunjianNeural",
+      "source_hash": "a3c3fccd033c1f753bd92fd949991a6b365b8989306aa4dbb5aa8b63a6043312"
+    },
+    {
+      "key": "01",
+      "file": "01.m4a",
+      "duration_ms": 3283,
+      "voice": "zh-CN-YunjianNeural",
+      "source_hash": "7a4b0ff9c7de26103e107fcf9b3f49edae3bc25f07583634fe53de230355ab0b"
+    },
+    {
+      "key": "02",
+      "file": "02.m4a",
+      "duration_ms": 3283,
+      "voice": "zh-CN-YunjianNeural",
+      "source_hash": "ea93d58af50f5dffe0f2798edf1c119fbd4bdc31fa8d0e4bc630eb82af0518d0"
+    },
+    {
+      "key": "03",
+      "file": "03.m4a",
+      "duration_ms": 3595,
+      "voice": "zh-CN-YunjianNeural",
+      "source_hash": "e9cb929b18bda414d16c792d953056bec77dd9cd5cc35dfd6456dc726b4e1b12"
+    },
+    {
+      "key": "04",
+      "file": "04.m4a",
+      "duration_ms": 3547,
+      "voice": "zh-CN-YunjianNeural",
+      "source_hash": "1176fbfeb31d1b484177b195e20dd536c1fa905b86bee4e7d16d3a65bcbd4f31"
+    },
+    {
+      "key": "05",
+      "file": "05.m4a",
+      "duration_ms": 3451,
+      "voice": "zh-CN-YunjianNeural",
+      "source_hash": "8f7f41c6be34cb5fa8ad0ec9a30c50da17b310b550b6edc81f1c73a7db04f50e"
+    },
+    {
+      "key": "06",
+      "file": "06.m4a",
+      "duration_ms": 2971,
+      "voice": "zh-CN-YunjianNeural",
+      "source_hash": "e15e81a1c649555249cf8e4d2024acba804813c15337ca482afa4d4001fde2cd"
+    },
+    {
+      "key": "07",
+      "file": "07.m4a",
+      "duration_ms": 4867,
+      "voice": "zh-CN-YunjianNeural",
+      "source_hash": "8196bf33680e0e986931a20e05d2537c8da923734bf64b8cc886fbcece6aa298"
+    }
+  ]
+}

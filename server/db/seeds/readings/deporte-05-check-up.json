@@ -1,0 +1,127 @@
+{
+  "slug": "deporte-05-check-up",
+  "title": "再去医院",
+  "title_es": "De nuevo en el hospital",
+  "hsk_level": 3,
+  "format": "short_text",
+  "topic": "salud",
+  "series": "deporte",
+  "series_index": 5,
+  "target_words": [
+    "检查",
+    "满意",
+    "健康",
+    "一共"
+  ],
+  "target_grammar": [
+    {
+      "code": "6.2.4",
+      "level": 3
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "三个月以后，老张又去医院检查身体。",
+      "pinyin": "Sān gè yuè yǐhòu, Lǎo Zhāng yòu qù yīyuàn jiǎnchá shēntǐ.",
+      "es": "Tres meses después, Lao Zhang vuelve al hospital a hacerse un chequeo."
+    },
+    {
+      "zh": "医生检查完以后，非常满意。",
+      "pinyin": "Yīshēng jiǎnchá wán yǐhòu, fēicháng mǎnyì.",
+      "es": "Tras el chequeo, el médico está muy satisfecho."
+    },
+    {
+      "zh": "他说老张的身体比以前健康了很多。",
+      "pinyin": "Tā shuō Lǎo Zhāng de shēntǐ bǐ yǐqián jiànkāng le hěn duō.",
+      "es": "Dice que Lao Zhang está mucho más sano que antes."
+    },
+    {
+      "zh": "老张一共瘦了九公斤，现在走路、爬楼梯都不觉得累。",
+      "pinyin": "Lǎo Zhāng yígòng shòu le jiǔ gōngjīn, xiànzài zǒulù, pá lóutī dōu bù juéde lèi.",
+      "es": "Ha adelgazado nueve kilos en total y ahora andar o subir escaleras ya no le cansa."
+    },
+    {
+      "zh": "医生问他是怎么做到的。",
+      "pinyin": "Yīshēng wèn tā shì zěnme zuò dào de.",
+      "es": "El médico le pregunta cómo lo ha conseguido."
+    },
+    {
+      "zh": "老张说，他有一个很好的同事，每天跟他一起锻炼。",
+      "pinyin": "Lǎo Zhāng shuō, tā yǒu yí gè hěn hǎo de tóngshì, měi tiān gēn tā yìqǐ duànliàn.",
+      "es": "Lao Zhang le dice que tiene un compañero estupendo que hace ejercicio con él cada día."
+    },
+    {
+      "zh": "回到公司，老张请小李喝茶，说谢谢他。",
+      "pinyin": "Huí dào gōngsī, Lǎo Zhāng qǐng Xiǎolǐ hē chá, shuō xièxie tā.",
+      "es": "De vuelta en la empresa, Lao Zhang invita a Xiaoli a un té para darle las gracias."
+    },
+    {
+      "zh": "医生说，以后也要这样坚持下去。",
+      "pinyin": "Yīshēng shuō, yǐhòu yě yào zhèyàng jiānchí xiàqù.",
+      "es": "El médico le dice que siga así."
+    },
+    {
+      "zh": "小李说，这主要是老张自己努力。",
+      "pinyin": "Xiǎolǐ shuō, zhè zhǔyào shì Lǎo Zhāng zìjǐ nǔlì.",
+      "es": "Xiaoli dice que el mérito es sobre todo del esfuerzo de Lao Zhang."
+    },
+    {
+      "zh": "现在公司里有很多同事也开始跟他们一起跑步了。",
+      "pinyin": "Xiànzài gōngsī lǐ yǒu hěn duō tóngshì yě kāishǐ gēn tāmen yìqǐ pǎobù le.",
+      "es": "Ahora muchos compañeros de la empresa también han empezado a correr con ellos."
+    },
+    {
+      "zh": "老张说，明年他想去参加城市的跑步比赛。",
+      "pinyin": "Lǎo Zhāng shuō, míngnián tā xiǎng qù cānjiā chéngshì de pǎobù bǐsài.",
+      "es": "Lao Zhang dice que el año que viene quiere participar en la carrera de la ciudad."
+    }
+  ],
+  "senses": [],
+  "questions": [
+    {
+      "prompt": "老张什么时候又去医院？",
+      "options": [
+        "一个月以后",
+        "三个月以后",
+        "一年以后"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 0
+    },
+    {
+      "prompt": "老张一共瘦了多少？",
+      "options": [
+        "九公斤",
+        "四公斤",
+        "十公斤"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 3
+    },
+    {
+      "prompt": "老张请小李做什么？",
+      "options": [
+        "喝茶",
+        "吃饭",
+        "跑步"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 6
+    },
+    {
+      "kind": "inferential",
+      "prompt": "老张现在还胖吗？",
+      "options": [
+        "比以前瘦多了",
+        "和以前一样胖",
+        "更胖了"
+      ],
+      "answer_index": 0,
+      "evidence_sentences": [
+        2,
+        3
+      ],
+      "rationale_es": "Ha perdido nueve kilos y el médico lo ve mucho más sano: ya no está gordo como antes."
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "slug": "deporte-04-one-month",
+  "title": "一个月以后",
+  "title_es": "Un mes después",
+  "hsk_level": 3,
+  "format": "story",
+  "topic": "salud",
+  "series": "deporte",
+  "series_index": 4,
+  "target_words": [
+    "坚持",
+    "瘦",
+    "年轻",
+    "重要"
+  ],
+  "target_grammar": [
+    {
+      "code": "2.5.3",
+      "level": 3
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "老张坚持锻炼已经一个月了。",
+      "pinyin": "Lǎo Zhāng jiānchí duànliàn yǐjīng yí gè yuè le.",
+      "es": "Lao Zhang lleva ya un mes haciendo ejercicio sin falta."
+    },
+    {
+      "zh": "每天早上他和小李一起去公园跑步，周末还去爬山。",
+      "pinyin": "Měi tiān zǎoshang tā hé Xiǎolǐ yìqǐ qù gōngyuán pǎobù, zhōumò hái qù pá shān.",
+      "es": "Cada mañana va a correr al parque con Xiaoli, y los fines de semana además sube a la montaña."
+    },
+    {
+      "zh": "他也很少喝酒了，晚上十点就睡觉。",
+      "pinyin": "Tā yě hěn shǎo hē jiǔ le, wǎnshang shí diǎn jiù shuìjiào.",
+      "es": "Además casi ya no bebe y se acuesta a las diez."
+    },
+    {
+      "zh": "这个月他瘦了四公斤，同事们都说他看起来年轻了。",
+      "pinyin": "Zhège yuè tā shòu le sì gōngjīn, tóngshìmen dōu shuō tā kàn qǐlái niánqīng le.",
+      "es": "Este mes ha adelgazado cuatro kilos y sus compañeros dicen que parece más joven."
+    },
+    {
+      "zh": "以前走楼梯觉得累，现在他每天走楼梯到办公室，一点儿也不累。",
+      "pinyin": "Yǐqián zǒu lóutī juéde lèi, xiànzài tā měi tiān zǒu lóutī dào bàngōngshì, yìdiǎnr yě bú lèi.",
+      "es": "Antes se cansaba en las escaleras; ahora sube a pie a la oficina cada día sin cansarse nada."
+    },
+    {
+      "zh": "他的妻子也开始跟他一起锻炼。",
+      "pinyin": "Tā de qīzi yě kāishǐ gēn tā yìqǐ duànliàn.",
+      "es": "Su mujer también ha empezado a hacer ejercicio con él."
+    },
+    {
+      "zh": "老张说，身体健康比什么都重要。",
+      "pinyin": "Lǎo Zhāng shuō, shēntǐ jiànkāng bǐ shénme dōu zhòngyào.",
+      "es": "Lao Zhang dice que la salud es lo más importante."
+    },
+    {
+      "zh": "以前他买衣服总是买大的，现在可以穿以前的衣服了。",
+      "pinyin": "Yǐqián tā mǎi yīfu zǒngshì mǎi dà de, xiànzài kěyǐ chuān yǐqián de yīfu le.",
+      "es": "Antes siempre se compraba la ropa grande; ahora vuelve a ponerse su ropa de antes."
+    },
+    {
+      "zh": "他觉得自己又回到了三十岁。",
+      "pinyin": "Tā juéde zìjǐ yòu huí dào le sānshí suì.",
+      "es": "Se siente como si volviera a tener treinta años."
+    },
+    {
+      "zh": "小李说他做得很好。",
+      "pinyin": "Xiǎolǐ shuō tā zuò de hěn hǎo.",
+      "es": "Xiaoli le dice que lo está haciendo muy bien."
+    }
+  ],
+  "senses": [
+    {
+      "sentence": 2,
+      "hanzi": "点",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "老张锻炼多长时间了？",
+      "options": [
+        "一个星期",
+        "一个月",
+        "一年"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 0
+    },
+    {
+      "prompt": "这个月老张瘦了多少？",
+      "options": [
+        "四公斤",
+        "十公斤",
+        "两公斤"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 3
+    },
+    {
+      "prompt": "周末老张还做什么运动？",
+      "options": [
+        "爬山",
+        "游泳",
+        "踢足球"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 1
+    },
+    {
+      "kind": "inferential",
+      "prompt": "老张的妻子为什么也开始锻炼？",
+      "options": [
+        "她看到老张变化很大",
+        "医生让她锻炼",
+        "她想认识小李"
+      ],
+      "answer_index": 0,
+      "evidence_sentences": [
+        3,
+        5
+      ],
+      "rationale_es": "Ve que su marido ha adelgazado y está mucho mejor, y se anima a hacer ejercicio con él."
+    }
+  ]
+}

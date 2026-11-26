@@ -1,0 +1,114 @@
+{
+  "slug": "domingo-01-sunday",
+  "title": "星期天做什么",
+  "title_es": "¿Qué hacemos el domingo?",
+  "hsk_level": 1,
+  "format": "short_text",
+  "topic": "ocio",
+  "series": "domingo",
+  "series_index": 1,
+  "target_words": [
+    "星期天",
+    "玩",
+    "电影"
+  ],
+  "target_grammar": [
+    {
+      "code": "2.6.4",
+      "level": 1
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "小美是大学生，她很喜欢星期天。",
+      "pinyin": "Xiǎoměi shì dàxuéshēng, tā hěn xǐhuan xīngqītiān.",
+      "es": "Xiaomei es universitaria y le encantan los domingos."
+    },
+    {
+      "zh": "星期天她不上课，九点起床。",
+      "pinyin": "Xīngqītiān tā bú shàngkè, jiǔ diǎn qǐchuáng.",
+      "es": "Los domingos no tiene clase y se levanta a las nueve."
+    },
+    {
+      "zh": "上午她在家看书，听歌。",
+      "pinyin": "Shàngwǔ tā zài jiā kàn shū, tīng gē.",
+      "es": "Por la mañana lee en casa y escucha canciones."
+    },
+    {
+      "zh": "下午她和朋友大明去外边玩。",
+      "pinyin": "Xiàwǔ tā hé péngyou Dàmíng qù wàibian wán.",
+      "es": "Por la tarde sale con su amigo Daming."
+    },
+    {
+      "zh": "他们有的时候去看电影，有的时候去书店。",
+      "pinyin": "Tāmen yǒude shíhou qù kàn diànyǐng, yǒude shíhou qù shūdiàn.",
+      "es": "A veces van al cine y a veces a la librería."
+    },
+    {
+      "zh": "晚上她在家做饭，吃了晚饭，看一点儿电视。",
+      "pinyin": "Wǎnshang tā zài jiā zuò fàn, chī le wǎnfàn, kàn yìdiǎnr diànshì.",
+      "es": "Por la noche cocina en casa, cena y ve un poco la tele."
+    },
+    {
+      "zh": "小美觉得星期天太好了。",
+      "pinyin": "Xiǎoměi juéde xīngqītiān tài hǎo le.",
+      "es": "A Xiaomei le parece que los domingos son geniales."
+    }
+  ],
+  "senses": [
+    {
+      "sentence": 1,
+      "hanzi": "点",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "星期天小美几点起床？",
+      "options": [
+        "七点",
+        "九点",
+        "十点"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 1
+    },
+    {
+      "prompt": "下午小美和谁去玩？",
+      "options": [
+        "大明",
+        "妈妈",
+        "同学们"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 3
+    },
+    {
+      "prompt": "星期天上午小美做什么？",
+      "options": [
+        "看书，听歌",
+        "看电影",
+        "做饭"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 2
+    },
+    {
+      "kind": "inferential",
+      "prompt": "小美为什么喜欢星期天？",
+      "options": [
+        "她可以上课",
+        "她不上课，可以玩",
+        "她要工作"
+      ],
+      "answer_index": 1,
+      "evidence_sentences": [
+        1,
+        3
+      ],
+      "rationale_es": "Los domingos no tiene clase, se levanta tarde y sale con su amigo: es su día libre."
+    }
+  ]
+}

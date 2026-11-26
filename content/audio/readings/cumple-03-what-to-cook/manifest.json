@@ -1,0 +1,65 @@
+{
+  "kind": "neural",
+  "owner": "readings/cumple-03-what-to-cook",
+  "produced_by": "edge-tts:zh-CN-XiaoxiaoNeural+zh-CN-XiaoyiNeural+zh-CN-YunjianNeural",
+  "license": "provisional: edge-tts, no apto para publicar",
+  "provisional": true,
+  "clips": [
+    {
+      "key": "00",
+      "file": "00.m4a",
+      "duration_ms": 3787,
+      "voice": "zh-CN-YunjianNeural",
+      "source_hash": "fbdee536324cba81831ec6d1517d0d886c45abb20c1bf6dcb543277a2d1a32a8"
+    },
+    {
+      "key": "01",
+      "file": "01.m4a",
+      "duration_ms": 2467,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "909c98f46182189261fdb3bde1a0f9fd42fca523eaf956fee29b06a42048e37c"
+    },
+    {
+      "key": "02",
+      "file": "02.m4a",
+      "duration_ms": 4483,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "source_hash": "cb20abf7b40976a4c7ca9b35a9993af3b06e9fccac47ff6b71ed0ca02ef818d1"
+    },
+    {
+      "key": "03",
+      "file": "03.m4a",
+      "duration_ms": 3787,
+      "voice": "zh-CN-YunjianNeural",
+      "source_hash": "5bd4599fe2cf972f7a010f08ae8c832a79232dacd228539c33d24452f4c6ad2c"
+    },
+    {
+      "key": "04",
+      "file": "04.m4a",
+      "duration_ms": 3427,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "12e281c1378e5fbdbc1960938b37139469eee62db78d6846802116649ce44e3c"
+    },
+    {
+      "key": "05",
+      "file": "05.m4a",
+      "duration_ms": 3883,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "source_hash": "7101668ecebb772ee719a30ae73f09df9e56aebf49eadfe8d60fa67598c506ae"
+    },
+    {
+      "key": "06",
+      "file": "06.m4a",
+      "duration_ms": 3331,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "ffe44f9b86ece058deb298d287b1522941f54b1127201ff47e6cb15e1c6a9213"
+    },
+    {
+      "key": "07",
+      "file": "07.m4a",
+      "duration_ms": 5059,
+      "voice": "zh-CN-YunjianNeural",
+      "source_hash": "fb8b5969f35bf72029238f3318b21c203cc7d99fe57b07eadc0d97abb7c2bc19"
+    }
+  ]
+}

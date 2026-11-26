@@ -1,0 +1,106 @@
+{
+  "slug": "domingo-04-snow",
+  "title": "下雪了",
+  "title_es": "Nieva",
+  "hsk_level": 1,
+  "format": "story",
+  "topic": "ocio",
+  "series": "domingo",
+  "series_index": 4,
+  "target_words": [
+    "雪",
+    "冷",
+    "外边"
+  ],
+  "target_grammar": [
+    {
+      "code": "6.1.2",
+      "level": 1
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "十二月的一个星期天，外边下雪了。",
+      "pinyin": "Shí'èr yuè de yí gè xīngqītiān, wàibian xià xuě le.",
+      "es": "Un domingo de diciembre nieva."
+    },
+    {
+      "zh": "小美非常高兴，她很喜欢雪。",
+      "pinyin": "Xiǎoměi fēicháng gāoxìng, tā hěn xǐhuan xuě.",
+      "es": "Xiaomei se pone contentísima; le encanta la nieve."
+    },
+    {
+      "zh": "她给大明打电话，请他去外边玩。",
+      "pinyin": "Tā gěi Dàmíng dǎ diànhuà, qǐng tā qù wàibian wán.",
+      "es": "Llama a Daming para salir a jugar fuera."
+    },
+    {
+      "zh": "大明说外边太冷了，他想在家看电视。",
+      "pinyin": "Dàmíng shuō wàibian tài lěng le, tā xiǎng zài jiā kàn diànshì.",
+      "es": "Daming dice que fuera hace demasiado frío y que quiere quedarse viendo la tele."
+    },
+    {
+      "zh": "小美说雪真的很漂亮。",
+      "pinyin": "Xiǎoměi shuō xuě zhēn de hěn piàoliang.",
+      "es": "Xiaomei le dice que la nieve es preciosa de verdad."
+    },
+    {
+      "zh": "下午，大明穿了很多衣服，来了。",
+      "pinyin": "Xiàwǔ, Dàmíng chuān le hěn duō yīfu, lái le.",
+      "es": "Por la tarde, Daming aparece con mucha ropa puesta."
+    },
+    {
+      "zh": "他们在外边玩了两个小时，都很高兴。",
+      "pinyin": "Tāmen zài wàibian wán le liǎng gè xiǎoshí, dōu hěn gāoxìng.",
+      "es": "Pasan dos horas jugando fuera y los dos se lo pasan muy bien."
+    }
+  ],
+  "senses": [],
+  "questions": [
+    {
+      "prompt": "小美喜欢什么？",
+      "options": [
+        "雨",
+        "雪",
+        "热天气"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 1
+    },
+    {
+      "prompt": "小美打电话的时候，大明想做什么？",
+      "options": [
+        "在家看电视",
+        "去外边玩",
+        "去学校"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 3
+    },
+    {
+      "prompt": "他们在外边玩了多长时间？",
+      "options": [
+        "一个小时",
+        "两个小时",
+        "三个小时"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 6
+    },
+    {
+      "kind": "inferential",
+      "prompt": "大明为什么穿了很多衣服？",
+      "options": [
+        "他生病了",
+        "外边很冷",
+        "他要去商店"
+      ],
+      "answer_index": 1,
+      "evidence_sentences": [
+        3,
+        5
+      ],
+      "rationale_es": "Daming se queja de que fuera hace demasiado frío y luego aparece muy abrigado: se ha puesto mucha ropa por el frío."
+    }
+  ]
+}

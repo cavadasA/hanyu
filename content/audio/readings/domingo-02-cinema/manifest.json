@@ -1,0 +1,58 @@
+{
+  "kind": "neural",
+  "owner": "readings/domingo-02-cinema",
+  "produced_by": "edge-tts:zh-CN-XiaoyiNeural",
+  "license": "provisional: edge-tts, no apto para publicar",
+  "provisional": true,
+  "clips": [
+    {
+      "key": "00",
+      "file": "00.m4a",
+      "duration_ms": 4771,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "2316af9e6f586764f949d59601f55f06324db07fa912b3de5d300d231bb4e8ec"
+    },
+    {
+      "key": "01",
+      "file": "01.m4a",
+      "duration_ms": 3979,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "ac913abe1403ed76ad95f14fbbf1a79d2059a5524ecee0fa1ed75825c56051ef"
+    },
+    {
+      "key": "02",
+      "file": "02.m4a",
+      "duration_ms": 2755,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "d67338afe726dbd973016d3c5d453496371f28206b6182a3616e7c75e47b6601"
+    },
+    {
+      "key": "03",
+      "file": "03.m4a",
+      "duration_ms": 3643,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "5a71b615b91a941aac6cb77f9cca2ab52b96eae20d946e08499f7edfd68df4f4"
+    },
+    {
+      "key": "04",
+      "file": "04.m4a",
+      "duration_ms": 3763,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "2c95e5ca39d8f207dd7214c96a2ec608382a3361b862447b712cd26ed29a38bc"
+    },
+    {
+      "key": "05",
+      "file": "05.m4a",
+      "duration_ms": 2611,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "5e73ce04b7e13b8cef098fb026152c8cba6a7254904b7c05c50c17a6775a2bf3"
+    },
+    {
+      "key": "06",
+      "file": "06.m4a",
+      "duration_ms": 4195,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "cacf2feb43a2bfaab87331482c679d5e619c6f0e0681d3757fd67105b0f5bad7"
+    }
+  ]
+}

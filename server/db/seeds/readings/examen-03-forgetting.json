@@ -1,0 +1,130 @@
+{
+  "slug": "examen-03-forgetting",
+  "title": "记了又忘",
+  "title_es": "Memorizo y lo olvido",
+  "hsk_level": 3,
+  "format": "dialogue",
+  "topic": "estudio",
+  "series": "examen",
+  "series_index": 3,
+  "target_words": [
+    "忘",
+    "复习",
+    "明白",
+    "应该"
+  ],
+  "target_grammar": [
+    {
+      "code": "6.1.1",
+      "level": 3
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "李华：刘老师，我记了很多词，可是过几天就忘了，怎么办？",
+      "pinyin": "Lǐ Huá: Liú lǎoshī, wǒ jì le hěn duō cí, kěshì guò jǐ tiān jiù wàng le, zěnmebàn?",
+      "es": "Li Hua: Profesora Liu, memorizo muchas palabras pero a los pocos días se me olvidan. ¿Qué hago?"
+    },
+    {
+      "zh": "刘老师：只记不用，当然容易忘。",
+      "pinyin": "Liú lǎoshī: Zhī jì búyòng, dāngrán róngyì wàng.",
+      "es": "Profesora Liu: Si solo memorizas y no las usas, claro que se olvidan."
+    },
+    {
+      "zh": "李华：那我应该怎么用呢？",
+      "pinyin": "Lǐ Huá: Nà wǒ yīnggāi zěnme yòng ne?",
+      "es": "Li Hua: ¿Y cómo debería usarlas?"
+    },
+    {
+      "zh": "刘老师：每学一个词，你可以用它说一个句子。",
+      "pinyin": "Liú lǎoshī: Měi xué yí gè cí, nǐ kěyǐ yòng tā shuō yí gè jùzi.",
+      "es": "Profesora Liu: Cada vez que aprendas una palabra, di una frase con ella."
+    },
+    {
+      "zh": "李华：写下来也可以吗？",
+      "pinyin": "Lǐ Huá: Xiě xiàlái yě kěyǐ ma?",
+      "es": "Li Hua: ¿También vale escribirla?"
+    },
+    {
+      "zh": "刘老师：可以。还有，第二天、第三天和一个星期以后，都要再复习一遍。",
+      "pinyin": "Liú lǎoshī: Kěyǐ. Hái yǒu, dì-èr tiān, dì-sān tiān hé yí gè xīngqī yǐhòu, dōu yào zài fùxí yí biàn.",
+      "es": "Profesora Liu: Sí. Y además tienes que repasarla al día siguiente, al tercer día y a la semana."
+    },
+    {
+      "zh": "李华：我明白了，复习的时间很重要。",
+      "pinyin": "Lǐ Huá: Wǒ míngbai le, fùxí de shíjiān hěn zhòngyào.",
+      "es": "Li Hua: Entendido: el momento del repaso es importante."
+    },
+    {
+      "zh": "刘老师：对。不要着急，慢慢来，一定会有用的。",
+      "pinyin": "Liú lǎoshī: Duì. Búyào zháojí, màn màn lái, yídìng huì yǒuyòng de.",
+      "es": "Profesora Liu: Eso es. Sin prisa, poco a poco; seguro que funciona."
+    },
+    {
+      "zh": "李华：谢谢老师，我今天就开始试试。",
+      "pinyin": "Lǐ Huá: Xièxie lǎoshī, wǒ jīntiān jiù kāishǐ shì shì.",
+      "es": "Li Hua: Gracias, profesora; hoy mismo empiezo a probarlo."
+    },
+    {
+      "zh": "刘老师：好，一个星期以后告诉我有没有用。",
+      "pinyin": "Liú lǎoshī: Hǎo, yí gè xīngqī yǐhòu gàosu wǒ yǒu méiyǒu yòng.",
+      "es": "Profesora Liu: Muy bien; dentro de una semana me cuentas si funciona."
+    }
+  ],
+  "senses": [
+    {
+      "sentence": 7,
+      "hanzi": "会",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "李华有什么问题？",
+      "options": [
+        "记的词很快就忘了",
+        "不想学习",
+        "没有课本"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 0
+    },
+    {
+      "prompt": "刘老师说学一个词以后可以做什么？",
+      "options": [
+        "马上睡觉",
+        "用它说一个句子",
+        "问同学"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 3
+    },
+    {
+      "prompt": "李华问写下来可以吗，老师怎么说？",
+      "options": [
+        "可以",
+        "不可以",
+        "不知道"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 5
+    },
+    {
+      "kind": "inferential",
+      "prompt": "李华以后会怎么复习？",
+      "options": [
+        "只在考试前复习",
+        "过一天、三天、一个星期再复习",
+        "不复习了"
+      ],
+      "answer_index": 1,
+      "evidence_sentences": [
+        5,
+        6
+      ],
+      "rationale_es": "La profesora le explica cuándo repasar y él responde que lo ha entendido: repasará al día siguiente, al tercer día y a la semana."
+    }
+  ]
+}

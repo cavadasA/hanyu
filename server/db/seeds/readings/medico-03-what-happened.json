@@ -1,0 +1,111 @@
+{
+  "slug": "medico-03-what-happened",
+  "title": "你怎么了？",
+  "title_es": "¿Qué te pasa?",
+  "hsk_level": 1,
+  "format": "dialogue",
+  "topic": "trabajo",
+  "series": "medico",
+  "series_index": 3,
+  "target_words": [
+    "怎么",
+    "冷",
+    "休息"
+  ],
+  "target_grammar": [
+    {
+      "code": "5.2.2",
+      "level": 1
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "张医生：你好，请坐。你怎么了？",
+      "pinyin": "Zhāng yīshēng: Nǐ hǎo, qǐng zuò. Nǐ zěnme le?",
+      "es": "Doctor Zhang: Hola, siéntate. ¿Qué te pasa?"
+    },
+    {
+      "zh": "小白：医生，我昨天晚上没睡觉，今天也不想吃饭。",
+      "pinyin": "Xiǎobái: Yīshēng, wǒ zuótiān wǎnshang méi shuìjiào, jīntiān yě bù xiǎng chī fàn.",
+      "es": "Xiaobai: Doctor, anoche no dormí y hoy tampoco tengo ganas de comer."
+    },
+    {
+      "zh": "张医生：你热吗？冷吗？",
+      "pinyin": "Zhāng yīshēng: Nǐ rè ma? Lěng ma?",
+      "es": "Doctor Zhang: ¿Tienes calor? ¿Tienes frío?"
+    },
+    {
+      "zh": "小白：我有一点儿冷。",
+      "pinyin": "Xiǎobái: Wǒ yǒu yìdiǎnr lěng.",
+      "es": "Xiaobai: Tengo un poco de frío."
+    },
+    {
+      "zh": "张医生：昨天下雨了，你穿的衣服太少了。",
+      "pinyin": "Zhāng yīshēng: Zuótiān xià yǔ le, nǐ chuān de yīfu tài shǎo le.",
+      "es": "Doctor Zhang: Ayer llovió y llevabas muy poca ropa."
+    },
+    {
+      "zh": "小白：对，昨天我在外边玩了两个小时。",
+      "pinyin": "Xiǎobái: Duì, zuótiān wǒ zài wàibian wán le liǎng gè xiǎoshí.",
+      "es": "Xiaobai: Sí, ayer estuve jugando fuera dos horas."
+    },
+    {
+      "zh": "张医生：没什么大问题。回家多喝水，多休息，明天不要去学校。",
+      "pinyin": "Zhāng yīshēng: Méi shénme dà wèntí. Huí jiā duō hē shuǐ, duō xiūxi, míngtiān búyào qù xuéxiào.",
+      "es": "Doctor Zhang: No es nada grave. En casa bebe mucha agua y descansa, y mañana no vayas a clase."
+    },
+    {
+      "zh": "小白：好的，谢谢医生！",
+      "pinyin": "Xiǎobái: Hǎo de, xièxie yīshēng!",
+      "es": "Xiaobai: Vale, ¡gracias, doctor!"
+    }
+  ],
+  "senses": [],
+  "questions": [
+    {
+      "prompt": "小白昨天晚上怎么了？",
+      "options": [
+        "没吃饭",
+        "没睡觉",
+        "没上课"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 1
+    },
+    {
+      "prompt": "医生说小白明天要做什么？",
+      "options": [
+        "在家休息",
+        "去学校",
+        "去医院"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 6
+    },
+    {
+      "prompt": "小白昨天在外边玩了多长时间？",
+      "options": [
+        "一个小时",
+        "两个小时",
+        "半个小时"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 5
+    },
+    {
+      "kind": "inferential",
+      "prompt": "小白为什么生病了？",
+      "options": [
+        "吃了很多东西",
+        "下雨天在外边玩，衣服穿少了",
+        "工作太忙了"
+      ],
+      "answer_index": 1,
+      "evidence_sentences": [
+        4,
+        5
+      ],
+      "rationale_es": "Ayer llovía, llevaba poca ropa y estuvo dos horas jugando fuera: se ha resfriado."
+    }
+  ]
+}

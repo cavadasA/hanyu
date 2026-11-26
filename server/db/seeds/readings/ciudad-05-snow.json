@@ -1,0 +1,111 @@
+{
+  "slug": "ciudad-05-snow",
+  "title": "想看雪",
+  "title_es": "Quiero ver la nieve",
+  "hsk_level": 1,
+  "format": "dialogue",
+  "topic": "lugares",
+  "series": "ciudad",
+  "series_index": 5,
+  "target_words": [
+    "雪",
+    "火车",
+    "小时"
+  ],
+  "target_grammar": [
+    {
+      "code": "2.5.2",
+      "level": 1
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "大卫：小王，明年我想坐火车去玩，你想去吗？",
+      "pinyin": "Dàwèi: Xiǎowáng, míngnián wǒ xiǎng zuò huǒchē qù wán, nǐ xiǎng qù ma?",
+      "es": "David: Xiaowang, el año que viene quiero viajar en tren, ¿te apetece venir?"
+    },
+    {
+      "zh": "小王：想！你想去哪儿？",
+      "pinyin": "Xiǎowáng: Xiǎng! Nǐ xiǎng qù nǎr?",
+      "es": "Xiaowang: ¡Sí! ¿Adónde quieres ir?"
+    },
+    {
+      "zh": "大卫：我想看雪。",
+      "pinyin": "Dàwèi: Wǒ xiǎng kàn xuě.",
+      "es": "David: Quiero ver la nieve."
+    },
+    {
+      "zh": "小王：那我们一月去吧，一月下雪。",
+      "pinyin": "Xiǎowáng: Nà wǒmen yī yuè qù ba, yī yuè xià xuě.",
+      "es": "Xiaowang: Entonces vamos en enero; en enero nieva."
+    },
+    {
+      "zh": "大卫：坐火车要多少个小时？",
+      "pinyin": "Dàwèi: Zuò huǒchē yào duōshao gè xiǎoshí?",
+      "es": "David: ¿Cuántas horas se tarda en tren?"
+    },
+    {
+      "zh": "小王：二十个小时。坐飞机两个小时。",
+      "pinyin": "Xiǎowáng: Èrshí gè xiǎoshí. Zuò fēijī liǎng gè xiǎoshí.",
+      "es": "Xiaowang: Veinte horas. En avión, dos."
+    },
+    {
+      "zh": "大卫：二十个小时太多了，我们坐飞机吧。",
+      "pinyin": "Dàwèi: Èrshí gè xiǎoshí tài duō le, wǒmen zuò fēijī ba.",
+      "es": "David: Veinte horas es demasiado; mejor vamos en avión."
+    },
+    {
+      "zh": "小王：好，我们明天去买吧。",
+      "pinyin": "Xiǎowáng: Hǎo, wǒmen míngtiān qù mǎi ba.",
+      "es": "Xiaowang: Vale, mañana vamos a comprar los billetes."
+    }
+  ],
+  "senses": [],
+  "questions": [
+    {
+      "prompt": "大卫想看什么？",
+      "options": [
+        "雪",
+        "雨",
+        "电影"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 2
+    },
+    {
+      "prompt": "坐火车要几个小时？",
+      "options": [
+        "两个",
+        "十个",
+        "二十个"
+      ],
+      "answer_index": 2,
+      "evidence_sentence": 5
+    },
+    {
+      "prompt": "坐飞机要几个小时？",
+      "options": [
+        "两个",
+        "二十个",
+        "十个"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 5
+    },
+    {
+      "kind": "inferential",
+      "prompt": "大卫为什么不想坐火车？",
+      "options": [
+        "火车不好",
+        "要的时间太多",
+        "钱太多"
+      ],
+      "answer_index": 1,
+      "evidence_sentences": [
+        5,
+        6
+      ],
+      "rationale_es": "En tren son veinte horas y en avión solo dos: a David le parece demasiado tiempo."
+    }
+  ]
+}

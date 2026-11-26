@@ -1,0 +1,135 @@
+{
+  "slug": "mudanza-02-moving-day",
+  "title": "搬家那天",
+  "title_es": "El día de la mudanza",
+  "hsk_level": 3,
+  "format": "story",
+  "topic": "vida diaria",
+  "series": "mudanza",
+  "series_index": 2,
+  "target_words": [
+    "箱子",
+    "帮",
+    "搬",
+    "累"
+  ],
+  "target_grammar": [
+    {
+      "code": "6.2.1",
+      "level": 3
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "星期六早上，大伟开车来帮小周搬家。",
+      "pinyin": "Xīngqīliù zǎoshang, Dàwěi kāichē lái bāng Xiǎozhōu bānjiā.",
+      "es": "El sábado por la mañana, Dawei viene en coche a ayudar a Xiaozhou con la mudanza."
+    },
+    {
+      "zh": "小周的东西不多，一共有八个箱子。",
+      "pinyin": "Xiǎozhōu de dōngxi bù duō, yígòng yǒu bā gè xiāngzi.",
+      "es": "Xiaozhou no tiene muchas cosas: ocho cajas en total."
+    },
+    {
+      "zh": "但是她的书特别多，有两个箱子里都是书，大伟一个人搬不动。",
+      "pinyin": "Dànshì tā de shū tèbié duō, yǒu liǎng gè xiāngzi lǐ dōu shì shū, Dàwěi yí gè rén bān bú dòng.",
+      "es": "Pero tiene muchísimos libros: dos cajas están llenas y Dawei no puede cargarlas él solo."
+    },
+    {
+      "zh": "新房子在六层，没有电梯，他们只能走楼梯。",
+      "pinyin": "Xīn fángzi zài liù céng, méiyǒu diàntī, tāmen zhǐ néng zǒu lóutī.",
+      "es": "El piso nuevo está en la sexta planta, no hay ascensor y tienen que subir por la escalera."
+    },
+    {
+      "zh": "搬了两个小时，他们都又饿又累。",
+      "pinyin": "Bān le liǎng gè xiǎoshí, tāmen dōu yòu è yòu lèi.",
+      "es": "Tras dos horas de mudanza, los dos tienen hambre y están agotados."
+    },
+    {
+      "zh": "小周叫了外卖，请大伟吃饭。",
+      "pinyin": "Xiǎozhōu jiào le wàimài, qǐng Dàwěi chī fàn.",
+      "es": "Xiaozhou pide comida a domicilio e invita a Dawei."
+    },
+    {
+      "zh": "吃完饭，大伟帮她把床和桌子放好。",
+      "pinyin": "Chī wán fàn, Dàwěi bāng tā bǎ chuáng hé zhuōzi fàng hǎo.",
+      "es": "Después de comer, Dawei la ayuda a colocar la cama y la mesa."
+    },
+    {
+      "zh": "晚上，房间终于干净了。",
+      "pinyin": "Wǎnshang, fángjiān zhōngyú gānjìng le.",
+      "es": "Por la noche, la habitación por fin está limpia y en orden."
+    },
+    {
+      "zh": "小周觉得，有一个好朋友真好。",
+      "pinyin": "Xiǎozhōu juéde, yǒu yí gè hǎo péngyou zhēn hǎo.",
+      "es": "Xiaozhou piensa que tener un buen amigo es una maravilla."
+    },
+    {
+      "zh": "大伟说，下次搬家的时候，一定要先找一个有电梯的房子。",
+      "pinyin": "Dàwěi shuō, xià cì bānjiā de shíhou, yídìng yào xiān zhǎo yí gè yǒu diàntī de fángzi.",
+      "es": "Dawei dice que, la próxima vez que se mude, primero busque un piso con ascensor."
+    },
+    {
+      "zh": "小周笑了，说她最近不会再搬家了。",
+      "pinyin": "Xiǎozhōu xiào le, shuō tā zuìjìn bú huì zài bānjiā le.",
+      "es": "Xiaozhou se ríe y le dice que no piensa mudarse otra vez en mucho tiempo."
+    }
+  ],
+  "senses": [
+    {
+      "sentence": 10,
+      "hanzi": "会",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "小周一共有几个箱子？",
+      "options": [
+        "两个",
+        "八个",
+        "六个"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 1
+    },
+    {
+      "prompt": "新房子在几层？",
+      "options": [
+        "六层",
+        "八层",
+        "二层"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 3
+    },
+    {
+      "prompt": "小周请大伟吃什么？",
+      "options": [
+        "外卖",
+        "饺子",
+        "鱼"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 5
+    },
+    {
+      "kind": "inferential",
+      "prompt": "小周为什么请大伟吃饭？",
+      "options": [
+        "大伟过生日",
+        "想谢谢大伟帮她搬家",
+        "大伟没有钱"
+      ],
+      "answer_index": 1,
+      "evidence_sentences": [
+        0,
+        5
+      ],
+      "rationale_es": "Dawei se ha pasado la mañana ayudándola con la mudanza: lo invita a comer para darle las gracias."
+    }
+  ]
+}

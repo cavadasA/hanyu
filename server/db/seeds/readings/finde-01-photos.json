@@ -1,0 +1,130 @@
+{
+  "slug": "finde-01-photos",
+  "title": "爱拍照的小美",
+  "title_es": "A Xiaomei le encanta hacer fotos",
+  "hsk_level": 3,
+  "format": "short_text",
+  "topic": "ocio",
+  "series": "finde",
+  "series_index": 1,
+  "target_words": [
+    "感兴趣",
+    "相机",
+    "关注",
+    "照片"
+  ],
+  "target_grammar": [
+    {
+      "code": "6.3.2",
+      "level": 3
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "小美对拍照特别感兴趣。",
+      "pinyin": "Xiǎoměi duì pāizhào tèbié gǎn xìngqù.",
+      "es": "A Xiaomei le interesa muchísimo la fotografía."
+    },
+    {
+      "zh": "去年她用自己的钱买了一个相机。",
+      "pinyin": "Qùnián tā yòng zìjǐ de qián mǎi le yí gè xiàngjī.",
+      "es": "El año pasado se compró una cámara con su propio dinero."
+    },
+    {
+      "zh": "每个周末，她都带着相机出去，照花、照树，也照城市里的人。",
+      "pinyin": "Měi gè zhōumò, tā dōu dài zhe xiàngjī chūqù, zhào huā, zhào shù, yě zhào chéngshì lǐ de rén.",
+      "es": "Cada fin de semana sale con la cámara a fotografiar flores, árboles y gente de la ciudad."
+    },
+    {
+      "zh": "她的朋友阿明也喜欢拍照，但是他只用手机。",
+      "pinyin": "Tā de péngyou Ā Míng yě xǐhuan pāizhào, dànshì tā zhī yòng shǒujī.",
+      "es": "Su amigo A Ming también hace fotos, pero solo con el móvil."
+    },
+    {
+      "zh": "阿明说手机方便，小美说相机照得更清楚。",
+      "pinyin": "Ā Míng shuō shǒujī fāngbiàn, Xiǎoměi shuō xiàngjī zhào de gèng qīngchu.",
+      "es": "A Ming dice que el móvil es más práctico; Xiaomei, que la cámara saca fotos más nítidas."
+    },
+    {
+      "zh": "他们常常一起去公园或者老街拍照。",
+      "pinyin": "Tāmen chángcháng yìqǐ qù gōngyuán huòzhě lǎo jiē pāizhào.",
+      "es": "Suelen ir juntos al parque o a las calles antiguas a hacer fotos."
+    },
+    {
+      "zh": "小美把好看的照片放在网上，有很多人关注她。",
+      "pinyin": "Xiǎoměi bǎ hǎokàn de zhàopiàn fàng zài wǎngshang, yǒu hěn duō rén guānzhù tā.",
+      "es": "Xiaomei sube sus mejores fotos a internet y la sigue mucha gente."
+    },
+    {
+      "zh": "她最喜欢早上的时候拍照，因为那时候的太阳最好看。",
+      "pinyin": "Tā zuì xǐhuan zǎoshang de shíhou pāizhào, yīnwèi nà shíhou de tàiyáng zuìhǎo kàn.",
+      "es": "Lo que más le gusta es hacer fotos por la mañana, porque es cuando la luz del sol es más bonita."
+    },
+    {
+      "zh": "上个月，她的一张照片还上了一个有名的网站。",
+      "pinyin": "Shàng gè yuè, tā de yì zhāng zhàopiàn hái shàng le yí gè yǒumíng de wǎngzhàn.",
+      "es": "El mes pasado, una de sus fotos incluso salió en una web conocida."
+    },
+    {
+      "zh": "阿明说，他也想买一个相机了。",
+      "pinyin": "Ā Míng shuō, tā yě xiǎng mǎi yí gè xiàngjī le.",
+      "es": "A Ming dice que ahora él también quiere comprarse una cámara."
+    }
+  ],
+  "senses": [
+    {
+      "sentence": 2,
+      "hanzi": "花",
+      "occurrence": 0,
+      "hsk_level": 2,
+      "sense_index": 1
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "小美对什么感兴趣？",
+      "options": [
+        "唱歌",
+        "拍照",
+        "跑步"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 0
+    },
+    {
+      "prompt": "阿明拍照用什么？",
+      "options": [
+        "手机",
+        "相机",
+        "电脑"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 3
+    },
+    {
+      "prompt": "小美用谁的钱买了相机？",
+      "options": [
+        "自己的",
+        "妈妈的",
+        "阿明的"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 1
+    },
+    {
+      "kind": "inferential",
+      "prompt": "小美觉得相机比手机好在哪儿？",
+      "options": [
+        "拍的照片更清楚",
+        "更便宜",
+        "更方便"
+      ],
+      "answer_index": 0,
+      "evidence_sentences": [
+        3,
+        4
+      ],
+      "rationale_es": "A Ming defiende el móvil por práctico, pero Xiaomei prefiere la cámara porque las fotos salen más nítidas."
+    }
+  ]
+}

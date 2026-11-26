@@ -1,0 +1,101 @@
+{
+  "slug": "ciudad-01-arrival",
+  "title": "大卫来中国了",
+  "title_es": "David llega a China",
+  "hsk_level": 1,
+  "format": "short_text",
+  "topic": "lugares",
+  "series": "ciudad",
+  "series_index": 1,
+  "target_words": [
+    "飞机",
+    "中国",
+    "住"
+  ],
+  "target_grammar": [
+    {
+      "code": "5.3.4",
+      "level": 1
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "大卫是大学生，今年二十一岁。",
+      "pinyin": "Dàwèi shì dàxuéshēng, jīnnián èrshíyī suì.",
+      "es": "David es universitario y tiene veintiún años."
+    },
+    {
+      "zh": "他坐了十二个小时飞机，来中国学习汉语。",
+      "pinyin": "Tā zuò le shí'èr gè xiǎoshí fēijī, lái Zhōngguó xuéxí Hànyǔ.",
+      "es": "Ha volado doce horas para venir a China a estudiar chino."
+    },
+    {
+      "zh": "他住在大学里，房间有一点儿小。",
+      "pinyin": "Tā zhù zài dàxué lǐ, fángjiān yǒu yìdiǎnr xiǎo.",
+      "es": "Vive en la universidad; su habitación es un poco pequeña."
+    },
+    {
+      "zh": "大卫的中国朋友叫小王，他们是同学。",
+      "pinyin": "Dàwèi de Zhōngguó péngyou jiào Xiǎowáng, tāmen shì tóngxué.",
+      "es": "El amigo chino de David se llama Xiaowang; son compañeros."
+    },
+    {
+      "zh": "小王说，大学外边有很多饭店和商店。",
+      "pinyin": "Xiǎowáng shuō, dàxué wàibian yǒu hěn duō fàndiàn hé shāngdiàn.",
+      "es": "Xiaowang dice que fuera de la universidad hay muchos restaurantes y tiendas."
+    },
+    {
+      "zh": "明天是星期天，小王想和大卫去外边看看。",
+      "pinyin": "Míngtiān shì xīngqītiān, Xiǎowáng xiǎng hé Dàwèi qù wàibian kànkan.",
+      "es": "Mañana es domingo y Xiaowang quiere salir a dar una vuelta con David."
+    }
+  ],
+  "senses": [],
+  "questions": [
+    {
+      "prompt": "大卫坐了几个小时飞机？",
+      "options": [
+        "二十个",
+        "十二个",
+        "两个"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 1
+    },
+    {
+      "prompt": "大卫住在哪儿？",
+      "options": [
+        "大学里",
+        "饭店里",
+        "小王家"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 2
+    },
+    {
+      "prompt": "小王是大卫的什么人？",
+      "options": [
+        "老师",
+        "同学",
+        "哥哥"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 3
+    },
+    {
+      "kind": "inferential",
+      "prompt": "明天他们可能去哪儿？",
+      "options": [
+        "医院",
+        "火车上",
+        "大学外边的饭店和商店"
+      ],
+      "answer_index": 2,
+      "evidence_sentences": [
+        4,
+        5
+      ],
+      "rationale_es": "Xiaowang le ha contado que fuera de la universidad hay restaurantes y tiendas, y mañana quiere salir a dar una vuelta con él."
+    }
+  ]
+}

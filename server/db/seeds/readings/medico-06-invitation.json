@@ -1,0 +1,111 @@
+{
+  "slug": "medico-06-invitation",
+  "title": "明天见",
+  "title_es": "Hasta mañana",
+  "hsk_level": 1,
+  "format": "dialogue",
+  "topic": "trabajo",
+  "series": "medico",
+  "series_index": 6,
+  "target_words": [
+    "打电话",
+    "请",
+    "没事"
+  ],
+  "target_grammar": [
+    {
+      "code": "5.2.2",
+      "level": 1
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "小白：喂，张医生，您好！我是小白。",
+      "pinyin": "Xiǎobái: Wèi, Zhāng yīshēng, nín hǎo! Wǒ shì Xiǎobái.",
+      "es": "Xiaobai: ¿Diga? ¡Hola, doctor Zhang! Soy Xiaobai."
+    },
+    {
+      "zh": "张医生：小白，你好！你现在怎么样？",
+      "pinyin": "Zhāng yīshēng: Xiǎobái, nǐ hǎo! Nǐ xiànzài zěnmeyàng?",
+      "es": "Doctor Zhang: ¡Hola, Xiaobai! ¿Qué tal estás?"
+    },
+    {
+      "zh": "小白：我好了，今天上午去学校了。",
+      "pinyin": "Xiǎobái: Wǒ hǎo le, jīntiān shàngwǔ qù xuéxiào le.",
+      "es": "Xiaobai: Ya estoy bien; esta mañana he ido a clase."
+    },
+    {
+      "zh": "张医生：太好了！你给我打电话有什么事？",
+      "pinyin": "Zhāng yīshēng: Tài hǎo le! Nǐ gěi wǒ dǎ diànhuà yǒu shénme shì?",
+      "es": "Doctor Zhang: ¡Estupendo! ¿Para qué me llamas?"
+    },
+    {
+      "zh": "小白：我妈妈想请您明天来我家吃饭。",
+      "pinyin": "Xiǎobái: Wǒ māma xiǎng qǐng nín míngtiān lái wǒ jiā chī fàn.",
+      "es": "Xiaobai: Mi madre quiere invitarle a cenar mañana en casa."
+    },
+    {
+      "zh": "张医生：明天是星期五，我晚上没事，可以去。",
+      "pinyin": "Zhāng yīshēng: Míngtiān shì xīngqīwǔ, wǒ wǎnshang méishì, kěyǐ qù.",
+      "es": "Doctor Zhang: Mañana es viernes; por la noche no tengo nada, puedo ir."
+    },
+    {
+      "zh": "小白：我家在医院后边，您下了班来吧。",
+      "pinyin": "Xiǎobái: Wǒ jiā zài yīyuàn hòu biān, nín xià le bān lái ba.",
+      "es": "Xiaobai: Mi casa está detrás del hospital; venga cuando salga del trabajo."
+    },
+    {
+      "zh": "张医生：好，明天见！",
+      "pinyin": "Zhāng yīshēng: Hǎo, míngtiān jiàn!",
+      "es": "Doctor Zhang: ¡Vale, hasta mañana!"
+    }
+  ],
+  "senses": [],
+  "questions": [
+    {
+      "prompt": "小白现在怎么样？",
+      "options": [
+        "病好了",
+        "还在医院",
+        "不想上学"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 2
+    },
+    {
+      "prompt": "明天是星期几？",
+      "options": [
+        "星期四",
+        "星期六",
+        "星期五"
+      ],
+      "answer_index": 2,
+      "evidence_sentence": 5
+    },
+    {
+      "prompt": "小白的家在哪儿？",
+      "options": [
+        "医院前边",
+        "医院后边",
+        "学校里"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 6
+    },
+    {
+      "kind": "inferential",
+      "prompt": "张医生明天什么时候去小白家？",
+      "options": [
+        "上午",
+        "晚上下班后",
+        "中午"
+      ],
+      "answer_index": 1,
+      "evidence_sentences": [
+        5,
+        6
+      ],
+      "rationale_es": "Dice que por la noche está libre y Xiaobai le pide que vaya al salir del trabajo: irá por la noche."
+    }
+  ]
+}

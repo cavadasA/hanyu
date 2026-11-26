@@ -1,0 +1,111 @@
+{
+  "slug": "mercado-01-how-much",
+  "title": "多少钱？",
+  "title_es": "¿Cuánto cuesta?",
+  "hsk_level": 1,
+  "format": "dialogue",
+  "topic": "compras",
+  "series": "mercado",
+  "series_index": 1,
+  "target_words": [
+    "多少",
+    "钱",
+    "鸡蛋"
+  ],
+  "target_grammar": [
+    {
+      "code": "7.1",
+      "level": 1
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "小丽：王先生，你好！今天的苹果怎么样？",
+      "pinyin": "Xiǎolì: Wáng xiānsheng, nǐ hǎo! Jīntiān de píngguǒ zěnmeyàng?",
+      "es": "Xiaoli: ¡Hola, señor Wang! ¿Qué tal las manzanas hoy?"
+    },
+    {
+      "zh": "王先生：非常好吃！一块五一个。",
+      "pinyin": "Wáng xiānsheng: Fēicháng hǎochī! Yí kuài wǔyī gè.",
+      "es": "Señor Wang: ¡Buenísimas! A uno cincuenta cada una."
+    },
+    {
+      "zh": "小丽：我要五个。有没有鸡蛋？",
+      "pinyin": "Xiǎolì: Wǒ yào wǔ gè. Yǒu méiyǒu jīdàn?",
+      "es": "Xiaoli: Me llevo cinco. ¿Tiene huevos?"
+    },
+    {
+      "zh": "王先生：有，在那边。你要多少？",
+      "pinyin": "Wáng xiānsheng: Yǒu, zài nàbiān. Nǐ yào duōshao?",
+      "es": "Señor Wang: Sí, están allí. ¿Cuántos quieres?"
+    },
+    {
+      "zh": "小丽：我要十个鸡蛋。多少钱？",
+      "pinyin": "Xiǎolì: Wǒ yào shí gè jīdàn. Duōshao qián?",
+      "es": "Xiaoli: Diez huevos. ¿Cuánto es?"
+    },
+    {
+      "zh": "王先生：苹果七块五，鸡蛋十块，十七块五。",
+      "pinyin": "Wáng xiānsheng: Píngguǒ qī kuài wǔ, jīdàn shí kuài, shíqī kuài wǔ.",
+      "es": "Señor Wang: Las manzanas, siete cincuenta; los huevos, diez: diecisiete cincuenta."
+    },
+    {
+      "zh": "小丽：给你二十块。",
+      "pinyin": "Xiǎolì: Gěi nǐ èrshí kuài.",
+      "es": "Xiaoli: Tome veinte."
+    },
+    {
+      "zh": "王先生：谢谢！明天再来！",
+      "pinyin": "Wáng xiānsheng: Xièxie! Míngtiān zài lái!",
+      "es": "Señor Wang: ¡Gracias! ¡Vuelve mañana!"
+    }
+  ],
+  "senses": [],
+  "questions": [
+    {
+      "prompt": "一个苹果多少钱？",
+      "options": [
+        "一块",
+        "一块五",
+        "五块"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 1
+    },
+    {
+      "prompt": "小丽要几个鸡蛋？",
+      "options": [
+        "十个",
+        "五个",
+        "二十个"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 4
+    },
+    {
+      "prompt": "小丽给了王先生多少钱？",
+      "options": [
+        "十块",
+        "二十块",
+        "十七块五"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 6
+    },
+    {
+      "kind": "inferential",
+      "prompt": "王先生要给小丽多少钱？",
+      "options": [
+        "两块五",
+        "七块五",
+        "十块"
+      ],
+      "answer_index": 0,
+      "evidence_sentences": [
+        5,
+        6
+      ],
+      "rationale_es": "Paga con veinte yuanes una compra de diecisiete cincuenta: le tienen que devolver dos cincuenta."
+    }
+  ]
+}

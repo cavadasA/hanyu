@@ -1,0 +1,121 @@
+{
+  "slug": "medico-01-doctor",
+  "title": "我是医生",
+  "title_es": "Soy médico",
+  "hsk_level": 1,
+  "format": "short_text",
+  "topic": "trabajo",
+  "series": "medico",
+  "series_index": 1,
+  "target_words": [
+    "医生",
+    "医院",
+    "工作"
+  ],
+  "target_grammar": [
+    {
+      "code": "5.3.1",
+      "level": 1
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "我是张医生，在一家医院工作。",
+      "pinyin": "Wǒ shì Zhāng yīshēng, zài yì jiā yīyuàn gōngzuò.",
+      "es": "Soy el doctor Zhang y trabajo en un hospital."
+    },
+    {
+      "zh": "我今年四十五岁，做医生做了二十年。",
+      "pinyin": "Wǒ jīnnián sìshíwǔ suì, zuò yīshēng zuò le èrshí nián.",
+      "es": "Tengo cuarenta y cinco años y llevo veinte trabajando de médico."
+    },
+    {
+      "zh": "我家在医院前边，我不开车，也不坐出租车。",
+      "pinyin": "Wǒ jiā zài yīyuàn qiánbian, wǒ bù kāichē, yě bú zuò chūzūchē.",
+      "es": "Mi casa está delante del hospital; no voy en coche ni en taxi."
+    },
+    {
+      "zh": "我早上七点半到医院，下午五点下班。",
+      "pinyin": "Wǒ zǎoshang qī diǎn bàn dào yīyuàn, xiàwǔ wǔ diǎn xiàbān.",
+      "es": "Llego al hospital a las siete y media y salgo a las cinco de la tarde."
+    },
+    {
+      "zh": "来看病的人很多，有的是小朋友。",
+      "pinyin": "Lái kànbìng de rén hěn duō, yǒude shì xiǎopéngyǒu.",
+      "es": "Viene a consulta mucha gente, y algunos son niños."
+    },
+    {
+      "zh": "小朋友看见医生的时候，有的很高兴，有的不高兴。",
+      "pinyin": "Xiǎopéngyǒu kànjiàn yīshēng de shíhou, yǒude hěn gāoxìng, yǒude bù gāoxìng.",
+      "es": "Cuando ven al médico, algunos niños se ponen contentos y otros no."
+    },
+    {
+      "zh": "我很喜欢我的工作。",
+      "pinyin": "Wǒ hěn xǐhuan wǒ de gōngzuò.",
+      "es": "Me gusta mucho mi trabajo."
+    }
+  ],
+  "senses": [
+    {
+      "sentence": 3,
+      "hanzi": "点",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    },
+    {
+      "sentence": 3,
+      "hanzi": "点",
+      "occurrence": 1,
+      "hsk_level": 1,
+      "sense_index": 1
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "张医生在哪儿工作？",
+      "options": [
+        "学校",
+        "医院",
+        "公司"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 0
+    },
+    {
+      "prompt": "张医生几点下班？",
+      "options": [
+        "五点",
+        "七点半",
+        "四点"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 3
+    },
+    {
+      "prompt": "张医生做医生多少年了？",
+      "options": [
+        "十年",
+        "二十年",
+        "四十五年"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 1
+    },
+    {
+      "kind": "inferential",
+      "prompt": "张医生怎么去医院？",
+      "options": [
+        "开车",
+        "坐出租车",
+        "不坐车"
+      ],
+      "answer_index": 2,
+      "evidence_sentences": [
+        0,
+        2
+      ],
+      "rationale_es": "Vive justo delante del hospital y no usa ni coche ni taxi: va andando."
+    }
+  ]
+}

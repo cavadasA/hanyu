@@ -1,0 +1,72 @@
+{
+  "kind": "neural",
+  "owner": "readings/deporte-01-weight",
+  "produced_by": "edge-tts:zh-CN-YunyangNeural",
+  "license": "provisional: edge-tts, no apto para publicar",
+  "provisional": true,
+  "clips": [
+    {
+      "key": "00",
+      "file": "00.m4a",
+      "duration_ms": 3547,
+      "voice": "zh-CN-YunyangNeural",
+      "source_hash": "22c5807bb63335fb85ddfd64a7945b301b730ded91f45d3e750c2cf08dfb7644"
+    },
+    {
+      "key": "01",
+      "file": "01.m4a",
+      "duration_ms": 4243,
+      "voice": "zh-CN-YunyangNeural",
+      "source_hash": "bfb4355b23a4ade5a940312f05b3296786618fc8ce1f632952e141f7c3e817e1"
+    },
+    {
+      "key": "02",
+      "file": "02.m4a",
+      "duration_ms": 4795,
+      "voice": "zh-CN-YunyangNeural",
+      "source_hash": "7414aed6086654d180f2d960eb698ce746e1ae9f0409e6a890738caeae2e5631"
+    },
+    {
+      "key": "03",
+      "file": "03.m4a",
+      "duration_ms": 4435,
+      "voice": "zh-CN-YunyangNeural",
+      "source_hash": "50d858831d35ce24c313716e32e966d00b60e8fb5925e99abef652d76dc94137"
+    },
+    {
+      "key": "04",
+      "file": "04.m4a",
+      "duration_ms": 5035,
+      "voice": "zh-CN-YunyangNeural",
+      "source_hash": "6a0629f1318f62d1e61446eff7a0c6b1796f94ae51dd79f3618cfc6b03e63fd8"
+    },
+    {
+      "key": "05",
+      "file": "05.m4a",
+      "duration_ms": 4819,
+      "voice": "zh-CN-YunyangNeural",
+      "source_hash": "320ccb49812d5358632ec8de7213594dae270d7cb79f6c19031e4316ee197a0c"
+    },
+    {
+      "key": "06",
+      "file": "06.m4a",
+      "duration_ms": 4579,
+      "voice": "zh-CN-YunyangNeural",
+      "source_hash": "dd3fcaaf9fc147f5d566f503e222391ad2300d27961ef4840214e9aa8ffc492c"
+    },
+    {
+      "key": "07",
+      "file": "07.m4a",
+      "duration_ms": 3691,
+      "voice": "zh-CN-YunyangNeural",
+      "source_hash": "5db4516d5747889fa293ac13da7942b9d42a7da0eb5525560dc91cac70442732"
+    },
+    {
+      "key": "08",
+      "file": "08.m4a",
+      "duration_ms": 3475,
+      "voice": "zh-CN-YunyangNeural",
+      "source_hash": "5d63a4b31977198a822881c5323476ed2329d183f38acc1dae70e7ba4714da3c"
+    }
+  ]
+}

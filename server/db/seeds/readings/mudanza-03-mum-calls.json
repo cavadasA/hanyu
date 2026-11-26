@@ -1,0 +1,135 @@
+{
+  "slug": "mudanza-03-mum-calls",
+  "title": "妈妈的电话",
+  "title_es": "La llamada de mamá",
+  "hsk_level": 3,
+  "format": "dialogue",
+  "topic": "vida diaria",
+  "series": "mudanza",
+  "series_index": 3,
+  "target_words": [
+    "习惯",
+    "冰箱",
+    "放心",
+    "害怕"
+  ],
+  "target_grammar": [
+    {
+      "code": "6.1.1",
+      "level": 3
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "周妈妈：小周，搬家以后，你习惯吗？",
+      "pinyin": "Zhōu māma: Xiǎozhōu, bānjiā yǐhòu, nǐ xíguàn ma?",
+      "es": "Mamá Zhou: Xiaozhou, ¿te vas acostumbrando a la casa nueva?"
+    },
+    {
+      "zh": "小周：挺好的，妈妈。早上可以多睡半个小时。",
+      "pinyin": "Xiǎozhōu: Tǐng hǎo de, māma. Zǎoshang kěyǐ duō shuì bàn gè xiǎoshí.",
+      "es": "Xiaozhou: Muy bien, mamá. Por la mañana puedo dormir media hora más."
+    },
+    {
+      "zh": "周妈妈：你每天吃什么？不要总是吃外卖。",
+      "pinyin": "Zhōu māma: Nǐ měi tiān chī shénme? Búyào zǒngshì chī wàimài.",
+      "es": "Mamá Zhou: ¿Qué comes cada día? No pidas siempre comida a domicilio."
+    },
+    {
+      "zh": "小周：我会做饭，冰箱里有鸡蛋、菜和面条儿。",
+      "pinyin": "Xiǎozhōu: Wǒ huì zuò fàn, bīngxiāng lǐ yǒu jīdàn, cài hé miàntiáor.",
+      "es": "Xiaozhou: Sé cocinar; en la nevera tengo huevos, verdura y fideos."
+    },
+    {
+      "zh": "周妈妈：晚上一个人在家，你害怕吗？",
+      "pinyin": "Zhōu māma: Wǎnshang yí gè rén zài jiā, nǐ hàipà ma?",
+      "es": "Mamá Zhou: Por la noche sola en casa, ¿no tienes miedo?"
+    },
+    {
+      "zh": "小周：不怕，楼里的邻居都很热情。",
+      "pinyin": "Xiǎozhōu: Bú pà, lóu lǐ de línjū dōu hěn rèqíng.",
+      "es": "Xiaozhou: No, los vecinos del edificio son muy amables."
+    },
+    {
+      "zh": "周妈妈：那我就放心了。周末回家吃饭吧，我给你做鱼。",
+      "pinyin": "Zhōu māma: Nà wǒ jiù fàngxīn le. Zhōumò huí jiā chī fàn ba, wǒ gěi nǐ zuò yú.",
+      "es": "Mamá Zhou: Entonces me quedo tranquila. Ven a comer el fin de semana; te haré pescado."
+    },
+    {
+      "zh": "小周：好！我星期天中午回去。",
+      "pinyin": "Xiǎozhōu: Hǎo! Wǒ xīngqītiān zhōngwǔ huíqù.",
+      "es": "Xiaozhou: ¡Vale! Vuelvo el domingo a mediodía."
+    },
+    {
+      "zh": "周妈妈：好，你爸爸也很想你。",
+      "pinyin": "Zhōu māma: Hǎo, nǐ bàba yě hěn xiǎng nǐ.",
+      "es": "Mamá Zhou: Muy bien; tu padre también te echa mucho de menos."
+    },
+    {
+      "zh": "小周：我也想你们。妈妈，您也要注意身体。",
+      "pinyin": "Xiǎozhōu: Wǒ yě xiǎng nǐmen. Māma, nín yě yào zhùyì shēntǐ.",
+      "es": "Xiaozhou: Y yo a vosotros. Mamá, cuídate tú también."
+    },
+    {
+      "zh": "周妈妈：知道了，你早一点儿睡吧。",
+      "pinyin": "Zhōu māma: Zhīdào le, nǐ zǎo yìdiǎnr shuì ba.",
+      "es": "Mamá Zhou: Lo haré; acuéstate pronto."
+    }
+  ],
+  "senses": [
+    {
+      "sentence": 3,
+      "hanzi": "会",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "搬家以后，小周早上可以多睡多长时间？",
+      "options": [
+        "半个小时",
+        "一个小时",
+        "十分钟"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 1
+    },
+    {
+      "prompt": "妈妈周末要给小周做什么？",
+      "options": [
+        "饺子",
+        "面条儿",
+        "鱼"
+      ],
+      "answer_index": 2,
+      "evidence_sentence": 6
+    },
+    {
+      "prompt": "小周星期天什么时候回家？",
+      "options": [
+        "中午",
+        "晚上",
+        "早上"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 7
+    },
+    {
+      "kind": "inferential",
+      "prompt": "小周的妈妈现在还担心吗？",
+      "options": [
+        "还很担心",
+        "不太担心了",
+        "非常生气"
+      ],
+      "answer_index": 1,
+      "evidence_sentences": [
+        5,
+        6
+      ],
+      "rationale_es": "Al saber que come bien y que los vecinos son amables, dice que se queda tranquila."
+    }
+  ]
+}

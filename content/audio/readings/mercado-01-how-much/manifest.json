@@ -1,0 +1,65 @@
+{
+  "kind": "neural",
+  "owner": "readings/mercado-01-how-much",
+  "produced_by": "edge-tts:zh-CN-XiaoyiNeural+zh-CN-YunjianNeural",
+  "license": "provisional: edge-tts, no apto para publicar",
+  "provisional": true,
+  "clips": [
+    {
+      "key": "00",
+      "file": "00.m4a",
+      "duration_ms": 4027,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "a0ec43b91862266960345c3f64c417f8ccb9d5f491b2f605ef5138f85e13c43f"
+    },
+    {
+      "key": "01",
+      "file": "01.m4a",
+      "duration_ms": 3619,
+      "voice": "zh-CN-YunjianNeural",
+      "source_hash": "3ffc313294889749233ad74c6c4cfd8ebebbcce1991392e4bf5dfc3adf754fc4"
+    },
+    {
+      "key": "02",
+      "file": "02.m4a",
+      "duration_ms": 3187,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "243c5589e5674c89f36dbb883f3eed76f37a0f4db0f29d683fccbc7ba61a07ff"
+    },
+    {
+      "key": "03",
+      "file": "03.m4a",
+      "duration_ms": 3859,
+      "voice": "zh-CN-YunjianNeural",
+      "source_hash": "7dbafb6294c3d07c510c48e0a5051174d572b46029344ad6190dd60c6be8a87a"
+    },
+    {
+      "key": "04",
+      "file": "04.m4a",
+      "duration_ms": 3139,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "af786769e582cd65aed2d958543efc672bf2ec8ed1c3d8559ee37299d1c73f30"
+    },
+    {
+      "key": "05",
+      "file": "05.m4a",
+      "duration_ms": 4435,
+      "voice": "zh-CN-YunjianNeural",
+      "source_hash": "6af55f6607cb56a9b03c75c2730424e23346f18f5127b94a808b1816ca81889d"
+    },
+    {
+      "key": "06",
+      "file": "06.m4a",
+      "duration_ms": 1915,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "19394f8e3de583191ff659988f1203a0b0d2168384d313ed6f002a1fb5e1f0d3"
+    },
+    {
+      "key": "07",
+      "file": "07.m4a",
+      "duration_ms": 3091,
+      "voice": "zh-CN-YunjianNeural",
+      "source_hash": "05e1fb83e9e39d71e473290fa33491c124d539077ef9161e10c44c716c515c39"
+    }
+  ]
+}

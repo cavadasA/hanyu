@@ -1,0 +1,122 @@
+{
+  "slug": "vecinos3-05-hospital",
+  "title": "王阿姨生病了",
+  "title_es": "La señora Wang se pone enferma",
+  "hsk_level": 3,
+  "format": "story",
+  "topic": "comunicación interpersonal",
+  "series": "vecinos3",
+  "series_index": 5,
+  "target_words": [
+    "发烧",
+    "住院",
+    "照顾",
+    "担心"
+  ],
+  "target_grammar": [
+    {
+      "code": "6.3.1",
+      "level": 3
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "有一天早上，小刘发现王阿姨没有去公园跳舞。",
+      "pinyin": "Yǒu yì tiān zǎoshang, Xiǎoliú fāxiàn Wáng āyí méiyǒu qù gōngyuán tiàowǔ.",
+      "es": "Una mañana, Xiaoliu se da cuenta de que la señora Wang no ha ido a bailar al parque."
+    },
+    {
+      "zh": "他去她家看了看，发现她发烧了。",
+      "pinyin": "Tā qù tā jiā kàn le kàn, fāxiàn tā fāshāo le.",
+      "es": "Va a su casa a ver qué pasa y descubre que tiene fiebre."
+    },
+    {
+      "zh": "小刘马上打车送她去了医院。",
+      "pinyin": "Xiǎoliú mǎshàng dǎchē sòng tā qù le yīyuàn.",
+      "es": "Xiaoliu la lleva enseguida al hospital en taxi."
+    },
+    {
+      "zh": "医生说她需要住院三天。",
+      "pinyin": "Yīshēng shuō tā xūyào zhùyuàn sān tiān.",
+      "es": "El médico dice que tiene que quedarse ingresada tres días."
+    },
+    {
+      "zh": "小刘给她的儿子打电话，儿子非常担心，但是要两天以后才能回来。",
+      "pinyin": "Xiǎoliú gěi tā de érzi dǎ diànhuà, érzi fēicháng dānxīn, dànshì yào liǎng tiān yǐhòu cái néng huílái.",
+      "es": "Xiaoliu llama a su hijo, que se preocupa muchísimo, pero no puede volver hasta dentro de dos días."
+    },
+    {
+      "zh": "这两天，小刘和邻居们每天都去医院照顾她。",
+      "pinyin": "Zhè liǎng tiān, Xiǎoliú hé línjūmen měi tiān dōu qù yīyuàn zhàogù tā.",
+      "es": "Esos dos días, Xiaoliu y los vecinos van cada día al hospital a cuidarla."
+    },
+    {
+      "zh": "王阿姨的儿子回来以后，请邻居们吃了饭。",
+      "pinyin": "Wáng āyí de érzi huílái yǐhòu, qǐng línjūmen chī le fàn.",
+      "es": "Cuando vuelve el hijo de la señora Wang, invita a comer a los vecinos."
+    },
+    {
+      "zh": "王阿姨说，邻居就像家人一样。",
+      "pinyin": "Wáng āyí shuō, línjū jiù xiàng jiārén yíyàng.",
+      "es": "La señora Wang dice que los vecinos son como de la familia."
+    },
+    {
+      "zh": "两个星期以后，王阿姨又去公园跳舞了。",
+      "pinyin": "Liǎng gè xīngqī yǐhòu, Wáng āyí yòu qù gōngyuán tiàowǔ le.",
+      "es": "Dos semanas después, la señora Wang vuelve a bailar en el parque."
+    },
+    {
+      "zh": "她说，她要跳得比以前更好。",
+      "pinyin": "Tā shuō, tā yào tiào de bǐ yǐqián gèng hǎo.",
+      "es": "Dice que quiere bailar todavía mejor que antes."
+    }
+  ],
+  "senses": [],
+  "questions": [
+    {
+      "prompt": "小刘怎么知道王阿姨可能有问题？",
+      "options": [
+        "她没有去公园跳舞",
+        "她打电话告诉他",
+        "医生告诉他"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 0
+    },
+    {
+      "prompt": "王阿姨要住院几天？",
+      "options": [
+        "两天",
+        "三天",
+        "一个星期"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 3
+    },
+    {
+      "prompt": "谁送王阿姨去医院？",
+      "options": [
+        "小刘",
+        "她儿子",
+        "医生"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 2
+    },
+    {
+      "kind": "inferential",
+      "prompt": "王阿姨的儿子为什么请邻居们吃饭？",
+      "options": [
+        "想谢谢他们照顾妈妈",
+        "他过生日",
+        "他要搬家"
+      ],
+      "answer_index": 0,
+      "evidence_sentences": [
+        5,
+        6
+      ],
+      "rationale_es": "Mientras él no podía volver, los vecinos cuidaron a su madre en el hospital: los invita para darles las gracias."
+    }
+  ]
+}

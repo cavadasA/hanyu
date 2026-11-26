@@ -1,0 +1,65 @@
+{
+  "kind": "neural",
+  "owner": "readings/ciudad-05-snow",
+  "produced_by": "edge-tts:zh-CN-YunjianNeural+zh-CN-YunxiNeural",
+  "license": "provisional: edge-tts, no apto para publicar",
+  "provisional": true,
+  "clips": [
+    {
+      "key": "00",
+      "file": "00.m4a",
+      "duration_ms": 4675,
+      "voice": "zh-CN-YunjianNeural",
+      "source_hash": "73ca659bcfc68bb6d9811be7b6ff8d1a196f9d0b3e047e9dc391bf8bf64256d0"
+    },
+    {
+      "key": "01",
+      "file": "01.m4a",
+      "duration_ms": 3283,
+      "voice": "zh-CN-YunxiNeural",
+      "source_hash": "bfae7a8714c6d751cbb2e080a94c1d5d91da5e5c8de81d8a9ef4ff5f0a81eaef"
+    },
+    {
+      "key": "02",
+      "file": "02.m4a",
+      "duration_ms": 1963,
+      "voice": "zh-CN-YunjianNeural",
+      "source_hash": "eee95c5959e8d487b7680afb0215f83b608a8949c5fdb6fecda2c57343e6139c"
+    },
+    {
+      "key": "03",
+      "file": "03.m4a",
+      "duration_ms": 3283,
+      "voice": "zh-CN-YunxiNeural",
+      "source_hash": "ebc409d9eacc8b7f2a5afa0014051447769e465090cb7f42b38489ec8b9212d8"
+    },
+    {
+      "key": "04",
+      "file": "04.m4a",
+      "duration_ms": 2779,
+      "voice": "zh-CN-YunjianNeural",
+      "source_hash": "f4e41cc70faaef4d85702b61a76ad7a3eef293af365022ab25e077470457d106"
+    },
+    {
+      "key": "05",
+      "file": "05.m4a",
+      "duration_ms": 4123,
+      "voice": "zh-CN-YunxiNeural",
+      "source_hash": "a24780fc4be3ee5c982f767ff6f4e312d848624b8b185ae7b33e9075a2cdb689"
+    },
+    {
+      "key": "06",
+      "file": "06.m4a",
+      "duration_ms": 3667,
+      "voice": "zh-CN-YunjianNeural",
+      "source_hash": "918827bb7bf50b53411a4b35e196985badf3f9a08d69572fed36415621cd167c"
+    },
+    {
+      "key": "07",
+      "file": "07.m4a",
+      "duration_ms": 2755,
+      "voice": "zh-CN-YunxiNeural",
+      "source_hash": "7ae7ff38a9ce5e35c8d92c5f7655247fc825d01340cbba63123a81c1087f2478"
+    }
+  ]
+}

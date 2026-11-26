@@ -1,0 +1,144 @@
+{
+  "slug": "tienda3-05-notebook",
+  "title": "小雨的变化",
+  "title_es": "Xiaoyu cambia",
+  "hsk_level": 3,
+  "format": "short_text",
+  "topic": "compras",
+  "series": "tienda3",
+  "series_index": 5,
+  "target_words": [
+    "变化",
+    "记",
+    "清楚",
+    "打算"
+  ],
+  "target_grammar": [
+    {
+      "code": "6.2.1",
+      "level": 3
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "上次花了三千多块以后，小雨有了很大的变化。",
+      "pinyin": "Shàng cì huā le sānqiān duō kuài yǐhòu, Xiǎoyǔ yǒu le hěn dà de biànhuà.",
+      "es": "Desde que se gastó más de tres mil yuanes, Xiaoyu ha cambiado mucho."
+    },
+    {
+      "zh": "她买了一个小本子，把每天花的钱都记下来。",
+      "pinyin": "Tā mǎi le yí gè xiǎo běnzi, bǎ měi tiān huā de qián dōu jì xiàlái.",
+      "es": "Se ha comprado una libreta y apunta todo lo que gasta cada día."
+    },
+    {
+      "zh": "吃饭用了多少，坐车用了多少，买东西用了多少，都写得很清楚。",
+      "pinyin": "Chī fàn yòng le duōshao, zuò chē yòng le duōshao, mǎi dōngxi yòng le duōshao, dōu xiě de hěn qīngchu.",
+      "es": "Lo que gasta en comer, en transporte y en compras: lo anota todo con claridad."
+    },
+    {
+      "zh": "一个月以后，她发现自己只花了一千八百块。",
+      "pinyin": "Yí gè yuè yǐhòu, tā fāxiàn zìjǐ zhī huā le yìqiānbābǎi kuài.",
+      "es": "Un mes después descubre que solo ha gastado mil ochocientos yuanes."
+    },
+    {
+      "zh": "她把多出来的钱放进了银行。",
+      "pinyin": "Tā bǎ duō chūlái de qián fàng jìn le yínháng.",
+      "es": "Mete en el banco el dinero que le ha sobrado."
+    },
+    {
+      "zh": "她打算明年用这些钱和妈妈去南方旅游。",
+      "pinyin": "Tā dǎsuàn míngnián yòng zhèxiē qián hé māma qù nánfāng lǚyóu.",
+      "es": "Piensa usar ese dinero el año que viene para viajar al sur con su madre."
+    },
+    {
+      "zh": "妈妈听了很开心，说小雨长大了。",
+      "pinyin": "Māma tīng le hěn kāixīn, shuō Xiǎoyǔ zhǎng dà le.",
+      "es": "Su madre se alegra mucho al oírlo y dice que Xiaoyu ya es mayor."
+    },
+    {
+      "zh": "小雨说，以后每个月都要这样记。",
+      "pinyin": "Xiǎoyǔ shuō, yǐhòu měi gè yuè dōu yào zhèyàng jì.",
+      "es": "Xiaoyu dice que a partir de ahora lo apuntará así todos los meses."
+    },
+    {
+      "zh": "她还让妈妈也试一试，妈妈说她太老了，记不住。",
+      "pinyin": "Tā hái ràng māma yě shì yi shì, māma shuō tā tài lǎo le, jì bú zhù.",
+      "es": "También le propone a su madre que lo pruebe, pero ella dice que es demasiado mayor y no se acordaría."
+    },
+    {
+      "zh": "小雨就每个星期帮妈妈记一次。",
+      "pinyin": "Xiǎoyǔ jiù měi gè xīngqī bāng māma jì yí cì.",
+      "es": "Así que Xiaoyu se lo apunta a su madre una vez por semana."
+    }
+  ],
+  "senses": [
+    {
+      "sentence": 0,
+      "hanzi": "花",
+      "occurrence": 0,
+      "hsk_level": 2,
+      "sense_index": 2
+    },
+    {
+      "sentence": 1,
+      "hanzi": "花",
+      "occurrence": 0,
+      "hsk_level": 2,
+      "sense_index": 2
+    },
+    {
+      "sentence": 3,
+      "hanzi": "花",
+      "occurrence": 0,
+      "hsk_level": 2,
+      "sense_index": 2
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "小雨用什么记花的钱？",
+      "options": [
+        "手机",
+        "一个小本子",
+        "电脑"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 1
+    },
+    {
+      "prompt": "这个月小雨花了多少钱？",
+      "options": [
+        "一千八百块",
+        "三千多块",
+        "两千块"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 3
+    },
+    {
+      "prompt": "小雨打算明年用这些钱做什么？",
+      "options": [
+        "和妈妈去南方旅游",
+        "买新手机",
+        "买衣服"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 5
+    },
+    {
+      "kind": "inferential",
+      "prompt": "小雨这个月比上次少花了多少钱？",
+      "options": [
+        "一千二百多块",
+        "三千块",
+        "八百块"
+      ],
+      "answer_index": 0,
+      "evidence_sentences": [
+        0,
+        3
+      ],
+      "rationale_es": "Aquel mes gastó más de tres mil y este, mil ochocientos: más de mil doscientos menos."
+    }
+  ]
+}

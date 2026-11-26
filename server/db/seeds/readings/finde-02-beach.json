@@ -1,0 +1,130 @@
+{
+  "slug": "finde-02-beach",
+  "title": "去海边",
+  "title_es": "A la playa",
+  "hsk_level": 3,
+  "format": "story",
+  "topic": "ocio",
+  "series": "finde",
+  "series_index": 2,
+  "target_words": [
+    "海",
+    "船",
+    "太阳",
+    "游客"
+  ],
+  "target_grammar": [
+    {
+      "code": "6.3.1",
+      "level": 3
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "七月的一个周末，小美和阿明坐高铁去海边。",
+      "pinyin": "Qī yuè de yí gè zhōumò, Xiǎoměi hé Ā Míng zuò gāotiě qù hǎi biān.",
+      "es": "Un fin de semana de julio, Xiaomei y A Ming van a la playa en tren de alta velocidad."
+    },
+    {
+      "zh": "那天太阳很大，海边有很多游客。",
+      "pinyin": "Nà tiān tàiyáng hěn dà, hǎi biān yǒu hěn duō yóukè.",
+      "es": "Ese día hace mucho sol y en la playa hay muchos turistas."
+    },
+    {
+      "zh": "他们先坐船在海上玩了一个小时。",
+      "pinyin": "Tāmen xiān zuò chuán zài hǎi shàng wán le yí gè xiǎoshí.",
+      "es": "Primero dan una vuelta en barco por el mar durante una hora."
+    },
+    {
+      "zh": "小美照了很多照片，有蓝蓝的海，也有飞来飞去的鸟。",
+      "pinyin": "Xiǎoměi zhào le hěn duō zhàopiàn, yǒu lán lán de hǎi, yě yǒu fēi lái fēi qù de niǎo.",
+      "es": "Xiaomei hace muchas fotos: el mar azul y los pájaros revoloteando."
+    },
+    {
+      "zh": "中午，他们在一家小饭馆吃了新鲜的鱼。",
+      "pinyin": "Zhōngwǔ, tāmen zài yì jiā xiǎo fànguǎn chī le xīnxiān de yú.",
+      "es": "A mediodía comen pescado fresco en un restaurante pequeño."
+    },
+    {
+      "zh": "下午阿明想去游泳，可是小美不会游泳。",
+      "pinyin": "Xiàwǔ Ā Míng xiǎng qù yóuyǒng, kěshì Xiǎoměi bú huì yóuyǒng.",
+      "es": "Por la tarde A Ming quiere nadar, pero Xiaomei no sabe."
+    },
+    {
+      "zh": "所以阿明去游泳，小美在旁边给他拍照。",
+      "pinyin": "Suǒyǐ Ā Míng qù yóuyǒng, Xiǎoměi zài pángbiān gěi tā pāizhào.",
+      "es": "Así que A Ming nada y Xiaomei le hace fotos desde la orilla."
+    },
+    {
+      "zh": "晚上回家的时候，两个人都又累又开心。",
+      "pinyin": "Wǎnshang huí jiā de shíhou, liǎng gè rén dōu yòu lèi yòu kāixīn.",
+      "es": "Por la noche vuelven a casa cansados y contentos."
+    },
+    {
+      "zh": "小美说，这是她今年最开心的一天。",
+      "pinyin": "Xiǎoměi shuō, zhè shì tā jīnnián zuì kāixīn de yì tiān.",
+      "es": "Xiaomei dice que ha sido el día más feliz del año."
+    },
+    {
+      "zh": "她已经开始想下次去哪儿玩了。",
+      "pinyin": "Tā yǐjīng kāishǐ xiǎng xià cì qù nǎr wán le.",
+      "es": "Ya está pensando adónde ir la próxima vez."
+    }
+  ],
+  "senses": [
+    {
+      "sentence": 5,
+      "hanzi": "会",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "他们怎么去海边？",
+      "options": [
+        "开车",
+        "坐高铁",
+        "坐飞机"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 0
+    },
+    {
+      "prompt": "中午他们吃了什么？",
+      "options": [
+        "鱼",
+        "面条儿",
+        "饺子"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 4
+    },
+    {
+      "prompt": "下午阿明想做什么？",
+      "options": [
+        "游泳",
+        "照相",
+        "坐船"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 5
+    },
+    {
+      "kind": "inferential",
+      "prompt": "小美照的照片里有阿明吗？",
+      "options": [
+        "有他",
+        "没有他",
+        "不知道"
+      ],
+      "answer_index": 0,
+      "evidence_sentences": [
+        6,
+        7
+      ],
+      "rationale_es": "Por la tarde, mientras A Ming nada, Xiaomei le hace fotos: en sus fotos sí sale él."
+    }
+  ]
+}

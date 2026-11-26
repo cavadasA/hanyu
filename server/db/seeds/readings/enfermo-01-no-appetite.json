@@ -1,0 +1,107 @@
+{
+  "slug": "enfermo-01-no-appetite",
+  "title": "小东不想吃饭",
+  "title_es": "Xiaodong no tiene hambre",
+  "hsk_level": 1,
+  "format": "short_text",
+  "topic": "salud",
+  "series": "enfermo",
+  "series_index": 1,
+  "target_words": [
+    "生病",
+    "觉得",
+    "睡"
+  ],
+  "target_grammar": [
+    {
+      "code": "2.6.6",
+      "level": 1
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "小东是中学生，今年十五岁。",
+      "pinyin": "Xiǎodōng shì zhōngxuéshēng, jīnnián shíwǔ suì.",
+      "es": "Xiaodong va al instituto y tiene quince años."
+    },
+    {
+      "zh": "星期二早上，他起床的时候觉得很冷。",
+      "pinyin": "Xīngqīèr zǎoshang, tā qǐchuáng de shíhou juéde hěn lěng.",
+      "es": "El martes por la mañana, al levantarse, tiene mucho frío."
+    },
+    {
+      "zh": "他不想吃早饭，也不想去学校。",
+      "pinyin": "Tā bù xiǎng chī zǎofàn, yě bù xiǎng qù xuéxiào.",
+      "es": "No quiere desayunar ni ir a clase."
+    },
+    {
+      "zh": "妈妈说他生病了，给他的老师打电话。",
+      "pinyin": "Māma shuō tā shēngbìng le, gěi tā de lǎoshī dǎ diànhuà.",
+      "es": "Su madre dice que está enfermo y llama a su profesor."
+    },
+    {
+      "zh": "小东喝了一些热水，睡了一个上午。",
+      "pinyin": "Xiǎodōng hē le yìxiē rè shuǐ, shuì le yí gè shàngwǔ.",
+      "es": "Xiaodong bebe un poco de agua caliente y duerme toda la mañana."
+    },
+    {
+      "zh": "中午，他吃了一点儿面条儿。",
+      "pinyin": "Zhōngwǔ, tā chī le yìdiǎnr miàntiáor.",
+      "es": "A mediodía come un poco de fideos."
+    },
+    {
+      "zh": "下午妈妈说，明天要去医院看病。",
+      "pinyin": "Xiàwǔ māma shuō, míngtiān yào qù yīyuàn kànbìng.",
+      "es": "Por la tarde, su madre dice que mañana tienen que ir al médico."
+    }
+  ],
+  "senses": [],
+  "questions": [
+    {
+      "prompt": "小东多大？",
+      "options": [
+        "十五岁",
+        "十三岁",
+        "十八岁"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 0
+    },
+    {
+      "prompt": "中午小东吃了什么？",
+      "options": [
+        "米饭",
+        "包子",
+        "一点儿面条儿"
+      ],
+      "answer_index": 2,
+      "evidence_sentence": 5
+    },
+    {
+      "prompt": "妈妈给谁打电话？",
+      "options": [
+        "小东的老师",
+        "医生",
+        "爸爸"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 3
+    },
+    {
+      "kind": "inferential",
+      "prompt": "小东星期二去学校了吗？",
+      "options": [
+        "去了",
+        "没去",
+        "下午去了"
+      ],
+      "answer_index": 1,
+      "evidence_sentences": [
+        2,
+        3,
+        4
+      ],
+      "rationale_es": "No quería ir a clase, su madre llama al profesor porque está enfermo y él pasa la mañana durmiendo: no fue."
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "slug": "deporte-03-food",
+  "title": "吃什么好",
+  "title_es": "¿Qué es bueno comer?",
+  "hsk_level": 3,
+  "format": "dialogue",
+  "topic": "salud",
+  "series": "deporte",
+  "series_index": 3,
+  "target_words": [
+    "肉",
+    "饱",
+    "啤酒",
+    "特别"
+  ],
+  "target_grammar": [
+    {
+      "code": "2.5.2",
+      "level": 3
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "老张：小李，你的身体这么好，平时吃什么？",
+      "pinyin": "Lǎo Zhāng: Xiǎolǐ, nǐ de shēntǐ zhème hǎo, píngshí chī shénme?",
+      "es": "Lao Zhang: Xiaoli, con lo en forma que estás, ¿qué sueles comer?"
+    },
+    {
+      "zh": "小李：没什么特别的，多吃菜和水果，少吃肉。",
+      "pinyin": "Xiǎolǐ: Méi shénme tèbié de, duō chī cài hé shuǐguǒ, shǎo chī ròu.",
+      "es": "Xiaoli: Nada especial: mucha verdura y fruta, y poca carne."
+    },
+    {
+      "zh": "老张：我最喜欢吃肉，每天都要吃很多。",
+      "pinyin": "Lǎo Zhāng: Wǒ zuì xǐhuan chī ròu, měi tiān dōu yào chī hěn duō.",
+      "es": "Lao Zhang: A mí lo que más me gusta es la carne; como mucha todos los días."
+    },
+    {
+      "zh": "小李：可以吃，但是不要吃太多。鱼和鸡蛋也很好。",
+      "pinyin": "Xiǎolǐ: Kěyǐ chī, dànshì búyào chī tài duō. Yú hé jīdàn yě hěn hǎo.",
+      "es": "Xiaoli: Puedes comerla, pero no demasiada. El pescado y los huevos también están muy bien."
+    },
+    {
+      "zh": "老张：那晚饭呢？我下班以后特别饿。",
+      "pinyin": "Lǎo Zhāng: Nà wǎnfàn ne? Wǒ xiàbān yǐhòu tèbié è.",
+      "es": "Lao Zhang: ¿Y la cena? Al salir del trabajo tengo muchísima hambre."
+    },
+    {
+      "zh": "小李：晚饭最好七点以前吃，不要吃得太饱。",
+      "pinyin": "Xiǎolǐ: Wǎnfàn zuìhǎo qī diǎn yǐqián chī, búyào chī de tài bǎo.",
+      "es": "Xiaoli: Mejor cenar antes de las siete y no llenarse demasiado."
+    },
+    {
+      "zh": "老张：还有呢？",
+      "pinyin": "Lǎo Zhāng: Hái yǒu ne?",
+      "es": "Lao Zhang: ¿Algo más?"
+    },
+    {
+      "zh": "小李：少喝啤酒，多喝水，睡觉以前不要看手机。",
+      "pinyin": "Xiǎolǐ: Shǎo hē píjiǔ, duō hē shuǐ, shuìjiào yǐqián búyào kàn shǒujī.",
+      "es": "Xiaoli: Menos cerveza, más agua y nada de móvil antes de dormir."
+    },
+    {
+      "zh": "老张：这么多，我记不住。",
+      "pinyin": "Lǎo Zhāng: Zhème duō, wǒ jì bú zhù.",
+      "es": "Lao Zhang: Es mucho, no me lo voy a acordar."
+    },
+    {
+      "zh": "小李：没关系，我写在纸上给你。",
+      "pinyin": "Xiǎolǐ: Méi guānxi, wǒ xiě zài zhǐ shàng gěi nǐ.",
+      "es": "Xiaoli: No pasa nada, te lo apunto en un papel."
+    },
+    {
+      "zh": "老张：太好了，我回家就放在冰箱上。",
+      "pinyin": "Lǎo Zhāng: Tài hǎo le, wǒ huí jiā jiù fàng zài bīngxiāng shàng.",
+      "es": "Lao Zhang: Genial, en cuanto llegue a casa lo pego en la nevera."
+    }
+  ],
+  "senses": [
+    {
+      "sentence": 5,
+      "hanzi": "点",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "小李平时多吃什么？",
+      "options": [
+        "肉",
+        "菜和水果",
+        "面条儿"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 1
+    },
+    {
+      "prompt": "小李说晚饭最好几点以前吃？",
+      "options": [
+        "七点",
+        "六点",
+        "八点"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 5
+    },
+    {
+      "prompt": "小李说睡觉以前不要做什么？",
+      "options": [
+        "看手机",
+        "喝水",
+        "看书"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 7
+    },
+    {
+      "kind": "inferential",
+      "prompt": "老张以前的习惯怎么样？",
+      "options": [
+        "很健康",
+        "不太健康",
+        "和小李一样"
+      ],
+      "answer_index": 1,
+      "evidence_sentences": [
+        2,
+        4
+      ],
+      "rationale_es": "Come mucha carne cada día y llega muerto de hambre a la cena: sus costumbres no son muy sanas."
+    }
+  ]
+}

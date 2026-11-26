@@ -1,0 +1,72 @@
+{
+  "kind": "neural",
+  "owner": "readings/examen-02-story",
+  "produced_by": "edge-tts:zh-CN-YunxiNeural",
+  "license": "provisional: edge-tts, no apto para publicar",
+  "provisional": true,
+  "clips": [
+    {
+      "key": "00",
+      "file": "00.m4a",
+      "duration_ms": 5203,
+      "voice": "zh-CN-YunxiNeural",
+      "source_hash": "8bd4346bd03e0d95aaa8602dcc0c85fab59ab02d8be40afefc9f5961b73b4e7d"
+    },
+    {
+      "key": "01",
+      "file": "01.m4a",
+      "duration_ms": 5179,
+      "voice": "zh-CN-YunxiNeural",
+      "source_hash": "d67fe4c2fb987afa44c1ada4025382326329ffb2cdce42e0e250ccaa1c33c57f"
+    },
+    {
+      "key": "02",
+      "file": "02.m4a",
+      "duration_ms": 4339,
+      "voice": "zh-CN-YunxiNeural",
+      "source_hash": "971c02d6bc868a5097110ef4cbb2106070776d1ada9d3a7129259330e75647a9"
+    },
+    {
+      "key": "03",
+      "file": "03.m4a",
+      "duration_ms": 4171,
+      "voice": "zh-CN-YunxiNeural",
+      "source_hash": "0e77c9a02fa075b65ba21848f34580b026f542f3929a4aa9c8ed3c2466fd9605"
+    },
+    {
+      "key": "04",
+      "file": "04.m4a",
+      "duration_ms": 5035,
+      "voice": "zh-CN-YunxiNeural",
+      "source_hash": "760e93cf79a2b05d89cbd6f39c3a461f9649cf022702b1b41ac48936dc302fda"
+    },
+    {
+      "key": "05",
+      "file": "05.m4a",
+      "duration_ms": 3595,
+      "voice": "zh-CN-YunxiNeural",
+      "source_hash": "edda8a465c6d4ca7ca46fdb86462787f99079ce60714ee970dfd7d1d5b85a811"
+    },
+    {
+      "key": "06",
+      "file": "06.m4a",
+      "duration_ms": 4195,
+      "voice": "zh-CN-YunxiNeural",
+      "source_hash": "a89bdef544e66691bfdcfd500310ed260466c9fca49579bdb942cd518fb459d1"
+    },
+    {
+      "key": "07",
+      "file": "07.m4a",
+      "duration_ms": 4819,
+      "voice": "zh-CN-YunxiNeural",
+      "source_hash": "5cceaf6eda24fd577f63d3facb98a96feee44c795c4521cba0aeb0e8fb0f5dfe"
+    },
+    {
+      "key": "08",
+      "file": "08.m4a",
+      "duration_ms": 4267,
+      "voice": "zh-CN-YunxiNeural",
+      "source_hash": "56248ca99f0d5a8b8b3e6a2b2321ad772b7e06b5a37ca9c7d5e8a780710ec3b1"
+    }
+  ]
+}

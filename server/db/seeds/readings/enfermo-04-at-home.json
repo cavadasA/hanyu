@@ -1,0 +1,107 @@
+{
+  "slug": "enfermo-04-at-home",
+  "title": "在家休息",
+  "title_es": "Descansando en casa",
+  "hsk_level": 1,
+  "format": "story",
+  "topic": "salud",
+  "series": "enfermo",
+  "series_index": 4,
+  "target_words": [
+    "休息",
+    "电视",
+    "书"
+  ],
+  "target_grammar": [
+    {
+      "code": "2.5.2",
+      "level": 1
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "小东在家休息了三天。",
+      "pinyin": "Xiǎodōng zài jiā xiūxi le sān tiān.",
+      "es": "Xiaodong descansa en casa tres días."
+    },
+    {
+      "zh": "第一天，他睡了一天。",
+      "pinyin": "Dì-yī tiān, tā shuì le yì tiān.",
+      "es": "El primer día se lo pasa durmiendo."
+    },
+    {
+      "zh": "第二天，他看了五个小时电视。",
+      "pinyin": "Dì-èr tiān, tā kàn le wǔ gè xiǎoshí diànshì.",
+      "es": "El segundo día ve la tele cinco horas."
+    },
+    {
+      "zh": "妈妈说电视看太多不好，给了他一些书。",
+      "pinyin": "Māma shuō diànshì kàn tài duō bù hǎo, gěi le tā yìxiē shū.",
+      "es": "Su madre dice que ver tanta tele no es bueno y le da unos libros."
+    },
+    {
+      "zh": "第三天，他在房间里读书，还写了一些汉字。",
+      "pinyin": "Dì-sān tiān, tā zài fángjiān lǐ dúshū, hái xiě le yìxiē Hànzì.",
+      "es": "El tercer día lee en su habitación y además escribe unos caracteres."
+    },
+    {
+      "zh": "他的同学给他打电话，说明天有汉语课。",
+      "pinyin": "Tā de tóngxué gěi tā dǎ diànhuà, shuō míngtiān yǒu Hànyǔ kè.",
+      "es": "Un compañero lo llama para decirle que mañana hay clase de chino."
+    },
+    {
+      "zh": "小东很想他的同学们。",
+      "pinyin": "Xiǎodōng hěn xiǎng tā de tóngxuémen.",
+      "es": "Xiaodong echa mucho de menos a sus compañeros."
+    }
+  ],
+  "senses": [],
+  "questions": [
+    {
+      "prompt": "第二天小东看了多长时间电视？",
+      "options": [
+        "三个小时",
+        "五个小时",
+        "一天"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 2
+    },
+    {
+      "prompt": "妈妈给了小东什么？",
+      "options": [
+        "一些书",
+        "电脑",
+        "水果"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 3
+    },
+    {
+      "prompt": "第三天小东做了什么？",
+      "options": [
+        "看电视",
+        "读书，写汉字",
+        "睡觉"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 4
+    },
+    {
+      "kind": "inferential",
+      "prompt": "明天小东会去学校吗？",
+      "options": [
+        "会去",
+        "不会去",
+        "不知道"
+      ],
+      "answer_index": 0,
+      "evidence_sentences": [
+        0,
+        5,
+        6
+      ],
+      "rationale_es": "Ya ha descansado los tres días que le dijo la médica, mañana hay clase de chino y echa de menos a sus compañeros: volverá a clase."
+    }
+  ]
+}

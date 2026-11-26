@@ -1,0 +1,142 @@
+{
+  "slug": "vecinos3-02-boxes",
+  "title": "帮王阿姨",
+  "title_es": "Ayudando a la señora Wang",
+  "hsk_level": 3,
+  "format": "story",
+  "topic": "comunicación interpersonal",
+  "series": "vecinos3",
+  "series_index": 2,
+  "target_words": [
+    "帮忙",
+    "小心",
+    "着急",
+    "碗"
+  ],
+  "target_grammar": [
+    {
+      "code": "6.2.1",
+      "level": 3
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "一个星期六下午，小刘下楼的时候，看见王阿姨在楼下站着。",
+      "pinyin": "Yí gè xīngqīliù xiàwǔ, Xiǎoliú xià lóu de shíhou, kànjiàn Wáng āyí zài lóu xià zhàn zhe.",
+      "es": "Un sábado por la tarde, al bajar, Xiaoliu ve a la señora Wang de pie delante del edificio."
+    },
+    {
+      "zh": "她旁边有两个很大的箱子，是她儿子从外地给她买的东西。",
+      "pinyin": "Tā pángbiān yǒu liǎng gè hěn dà de xiāngzi, shì tā érzi cóng wàidì gěi tā mǎi de dōngxi.",
+      "es": "A su lado hay dos cajas enormes: cosas que su hijo le ha comprado desde otra ciudad."
+    },
+    {
+      "zh": "楼里没有电梯，她一个人搬不上去，非常着急。",
+      "pinyin": "Lóu lǐ méiyǒu diàntī, tā yí gè rén bān bú shàngqù, fēicháng zháojí.",
+      "es": "El edificio no tiene ascensor y ella sola no puede subirlas: está muy apurada."
+    },
+    {
+      "zh": "小刘马上说他来帮忙。",
+      "pinyin": "Xiǎoliú mǎshàng shuō tā lái bāngmáng.",
+      "es": "Xiaoliu le dice enseguida que él la ayuda."
+    },
+    {
+      "zh": "箱子很大，小刘搬了三次，才把东西都放进她家。",
+      "pinyin": "Xiāngzi hěn dà, Xiǎoliú bān le sān cì, cái bǎ dōngxi dōu fàng jìn tā jiā.",
+      "es": "Las cajas son grandes; Xiaoliu tiene que hacer tres viajes para meterlo todo en su casa."
+    },
+    {
+      "zh": "王阿姨一直让他小心楼梯。",
+      "pinyin": "Wáng āyí yìzhí ràng tā xiǎoxīn lóutī.",
+      "es": "La señora Wang no deja de pedirle que tenga cuidado con la escalera."
+    },
+    {
+      "zh": "搬完以后，小刘已经很累了。",
+      "pinyin": "Bān wán yǐhòu, Xiǎoliú yǐjīng hěn lèi le.",
+      "es": "Al terminar, Xiaoliu está agotado."
+    },
+    {
+      "zh": "王阿姨请他坐下，给他做了一碗面条儿。",
+      "pinyin": "Wáng āyí qǐng tā zuò xià, gěi tā zuò le yì wǎn miàntiáor.",
+      "es": "La señora Wang le pide que se siente y le prepara un cuenco de fideos."
+    },
+    {
+      "zh": "小刘说没关系，以后有事可以叫他。",
+      "pinyin": "Xiǎoliú shuō méi guānxi, yǐhòu yǒu shì kěyǐ jiào tā.",
+      "es": "Xiaoliu le dice que no tiene importancia y que lo llame si necesita algo."
+    },
+    {
+      "zh": "王阿姨听了特别高兴。",
+      "pinyin": "Wáng āyí tīng le tèbié gāoxìng.",
+      "es": "La señora Wang se pone muy contenta al oírlo."
+    },
+    {
+      "zh": "她说她的儿子知道了也会很高兴。",
+      "pinyin": "Tā shuō tā de érzi zhīdào le yě huì hěn gāoxìng.",
+      "es": "Dice que, cuando su hijo se entere, también se alegrará mucho."
+    }
+  ],
+  "senses": [
+    {
+      "sentence": 0,
+      "hanzi": "站",
+      "occurrence": 0,
+      "hsk_level": 3,
+      "sense_index": 2
+    },
+    {
+      "sentence": 10,
+      "hanzi": "会",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "箱子里的东西是谁买的？",
+      "options": [
+        "小刘",
+        "王阿姨的儿子",
+        "王阿姨"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 1
+    },
+    {
+      "prompt": "小刘搬了几次？",
+      "options": [
+        "三次",
+        "两次",
+        "一次"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 4
+    },
+    {
+      "prompt": "王阿姨为什么一个人搬不上去？",
+      "options": [
+        "楼里没有电梯",
+        "箱子太小",
+        "她不想搬"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 2
+    },
+    {
+      "kind": "inferential",
+      "prompt": "王阿姨为什么给小刘做面条儿？",
+      "options": [
+        "想谢谢他帮忙",
+        "面条儿太多了",
+        "他是她儿子"
+      ],
+      "answer_index": 0,
+      "evidence_sentences": [
+        6,
+        7
+      ],
+      "rationale_es": "Xiaoliu acaba agotado de subirle las cajas, y ella le prepara fideos para agradecérselo."
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "slug": "amigos-05-goodbye",
+  "title": "田田回家",
+  "title_es": "Tiantian se va a casa",
+  "hsk_level": 1,
+  "format": "story",
+  "topic": "comunicación interpersonal",
+  "series": "amigos",
+  "series_index": 5,
+  "target_words": [
+    "再见",
+    "飞机",
+    "回"
+  ],
+  "target_grammar": [
+    {
+      "code": "5.3.4",
+      "level": 1
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "一月，学校没有课了。",
+      "pinyin": "Yī yuè, xuéxiào méiyǒu kè le.",
+      "es": "En enero ya no hay clases."
+    },
+    {
+      "zh": "田田要坐飞机回家，看她的家人。",
+      "pinyin": "Tiántian yào zuò fēijī huí jiā, kàn tā de jiārén.",
+      "es": "Tiantian va a volver a casa en avión para ver a su familia."
+    },
+    {
+      "zh": "早上，小高开车和她去坐飞机。",
+      "pinyin": "Zǎoshang, Xiǎogāo kāichē hé tā qù zuò fēijī.",
+      "es": "Por la mañana, Xiaogao la lleva en coche a coger el avión."
+    },
+    {
+      "zh": "田田给了小高一本书，她很喜欢这本书。",
+      "pinyin": "Tiántian gěi le Xiǎogāo yì běn shū, tā hěn xǐhuan zhè běn shū.",
+      "es": "Tiantian le regala a Xiaogao un libro que a ella le gusta mucho."
+    },
+    {
+      "zh": "小高说谢谢，他会天天看。",
+      "pinyin": "Xiǎogāo shuō xièxie, tā huì tiāntiān kàn.",
+      "es": "Xiaogao le da las gracias y dice que lo leerá todos los días."
+    },
+    {
+      "zh": "田田说二月她回学校。",
+      "pinyin": "Tiántian shuō èr yuè tā huí xuéxiào.",
+      "es": "Tiantian dice que en febrero vuelve a la escuela."
+    },
+    {
+      "zh": "他们说了再见，田田上了飞机。",
+      "pinyin": "Tāmen shuō le zàijiàn, Tiántian shàng le fēijī.",
+      "es": "Se despiden y Tiantian sube al avión."
+    },
+    {
+      "zh": "小高觉得一个月的时间太多了。",
+      "pinyin": "Xiǎogāo juéde yí gè yuè de shíjiān tài duō le.",
+      "es": "A Xiaogao un mes le parece muchísimo tiempo."
+    }
+  ],
+  "senses": [
+    {
+      "sentence": 4,
+      "hanzi": "会",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "田田怎么回家？",
+      "options": [
+        "坐飞机",
+        "坐火车",
+        "开车"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 1
+    },
+    {
+      "prompt": "田田给了小高什么？",
+      "options": [
+        "衣服",
+        "一本书",
+        "手机"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 3
+    },
+    {
+      "prompt": "田田几月回学校？",
+      "options": [
+        "一月",
+        "二月",
+        "三月"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 5
+    },
+    {
+      "kind": "inferential",
+      "prompt": "小高想不想田田？",
+      "options": [
+        "很想她",
+        "不想她",
+        "不认识她"
+      ],
+      "answer_index": 0,
+      "evidence_sentences": [
+        5,
+        7
+      ],
+      "rationale_es": "Ella vuelve en febrero y a Xiaogao ese mes le parece muchísimo tiempo: la va a echar de menos."
+    }
+  ]
+}

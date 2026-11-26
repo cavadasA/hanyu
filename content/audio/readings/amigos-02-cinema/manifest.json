@@ -1,0 +1,58 @@
+{
+  "kind": "neural",
+  "owner": "readings/amigos-02-cinema",
+  "produced_by": "edge-tts:zh-CN-YunxiNeural",
+  "license": "provisional: edge-tts, no apto para publicar",
+  "provisional": true,
+  "clips": [
+    {
+      "key": "00",
+      "file": "00.m4a",
+      "duration_ms": 4315,
+      "voice": "zh-CN-YunxiNeural",
+      "source_hash": "bac3c0572f834c9515f29896bdffb89deada4c031ea39c73fc71c7205e4971c9"
+    },
+    {
+      "key": "01",
+      "file": "01.m4a",
+      "duration_ms": 2275,
+      "voice": "zh-CN-YunxiNeural",
+      "source_hash": "7d96e7164c4cce1ba1528502cc647b85c6c06af993363e9dbde87d79879edc72"
+    },
+    {
+      "key": "02",
+      "file": "02.m4a",
+      "duration_ms": 2587,
+      "voice": "zh-CN-YunxiNeural",
+      "source_hash": "7f258513570e4cbe99e8bf9412d21a422321ecdfea17a0aa9e1ece887db0af13"
+    },
+    {
+      "key": "03",
+      "file": "03.m4a",
+      "duration_ms": 3475,
+      "voice": "zh-CN-YunxiNeural",
+      "source_hash": "1d52a50d21426c90284fc4f04dfef31f7540ae669f932f863820cf3af206eaf3"
+    },
+    {
+      "key": "04",
+      "file": "04.m4a",
+      "duration_ms": 3691,
+      "voice": "zh-CN-YunxiNeural",
+      "source_hash": "d531131207233ee32c98895851cfb8110298350193714573413cf3e7792b8f3b"
+    },
+    {
+      "key": "05",
+      "file": "05.m4a",
+      "duration_ms": 3571,
+      "voice": "zh-CN-YunxiNeural",
+      "source_hash": "7ff366f0876e77c8d2c55a5499ae2113b67a56ed1b12f318564b6fd0d42d0336"
+    },
+    {
+      "key": "06",
+      "file": "06.m4a",
+      "duration_ms": 4675,
+      "voice": "zh-CN-YunxiNeural",
+      "source_hash": "316d9ba5ac0d4549a2def4c2589345f7b560bae05a2a2c0c75124f15e33841d0"
+    }
+  ]
+}

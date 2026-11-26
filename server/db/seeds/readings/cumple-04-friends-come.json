@@ -1,0 +1,126 @@
+{
+  "slug": "cumple-04-friends-come",
+  "title": "同学们来了",
+  "title_es": "Llegan las compañeras",
+  "hsk_level": 1,
+  "format": "story",
+  "topic": "eventos",
+  "series": "cumple",
+  "series_index": 4,
+  "target_words": [
+    "同学",
+    "唱",
+    "歌"
+  ],
+  "target_grammar": [
+    {
+      "code": "7.2",
+      "level": 1
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "星期六下午两点，小月的同学们来了。",
+      "pinyin": "Xīngqīliù xiàwǔ liǎng diǎn, Xiǎoyuè de tóngxuémen lái le.",
+      "es": "El sábado a las dos de la tarde llegan las compañeras de Xiaoyue."
+    },
+    {
+      "zh": "她们都穿了漂亮的衣服。",
+      "pinyin": "Tāmen dōu chuān le piàoliang de yīfu.",
+      "es": "Todas llevan ropa bonita."
+    },
+    {
+      "zh": "妈妈做的饺子非常好吃，小朋友们吃了很多。",
+      "pinyin": "Māma zuò de jiǎozi fēicháng hǎochī, xiǎopéngyǒumen chī le hěn duō.",
+      "es": "Los jiaozi de mamá están buenísimos y las niñas comen muchos."
+    },
+    {
+      "zh": "爸爸做的面条儿也很好吃。",
+      "pinyin": "Bàba zuò de miàntiáor yě hěn hǎochī.",
+      "es": "Los fideos de papá también están muy buenos."
+    },
+    {
+      "zh": "吃了饭，她们在房间里唱歌，玩了很多东西。",
+      "pinyin": "Chī le fàn, tāmen zài fángjiān lǐ chàng gē, wán le hěn duō dōngxi.",
+      "es": "Después de comer cantan en la habitación y juegan a un montón de cosas."
+    },
+    {
+      "zh": "小月的猫也在房间里，和她们玩。",
+      "pinyin": "Xiǎoyuè de māo yě zài fángjiān lǐ, hé tāmen wán.",
+      "es": "El gato de Xiaoyue también está en la habitación, jugando con ellas."
+    },
+    {
+      "zh": "五点，同学们回家了。",
+      "pinyin": "Wǔ diǎn, tóngxuémen huí jiā le.",
+      "es": "A las cinco, las compañeras se van a casa."
+    },
+    {
+      "zh": "小月觉得今天真好玩儿。",
+      "pinyin": "Xiǎoyuè juéde jīntiān zhēn hǎowánr.",
+      "es": "A Xiaoyue le parece que hoy ha sido muy divertido."
+    }
+  ],
+  "senses": [
+    {
+      "sentence": 0,
+      "hanzi": "点",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    },
+    {
+      "sentence": 6,
+      "hanzi": "点",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "同学们几点来？",
+      "options": [
+        "两点",
+        "五点",
+        "三点"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 0
+    },
+    {
+      "prompt": "吃了饭她们做什么？",
+      "options": [
+        "看电视",
+        "睡觉",
+        "唱歌，玩"
+      ],
+      "answer_index": 2,
+      "evidence_sentence": 4
+    },
+    {
+      "prompt": "小月的猫在哪儿？",
+      "options": [
+        "在外边",
+        "在房间里",
+        "在超市"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 5
+    },
+    {
+      "kind": "inferential",
+      "prompt": "同学们在小月家玩了多长时间？",
+      "options": [
+        "两个小时",
+        "三个小时",
+        "五个小时"
+      ],
+      "answer_index": 1,
+      "evidence_sentences": [
+        0,
+        6
+      ],
+      "rationale_es": "Llegan a las dos y se van a las cinco: pasan tres horas en casa de Xiaoyue."
+    }
+  ]
+}

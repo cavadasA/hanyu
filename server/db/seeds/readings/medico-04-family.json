@@ -1,0 +1,111 @@
+{
+  "slug": "medico-04-family",
+  "title": "张医生的家",
+  "title_es": "La familia del doctor Zhang",
+  "hsk_level": 1,
+  "format": "short_text",
+  "topic": "trabajo",
+  "series": "medico",
+  "series_index": 4,
+  "target_words": [
+    "女儿",
+    "儿子",
+    "家人"
+  ],
+  "target_grammar": [
+    {
+      "code": "5.3.2",
+      "level": 1
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "张医生家有四口人：他、他的妈妈、他的女儿和儿子。",
+      "pinyin": "Zhāng yīshēng jiā yǒu sì kǒu rén: tā, tā de māma, tā de nǚ'ér hé érzi.",
+      "es": "En casa del doctor Zhang son cuatro: él, su madre, su hija y su hijo."
+    },
+    {
+      "zh": "他的女儿今年十六岁，是中学生。",
+      "pinyin": "Tā de nǚ'ér jīnnián shíliù suì, shì zhōngxuéshēng.",
+      "es": "Su hija tiene dieciséis años y va al instituto."
+    },
+    {
+      "zh": "他的儿子八岁，是小学生。",
+      "pinyin": "Tā de érzi bā suì, shì xiǎoxuéshēng.",
+      "es": "Su hijo tiene ocho años y va a primaria."
+    },
+    {
+      "zh": "他们还有一只小狗，名字叫“米饭”。",
+      "pinyin": "Tāmen hái yǒu yì zhī xiǎo gǒu, míngzi jiào “mǐfàn”.",
+      "es": "También tienen un perrito que se llama «Arroz»."
+    },
+    {
+      "zh": "张医生工作很忙，晚上在家的时间不多。",
+      "pinyin": "Zhāng yīshēng gōngzuò hěn máng, wǎnshang zài jiā de shíjiān bù duō.",
+      "es": "El doctor Zhang trabaja mucho y por la noche pasa poco tiempo en casa."
+    },
+    {
+      "zh": "星期六和星期天，他不上班。",
+      "pinyin": "Xīngqīliù hé xīngqītiān, tā bú shàngbān.",
+      "es": "Los sábados y domingos no trabaja."
+    },
+    {
+      "zh": "他和家人在家做饭，看电影，也去外边玩。",
+      "pinyin": "Tā hé jiārén zài jiā zuò fàn, kàn diànyǐng, yě qù wàibian wán.",
+      "es": "Con su familia cocina en casa, ven películas y también salen a pasear."
+    },
+    {
+      "zh": "儿子说，他也想做医生。",
+      "pinyin": "Érzi shuō, tā yě xiǎng zuò yīshēng.",
+      "es": "Su hijo dice que él también quiere ser médico."
+    }
+  ],
+  "senses": [],
+  "questions": [
+    {
+      "prompt": "张医生的女儿多大？",
+      "options": [
+        "八岁",
+        "十六岁",
+        "十八岁"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 1
+    },
+    {
+      "prompt": "他们的小狗叫什么名字？",
+      "options": [
+        "米饭",
+        "面包",
+        "小白"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 3
+    },
+    {
+      "prompt": "张医生的儿子是什么学生？",
+      "options": [
+        "大学生",
+        "中学生",
+        "小学生"
+      ],
+      "answer_index": 2,
+      "evidence_sentence": 2
+    },
+    {
+      "kind": "inferential",
+      "prompt": "张医生的儿子觉得爸爸的工作怎么样？",
+      "options": [
+        "不好",
+        "太忙了，不想做",
+        "很好"
+      ],
+      "answer_index": 2,
+      "evidence_sentences": [
+        4,
+        7
+      ],
+      "rationale_es": "Aunque su padre trabaja mucho, el niño dice que también quiere ser médico: el trabajo de su padre le parece bueno."
+    }
+  ]
+}

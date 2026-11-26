@@ -1,0 +1,72 @@
+{
+  "kind": "neural",
+  "owner": "readings/vecinos3-04-neighbours",
+  "produced_by": "edge-tts:zh-CN-XiaoxiaoNeural",
+  "license": "provisional: edge-tts, no apto para publicar",
+  "provisional": true,
+  "clips": [
+    {
+      "key": "00",
+      "file": "00.m4a",
+      "duration_ms": 4171,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "source_hash": "67558a9af6524dba9bbfe0bfd7250e8be758ea394c5cdedabd21c5ccc8b8758e"
+    },
+    {
+      "key": "01",
+      "file": "01.m4a",
+      "duration_ms": 4555,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "source_hash": "7310b73ab945a22d45acb3938a0d1ff134a462296cd9e059258cbba9d7be6c62"
+    },
+    {
+      "key": "02",
+      "file": "02.m4a",
+      "duration_ms": 5179,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "source_hash": "43f3edbfd58b51b9557ef8b1ee64bada9cd5fed3b01d1483edc29a11b80ed380"
+    },
+    {
+      "key": "03",
+      "file": "03.m4a",
+      "duration_ms": 5347,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "source_hash": "40f016ca3b9410ca06ad4de26acf36f87dc89b58171c61c0f0d4de11dc7ac90c"
+    },
+    {
+      "key": "04",
+      "file": "04.m4a",
+      "duration_ms": 4267,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "source_hash": "43175e5abdec8d403bcf9af6284cc5054e163f38087f92331d9a00a200f208dd"
+    },
+    {
+      "key": "05",
+      "file": "05.m4a",
+      "duration_ms": 4675,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "source_hash": "47ef54ed1cb956eb7f796ec1aac4ed0a9c951f8161f0a2d110565ccf69c400da"
+    },
+    {
+      "key": "06",
+      "file": "06.m4a",
+      "duration_ms": 6139,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "source_hash": "a151fe336fbaa2f57b341a1379783c55b17b04b0a1e1d5a62ff82814eacbd6b9"
+    },
+    {
+      "key": "07",
+      "file": "07.m4a",
+      "duration_ms": 4027,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "source_hash": "bc3e6a9ef15ef229a09ceb9a66ff2825e49460e22b2ffa435db49ee599e5582f"
+    },
+    {
+      "key": "08",
+      "file": "08.m4a",
+      "duration_ms": 3691,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "source_hash": "c09e1349ca961364d94946eaacd22be45adabe95a3d166c5e0c42576be04821a"
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "slug": "examen-02-story",
+  "title": "讲故事",
+  "title_es": "Contar una historia",
+  "hsk_level": 3,
+  "format": "story",
+  "topic": "estudio",
+  "series": "examen",
+  "series_index": 2,
+  "target_words": [
+    "故事",
+    "句子",
+    "着急",
+    "简单"
+  ],
+  "target_grammar": [
+    {
+      "code": "6.3.5",
+      "level": 3
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "星期二的外语课上，刘老师让同学们用外语讲一个故事。",
+      "pinyin": "Xīngqīèr de wàiyǔ kè shàng, Liú lǎoshī ràng tóngxuémen yòng wàiyǔ jiǎng yí gè gùshi.",
+      "es": "En la clase de idioma del martes, la profesora Liu pide a los alumnos que cuenten una historia en el idioma."
+    },
+    {
+      "zh": "李华很着急，因为他说外语的时候总是很慢。",
+      "pinyin": "Lǐ Huá hěn zháojí, yīnwèi tā shuō wàiyǔ de shíhou zǒngshì hěn màn.",
+      "es": "Li Hua se pone nervioso, porque siempre habla muy despacio en el idioma."
+    },
+    {
+      "zh": "到了李华，他站起来，不知道说什么好。",
+      "pinyin": "Dào le Lǐ Huá, tā zhàn qǐlái, bù zhīdào shuō shénme hǎo.",
+      "es": "Cuando le toca, Li Hua se levanta y no sabe qué decir."
+    },
+    {
+      "zh": "刘老师让他别着急，先说一个简单的句子。",
+      "pinyin": "Liú lǎoshī ràng tā bié zháojí, xiān shuō yí gè jiǎndān de jùzi.",
+      "es": "La profesora Liu le dice que no se ponga nervioso y que empiece con una frase sencilla."
+    },
+    {
+      "zh": "李华说了第一句，然后第二句，最后讲完了这个故事。",
+      "pinyin": "Lǐ Huá shuō le dì-yī jù, ránhòu dì-èr jù, zuìhòu jiǎng wán le zhège gùshi.",
+      "es": "Li Hua dice la primera frase, luego la segunda y al final termina la historia."
+    },
+    {
+      "zh": "虽然他讲得很慢，但是没有一个错。",
+      "pinyin": "Suīrán tā jiǎng de hěn màn, dànshì méiyǒu yí gè cuò.",
+      "es": "Aunque habla despacio, no comete ni un error."
+    },
+    {
+      "zh": "下课以后，刘老师说他讲得比以前好。",
+      "pinyin": "Xiàkè yǐhòu, Liú lǎoshī shuō tā jiǎng de bǐ yǐqián hǎo.",
+      "es": "Después de clase, la profesora Liu le dice que lo ha hecho mejor que antes."
+    },
+    {
+      "zh": "李华非常开心，他决定每天多练习说外语。",
+      "pinyin": "Lǐ Huá fēicháng kāixīn, tā juédìng měi tiān duō liànxí shuō wàiyǔ.",
+      "es": "Li Hua se pone contentísimo y decide practicar cada día más el idioma."
+    },
+    {
+      "zh": "回家以后，他把这个故事讲给妈妈听了。",
+      "pinyin": "Huí jiā yǐhòu, tā bǎ zhège gùshi jiǎng gěi māma tīng le.",
+      "es": "Al volver a casa, le cuenta la historia a su madre."
+    }
+  ],
+  "senses": [
+    {
+      "sentence": 2,
+      "hanzi": "站",
+      "occurrence": 0,
+      "hsk_level": 3,
+      "sense_index": 2
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "刘老师让同学们做什么？",
+      "options": [
+        "写字",
+        "讲故事",
+        "唱歌"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 0
+    },
+    {
+      "prompt": "李华讲故事的时候怎么样？",
+      "options": [
+        "很慢，但是没有错",
+        "很快",
+        "讲错了很多"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 5
+    },
+    {
+      "prompt": "刘老师让李华先说什么？",
+      "options": [
+        "一个简单的句子",
+        "一个很长的故事",
+        "一个词"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 3
+    },
+    {
+      "kind": "inferential",
+      "prompt": "刘老师觉得李华的外语怎么样？",
+      "options": [
+        "越来越好了",
+        "还是很不好",
+        "一点儿也不会"
+      ],
+      "answer_index": 0,
+      "evidence_sentences": [
+        5,
+        6
+      ],
+      "rationale_es": "No comete errores y la profesora le dice que lo ha hecho mejor que antes: está mejorando."
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "slug": "amigos-02-cinema",
+  "title": "请田田看电影",
+  "title_es": "Al cine con Tiantian",
+  "hsk_level": 1,
+  "format": "story",
+  "topic": "comunicación interpersonal",
+  "series": "amigos",
+  "series_index": 2,
+  "target_words": [
+    "请",
+    "电影院",
+    "晚上"
+  ],
+  "target_grammar": [
+    {
+      "code": "5.3.4",
+      "level": 1
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "下课后，小高问田田想不想去看电影。",
+      "pinyin": "Xiàkè hòu, Xiǎogāo wèn Tiántian xiǎng bu xiǎng qù kàn diànyǐng.",
+      "es": "Después de clase, Xiaogao le pregunta a Tiantian si quiere ir al cine."
+    },
+    {
+      "zh": "田田说她很想去。",
+      "pinyin": "Tiántian shuō tā hěn xiǎng qù.",
+      "es": "Tiantian dice que le apetece mucho."
+    },
+    {
+      "zh": "他们晚上七点到了电影院。",
+      "pinyin": "Tāmen wǎnshang qī diǎn dào le diànyǐngyuàn.",
+      "es": "Llegan al cine a las siete de la tarde."
+    },
+    {
+      "zh": "电影院里人很多，有很多大学生。",
+      "pinyin": "Diànyǐngyuàn lǐ rén hěn duō, yǒu hěn duō dàxuéshēng.",
+      "es": "El cine está lleno; hay muchos universitarios."
+    },
+    {
+      "zh": "电影很好看，田田很喜欢这个电影。",
+      "pinyin": "Diànyǐng hěn hǎokàn, Tiántian hěn xǐhuan zhège diànyǐng.",
+      "es": "La película es muy buena y a Tiantian le encanta."
+    },
+    {
+      "zh": "看了电影，他们去饭店吃了面条儿。",
+      "pinyin": "Kàn le diànyǐng, tāmen qù fàndiàn chī le miàntiáor.",
+      "es": "Después de la película van a un restaurante a comer fideos."
+    },
+    {
+      "zh": "小高说他请吃饭，田田说明天她请他喝茶。",
+      "pinyin": "Xiǎogāo shuō tā qǐng chī fàn, Tiántian shuō míngtiān tā qǐng tā hē chá.",
+      "es": "Xiaogao dice que invita él a cenar, y Tiantian dice que mañana lo invita ella a un té."
+    }
+  ],
+  "senses": [
+    {
+      "sentence": 2,
+      "hanzi": "点",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "他们几点到电影院？",
+      "options": [
+        "六点",
+        "七点",
+        "八点"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 2
+    },
+    {
+      "prompt": "看了电影他们吃了什么？",
+      "options": [
+        "面条儿",
+        "饺子",
+        "米饭"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 5
+    },
+    {
+      "prompt": "电影院里人多吗？",
+      "options": [
+        "很多",
+        "不多",
+        "没有人"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 3
+    },
+    {
+      "kind": "inferential",
+      "prompt": "明天小高和田田会做什么？",
+      "options": [
+        "再看电影",
+        "去喝茶",
+        "去上课"
+      ],
+      "answer_index": 1,
+      "evidence_sentences": [
+        5,
+        6
+      ],
+      "rationale_es": "Xiaogao paga la cena y Tiantian, para devolverle la invitación, lo invita a un té mañana."
+    }
+  ]
+}

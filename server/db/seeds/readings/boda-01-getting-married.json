@@ -1,0 +1,117 @@
+{
+  "slug": "boda-01-getting-married",
+  "title": "哥哥要结婚了",
+  "title_es": "Mi hermano se casa",
+  "hsk_level": 3,
+  "format": "short_text",
+  "topic": "eventos",
+  "series": "boda",
+  "series_index": 1,
+  "target_words": [
+    "结婚",
+    "准备",
+    "照片",
+    "满意"
+  ],
+  "target_grammar": [
+    {
+      "code": "2.5.3",
+      "level": 3
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "我叫小芳，我哥哥大海下个月要结婚了。",
+      "pinyin": "Wǒ jiào Xiǎofāng, wǒ gēge Dàhǎi xià gè yuè yào jiéhūn le.",
+      "es": "Me llamo Xiaofang; mi hermano Dahai se casa el mes que viene."
+    },
+    {
+      "zh": "哥哥的女朋友是他的大学同学，她很漂亮，也很聪明。",
+      "pinyin": "Gēge de nǚpéngyou shì tā de dàxué tóngxué, tā hěn piàoliang, yě hěn cōngmíng.",
+      "es": "La novia de mi hermano fue compañera suya en la universidad; es muy guapa y muy lista."
+    },
+    {
+      "zh": "他们认识八年了，去年在海边，哥哥问她愿意不愿意跟他结婚。",
+      "pinyin": "Tāmen rènshi bā nián le, qùnián zài hǎi biān, gēge wèn tā yuànyì bú yuànyì gēn tā jiéhūn.",
+      "es": "Se conocen desde hace ocho años; el año pasado, en la playa, mi hermano le preguntó si quería casarse con él."
+    },
+    {
+      "zh": "现在我们一家人都在帮他们准备。",
+      "pinyin": "Xiànzài wǒmen yì jiārén dōu zài bāng tāmen zhǔnbèi.",
+      "es": "Ahora toda la familia los está ayudando con los preparativos."
+    },
+    {
+      "zh": "爸爸妈妈去找吃饭的地方，我帮哥哥选衣服。",
+      "pinyin": "Bàba māma qù zhǎo chī fàn de dìfang, wǒ bāng gēge xuǎn yīfu.",
+      "es": "Papá y mamá buscan dónde celebrar la comida, y yo ayudo a mi hermano a elegir la ropa."
+    },
+    {
+      "zh": "上个星期，哥哥和他女朋友去照了很多照片。",
+      "pinyin": "Shàng gè xīngqī, gēge hé tā nǚpéngyou qù zhào le hěn duō zhàopiàn.",
+      "es": "La semana pasada, mi hermano y su novia fueron a hacerse muchas fotos."
+    },
+    {
+      "zh": "照片照得特别好看，我们都很满意。",
+      "pinyin": "Zhàopiàn zhào de tèbié hǎokàn, wǒmen dōu hěn mǎnyì.",
+      "es": "Las fotos han quedado preciosas y todos estamos muy contentos."
+    },
+    {
+      "zh": "我希望那天天气好，不要下雨。",
+      "pinyin": "Wǒ xīwàng nà tiān tiānqì hǎo, búyào xià yǔ.",
+      "es": "Espero que ese día haga buen tiempo y no llueva."
+    },
+    {
+      "zh": "妈妈说，这是我们家今年最重要的一件事。",
+      "pinyin": "Māma shuō, zhè shì wǒmen jiā jīnnián zuì zhòngyào de yí jiàn shì.",
+      "es": "Mamá dice que es lo más importante que le pasa a nuestra familia este año."
+    }
+  ],
+  "senses": [],
+  "questions": [
+    {
+      "prompt": "大海什么时候结婚？",
+      "options": [
+        "下个月",
+        "明年",
+        "下个星期"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 0
+    },
+    {
+      "prompt": "小芳帮哥哥做什么？",
+      "options": [
+        "找吃饭的地方",
+        "选衣服",
+        "拍照片"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 4
+    },
+    {
+      "prompt": "哥哥的女朋友怎么样？",
+      "options": [
+        "很漂亮，也很聪明",
+        "不太聪明",
+        "不太漂亮"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 1
+    },
+    {
+      "kind": "inferential",
+      "prompt": "大海和女朋友是怎么认识的？",
+      "options": [
+        "他们是大学同学",
+        "去年在海边认识的",
+        "在网上认识的"
+      ],
+      "answer_index": 0,
+      "evidence_sentences": [
+        1,
+        2
+      ],
+      "rationale_es": "Ella fue compañera suya en la universidad y se conocen desde hace ocho años: se conocieron estudiando, no en la playa."
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "slug": "ciudad-04-one-month",
+  "title": "来中国一个月了",
+  "title_es": "Un mes en China",
+  "hsk_level": 1,
+  "format": "short_text",
+  "topic": "lugares",
+  "series": "ciudad",
+  "series_index": 4,
+  "target_words": [
+    "书店",
+    "超市",
+    "电影院"
+  ],
+  "target_grammar": [
+    {
+      "code": "6.1.1",
+      "level": 1
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "大卫来中国一个月了。",
+      "pinyin": "Dàwèi lái Zhōngguó yí gè yuè le.",
+      "es": "David lleva un mes en China."
+    },
+    {
+      "zh": "他去了书店、超市和电影院。",
+      "pinyin": "Tā qù le shūdiàn, chāoshì hé diànyǐngyuàn.",
+      "es": "Ha ido a la librería, al súper y al cine."
+    },
+    {
+      "zh": "书店里的书很多，他买了两本汉语书。",
+      "pinyin": "Shūdiàn lǐ de shū hěn duō, tā mǎi le liǎng běn Hànyǔ shū.",
+      "es": "En la librería hay muchos libros; se ha comprado dos de chino."
+    },
+    {
+      "zh": "超市里的东西很便宜，水果也很好吃。",
+      "pinyin": "Chāoshì lǐ de dōngxi hěn piányi, shuǐguǒ yě hěn hǎochī.",
+      "es": "En el súper las cosas son baratas y la fruta está muy buena."
+    },
+    {
+      "zh": "大卫在电影院看了一个中国电影。",
+      "pinyin": "Dàwèi zài diànyǐngyuàn kàn le yí gè Zhōngguó diànyǐng.",
+      "es": "David ha visto una película china en el cine."
+    },
+    {
+      "zh": "他觉得中国很好玩儿，他很喜欢这里。",
+      "pinyin": "Tā juéde Zhōngguó hěn hǎowánr, tā hěn xǐhuan zhèlǐ.",
+      "es": "Le parece que China es muy divertida y le gusta mucho estar aquí."
+    },
+    {
+      "zh": "他想明年坐火车去外边玩。",
+      "pinyin": "Tā xiǎng míngnián zuò huǒchē qù wàibian wán.",
+      "es": "El año que viene quiere ir de viaje en tren."
+    }
+  ],
+  "senses": [],
+  "questions": [
+    {
+      "prompt": "大卫来中国多长时间了？",
+      "options": [
+        "一个月",
+        "一年",
+        "两个月"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 0
+    },
+    {
+      "prompt": "大卫在书店买了什么？",
+      "options": [
+        "水果",
+        "衣服",
+        "两本汉语书"
+      ],
+      "answer_index": 2,
+      "evidence_sentence": 2
+    },
+    {
+      "prompt": "大卫在电影院看了什么？",
+      "options": [
+        "一个中国电影",
+        "两个电影",
+        "电视"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 4
+    },
+    {
+      "kind": "inferential",
+      "prompt": "大卫觉得在中国怎么样？",
+      "options": [
+        "喜欢在这里",
+        "不喜欢这里",
+        "想回家"
+      ],
+      "answer_index": 0,
+      "evidence_sentences": [
+        3,
+        5,
+        6
+      ],
+      "rationale_es": "Todo le parece bueno y barato, se divierte y ya piensa en viajar el año que viene: está a gusto."
+    }
+  ]
+}
