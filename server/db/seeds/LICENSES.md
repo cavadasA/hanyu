@@ -2,7 +2,7 @@
 
 ## `hanzi-decomposition.json`
 
-Subconjunto, para los caracteres de HSK 1–2, de **Make Me a Hanzi**
+Subconjunto, para los caracteres de HSK 1–3, de **Make Me a Hanzi**
 (https://github.com/skishore/makemeahanzi, de Shaunak Kishore). Lo genera
 `scripts/import-hanzi-data.js` a partir de los dos ficheros del proyecto:
 

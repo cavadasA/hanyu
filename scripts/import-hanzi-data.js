@@ -1,5 +1,5 @@
 // Extrae de Make Me a Hanzi (https://github.com/skishore/makemeahanzi) la descomposición,
-// los trazos y sus medianas de los caracteres de HSK 1–2 y los escribe en
+// los trazos y sus medianas de los caracteres de HSK 1–3 y los escribe en
 // server/db/seeds/hanzi-decomposition.json. Los ficheros de origen no se guardan en el
 // repositorio; se descargan aparte y se pasan por argumento:
 //
@@ -16,8 +16,8 @@ const read = file => JSON.parse(readFileSync(join(seedDir, file), 'utf8'));
 const lines = path => readFileSync(path, 'utf8').split('\n').filter(Boolean).map(line => JSON.parse(line));
 
 export function hskCharacters() {
-  const chars = new Set(read('hsk-characters.json').filter(entry => entry.hsk_level <= 2).map(entry => entry.hanzi));
-  for (const word of [...read('hsk1-words.json'), ...read('hsk2-words.json')]) {
+  const chars = new Set(read('hsk-characters.json').filter(entry => entry.hsk_level <= 3).map(entry => entry.hanzi));
+  for (const word of [...read('hsk1-words.json'), ...read('hsk2-words.json'), ...read('hsk3-words.json')]) {
     for (const char of word.hanzi) if (/\p{Script=Han}/u.test(char)) chars.add(char);
   }
   return chars;
