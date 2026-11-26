@@ -298,7 +298,7 @@ Se implementaron las siete propuestas en `master`, sin push, con TDD y un commit
 **Pendiente:**
 - **Modelo de pago** (P2): sin implementar, como se pidió. Falta la decisión de negocio (suscripción con prueba, pago único o freemium); después vendrían el muro de pago, «Restaurar compras» y la gestión de la suscripción. Los términos dejan el precio como `[PENDIENTE: modelo de pago…]`.
 - **Textos legales** (P2): son un borrador. Hay que rellenar `[RESPONSABLE]`, `[CORREO DE CONTACTO]`, `[DOMICILIO]` y `[FECHA]` y revisarlos con un profesional antes de publicar.
-- **Lecturas de HSK 1** (P7): sigue habiendo sólo lecturas de HSK 2 (48). Escribirlas es trabajo de contenido; la regla del plan las usará en cuanto existan.
+- **Lecturas de HSK 1 y HSK 3** (P7): **hechas después** (`40d6323`, `46dde46`, `d94770f`). Son 12 de HSK 1 y 12 de HSK 3, en cuatro series nuevas, con audio provisional de edge-tts. La lista ofrece los tres niveles, y Hoy busca lecturas en el nivel actual y en el anterior, así que a un alumno de HSK 2 que empieza le propone primero las de HSK 1 ([lectura](auditoria-ux-2026-11/l1-lectura-hsk1-desde-hoy.png), [HSK 3](auditoria-ux-2026-11/l3-lista-hsk3.png)).
 - **Umbral de comprensibilidad** (P7): no se ha tocado (92–98 %). La lectura con ayuda cubre el hueco mientras se decide con datos de la beta.
 - **«Conocida» exige 30 días de estabilidad** (H21): por eso las lecturas salen al «0 % conocido» durante las primeras semanas. Ahora la lectura con ayuda cuenta también las palabras en estudio, pero la etiqueta de la lista sigue con la definición estricta.
 - **Despliegue:** nada se ha subido; el push a `master` lanzaría `supabase-deploy.yml`, que aplica las migraciones `2026112616` y `2026112617` y despliega `delete-account`, `grade-communicative` y `pronunciation-assess`.
@@ -376,4 +376,4 @@ Se implementaron las siete propuestas en `master`, sin push, con TDD y un commit
   - Añadir lecturas de HSK 1 para el arranque.
   - Que «Empezar lectura» abra la lectura propuesta.
 - **Recomendación:** decidir el umbral con datos de la prueba beta. Que el botón abra la lectura propuesta es un arreglo pequeño que puede ir ya.
-- **Estado:** implementada la lectura con ayuda y el botón. El umbral y las lecturas de HSK 1 siguen pendientes.
+- **Estado:** implementadas la lectura con ayuda, el botón y las lecturas de HSK 1 (y de HSK 3). El umbral sigue pendiente.
