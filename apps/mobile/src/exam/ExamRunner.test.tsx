@@ -19,7 +19,8 @@ jest.mock('../lib/data', () => ({
     flashcards: { rateCard: (...args: unknown[]) => mockRateCard(...args), reviewCardEvent: (...args: unknown[]) => mockReview(...args) },
   }),
 }));
-jest.mock('expo-router', () => ({ useRouter: () => ({ back: jest.fn(), push: jest.fn() }) }));
+const mockReplace = jest.fn();
+jest.mock('expo-router', () => ({ useRouter: () => ({ back: jest.fn(), push: jest.fn(), replace: mockReplace }) }));
 jest.mock('./useExamDownload', () => ({ useExamDownload: () => mockDownload }));
 jest.mock('../theme/ThemeProvider', () => ({
   useTheme: () => ({ colors: { surface: '#fff', text: '#111', textMuted: '#666', border: '#ddd', vermilion: '#c93624', onAccent: '#fff', background: '#fafafa' } }),
@@ -71,6 +72,7 @@ beforeEach(async () => {
   });
   mockRateCard.mockReset();
   mockReview.mockReset();
+  mockReplace.mockReset();
   mockDownload = { progress: 1, ready: true, failed: false, localUri: (url: string) => `file:///${url}`, retry: jest.fn() };
 });
 afterEach(() => {
@@ -200,6 +202,54 @@ describe('ExamRunner', () => {
     await fireEvent(canvas, 'touchStart');
     await fireEvent(canvas, 'touchCancel');
     expect(screen.getByTestId('screen-scroll').props.scrollEnabled).toBe(true);
+  });
+
+  // P4: el simulacro va a pantalla completa, sin pestañas. Sólo se sale con
+  // «Salir del simulacro», que confirma y deja elegir si se guarda.
+  describe('salir del simulacro', () => {
+    it('antes de empezar, «Volver» vuelve a Práctica sin preguntar', async () => {
+      await render(<ExamRunner formCode={null} />);
+      await waitFor(() => expect(screen.getByLabelText('Volver')).toBeTruthy());
+      await fireEvent.press(screen.getByLabelText('Volver'));
+      expect(mockReplace).toHaveBeenCalledWith('/practice');
+    });
+
+    async function exitDuringListening(choice: string) {
+      const alert = jest.spyOn(Alert, 'alert');
+      await start();
+      await fireEvent.press(screen.getByLabelText('Pregunta 1, imagen C'));
+      await fireEvent.press(screen.getByLabelText('Salir del simulacro'));
+      expect(alert.mock.calls[0][0]).toBe('¿Salir del simulacro?');
+      expect((alert.mock.calls[0][2] ?? []).map(button => button.text)).toEqual([
+        'Seguir con el examen',
+        'Guardar y salir',
+        'Salir sin guardar',
+      ]);
+      await act(async () => {
+        (alert.mock.calls[0][2] ?? []).find(button => button.text === choice)?.onPress?.();
+      });
+      alert.mockRestore();
+    }
+
+    it('«Guardar y salir» sale a Práctica y deja el simulacro para reanudarlo', async () => {
+      await exitDuringListening('Guardar y salir');
+      expect(mockReplace).toHaveBeenCalledWith('/practice');
+      expect((await loadExamProgress('u1', 2, 'A'))?.picks['a-l1']?.[0]).toBe(2);
+    });
+
+    it('«Salir sin guardar» lo descarta', async () => {
+      await exitDuringListening('Salir sin guardar');
+      expect(mockReplace).toHaveBeenCalledWith('/practice');
+      await waitFor(async () => expect(await loadExamProgress('u1', 2, 'A')).toBeNull());
+    });
+
+    it('«Cerrar» en el resultado vuelve a Práctica', async () => {
+      await start();
+      await advance(35_000 + (3 + 25 + 10) * 60_000);
+      await waitFor(() => expect(screen.getByLabelText('Cerrar')).toBeTruthy());
+      await fireEvent.press(screen.getByLabelText('Cerrar'));
+      expect(mockReplace).toHaveBeenCalledWith('/practice');
+    });
   });
 
   // Con 51 minutos de examen, una llamada o que el sistema mate la app no puede costar el intento.

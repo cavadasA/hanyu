@@ -5,7 +5,7 @@
 // Quien acaba antes puede cerrar la hoja de respuestas, 阅读 o 书写 (como en el examen por
 // ordenador); 听力 no, porque va al ritmo del audio. El tiempo sobrante no pasa a la siguiente.
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Alert, AppState, StyleSheet, Text, View } from 'react-native';
+import { Alert, AppState, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { answersByIndex, type ExamAttempt, type ServedExamForm } from '@hanyu/data';
 import { getData } from '../lib/data';
@@ -209,6 +209,30 @@ export function ExamRunner({ formCode }: { formCode: string | null }) {
     ]);
   };
 
+  // P4: el simulacro va a pantalla completa, fuera de las pestañas, y la raíz de
+  // la app no guarda historial: salir es volver a Práctica.
+  const leave = () => router.replace('/practice');
+
+  // Función normal y no useCallback, como finishEarly.
+  const confirmExit = () => {
+    Alert.alert(
+      '¿Salir del simulacro?',
+      'Si lo guardas, podrás reanudarlo desde Hoy o desde Práctica. El reloj sigue corriendo mientras estás fuera, como en el examen real.',
+      [
+        { text: 'Seguir con el examen', style: 'cancel' },
+        { text: 'Guardar y salir', onPress: leave },
+        {
+          text: 'Salir sin guardar',
+          style: 'destructive',
+          onPress: () => {
+            const discard = form && userId ? clearExamProgress(userId, form.level, form.code) : Promise.resolve();
+            void discard.then(leave);
+          },
+        },
+      ],
+    );
+  };
+
   const onPick = useCallback((slug: string, index: number, value: number | string | null) => {
     setPicks(previous => {
       const group = form?.content.groups.find(entry => entry.slug === slug);
@@ -219,13 +243,16 @@ export function ExamRunner({ formCode }: { formCode: string | null }) {
   if (phase === 'loading') return <Screen><Text style={{ color: colors.textMuted }}>Cargando el simulacro…</Text></Screen>;
   if (phase === 'empty') return <Screen><Text style={{ color: colors.text }}>Todavía no hay ninguna forma del simulacro publicada.</Text></Screen>;
   if (phase === 'error' || !form) return <Screen><Text style={{ color: colors.vermilion }}>{error ?? 'No se pudo cargar el simulacro.'}</Text></Screen>;
-  if (phase === 'result' && attempt) return <Screen><ExamResult attempt={attempt} onClose={() => router.back()} /></Screen>;
+  if (phase === 'result' && attempt) return <Screen><ExamResult attempt={attempt} onClose={leave} /></Screen>;
   if (phase === 'submitting') return <Screen><Text style={{ color: colors.textMuted }}>Entregando…</Text></Screen>;
 
   if (phase === 'ready') {
     return (
       <Screen>
         <View style={styles.gap}>
+          <Pressable accessibilityRole="button" accessibilityLabel="Volver" onPress={leave} style={styles.topLink}>
+            <Text style={[styles.topLinkText, { color: colors.vermilion }]}>Volver</Text>
+          </Pressable>
           <Text style={[styles.title, { color: colors.text }]}>Simulacro HSK 2 · forma {form.code}</Text>
           <Text style={{ color: colors.textMuted }}>
             听力 unos 17 min (sin pausas), 3 min de hoja de respuestas, 阅读 25 min y 书写 10 min. Sin pinyin al tocar ni traducción.
@@ -266,6 +293,14 @@ export function ExamRunner({ formCode }: { formCode: string | null }) {
     // altura donde había quedado la fase anterior.
     <Screen key={timed} scrollEnabled={!drawing}>
       <View style={styles.gap}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Salir del simulacro"
+          onPress={confirmExit}
+          style={styles.topLink}
+        >
+          <Text style={[styles.topLinkText, { color: colors.vermilion }]}>Salir del simulacro</Text>
+        </Pressable>
         <View style={styles.header}>
           <Text style={[styles.title, { color: colors.text }]}>{TITLES[timed]}</Text>
           <Text style={[styles.clock, { color: colors.text }]}>{clock(remaining)}</Text>
@@ -332,6 +367,8 @@ export function ExamRunner({ formCode }: { formCode: string | null }) {
 
 const styles = StyleSheet.create({
   gap: { gap: 16 },
+  topLink: { alignSelf: 'flex-start', paddingVertical: 4 },
+  topLinkText: { fontSize: 16, fontWeight: '700' },
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   title: { fontSize: 20, fontWeight: '700' },
   clock: { fontSize: 20, fontVariant: ['tabular-nums'] },
