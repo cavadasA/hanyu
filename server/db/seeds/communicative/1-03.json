@@ -1,0 +1,24 @@
+{
+  "slug": "1-03-que-estudio",
+  "hsk_level": 1,
+  "topic": "estudio",
+  "situation_es": "Tu profesora te pide que escribas una frase sobre lo que estudias. Di qué estudias y si te gusta.",
+  "mode": "write",
+  "intent": [
+    "decir qué estudias",
+    "decir si te gusta y cuánto"
+  ],
+  "required_markers": [
+    {
+      "hsk_level": 1,
+      "code": "2.6.1"
+    }
+  ],
+  "min_chars": 6,
+  "max_chars": 30,
+  "model_answer": {
+    "zh": "我在学校学习汉语，我很喜欢写汉字。",
+    "pinyin": "Wǒ zài xuéxiào xuéxí Hànyǔ, wǒ hěn xǐhuan xiě Hànzì.",
+    "es": "Estudio chino en el colegio y me gusta mucho escribir caracteres."
+  }
+}

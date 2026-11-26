@@ -1,0 +1,25 @@
+{
+  "slug": "1-13-vamos-al-cine",
+  "hsk_level": 1,
+  "function": "invitar",
+  "situation_es": "Quieres ir al cine mañana por la noche con un amigo. Invítale.",
+  "mode": "write",
+  "intent": [
+    "decir cuándo",
+    "proponer ir al cine juntos",
+    "preguntarle si le parece bien"
+  ],
+  "required_markers": [
+    {
+      "hsk_level": 1,
+      "code": "2.9.3"
+    }
+  ],
+  "min_chars": 6,
+  "max_chars": 30,
+  "model_answer": {
+    "zh": "明天晚上我们去看电影吧，好吗？",
+    "pinyin": "Míngtiān wǎnshang wǒmen qù kàn diànyǐng ba, hǎo ma?",
+    "es": "Mañana por la noche vamos al cine, ¿vale?"
+  }
+}

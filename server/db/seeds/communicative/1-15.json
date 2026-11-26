@@ -1,0 +1,24 @@
+{
+  "slug": "1-15-llego-tarde",
+  "hsk_level": 1,
+  "function": "disculparse",
+  "situation_es": "Llegas tarde a una cita con un amigo. Pídele perdón.",
+  "mode": "speak",
+  "intent": [
+    "pedir perdón",
+    "reconocer que llegas tarde"
+  ],
+  "required_markers": [
+    {
+      "hsk_level": 1,
+      "code": "6.1.2"
+    }
+  ],
+  "min_chars": 4,
+  "max_chars": 30,
+  "model_answer": {
+    "zh": "对不起，我来晚了。",
+    "pinyin": "Duìbuqǐ, wǒ lái wǎn le.",
+    "es": "Perdona, llego tarde."
+  }
+}

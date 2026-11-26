@@ -1,0 +1,25 @@
+{
+  "slug": "1-08-no-fui-a-clase",
+  "hsk_level": 1,
+  "topic": "salud",
+  "situation_es": "Ayer no fuiste a clase porque estabas enfermo. Explícaselo a tu profesor.",
+  "mode": "write",
+  "intent": [
+    "disculparte con el profesor",
+    "decir que estabas enfermo",
+    "decir que no fuiste a clase"
+  ],
+  "required_markers": [
+    {
+      "hsk_level": 1,
+      "code": "2.6.6"
+    }
+  ],
+  "min_chars": 8,
+  "max_chars": 30,
+  "model_answer": {
+    "zh": "老师，对不起，我昨天生病了，没去上课。",
+    "pinyin": "Lǎoshī, duìbuqǐ, wǒ zuótiān shēngbìng le, méi qù shàngkè.",
+    "es": "Profesor, lo siento: ayer me puse enfermo y no fui a clase."
+  }
+}

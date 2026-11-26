@@ -1,0 +1,24 @@
+{
+  "slug": "1-06-donde-esta-el-hospital",
+  "hsk_level": 1,
+  "topic": "lugares",
+  "situation_es": "Estás en la calle y no encuentras el hospital. Pregunta a alguien, con educación, dónde está.",
+  "mode": "speak",
+  "intent": [
+    "dirigirte a la otra persona con educación",
+    "preguntar dónde está el hospital"
+  ],
+  "required_markers": [
+    {
+      "hsk_level": 1,
+      "code": "2.3.1"
+    }
+  ],
+  "min_chars": 4,
+  "max_chars": 30,
+  "model_answer": {
+    "zh": "请问，医院在哪儿？",
+    "pinyin": "Qǐngwèn, yīyuàn zài nǎr?",
+    "es": "Perdone, ¿dónde está el hospital?"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "slug": "1-11-nuevo-companero",
+  "hsk_level": 1,
+  "function": "saludar",
+  "situation_es": "Hoy llega a clase un alumno nuevo. Salúdale, dile quién eres y que te alegra conocerle.",
+  "mode": "speak",
+  "intent": [
+    "saludar",
+    "decir quién eres",
+    "decir que te alegra conocerle"
+  ],
+  "required_markers": [
+    {
+      "hsk_level": 1,
+      "code": "2.9.1"
+    }
+  ],
+  "min_chars": 6,
+  "max_chars": 30,
+  "model_answer": {
+    "zh": "你好！我是你的新同学，很高兴认识你。",
+    "pinyin": "Nǐ hǎo! Wǒ shì nǐ de xīn tóngxué, hěn gāoxìng rènshi nǐ.",
+    "es": "¡Hola! Soy tu nuevo compañero de clase. Encantado de conocerte."
+  }
+}

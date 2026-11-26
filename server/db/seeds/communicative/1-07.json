@@ -1,0 +1,24 @@
+{
+  "slug": "1-07-cuanto-cuestan",
+  "hsk_level": 1,
+  "topic": "compras",
+  "situation_es": "En una frutería quieres manzanas. Pregunta cuánto cuestan y di cuántas quieres.",
+  "mode": "write",
+  "intent": [
+    "preguntar el precio",
+    "decir cuántas quieres"
+  ],
+  "required_markers": [
+    {
+      "hsk_level": 1,
+      "code": "2.4"
+    }
+  ],
+  "min_chars": 6,
+  "max_chars": 30,
+  "model_answer": {
+    "zh": "请问，苹果多少钱？我要两个。",
+    "pinyin": "Qǐngwèn, píngguǒ duōshao qián? Wǒ yào liǎng ge.",
+    "es": "Perdone, ¿cuánto cuestan las manzanas? Quiero dos."
+  }
+}

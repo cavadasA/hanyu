@@ -1,0 +1,24 @@
+{
+  "slug": "1-01-mi-manana",
+  "hsk_level": 1,
+  "topic": "vida diaria",
+  "situation_es": "Un amigo nuevo quiere saber cómo son tus mañanas. Dile a qué hora te levantas y qué desayunas.",
+  "mode": "write",
+  "intent": [
+    "decir a qué hora te levantas",
+    "decir qué desayunas"
+  ],
+  "required_markers": [
+    {
+      "hsk_level": 1,
+      "code": "7.2"
+    }
+  ],
+  "min_chars": 6,
+  "max_chars": 30,
+  "model_answer": {
+    "zh": "我早上七点起床，早饭吃面包，喝牛奶。",
+    "pinyin": "Wǒ zǎoshang qī diǎn qǐchuáng, zǎofàn chī miànbāo, hē niúnǎi.",
+    "es": "Me levanto a las siete de la mañana y desayuno pan y leche."
+  }
+}

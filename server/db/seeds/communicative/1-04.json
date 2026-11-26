@@ -1,0 +1,25 @@
+{
+  "slug": "1-04-mi-trabajo",
+  "hsk_level": 1,
+  "topic": "trabajo",
+  "situation_es": "Alguien que acabas de conocer te pregunta a qué te dedicas. Dile qué eres, dónde trabajas y si estás ocupado.",
+  "mode": "write",
+  "intent": [
+    "decir tu profesión",
+    "decir dónde trabajas",
+    "decir si tienes mucho trabajo"
+  ],
+  "required_markers": [
+    {
+      "hsk_level": 1,
+      "code": "5.3.1"
+    }
+  ],
+  "min_chars": 6,
+  "max_chars": 30,
+  "model_answer": {
+    "zh": "我是医生，在医院工作，我很忙。",
+    "pinyin": "Wǒ shì yīshēng, zài yīyuàn gōngzuò, wǒ hěn máng.",
+    "es": "Soy médico, trabajo en un hospital y estoy muy ocupado."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "slug": "1-05-ayer-al-cine",
+  "hsk_level": 1,
+  "topic": "eventos",
+  "situation_es": "Ayer fuiste al cine con un amigo. Cuéntaselo a tu hermana en un mensaje.",
+  "mode": "write",
+  "intent": [
+    "decir cuándo fuiste",
+    "decir con quién fuiste y qué hicisteis"
+  ],
+  "required_markers": [
+    {
+      "hsk_level": 1,
+      "code": "6.1.1"
+    }
+  ],
+  "min_chars": 6,
+  "max_chars": 30,
+  "model_answer": {
+    "zh": "昨天我和朋友去电影院看了一个电影。",
+    "pinyin": "Zuótiān wǒ hé péngyou qù diànyǐngyuàn kàn le yí ge diànyǐng.",
+    "es": "Ayer fui al cine con un amigo y vimos una película."
+  }
+}

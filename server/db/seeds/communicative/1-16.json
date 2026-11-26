@@ -1,0 +1,24 @@
+{
+  "slug": "1-16-mi-habitacion",
+  "hsk_level": 1,
+  "function": "describir",
+  "situation_es": "Un amigo quiere saber cómo es tu habitación. Dile cómo es y qué hay dentro.",
+  "mode": "write",
+  "intent": [
+    "decir cómo es la habitación",
+    "decir dos cosas que hay dentro"
+  ],
+  "required_markers": [
+    {
+      "hsk_level": 1,
+      "code": "2.1.1"
+    }
+  ],
+  "min_chars": 8,
+  "max_chars": 30,
+  "model_answer": {
+    "zh": "我的房间很小，房间里有桌子、椅子和电脑。",
+    "pinyin": "Wǒ de fángjiān hěn xiǎo, fángjiān li yǒu zhuōzi, yǐzi hé diànnǎo.",
+    "es": "Mi habitación es pequeña; dentro hay una mesa, una silla y un ordenador."
+  }
+}

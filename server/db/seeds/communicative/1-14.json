@@ -1,0 +1,24 @@
+{
+  "slug": "1-14-esta-tarde-no-puedo",
+  "hsk_level": 1,
+  "function": "rechazar",
+  "situation_es": "Un compañero te invita a jugar esta tarde, pero tienes que ir al médico. Dile que no puedes y por qué.",
+  "mode": "write",
+  "intent": [
+    "decir que no puedes ir",
+    "dar el motivo"
+  ],
+  "required_markers": [
+    {
+      "hsk_level": 1,
+      "code": "2.2.1"
+    }
+  ],
+  "min_chars": 8,
+  "max_chars": 30,
+  "model_answer": {
+    "zh": "对不起，下午我不能去，我要去医院看病。",
+    "pinyin": "Duìbuqǐ, xiàwǔ wǒ bù néng qù, wǒ yào qù yīyuàn kànbìng.",
+    "es": "Lo siento, esta tarde no puedo ir: tengo que ir al médico."
+  }
+}

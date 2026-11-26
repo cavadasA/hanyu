@@ -5,6 +5,7 @@ import {
   loadCommunicativeTasks,
   validateCommunicativeCatalog,
 } from './build-communicative.js';
+import { syllabusLevels } from './lib/corpus-levels.js';
 
 describe('tareas comunicativas', () => {
   const tasks = loadCommunicativeTasks();
@@ -24,6 +25,25 @@ describe('tareas comunicativas', () => {
     }
     for (const fn of COMMUNICATIVE_FUNCTIONS) {
       expect(hsk2.filter((task) => task.function === fn).map((task) => task.slug)).toHaveLength(1);
+    }
+  });
+
+  it('cada nivel del sílabo tiene al menos 16 tareas, con todos los temas y todas las funciones', () => {
+    for (const level of syllabusLevels()) {
+      const ofLevel = tasks.filter(({ task }) => task.hsk_level === level).map(({ task }) => task);
+      expect(ofLevel.length, `HSK ${level}`).toBeGreaterThanOrEqual(16);
+      for (const topic of READING_TOPICS) {
+        expect(ofLevel.some((task) => task.topic === topic), `HSK ${level}: ${topic}`).toBe(true);
+      }
+      for (const fn of COMMUNICATIVE_FUNCTIONS) {
+        expect(ofLevel.some((task) => task.function === fn), `HSK ${level}: ${fn}`).toBe(true);
+      }
+    }
+  });
+
+  it('las tareas de HSK 3 piden gramática de HSK 3', () => {
+    for (const { task } of tasks.filter(({ task }) => task.hsk_level === 3)) {
+      expect(task.required_markers.some((marker) => marker.hsk_level === 3), task.slug).toBe(true);
     }
   });
 

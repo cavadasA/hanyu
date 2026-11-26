@@ -1,0 +1,24 @@
+{
+  "slug": "1-02-domingo-en-casa",
+  "hsk_level": 1,
+  "topic": "vida diaria",
+  "situation_es": "Un compañero te pregunta qué haces los domingos. Contéstale dónde estás y qué haces por la tarde.",
+  "mode": "speak",
+  "intent": [
+    "decir dónde pasas el domingo",
+    "decir una cosa que haces por la tarde"
+  ],
+  "required_markers": [
+    {
+      "hsk_level": 1,
+      "code": "2.7.1"
+    }
+  ],
+  "min_chars": 6,
+  "max_chars": 30,
+  "model_answer": {
+    "zh": "星期天我在家休息，下午看电视。",
+    "pinyin": "Xīngqītiān wǒ zài jiā xiūxi, xiàwǔ kàn diànshì.",
+    "es": "Los domingos descanso en casa y por la tarde veo la tele."
+  }
+}

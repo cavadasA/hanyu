@@ -1,0 +1,24 @@
+{
+  "slug": "1-10-mi-familia",
+  "hsk_level": 1,
+  "topic": "comunicación interpersonal",
+  "situation_es": "Un amigo nuevo te pregunta por tu familia. Dile cuántos sois y quiénes.",
+  "mode": "write",
+  "intent": [
+    "decir cuántas personas sois",
+    "decir quiénes son"
+  ],
+  "required_markers": [
+    {
+      "hsk_level": 1,
+      "code": "5.3.2"
+    }
+  ],
+  "min_chars": 6,
+  "max_chars": 30,
+  "model_answer": {
+    "zh": "我家有四口人：爸爸、妈妈、姐姐和我。",
+    "pinyin": "Wǒ jiā yǒu sì kǒu rén: bàba, māma, jiějie hé wǒ.",
+    "es": "En mi familia somos cuatro: mi padre, mi madre, mi hermana mayor y yo."
+  }
+}

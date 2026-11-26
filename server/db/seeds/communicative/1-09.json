@@ -1,0 +1,23 @@
+{
+  "slug": "1-09-cuando-descanso",
+  "hsk_level": 1,
+  "topic": "ocio",
+  "situation_es": "Un amigo te pregunta qué te gusta hacer cuando descansas. Dile dos cosas.",
+  "mode": "speak",
+  "intent": [
+    "decir dos cosas que te gusta hacer"
+  ],
+  "required_markers": [
+    {
+      "hsk_level": 1,
+      "code": "2.6.5"
+    }
+  ],
+  "min_chars": 6,
+  "max_chars": 30,
+  "model_answer": {
+    "zh": "我喜欢听歌，也喜欢看电影。",
+    "pinyin": "Wǒ xǐhuan tīng gē, yě xǐhuan kàn diànyǐng.",
+    "es": "Me gusta escuchar canciones y también ver películas."
+  }
+}
