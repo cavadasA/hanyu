@@ -478,4 +478,18 @@ describe('contratos de migraciones', () => {
     expectSqlToContain(migration, "update public.grammar_points set title = '固定格式' where code = '4.1' and hsk_level in (2, 3) and title = ''");
     expectSqlToContain(migration, "update public.unit set title = '固定格式' where code = '4.1' and hsk_level in (2, 3) and title = ''");
   });
+  // El catálogo de mazos se sembró en inglés («Foundation vocabulary, HSK
+  // level 1.», «Everyday Greetings») y así lo veía quien compraba una app en
+  // español. Los mazos ya añadidos copiaron ese texto.
+  it('traduce el catálogo de mazos y los mazos ya copiados de él', () => {
+    const migration = readMigration('2026112615_deck_catalog_es.sql');
+    const sql = normalizeSql(migration);
+
+    for (const slug of ['hsk1', 'hsk2', 'hsk3', 'everyday-greetings']) {
+      expect(sql).toContain(`'${slug}'`);
+    }
+    expect(sql).toContain('update public.deck_templates');
+    expect(sql).toContain('update public.decks');
+    expect(sql).not.toMatch(/'[^']*\b(vocabulary|Foundation|Greetings|polite)\b[^']*'\s*\)/);
+  });
 });
