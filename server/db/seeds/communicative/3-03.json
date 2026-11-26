@@ -1,0 +1,24 @@
+{
+  "slug": "3-03-mejorar-mi-chino",
+  "hsk_level": 3,
+  "topic": "estudio",
+  "situation_es": "Tu profesor te pregunta qué haces para mejorar tu chino. Dile con qué fin lo haces y qué haces.",
+  "mode": "write",
+  "intent": [
+    "decir el objetivo",
+    "contar al menos dos cosas que haces para conseguirlo"
+  ],
+  "required_markers": [
+    {
+      "hsk_level": 3,
+      "code": "2.6.3"
+    }
+  ],
+  "min_chars": 10,
+  "max_chars": 50,
+  "model_answer": {
+    "zh": "为了提高汉语水平，我每天听中文歌，还和中国朋友聊天儿。",
+    "pinyin": "Wèile tígāo Hànyǔ shuǐpíng, wǒ měitiān tīng Zhōngwén gē, hái hé Zhōngguó péngyou liáotiānr.",
+    "es": "Para mejorar mi nivel de chino, escucho canciones en chino todos los días y además charlo con amigos chinos."
+  }
+}

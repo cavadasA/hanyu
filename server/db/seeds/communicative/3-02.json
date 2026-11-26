@@ -1,0 +1,25 @@
+{
+  "slug": "3-02-barrio-nuevo",
+  "hsk_level": 3,
+  "topic": "vida diaria",
+  "situation_es": "Te acabas de mudar. Un vecino te pregunta qué te parece el barrio. Dile cómo es y qué tiene cerca.",
+  "mode": "speak",
+  "intent": [
+    "decir que te acabas de mudar",
+    "valorar el barrio",
+    "decir algo que hay cerca"
+  ],
+  "required_markers": [
+    {
+      "hsk_level": 3,
+      "code": "2.5.1"
+    }
+  ],
+  "min_chars": 10,
+  "max_chars": 50,
+  "model_answer": {
+    "zh": "我刚搬家，这个小区比较安静，附近还有超市，挺方便的。",
+    "pinyin": "Wǒ gāng bānjiā, zhège xiǎoqū bǐjiào ānjìng, fùjìn hái yǒu chāoshì, tǐng fāngbiàn de.",
+    "es": "Me acabo de mudar; esta urbanización es bastante tranquila y cerca hay un supermercado, es muy cómodo."
+  }
+}

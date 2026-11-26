@@ -1,0 +1,24 @@
+{
+  "slug": "3-08-cambiar-los-zapatos",
+  "hsk_level": 3,
+  "topic": "compras",
+  "situation_es": "Compraste unos zapatos por internet y te quedan pequeños. Escribe a la tienda para cambiarlos.",
+  "mode": "write",
+  "intent": [
+    "explicar el problema",
+    "pedir el cambio por otra talla"
+  ],
+  "required_markers": [
+    {
+      "hsk_level": 3,
+      "code": "2.6.4"
+    }
+  ],
+  "min_chars": 10,
+  "max_chars": 50,
+  "model_answer": {
+    "zh": "我在网上买的鞋太小了，可以把它换一双大一点儿的吗？",
+    "pinyin": "Wǒ zài wǎngshang mǎi de xié tài xiǎo le, kěyǐ bǎ tā huàn yì shuāng dà yìdiǎnr de ma?",
+    "es": "Los zapatos que compré por internet me quedan pequeños; ¿puedo cambiarlos por unos un poco más grandes?"
+  }
+}

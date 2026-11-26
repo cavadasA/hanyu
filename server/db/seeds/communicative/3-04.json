@@ -1,0 +1,24 @@
+{
+  "slug": "3-04-consejo-a-un-companero",
+  "hsk_level": 3,
+  "topic": "estudio",
+  "situation_es": "Un compañero no entiende la lección de hoy. Dale un consejo sobre lo que debería hacer.",
+  "mode": "write",
+  "intent": [
+    "aconsejar qué hacer primero",
+    "decir qué hacer si sigue sin entender algo"
+  ],
+  "required_markers": [
+    {
+      "hsk_level": 3,
+      "code": "2.2.1"
+    }
+  ],
+  "min_chars": 10,
+  "max_chars": 50,
+  "model_answer": {
+    "zh": "你应该先把课文读几遍，有不懂的地方再问老师。",
+    "pinyin": "Nǐ yīnggāi xiān bǎ kèwén dú jǐ biàn, yǒu bù dǒng de dìfang zài wèn lǎoshī.",
+    "es": "Deberías leer primero el texto varias veces, y lo que no entiendas se lo preguntas al profesor."
+  }
+}

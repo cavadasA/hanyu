@@ -1,0 +1,24 @@
+{
+  "slug": "3-17-mi-ciudad",
+  "hsk_level": 3,
+  "function": "describir",
+  "situation_es": "Un amigo extranjero te pregunta cómo es tu ciudad. Descríbesela y di cómo ha cambiado.",
+  "mode": "write",
+  "intent": [
+    "decir cómo es la ciudad",
+    "contar cómo ha cambiado en los últimos años"
+  ],
+  "required_markers": [
+    {
+      "hsk_level": 3,
+      "code": "3.2.2"
+    }
+  ],
+  "min_chars": 10,
+  "max_chars": 50,
+  "model_answer": {
+    "zh": "我的城市不大，但是环境很好，这几年变化很大，越来越漂亮了。",
+    "pinyin": "Wǒ de chéngshì bú dà, dànshì huánjìng hěn hǎo, zhè jǐ nián biànhuà hěn dà, yuèláiyuè piàoliang le.",
+    "es": "Mi ciudad no es grande, pero el entorno es muy bueno; estos años ha cambiado mucho y está cada vez más bonita."
+  }
+}

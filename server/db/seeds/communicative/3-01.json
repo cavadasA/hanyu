@@ -1,0 +1,24 @@
+{
+  "slug": "3-01-antes-de-trabajar",
+  "hsk_level": 3,
+  "topic": "vida diaria",
+  "situation_es": "Un amigo te pregunta cómo organizas las mañanas antes de ir al trabajo. Cuéntale tres cosas que haces y en qué orden.",
+  "mode": "write",
+  "intent": [
+    "contar tres cosas que haces por la mañana",
+    "dejar claro el orden en que las haces"
+  ],
+  "required_markers": [
+    {
+      "hsk_level": 3,
+      "code": "6.3.1"
+    }
+  ],
+  "min_chars": 10,
+  "max_chars": 50,
+  "model_answer": {
+    "zh": "我每天早上先跑步，然后洗澡、吃早饭，再坐地铁去上班。",
+    "pinyin": "Wǒ měitiān zǎoshang xiān pǎobù, ránhòu xǐzǎo, chī zǎofàn, zài zuò dìtiě qù shàngbān.",
+    "es": "Todas las mañanas primero salgo a correr, luego me ducho y desayuno, y después voy al trabajo en metro."
+  }
+}

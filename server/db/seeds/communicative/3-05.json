@@ -1,0 +1,25 @@
+{
+  "slug": "3-05-trabajo-nuevo",
+  "hsk_level": 3,
+  "topic": "trabajo",
+  "situation_es": "Un amigo te pregunta qué tal en tu nuevo trabajo. Dile algo que no te gusta y algo que sí.",
+  "mode": "write",
+  "intent": [
+    "contar una dificultad del trabajo",
+    "contar algo bueno del trabajo",
+    "decir cómo te sientes en general"
+  ],
+  "required_markers": [
+    {
+      "hsk_level": 3,
+      "code": "6.3.5"
+    }
+  ],
+  "min_chars": 10,
+  "max_chars": 50,
+  "model_answer": {
+    "zh": "虽然我的新工作比较累，可是同事们都很热情，我很满意。",
+    "pinyin": "Suīrán wǒ de xīn gōngzuò bǐjiào lèi, kěshì tóngshìmen dōu hěn rèqíng, wǒ hěn mǎnyì.",
+    "es": "Aunque mi nuevo trabajo es bastante cansado, los compañeros son muy amables y estoy muy contento."
+  }
+}

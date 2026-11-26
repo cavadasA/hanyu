@@ -1,0 +1,24 @@
+{
+  "slug": "3-09-pedir-el-dia",
+  "hsk_level": 3,
+  "topic": "salud",
+  "situation_es": "Te has resfriado y hoy no puedes ir a trabajar. Escribe a tu jefe qué te pasa y pide el día.",
+  "mode": "write",
+  "intent": [
+    "decir qué te pasa con al menos dos síntomas",
+    "pedir permiso para no ir"
+  ],
+  "required_markers": [
+    {
+      "hsk_level": 3,
+      "code": "6.3.4"
+    }
+  ],
+  "min_chars": 10,
+  "max_chars": 50,
+  "model_answer": {
+    "zh": "经理，我感冒了，不但头疼，而且还发烧，今天想请假。",
+    "pinyin": "Jīnglǐ, wǒ gǎnmào le, búdàn tóu téng, érqiě hái fāshāo, jīntiān xiǎng qǐngjià.",
+    "es": "Jefe, me he resfriado: no solo me duele la cabeza, sino que además tengo fiebre; hoy querría pedir el día."
+  }
+}

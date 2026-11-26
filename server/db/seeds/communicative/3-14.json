@@ -1,0 +1,24 @@
+{
+  "slug": "3-14-cena-en-casa",
+  "hsk_level": 3,
+  "function": "invitar",
+  "situation_es": "Quieres invitar a tus compañeros a cenar en tu casa este sábado. Escríbeles.",
+  "mode": "write",
+  "intent": [
+    "decir cuándo y dónde",
+    "invitarles a venir si pueden"
+  ],
+  "required_markers": [
+    {
+      "hsk_level": 3,
+      "code": "6.3.6"
+    }
+  ],
+  "min_chars": 10,
+  "max_chars": 50,
+  "model_answer": {
+    "zh": "这个周六我想请大家来我家吃饭，如果你们有时间的话就来吧！",
+    "pinyin": "Zhège zhōuliù wǒ xiǎng qǐng dàjiā lái wǒ jiā chīfàn, rúguǒ nǐmen yǒu shíjiān dehuà jiù lái ba!",
+    "es": "Este sábado quiero invitaros a comer a mi casa; si tenéis tiempo, ¡venid!"
+  }
+}

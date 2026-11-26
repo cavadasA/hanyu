@@ -1,0 +1,25 @@
+{
+  "slug": "3-12-cuanto-tiempo",
+  "hsk_level": 3,
+  "function": "saludar",
+  "situation_es": "Te encuentras por la calle con un vecino al que no ves desde hace medio año. Salúdale.",
+  "mode": "speak",
+  "intent": [
+    "saludar",
+    "decir cuánto tiempo hace que no os veis",
+    "preguntarle cómo le va"
+  ],
+  "required_markers": [
+    {
+      "hsk_level": 3,
+      "code": "2.2.2"
+    }
+  ],
+  "min_chars": 8,
+  "max_chars": 40,
+  "model_answer": {
+    "zh": "好久不见！我们半年没见面了，你最近忙什么呢？",
+    "pinyin": "Hǎojiǔ bú jiàn! Wǒmen bàn nián méi jiànmiàn le, nǐ zuìjìn máng shénme ne?",
+    "es": "¡Cuánto tiempo! Hace medio año que no nos vemos. ¿En qué andas últimamente?"
+  }
+}

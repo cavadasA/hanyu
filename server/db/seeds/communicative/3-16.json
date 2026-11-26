@@ -1,0 +1,24 @@
+{
+  "slug": "3-16-llego-tarde-a-la-reunion",
+  "hsk_level": 3,
+  "function": "disculparse",
+  "situation_es": "Llegas tarde a una reunión porque el metro se ha retrasado. Pide perdón y explica qué ha pasado.",
+  "mode": "speak",
+  "intent": [
+    "pedir perdón",
+    "explicar el motivo del retraso"
+  ],
+  "required_markers": [
+    {
+      "hsk_level": 3,
+      "code": "2.5.3"
+    }
+  ],
+  "min_chars": 8,
+  "max_chars": 40,
+  "model_answer": {
+    "zh": "对不起，今天地铁晚点了，我等了半天才上车。",
+    "pinyin": "Duìbuqǐ, jīntiān dìtiě wǎndiǎn le, wǒ děng le bàntiān cái shàng chē.",
+    "es": "Perdón, hoy el metro iba con retraso y he esperado muchísimo hasta poder subir."
+  }
+}

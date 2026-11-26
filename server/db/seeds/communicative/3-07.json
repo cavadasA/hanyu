@@ -1,0 +1,25 @@
+{
+  "slug": "3-07-como-llegar-a-la-biblioteca",
+  "hsk_level": 3,
+  "topic": "lugares",
+  "situation_es": "Un turista te pregunta cómo llegar a la biblioteca. Explícale el camino.",
+  "mode": "speak",
+  "intent": [
+    "indicar hacia dónde tiene que ir",
+    "decir dónde tiene que girar",
+    "situar la biblioteca"
+  ],
+  "required_markers": [
+    {
+      "hsk_level": 3,
+      "code": "2.6.2"
+    }
+  ],
+  "min_chars": 10,
+  "max_chars": 50,
+  "model_answer": {
+    "zh": "你向前走，到第二个路口往左，图书馆就在银行旁边。",
+    "pinyin": "Nǐ xiàng qián zǒu, dào dì-èr ge lùkǒu wǎng zuǒ, túshūguǎn jiù zài yínháng pángbiān.",
+    "es": "Sigue recto, en el segundo cruce gira a la izquierda; la biblioteca está justo al lado del banco."
+  }
+}

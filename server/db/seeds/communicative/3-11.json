@@ -1,0 +1,24 @@
+{
+  "slug": "3-11-animar-a-un-amigo",
+  "hsk_level": 3,
+  "topic": "comunicación interpersonal",
+  "situation_es": "Un amigo está triste porque ha suspendido un examen. Anímale.",
+  "mode": "write",
+  "intent": [
+    "pedirle que no esté triste",
+    "decirle qué tiene que hacer para aprobar la próxima vez"
+  ],
+  "required_markers": [
+    {
+      "hsk_level": 3,
+      "code": "6.3.7"
+    }
+  ],
+  "min_chars": 10,
+  "max_chars": 50,
+  "model_answer": {
+    "zh": "别难过，只要你认真复习，下次考试就一定能考好。",
+    "pinyin": "Bié nánguò, zhǐyào nǐ rènzhēn fùxí, xià cì kǎoshì jiù yídìng néng kǎo hǎo.",
+    "es": "No estés triste: con tal de que repases en serio, en el próximo examen seguro que te sale bien."
+  }
+}

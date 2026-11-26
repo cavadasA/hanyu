@@ -1,0 +1,25 @@
+{
+  "slug": "3-06-boda-de-un-amigo",
+  "hsk_level": 3,
+  "topic": "eventos",
+  "situation_es": "El fin de semana pasado se casó un amigo tuyo. Cuéntale a tu madre qué hicisteis y cómo lo pasasteis.",
+  "mode": "write",
+  "intent": [
+    "decir qué celebrasteis",
+    "contar qué hicisteis",
+    "decir cómo lo pasasteis"
+  ],
+  "required_markers": [
+    {
+      "hsk_level": 3,
+      "code": "5.3.4"
+    }
+  ],
+  "min_chars": 10,
+  "max_chars": 50,
+  "model_answer": {
+    "zh": "上个周末朋友结婚了，我们一起吃饭、唱歌，大家都玩得很开心。",
+    "pinyin": "Shàng ge zhōumò péngyou jiéhūn le, wǒmen yìqǐ chīfàn, chàng gē, dàjiā dōu wán de hěn kāixīn.",
+    "es": "El fin de semana pasado se casó un amigo; comimos y cantamos juntos, y todos lo pasamos muy bien."
+  }
+}

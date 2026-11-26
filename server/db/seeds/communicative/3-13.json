@@ -1,0 +1,24 @@
+{
+  "slug": "3-13-cuidar-del-gato",
+  "hsk_level": 3,
+  "function": "pedir",
+  "situation_es": "La semana que viene te vas de viaje. Pide a tu vecina que cuide de tu gato y dile dónde le dejas la comida.",
+  "mode": "write",
+  "intent": [
+    "pedir el favor",
+    "decir dónde está la comida del gato"
+  ],
+  "required_markers": [
+    {
+      "hsk_level": 3,
+      "code": "6.2.1"
+    }
+  ],
+  "min_chars": 10,
+  "max_chars": 50,
+  "model_answer": {
+    "zh": "下个星期我要去外地，你能帮我照顾一下猫吗？我把它的饭放在桌子上了。",
+    "pinyin": "Xià ge xīngqī wǒ yào qù wàidì, nǐ néng bāng wǒ zhàogù yíxià māo ma? Wǒ bǎ tā de fàn fàng zài zhuōzi shang le.",
+    "es": "La semana que viene me voy fuera; ¿me puedes cuidar al gato? Le he dejado la comida en la mesa."
+  }
+}

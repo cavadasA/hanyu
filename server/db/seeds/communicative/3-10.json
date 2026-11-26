@@ -1,0 +1,24 @@
+{
+  "slug": "3-10-fines-de-semana",
+  "hsk_level": 3,
+  "topic": "ocio",
+  "situation_es": "Un amigo te pregunta qué haces los fines de semana para estar en forma. Cuéntaselo.",
+  "mode": "speak",
+  "intent": [
+    "decir dónde vas y qué haces",
+    "contar dos cosas que haces a la vez"
+  ],
+  "required_markers": [
+    {
+      "hsk_level": 3,
+      "code": "6.3.3"
+    }
+  ],
+  "min_chars": 10,
+  "max_chars": 50,
+  "model_answer": {
+    "zh": "周末我常常去公园骑自行车，一边运动一边听音乐。",
+    "pinyin": "Zhōumò wǒ chángcháng qù gōngyuán qí zìxíngchē, yìbiān yùndòng yìbiān tīng yīnyuè.",
+    "es": "Los fines de semana suelo ir al parque a montar en bici; hago ejercicio mientras escucho música."
+  }
+}
