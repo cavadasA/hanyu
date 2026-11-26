@@ -85,6 +85,21 @@ jobs:
         run: |
           supabase functions deploy tokenize-reading --project-ref "$SUPABASE_PROJECT_ID"
 
+      # Sin ANTHROPIC_API_KEY responde 503 not_configured y la app lo explica.
+      - name: Deploy Edge Function - grade-communicative
+        run: |
+          supabase functions deploy grade-communicative --project-ref "$SUPABASE_PROJECT_ID"
+
+      # Sin AZURE_SPEECH_KEY/AZURE_SPEECH_REGION responde 503 not_configured.
+      - name: Deploy Edge Function - pronunciation-assess
+        run: |
+          supabase functions deploy pronunciation-assess --project-ref "$SUPABASE_PROJECT_ID"
+
+      # Borrado de cuenta desde Tú. Usa la service role del propio runtime.
+      - name: Deploy Edge Function - delete-account
+        run: |
+          supabase functions deploy delete-account --project-ref "$SUPABASE_PROJECT_ID"
+
       - name: Verify TypeScript Types Generation
         run: |
           supabase gen types typescript --project-id "$SUPABASE_PROJECT_ID" > /tmp/database.types.ts
