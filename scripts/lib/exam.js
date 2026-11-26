@@ -1,6 +1,6 @@
 // Contenido del simulacro en el repositorio:
-//   server/db/seeds/exam-structure.json             estructura (HSK 2, formato 3.0)
 //   server/db/seeds/exam/hsk<n>/                    una carpeta por nivel; nada más bajo exam/
+//   server/db/seeds/exam/hsk<n>/structure.json      estructura del nivel (formato 3.0, su 样卷)
 //   server/db/seeds/exam/hsk<n>/instructions.json   instrucciones de 听力, comunes a las formas
 //   server/db/seeds/exam/hsk<n>/<forma>/<parte>-<nn>.json   un grupo por fichero
 // Los grupos de una forma van en el orden de sus ficheros (L1-01, L2-01, L2-02…).
@@ -15,8 +15,11 @@ export const examDir = join(seedDir, 'exam');
 const readJson = path => JSON.parse(readFileSync(path, 'utf8'));
 const PART_ORDER = ['L1', 'L2', 'L3', 'R1', 'R2', 'R3', 'R4', 'W1', 'W2'];
 
-export function loadExamStructure(dir = seedDir) {
-  return readJson(join(dir, 'exam-structure.json'));
+/** La estructura de un nivel. Una carpeta de nivel sin structure.json es un error. */
+export function loadExamStructure(level, dir = examDir) {
+  const path = join(dir, `hsk${level}`, 'structure.json');
+  if (!existsSync(path)) throw new Error(`exam/hsk${level}/ no tiene structure.json`);
+  return readJson(path);
 }
 
 export function loadExamInstructions(level, dir = examDir) {

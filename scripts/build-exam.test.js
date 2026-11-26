@@ -24,9 +24,19 @@ afterEach(() => {
   rmSync(imagesDir, { recursive: true, force: true });
 });
 
-function writeForm(code, groups, level = 2) {
+/** La estructura real de un nivel, copiada a la carpeta temporal (por defecto, la de su nivel). */
+function writeStructure(level, from = level) {
+  mkdirSync(join(examDir, `hsk${level}`), { recursive: true });
+  writeFileSync(
+    join(examDir, `hsk${level}`, 'structure.json'),
+    readFileSync(join(rootDir, `server/db/seeds/exam/hsk${from}/structure.json`)),
+  );
+}
+
+function writeForm(code, groups, level = 2, structureLevel = level) {
   const dir = join(examDir, `hsk${level}`, code);
   mkdirSync(dir, { recursive: true });
+  writeStructure(level, structureLevel);
   writeFileSync(join(examDir, `hsk${level}`, 'instructions.json'), JSON.stringify({
     opening: p('开始'), closing: p('结束'),
     parts: Object.fromEntries(['L1', 'L2', 'L3'].map(part => [part, { instruction: p('部分'), start: p('开始') }])),
@@ -81,7 +91,7 @@ describe('buildExam', () => {
   });
 
   it('una forma de HSK 3 con la estructura del HSK 2 → structure_level_mismatch con su nivel', async () => {
-    writeForm('A', [r4('a-r4')], 3);
+    writeForm('A', [r4('a-r4')], 3, 2);
     const { issues } = await run();
     expect(issues).toContainEqual(expect.objectContaining({ form: 'A', level: 3, kind: 'structure_level_mismatch' }));
   });

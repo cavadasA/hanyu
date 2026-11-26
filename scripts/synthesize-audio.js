@@ -4,7 +4,7 @@
 // texto cambió (source_hash distinto), los de otra voz o los de otro proveedor.
 //
 //   node scripts/synthesize-audio.js <slug|--all> --provider edge|azure [--force]
-//   node scripts/synthesize-audio.js --exam hsk2/<forma> --provider edge|azure [--force]
+//   node scripts/synthesize-audio.js --exam hsk<n>/<forma> --provider edge|azure [--force]
 //
 // edge: provisional (edge-tts no acepta <phoneme>); deja en
 // content/audio/POLIFONOS.md las frases con polífonos para revisarlas de oído.
@@ -324,7 +324,7 @@ if (process.argv[1] && process.argv[1].endsWith('synthesize-audio.js') && proces
   const providerName = argValue('--provider');
   const match = /^hsk(\d)\/([A-Z])$/.exec(argValue('--exam') ?? '');
   if (!['edge', 'azure'].includes(providerName) || !match) {
-    console.error('Uso: synthesize-audio.js --exam hsk2/<forma> --provider edge|azure [--force]');
+    console.error('Uso: synthesize-audio.js --exam hsk<n>/<forma> --provider edge|azure [--force]');
     process.exit(2);
   }
   const env = { ...loadLocalEnv(), ...process.env };
@@ -336,7 +336,7 @@ if (process.argv[1] && process.argv[1].endsWith('synthesize-audio.js') && proces
   const { calls, manifest } = await synthesizeExam({
     form,
     instructions: loadExamInstructions(level),
-    structure: loadExamStructure(),
+    structure: loadExamStructure(level),
     dictionary: loadDictionary(),
     provider,
     force: process.argv.includes('--force'),

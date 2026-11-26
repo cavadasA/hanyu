@@ -93,7 +93,7 @@ export async function buildExam({
   levels = listExamLevels(examDir),
   imagesDir = defaultImagesDir,
   mediaIndex = loadMediaIndex(),
-  structure = loadExamStructure(),
+  structureFor = level => loadExamStructure(level, examDir),
   dictionary = loadDictionary(),
   handwritingFor = loadHandwriting(),
   decomposition = readJson(join(seedDir, 'hanzi-decomposition.json')),
@@ -106,6 +106,7 @@ export async function buildExam({
     const report = issue => issues.push({ form: code, level, ...issue });
     const form = loadExamForm(level, code, examDir);
     const owner = examOwner(level, code);
+    const structure = structureFor(level);
 
     const { dir, manifest } = loadImageManifest(imagesDir, owner);
     const fileSize = file => (existsSync(join(dir, file)) ? statSync(join(dir, file)).size : null);

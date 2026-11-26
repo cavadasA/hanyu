@@ -1,0 +1,254 @@
+{
+  "hsk_level": 1,
+  "format_version": "3.0",
+  "source": "HSK（一级）样卷 (formato 3.0)",
+  "source_note": "Muestra oficial del HSK 1 con formato 3.0: zip «Sample Questions» enlazado desde https://www.chinesetest.cn/syllabus (https://hsk-sample-1409982902.cos.ap-beijing.myqcloud.com/HSK3.0.zip, HTTP 200, 395 322 335 bytes, Last-Modified 2026-09-09). PDF «HSK（一级）样卷.pdf» (H124169Z). Tiempos de la portada; plays y pausas medidos en «音频/HSK（一级）样卷.mp3» (13:14,5). Transcripción en docs/hsk/hsk1-3.0-estructura.md. Solo se toma la estructura: ninguna pregunta, imagen ni audio de la muestra.",
+  "total_minutes": 40,
+  "answer_sheet_minutes": 3,
+  "personal_info_minutes": 5,
+  "official_scale": null,
+  "printed_pinyin": true,
+  "sections": [
+    {
+      "code": "listening",
+      "title": "听力",
+      "minutes": 12,
+      "measured_audio_ms": 794500,
+      "max_audio_ms": 840000,
+      "parts": [
+        {
+          "code": "1",
+          "kind": "image_triple",
+          "question_count": 5,
+          "format": null,
+          "description_es": "Una frase en audio; elegir entre 3 imágenes propias de la pregunta (A/B/C).",
+          "answer_kind": "image",
+          "has_example": true,
+          "group_shapes": [
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            }
+          ],
+          "plays": 2,
+          "instruction_ms": 17900,
+          "pause_between_plays_ms": 2000,
+          "pause_after_item_ms": 10300
+        },
+        {
+          "code": "2",
+          "kind": "audio_choice",
+          "question_count": 5,
+          "format": null,
+          "description_es": "Una pregunta en audio, no impresa; elegir entre 3 respuestas impresas con pinyin (A/B/C).",
+          "answer_kind": "text",
+          "has_example": true,
+          "group_shapes": [
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            }
+          ],
+          "plays": 2,
+          "instruction_ms": 11700,
+          "pause_between_plays_ms": 2000,
+          "pause_after_item_ms": 15000
+        },
+        {
+          "code": "3",
+          "kind": "image_match",
+          "question_count": 5,
+          "format": null,
+          "description_es": "Diálogo corto en audio; elegir la imagen del grupo (6 imágenes A–F, el ejemplo gasta una).",
+          "answer_kind": "image",
+          "has_example": true,
+          "group_shapes": [
+            {
+              "options": 6,
+              "example_uses": 1,
+              "questions": 5
+            }
+          ],
+          "plays": 2,
+          "instruction_ms": 13000,
+          "pause_between_plays_ms": 2300,
+          "pause_after_item_ms": 15100
+        },
+        {
+          "code": "4",
+          "kind": "audio_choice",
+          "question_count": 5,
+          "format": null,
+          "description_es": "Frase o texto corto y pregunta en audio; elegir entre 3 respuestas impresas con pinyin (A/B/C). Cada reproducción es texto + pregunta.",
+          "answer_kind": "text",
+          "has_example": true,
+          "group_shapes": [
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            }
+          ],
+          "plays": 2,
+          "instruction_ms": 12900,
+          "pause_between_plays_ms": 2100,
+          "question_gap_ms": 2200,
+          "pause_after_item_ms": 15400
+        }
+      ]
+    },
+    {
+      "code": "reading",
+      "title": "阅读",
+      "minutes": 20,
+      "parts": [
+        {
+          "code": "1",
+          "kind": "image_match",
+          "question_count": 5,
+          "format": null,
+          "description_es": "Frase escrita con pinyin; elegir la imagen del grupo (6 imágenes A–F, el ejemplo gasta una).",
+          "answer_kind": "image",
+          "has_example": true,
+          "group_shapes": [
+            {
+              "options": 6,
+              "example_uses": 1,
+              "questions": 5
+            }
+          ]
+        },
+        {
+          "code": "2",
+          "kind": "bank_match",
+          "question_count": 5,
+          "format": null,
+          "description_es": "Pregunta o frase; elegir su respuesta de un banco de 6 (A–F, el ejemplo gasta una).",
+          "answer_kind": "bank",
+          "has_example": true,
+          "group_shapes": [
+            {
+              "options": 6,
+              "example_uses": 1,
+              "questions": 5
+            }
+          ]
+        },
+        {
+          "code": "3",
+          "kind": "bank_fill",
+          "question_count": 5,
+          "format": null,
+          "description_es": "Frase o minidiálogo A/B con un hueco （ ）; elegir la palabra del banco de 6 (A–F, el ejemplo gasta una).",
+          "answer_kind": "bank",
+          "has_example": true,
+          "group_shapes": [
+            {
+              "options": 6,
+              "example_uses": 1,
+              "questions": 5
+            }
+          ]
+        },
+        {
+          "code": "4",
+          "kind": "passage_choice",
+          "question_count": 5,
+          "format": null,
+          "description_es": "Frase corta y pregunta marcada con ★; elegir entre 3 respuestas impresas (A/B/C).",
+          "answer_kind": "text",
+          "has_example": true,
+          "group_shapes": [
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,357 @@
+{
+  "hsk_level": 3,
+  "format_version": "3.0",
+  "source": "HSK（三级）样卷 (formato 3.0)",
+  "source_note": "Muestra oficial del HSK 3 con formato 3.0: zip «Sample Questions» enlazado desde https://www.chinesetest.cn/syllabus (https://hsk-sample-1409982902.cos.ap-beijing.myqcloud.com/HSK3.0.zip, HTTP 200, 395 322 335 bytes, Last-Modified 2026-09-09). PDF «HSK（三级）样卷.pdf». Tiempos de la portada; plays y pausas medidos en «音频/HSK（三级）样卷.mp3» (24:07,7). Transcripción en docs/hsk/hsk3-3.0-estructura.md. Solo se toma la estructura: ninguna pregunta, imagen ni audio de la muestra.",
+  "total_minutes": 83,
+  "answer_sheet_minutes": 5,
+  "personal_info_minutes": 5,
+  "official_scale": null,
+  "printed_pinyin": false,
+  "sections": [
+    {
+      "code": "listening",
+      "title": "听力",
+      "minutes": 23,
+      "measured_audio_ms": 1447700,
+      "max_audio_ms": 1500000,
+      "parts": [
+        {
+          "code": "1",
+          "kind": "image_match",
+          "question_count": 10,
+          "format": null,
+          "description_es": "Diálogo corto en audio; elegir la imagen del grupo. Grupo 1: 6 imágenes A–F, el ejemplo gasta una. Grupo 2: 5 imágenes A–E, sin ejemplo y con su propio aviso de inicio.",
+          "answer_kind": "image",
+          "has_example": true,
+          "group_shapes": [
+            {
+              "options": 6,
+              "example_uses": 1,
+              "questions": 5
+            },
+            {
+              "options": 5,
+              "example_uses": 0,
+              "questions": 5
+            }
+          ],
+          "group_start": true,
+          "plays": 2,
+          "instruction_ms": 11900,
+          "pause_between_plays_ms": 2200,
+          "pause_after_item_ms": 6200
+        },
+        {
+          "code": "2",
+          "kind": "audio_choice",
+          "question_count": 10,
+          "format": null,
+          "description_es": "Diálogo de 2 turnos y pregunta en audio; elegir entre 3 respuestas impresas (A/B/C). Cada reproducción es diálogo + pregunta.",
+          "answer_kind": "text",
+          "has_example": true,
+          "group_shapes": [
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            }
+          ],
+          "plays": 2,
+          "instruction_ms": 12400,
+          "pause_between_plays_ms": 2200,
+          "question_gap_ms": 2200,
+          "pause_after_item_ms": 12200
+        },
+        {
+          "code": "3",
+          "kind": "audio_choice",
+          "question_count": 10,
+          "format": null,
+          "description_es": "Texto en audio y pregunta; elegir entre 3 respuestas impresas (A/B/C). Las preguntas 29–30 comparten texto: se anuncia, suena el texto y cada pregunta, y el bloque se repite.",
+          "answer_kind": "text",
+          "has_example": true,
+          "group_shapes": [
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 2,
+              "shared_stimulus": true
+            }
+          ],
+          "plays": 2,
+          "instruction_ms": 12800,
+          "pause_between_plays_ms": 2100,
+          "question_gap_ms": 2100,
+          "pause_after_item_ms": 12200
+        }
+      ]
+    },
+    {
+      "code": "reading",
+      "title": "阅读",
+      "minutes": 30,
+      "parts": [
+        {
+          "code": "1",
+          "kind": "bank_match",
+          "question_count": 10,
+          "format": null,
+          "description_es": "Frase; elegir su respuesta o continuación. Grupo 1: 6 opciones A–F, el ejemplo gasta una. Grupo 2: 5 opciones A–E, sin ejemplo.",
+          "answer_kind": "bank",
+          "has_example": true,
+          "group_shapes": [
+            {
+              "options": 6,
+              "example_uses": 1,
+              "questions": 5
+            },
+            {
+              "options": 5,
+              "example_uses": 0,
+              "questions": 5
+            }
+          ]
+        },
+        {
+          "code": "2",
+          "kind": "bank_fill",
+          "question_count": 10,
+          "format": null,
+          "description_es": "Frase (grupo 1) o minidiálogo A/B (grupo 2) con un hueco （ ）; elegir la palabra del banco. Dos grupos de 6 palabras A–F; el ejemplo de cada uno gasta una.",
+          "answer_kind": "bank",
+          "has_example": true,
+          "group_shapes": [
+            {
+              "options": 6,
+              "example_uses": 1,
+              "questions": 5
+            },
+            {
+              "options": 6,
+              "example_uses": 1,
+              "questions": 5
+            }
+          ]
+        },
+        {
+          "code": "3",
+          "kind": "passage_choice",
+          "question_count": 10,
+          "format": null,
+          "description_es": "Texto corto y pregunta marcada con ★; elegir entre 3 respuestas. Las preguntas 57–58 y 59–60 comparten texto.",
+          "answer_kind": "text",
+          "has_example": true,
+          "group_shapes": [
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 2,
+              "shared_stimulus": true
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 2,
+              "shared_stimulus": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "writing",
+      "title": "书写",
+      "minutes": 20,
+      "parts": [
+        {
+          "code": "1",
+          "kind": "handwrite",
+          "question_count": 5,
+          "format": null,
+          "description_es": "Frase sin pinyin con un hueco （ ） y el pinyin del carácter encima; escribir a mano el carácter.",
+          "answer_kind": "handwrite",
+          "has_example": true,
+          "group_shapes": [
+            {
+              "options": 1,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 1,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 1,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 1,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 1,
+              "example_uses": 0,
+              "questions": 1
+            }
+          ]
+        },
+        {
+          "code": "2",
+          "kind": "sentence",
+          "question_count": 5,
+          "format": null,
+          "description_es": "Una palabra; escribir una frase con ella (造句). La muestra da respuestas de referencia, no una única.",
+          "answer_kind": "sentence",
+          "has_example": true,
+          "group_shapes": [
+            {
+              "options": 1,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 1,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 1,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 1,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 1,
+              "example_uses": 0,
+              "questions": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

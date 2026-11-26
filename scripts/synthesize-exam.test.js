@@ -7,7 +7,7 @@ import { EXAM_VOICES } from './lib/exam-audio.js';
 import { EDGE_LICENSE, synthesizeExam } from './synthesize-audio.js';
 
 const rootDir = dirname(dirname(fileURLToPath(import.meta.url)));
-const structure = JSON.parse(readFileSync(join(rootDir, 'server/db/seeds/exam-structure.json'), 'utf8'));
+const structure = JSON.parse(readFileSync(join(rootDir, 'server/db/seeds/exam/hsk2/structure.json'), 'utf8'));
 
 const PINYIN = {
   '开始。': 'kāishǐ.', '结束。': 'jiéshù.', '第一部分。': 'dì-yī bùfen.', '第二部分。': 'dì-èr bùfen.', '第三部分。': 'dì-sān bùfen.', '现在开始。': 'xiànzài kāishǐ.',

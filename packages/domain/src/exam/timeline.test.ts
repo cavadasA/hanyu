@@ -6,7 +6,7 @@ import { buildListeningTimeline, listeningClipKeys } from './timeline.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../../..');
 const structure = JSON.parse(
-  readFileSync(resolve(root, 'server/db/seeds/exam-structure.json'), 'utf8'),
+  readFileSync(resolve(root, 'server/db/seeds/exam/hsk2/structure.json'), 'utf8'),
 ) as ExamStructure;
 
 const line: ExamLine = { zh: '我是学生。', pinyin: 'wǒ shì xuésheng.', speaker: 'F' };

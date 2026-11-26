@@ -19,7 +19,7 @@ function examExpectationsFor(owner, examDir) {
   return examAudioExpectations(
     loadExamForm(level, match[2], examDir),
     loadExamInstructions(level, examDir),
-    loadExamStructure(),
+    loadExamStructure(level, examDir),
   );
 }
 

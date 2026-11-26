@@ -6,7 +6,7 @@ import { sourceHash } from '../../packages/domain/src/media/manifest.ts';
 import { EXAM_VOICES, examAudioExpectations, examClipSpecs, examOwner, LINE_GAP_MS } from './exam-audio.js';
 
 const rootDir = dirname(dirname(dirname(fileURLToPath(import.meta.url))));
-const structure = JSON.parse(readFileSync(join(rootDir, 'server/db/seeds/exam-structure.json'), 'utf8'));
+const structure = JSON.parse(readFileSync(join(rootDir, 'server/db/seeds/exam/hsk2/structure.json'), 'utf8'));
 
 const p = (zh, pinyin = 'pīnyīn') => ({ zh, pinyin });
 const line = (zh, speaker) => ({ zh, pinyin: `${zh}-py`, speaker });

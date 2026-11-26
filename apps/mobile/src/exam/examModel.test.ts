@@ -1,6 +1,6 @@
 import { activeEntryAt, EXAM_MINUTES, listeningEndMs, mediaUrls, questionNumbers } from './examModel';
 
-const structure = require('../../../../server/db/seeds/exam-structure.json');
+const structure = require('../../../../server/db/seeds/exam/hsk2/structure.json');
 
 const form: any = {
   level: 2,

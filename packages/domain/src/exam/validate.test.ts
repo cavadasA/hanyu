@@ -6,7 +6,7 @@ import { validateExamForm, validateExamGroup, type ExamValidationContext } from 
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../../..');
 const structure = JSON.parse(
-  readFileSync(resolve(root, 'server/db/seeds/exam-structure.json'), 'utf8'),
+  readFileSync(resolve(root, 'server/db/seeds/exam/hsk2/structure.json'), 'utf8'),
 ) as ExamStructure;
 
 const WORDS_1_2 = [

@@ -16,17 +16,38 @@
       "parts": [
         {
           "code": "1",
+          "kind": "image_triple",
           "question_count": 5,
           "format": "听一句话，选择正确图片",
           "description_es": "Una frase en audio; elegir entre 3 imágenes propias de la pregunta (A/B/C).",
           "answer_kind": "image",
           "has_example": true,
           "group_shapes": [
-            { "options": 3, "example_uses": 0, "questions": 1 },
-            { "options": 3, "example_uses": 0, "questions": 1 },
-            { "options": 3, "example_uses": 0, "questions": 1 },
-            { "options": 3, "example_uses": 0, "questions": 1 },
-            { "options": 3, "example_uses": 0, "questions": 1 }
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            }
           ],
           "plays": 2,
           "instruction_ms": 12600,
@@ -35,14 +56,23 @@
         },
         {
           "code": "2",
+          "kind": "image_match",
           "question_count": 10,
           "format": "听对话，选择最匹配的图片",
           "description_es": "Diálogo corto en audio; elegir la imagen del grupo. Grupo 1: 6 imágenes A–F, el ejemplo gasta una. Grupo 2: 5 imágenes A–E, sin ejemplo.",
           "answer_kind": "image",
           "has_example": true,
           "group_shapes": [
-            { "options": 6, "example_uses": 1, "questions": 5 },
-            { "options": 5, "example_uses": 0, "questions": 5 }
+            {
+              "options": 6,
+              "example_uses": 1,
+              "questions": 5
+            },
+            {
+              "options": 5,
+              "example_uses": 0,
+              "questions": 5
+            }
           ],
           "plays": 2,
           "instruction_ms": 12800,
@@ -51,22 +81,63 @@
         },
         {
           "code": "3",
+          "kind": "audio_choice",
           "question_count": 10,
           "format": "听对话，选择正确答案",
           "description_es": "Diálogo de 2 turnos y pregunta en audio; elegir entre 3 respuestas impresas con pinyin (A/B/C). Cada reproducción es diálogo + pregunta.",
           "answer_kind": "text",
           "has_example": true,
           "group_shapes": [
-            { "options": 3, "example_uses": 0, "questions": 1 },
-            { "options": 3, "example_uses": 0, "questions": 1 },
-            { "options": 3, "example_uses": 0, "questions": 1 },
-            { "options": 3, "example_uses": 0, "questions": 1 },
-            { "options": 3, "example_uses": 0, "questions": 1 },
-            { "options": 3, "example_uses": 0, "questions": 1 },
-            { "options": 3, "example_uses": 0, "questions": 1 },
-            { "options": 3, "example_uses": 0, "questions": 1 },
-            { "options": 3, "example_uses": 0, "questions": 1 },
-            { "options": 3, "example_uses": 0, "questions": 1 }
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            }
           ],
           "plays": 2,
           "instruction_ms": 12400,
@@ -74,7 +145,8 @@
           "question_gap_ms": 2100,
           "pause_after_item_ms": 15100
         }
-      ]
+      ],
+      "max_audio_ms": 1080000
     },
     {
       "code": "reading",
@@ -83,47 +155,91 @@
       "parts": [
         {
           "code": "1",
+          "kind": "image_match",
           "question_count": 5,
           "format": null,
           "description_es": "Frase escrita con pinyin; elegir la imagen del grupo (6 imágenes A–F, el ejemplo gasta una).",
           "answer_kind": "image",
           "has_example": true,
-          "group_shapes": [{ "options": 6, "example_uses": 1, "questions": 5 }]
+          "group_shapes": [
+            {
+              "options": 6,
+              "example_uses": 1,
+              "questions": 5
+            }
+          ]
         },
         {
           "code": "2",
+          "kind": "bank_fill",
           "question_count": 5,
           "format": null,
           "description_es": "Frase o minidiálogo A/B con un hueco （ ）; elegir la palabra de un banco común de 6 (A–F, el ejemplo gasta una).",
           "answer_kind": "bank",
           "has_example": true,
-          "group_shapes": [{ "options": 6, "example_uses": 1, "questions": 5 }]
+          "group_shapes": [
+            {
+              "options": 6,
+              "example_uses": 1,
+              "questions": 5
+            }
+          ]
         },
         {
           "code": "3",
+          "kind": "bank_match",
           "question_count": 10,
           "format": null,
           "description_es": "Frase china; elegir su respuesta o continuación china. Grupo 1: 6 opciones A–F, el ejemplo gasta una. Grupo 2: 5 opciones A–E, sin ejemplo.",
           "answer_kind": "bank",
           "has_example": true,
           "group_shapes": [
-            { "options": 6, "example_uses": 1, "questions": 5 },
-            { "options": 5, "example_uses": 0, "questions": 5 }
+            {
+              "options": 6,
+              "example_uses": 1,
+              "questions": 5
+            },
+            {
+              "options": 5,
+              "example_uses": 0,
+              "questions": 5
+            }
           ]
         },
         {
           "code": "4",
+          "kind": "passage_choice",
           "question_count": 5,
           "format": null,
           "description_es": "Texto corto y pregunta marcada con ★; elegir entre 3 respuestas impresas (A/B/C).",
           "answer_kind": "text",
           "has_example": true,
           "group_shapes": [
-            { "options": 3, "example_uses": 0, "questions": 1 },
-            { "options": 3, "example_uses": 0, "questions": 1 },
-            { "options": 3, "example_uses": 0, "questions": 1 },
-            { "options": 3, "example_uses": 0, "questions": 1 },
-            { "options": 3, "example_uses": 0, "questions": 1 }
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 3,
+              "example_uses": 0,
+              "questions": 1
+            }
           ]
         }
       ]
@@ -135,29 +251,58 @@
       "parts": [
         {
           "code": "1",
+          "kind": "component",
           "question_count": 5,
           "format": null,
           "description_es": "Palabra de 2 caracteres con pinyin en la que a un carácter le falta un componente; elegir el componente de un banco de 6 (A–F, el ejemplo gasta uno).",
           "answer_kind": "bank",
           "has_example": true,
-          "group_shapes": [{ "options": 6, "example_uses": 1, "questions": 5 }]
+          "group_shapes": [
+            {
+              "options": 6,
+              "example_uses": 1,
+              "questions": 5
+            }
+          ]
         },
         {
           "code": "2",
+          "kind": "handwrite",
           "question_count": 5,
           "format": null,
           "description_es": "Frase con pinyin completo y un hueco （ ）; escribir a mano el carácter que falta.",
           "answer_kind": "handwrite",
           "has_example": true,
           "group_shapes": [
-            { "options": 1, "example_uses": 0, "questions": 1 },
-            { "options": 1, "example_uses": 0, "questions": 1 },
-            { "options": 1, "example_uses": 0, "questions": 1 },
-            { "options": 1, "example_uses": 0, "questions": 1 },
-            { "options": 1, "example_uses": 0, "questions": 1 }
+            {
+              "options": 1,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 1,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 1,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 1,
+              "example_uses": 0,
+              "questions": 1
+            },
+            {
+              "options": 1,
+              "example_uses": 0,
+              "questions": 1
+            }
           ]
         }
       ]
     }
-  ]
+  ],
+  "printed_pinyin": true
 }

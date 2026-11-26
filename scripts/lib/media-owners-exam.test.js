@@ -1,14 +1,17 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { defaultExpectationsFor } from './media-owners.js';
 
+const seedExamDir = join(dirname(dirname(dirname(fileURLToPath(import.meta.url)))), 'server', 'db', 'seeds', 'exam');
 const p = zh => ({ zh, pinyin: 'pīnyīn' });
 let examDir;
 beforeEach(() => {
   examDir = mkdtempSync(join(tmpdir(), 'hanyu-exam-owner-'));
   mkdirSync(join(examDir, 'hsk2', 'A'), { recursive: true });
+  copyFileSync(join(seedExamDir, 'hsk2', 'structure.json'), join(examDir, 'hsk2', 'structure.json'));
   writeFileSync(join(examDir, 'hsk2', 'instructions.json'), JSON.stringify({
     opening: p('开始'),
     closing: p('结束'),

@@ -50,7 +50,7 @@ describe('buildSeedSql', () => {
     expect(generated.counts.grammar_points).toBeGreaterThan(0);
     expect(generated.counts.grammar_prerequisites).toBe(13);
     expect(generated.counts.generated_exercises).toBe(90);
-    expect(generated.counts.exam_structures).toBe(1);
+    expect(generated.counts.exam_structures).toBe(3);
     expect(generated.sql).toContain('introduce la causa');
   });
 

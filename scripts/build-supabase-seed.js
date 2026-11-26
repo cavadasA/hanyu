@@ -5,6 +5,7 @@ import { loadExercises } from './build-exercises.js';
 import { loadReadingAudio, loadReadings, loadSeries, properNounsFor } from './build-readings.js';
 import { loadWordRows, readingSenses } from './lib/reading-senses.js';
 import { loadCommunicativeTasks, validateCommunicativeCatalog } from './build-communicative.js';
+import { listExamLevels, loadExamStructure } from './lib/exam.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const rootDir = dirname(__dirname);
@@ -210,17 +211,19 @@ function buildCharacterRows() {
   ]);
 }
 
+/** Una fila por nivel con simulacro: exam/hsk<n>/structure.json. */
 function buildExamStructureRows() {
-  const structure = readJson('exam-structure.json');
-
-  return [[
-    sqlInteger(structure.hsk_level),
-    sqlString(structure.source),
-    sqlString(structure.source_note),
-    sqlInteger(structure.total_minutes),
-    sqlInteger(structure.answer_sheet_minutes),
-    sqlJson(structure.sections || []),
-  ]];
+  return listExamLevels().map((level) => {
+    const structure = loadExamStructure(level);
+    return [
+      sqlInteger(structure.hsk_level),
+      sqlString(structure.source),
+      sqlString(structure.source_note),
+      sqlInteger(structure.total_minutes),
+      sqlInteger(structure.answer_sheet_minutes),
+      sqlJson(structure.sections || []),
+    ];
+  });
 }
 
 function buildExerciseRows() {
