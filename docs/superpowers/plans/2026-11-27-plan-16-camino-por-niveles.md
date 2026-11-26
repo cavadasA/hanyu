@@ -1,6 +1,6 @@
 # Plan 16 — Camino por niveles: plan de implementación
 
-> **Para agentes:** se ejecuta en directo con superpowers:executing-plans, sin subagentes, en `master`, sin worktree ni rama y sin push. Los pasos usan casillas (`- [ ]`).
+> **Para agentes:** se ejecuta en directo con superpowers:executing-plans, sin subagentes, en `master`, sin worktree ni rama y sin push. Los pasos usan casillas (`- [x]`).
 
 **Objetivo:** que el nivel avance solo. Las unidades forman un camino continuo 1.x → 2.x → 3.x, `current_level` sube al cumplir un umbral explícito, el mazo del nivel siguiente llega al subir, el diagnóstico ubica entre HSK 1 y 3, el plan de Hoy sale del nivel actual (y acelera con un examen de nivel superior con fecha) y Progreso enseña el nivel.
 
@@ -83,7 +83,7 @@ export function diagnosticPositions(total: number, count: number): number[]
 export function preferLevel<T extends { hsk_level: number }>(items: T[], level: number): T[]
 ```
 
-- [ ] Tests (fallan), en `level.test.ts`:
+- [x] Tests (fallan), en `level.test.ts`:
   - `levelUpStatus`: 240/300 asentadas y 49/49 gramática → `ready`; 239/300 → no, `words_needed = 1`; 300/300 y 48/49 → no, `grammar_needed = 1`; `total_words = 0` → no.
   - `nextLevelToPromote`: listo en 1 y nivel 2 con palabras → 2; listo en 3 sin nivel 4 → null; no listo → null.
   - `examPace`: HSK 1 → examen HSK 3 el 2026-12-19, hoy 2026-11-27, ajuste 10, pendientes 300+203+506−0 → días útiles 15, ritmo 30, `reachable = false`; pendientes 150 → ritmo 10 (=ajuste), `accelerated = false`; pendientes 300 → 20, `accelerated`; `goal learn` → null; `exam_level = current_level` → null; fecha pasada → null; sin fecha → null; quedan 3 días → días útiles 1.
@@ -92,9 +92,9 @@ export function preferLevel<T extends { hsk_level: number }>(items: T[], level: 
   - `nextDiagnosticLevel`: [] → 1; 6 respuestas de HSK 1 con 5 sabidas → 2; con 4 → null; 6 de HSK 3 → null; 3 respuestas de HSK 1 → 1.
   - `diagnosticPositions(300, 6)` → `[25, 75, 125, 175, 225, 275]`; `(4, 6)` → `[0, 1, 2, 3]`; `(0, 6)` → `[]`.
   - `preferLevel`: con elementos del nivel → sólo esos; sin ellos → los del nivel más alto por debajo; sin ninguno por debajo → [].
-- [ ] Implementar.
-- [ ] `npx vitest run packages/domain/src/planner` en verde.
-- [ ] Commit `feat(nivel): umbral de subida, ritmo de examen y diagnóstico multinivel en el dominio`.
+- [x] Implementar.
+- [x] `npx vitest run packages/domain/src/planner` en verde.
+- [x] Commit `feat(nivel): umbral de subida, ritmo de examen y diagnóstico multinivel en el dominio`.
 
 ### Tarea 2: el plan diario sale del nivel actual
 
@@ -102,10 +102,10 @@ export function preferLevel<T extends { hsk_level: number }>(items: T[], level: 
 
 **Produce:** `DailyPlanInput.pace?: ExamPace | null`; el paso `new_items` lleva `payload.pace` cuando `pace.accelerated || !pace.reachable`.
 
-- [ ] Tests (fallan): `con current_level 2 elige la lectura ideal de HSK 2 aunque haya una de HSK 1 mejor`; `sin lecturas de HSK 2 sin leer, elige del nivel anterior`; `sin current_level ni hsk_level se comporta como antes`; `con ritmo acelerado, palabras nuevas lleva pace`; `con ritmo no acelerado y alcanzable no lleva pace`.
-- [ ] Implementar: lecturas del nivel actual (`hsk_level === current_level` o sin nivel) primero (`best`, luego `closestWithHelp`), y sólo después el resto.
-- [ ] `npx vitest run packages/domain` en verde.
-- [ ] Commit `feat(plan): lectura del nivel actual y ritmo de examen en Hoy`.
+- [x] Tests (fallan): `con current_level 2 elige la lectura ideal de HSK 2 aunque haya una de HSK 1 mejor`; `sin lecturas de HSK 2 sin leer, elige del nivel anterior`; `sin current_level ni hsk_level se comporta como antes`; `con ritmo acelerado, palabras nuevas lleva pace`; `con ritmo no acelerado y alcanzable no lleva pace`.
+- [x] Implementar: lecturas del nivel actual (`hsk_level === current_level` o sin nivel) primero (`best`, luego `closestWithHelp`), y sólo después el resto.
+- [x] `npx vitest run packages/domain` en verde.
+- [x] Commit `feat(plan): lectura del nivel actual y ritmo de examen en Hoy`.
 
 ### Tarea 3: migración del camino por niveles
 
@@ -121,16 +121,16 @@ export function preferLevel<T extends { hsk_level: number }>(items: T[], level: 
 - usuarios existentes: `current_level = least(current_level, menor hsk_level de las palabras de su mazo por defecto)`.
 - Todo con `security definer`, `search_path = public` y `grant execute … to authenticated`.
 
-- [ ] Prueba SQL (falla antes de migrar), con `begin … rollback` y usuarios de prueba como `learn_new_word_frontier.sql`:
+- [x] Prueba SQL (falla antes de migrar), con `begin … rollback` y usuarios de prueba como `learn_new_word_frontier.sql`:
   1. `level_mastery(array[1])` cuenta asentadas (estabilidad ≥ 21 o suspendida), introducidas y gramática vista;
   2. usuario con `current_level = 3` y mazo de HSK 3: `active_unit()` es de HSK 3;
   3. usuario en 1 con mazos de HSK 1 y 2: el camino pasa de 1.x a 2.x;
   4. `promote_level(1)` dos veces: la segunda devuelve `promoted = false` y el nivel queda en 2, con un solo mazo de HSK 2;
   5. `add_level_deck(2)` antes de subir y `promote_level(1)` después: un solo mazo de HSK 2;
   6. `build_review_queue_mode('learn', …, p_new_per_day => 25)` sirve más de 10 nuevas con `new_cards_per_day = 10`.
-- [ ] Escribir la migración; aplicarla con `psql` y registrarla en `schema_migrations`.
-- [ ] `psql … -v ON_ERROR_STOP=1 -f supabase/tests/level_path.sql` sin errores; repetir `learn_new_word_frontier.sql` y `daily_plan.sql` para ver que no se rompe nada.
-- [ ] Commit `feat(camino): unidades desde el nivel actual, subida atómica y mazo por nivel`.
+- [x] Escribir la migración; aplicarla con `psql` y registrarla en `schema_migrations`.
+- [x] `psql … -v ON_ERROR_STOP=1 -f supabase/tests/level_path.sql` sin errores; repetir `learn_new_word_frontier.sql` y `daily_plan.sql` para ver que no se rompe nada.
+- [x] Commit `feat(camino): unidades desde el nivel actual, subida atómica y mazo por nivel`.
 
 ### Tarea 4: datos de nivel y Hoy
 
@@ -149,10 +149,10 @@ interface LevelOverview { current_level; mastery: LevelMastery; status: LevelUpS
 ```
 `factory.level = { getOverview, addLevelDeck, acknowledgeLevelUp, setCurrentLevel }`. `getSettings()` gana `level_up_pending: boolean`. `getToday()` gana `level_up: { from: number; to: number } | null` y el plan recibe `pace`.
 
-- [ ] Tests (fallan): `promoteIfReady sube y devuelve el nivel nuevo`; `no sube si el siguiente nivel no tiene palabras`; `si level_mastery falla no sube y no lanza`; `getToday con subida planifica con el nivel nuevo y devuelve level_up`; `getToday con level_up_pending devuelve level_up`; `getToday con examen de nivel superior pasa p_new_per_day a la cola`; `buildQueue learn de reconocimiento pasa p_new_per_day cuando hay ritmo, y no lo pasa sin él`; `getLevelOverview: estado, examen y mazo siguiente`; `setCurrentLevel guarda y añade el mazo`.
-- [ ] Implementar.
-- [ ] `npx vitest run packages/data` en verde.
-- [ ] Commit `feat(nivel): Hoy sube de nivel, añade el mazo y acelera con examen`.
+- [x] Tests (fallan): `promoteIfReady sube y devuelve el nivel nuevo`; `no sube si el siguiente nivel no tiene palabras`; `si level_mastery falla no sube y no lanza`; `getToday con subida planifica con el nivel nuevo y devuelve level_up`; `getToday con level_up_pending devuelve level_up`; `getToday con examen de nivel superior pasa p_new_per_day a la cola`; `buildQueue learn de reconocimiento pasa p_new_per_day cuando hay ritmo, y no lo pasa sin él`; `getLevelOverview: estado, examen y mazo siguiente`; `setCurrentLevel guarda y añade el mazo`.
+- [x] Implementar.
+- [x] `npx vitest run packages/data` en verde.
+- [x] Commit `feat(nivel): Hoy sube de nivel, añade el mazo y acelera con examen`.
 
 ### Tarea 5: diagnóstico multinivel en el onboarding
 
@@ -160,34 +160,81 @@ interface LevelOverview { current_level; mastery: LevelMastery; status: LevelUpS
 
 **Produce:** `DIAGNOSTIC_LEVELS = OFFERED_LEVELS`; `DiagnosticStep` pide a `getWords({ level, page, page_size: 1 })` las palabras de `diagnosticPositions(total, 6)` de cada nivel y avanza con `nextDiagnosticLevel`; `onDone(results, words)` igual que antes. `placement.placeFromDiagnostic(answers, levelOf)` delega en el del dominio y devuelve `OfferedLevel`.
 
-- [ ] Tests (fallan): `placement: 5/6 de HSK 1 y 5/6 de HSK 2 → 3`; flujo: `ya sé algo y lo reconoce todo: diagnóstico de 18 palabras y plan de HSK 3`; `falla HSK 1: el diagnóstico acaba en 6 palabras y ubica en HSK 1`; `el paso dice «Palabra N de M» con M del nivel en curso` (o el texto que ya tenga, ajustado).
-- [ ] Implementar.
-- [ ] `cd apps/mobile && npx jest src/onboarding src/screens/DiagnosticScreen` en verde.
-- [ ] Commit `feat(onboarding): diagnóstico adaptativo de HSK 1 a 3`.
+- [x] Tests (fallan): `placement: 5/6 de HSK 1 y 5/6 de HSK 2 → 3`; flujo: `ya sé algo y lo reconoce todo: diagnóstico de 18 palabras y plan de HSK 3`; `falla HSK 1: el diagnóstico acaba en 6 palabras y ubica en HSK 1`; `el paso dice «Palabra N de M» con M del nivel en curso` (o el texto que ya tenga, ajustado).
+- [x] Implementar.
+- [x] `cd apps/mobile && npx jest src/onboarding src/screens/DiagnosticScreen` en verde.
+- [x] Commit `feat(onboarding): diagnóstico adaptativo de HSK 1 a 3`.
 
 ### Tarea 6: Hoy avisa de la subida y del ritmo; expresión del nivel actual
 
 **Ficheros:** Modificar `apps/mobile/src/screens/TodayScreen.tsx` (+ test), `ExpressionSessionScreen.tsx` (+ test).
 
-- [ ] Tests (fallan): `con level_up muestra «Has subido a HSK 2» y «Entendido» llama a acknowledgeLevelUp y lo oculta`; `con pace en palabras nuevas dice «Ritmo de examen: 25 al día para llegar a HSK 3 el 19 de diciembre de 2026.»`; `sin llegar dice el máximo`; expresión: `con current_level 2 propone la tarea de HSK 2 antes que la de HSK 1`.
-- [ ] Implementar. Texto del aviso: título «Has subido a HSK 2», cuerpo «Has asentado el 80 % de las palabras de HSK 1 y has visto toda su gramática. Ya tienes el mazo de HSK 2: las palabras nuevas salen de ahí.»
-- [ ] `cd apps/mobile && npx jest src/screens/TodayScreen src/screens/ExpressionSessionScreen` en verde.
-- [ ] Commit `feat(hoy): aviso de subida de nivel y ritmo de examen`.
+- [x] Tests (fallan): `con level_up muestra «Has subido a HSK 2» y «Entendido» llama a acknowledgeLevelUp y lo oculta`; `con pace en palabras nuevas dice «Ritmo de examen: 25 al día para llegar a HSK 3 el 19 de diciembre de 2026.»`; `sin llegar dice el máximo`; expresión: `con current_level 2 propone la tarea de HSK 2 antes que la de HSK 1`.
+- [x] Implementar. Texto del aviso: título «Has subido a HSK 2», cuerpo «Has asentado el 80 % de las palabras de HSK 1 y has visto toda su gramática. Ya tienes el mazo de HSK 2: las palabras nuevas salen de ahí.»
+- [x] `cd apps/mobile && npx jest src/screens/TodayScreen src/screens/ExpressionSessionScreen` en verde.
+- [x] Commit `feat(hoy): aviso de subida de nivel y ritmo de examen`.
 
 ### Tarea 7: Progreso por nivel y nivel en Tú
 
 **Ficheros:** Crear `apps/mobile/src/level/LevelProgressCard.tsx` y `.test.tsx`; modificar `ProgressScreen.tsx` (una línea encima de `ExamReadinessCard`), `YouScreen.tsx` (+ test).
 
-- [ ] Tests (fallan): tarjeta: `«Tu nivel: HSK 1», «Palabras asentadas: 120 de 300», «Gramática vista: 20 de 49»`; `«Para pasar a HSK 2 te faltan 120 palabras asentadas y 29 puntos de gramática»`; `en el último nivel dice «Has llegado al último nivel disponible»`; `con examen: «Examen de HSK 3 · 19 de diciembre de 2026: preparado al 25 %»`; `«Añadir ya el mazo de HSK 2» llama a addLevelDeck(2) y pasa a «Ya tienes el mazo de HSK 2»`; `con el mazo ya añadido no ofrece el botón`. Tú: `«Nivel actual» ofrece 1, 2 y 3 y al cambiar llama a setCurrentLevel`.
-- [ ] Implementar.
-- [ ] `cd apps/mobile && npx jest src/level src/screens/ProgressScreen src/screens/YouScreen` en verde.
-- [ ] Commit `feat(progreso): tu nivel, lo que falta para el siguiente y la preparación del examen`.
+- [x] Tests (fallan): tarjeta: `«Tu nivel: HSK 1», «Palabras asentadas: 120 de 300», «Gramática vista: 20 de 49»`; `«Para pasar a HSK 2 te faltan 120 palabras asentadas y 29 puntos de gramática»`; `en el último nivel dice «Has llegado al último nivel disponible»`; `con examen: «Examen de HSK 3 · 19 de diciembre de 2026: preparado al 25 %»`; `«Añadir ya el mazo de HSK 2» llama a addLevelDeck(2) y pasa a «Ya tienes el mazo de HSK 2»`; `con el mazo ya añadido no ofrece el botón`. Tú: `«Nivel actual» ofrece 1, 2 y 3 y al cambiar llama a setCurrentLevel`.
+- [x] Implementar.
+- [x] `cd apps/mobile && npx jest src/level src/screens/ProgressScreen src/screens/YouScreen` en verde.
+- [x] Commit `feat(progreso): tu nivel, lo que falta para el siguiente y la preparación del examen`.
 
 ### Tarea 8: verificación
 
-- [ ] `npm test` en la raíz (exit 0, o fallos ajenos anotados con su causa).
-- [ ] Simulador iPhone 18 Pro (`0D14C0F9-E956-491A-BFDC-05897D2396A6`) contra el Supabase local:
+- [x] `npm test` en la raíz (exit 0, o fallos ajenos anotados con su causa).
+- [x] Simulador iPhone 18 Pro (`0D14C0F9-E956-491A-BFDC-05897D2396A6`) contra el Supabase local:
   - **subida:** cuenta de prueba en HSK 1 con datos sembrados por SQL (80 % de HSK 1 asentado y la gramática vista) → Hoy enseña «Has subido a HSK 2», la etiqueta «HSK 2», la unidad activa de HSK 2 y el mazo de HSK 2; Progreso enseña HSK 2;
   - **diagnóstico:** cuenta nueva, «Ya sé algo», reconoce todo → «Empiezas en HSK 3», Hoy con unidad de HSK 3;
   - capturas en `docs/plan-16-camino-por-niveles/`.
-- [ ] Anotar el resultado en este plan y en la carpeta de notas; commit `docs(plan-16): …`.
+- [x] Anotar el resultado en este plan y en la carpeta de notas; commit `docs(plan-16): …`.
+
+## Resultado (27-nov-2026)
+
+Commits del plan, en `master` y sin push: `a871d7a` (plan), `8f0ba14` y `c8edb5a` (reglas de nivel en el dominio), `65f5df6` (plan diario del nivel actual y ritmo de examen), `3606a36` (migración del camino), `0fdcf52` (datos: subida, mazo y ritmo en Hoy y en la cola), `5ac58ed` (diagnóstico adaptativo), `9fe7248` (aviso de subida y ritmo en Hoy), `5d0ac8e` (Progreso por nivel y nivel 1–3 en Tú), `9f76e16` (superficie de la factory) y el de este cierre.
+
+Migración nueva: `supabase/migrations/2026112701_level_path.sql`, aplicada al Supabase local con `psql` y registrada en `schema_migrations`, sin `db reset`. En la base local no cambió el nivel de ningún usuario existente.
+
+### Desviaciones (decididas sin preguntar)
+
+- `examReadiness` ya existía (preparación del simulacro): las reglas de nivel usan `levelExamReadiness`.
+- `promoteIfReady(currentLevel, masteries, client)` en vez de `(settings, client)`: `getToday` ya tiene los recuentos.
+- La expresión por nivel ya la había hecho el Plan 19 (`a28062b`, `orderCommunicativeTasks`): no se tocó.
+- En Tú las opciones siguen siendo «1 · 2 · 3», porque el héroe de Tú ya dice «HSK N».
+- El texto del umbral no dice «21 días»: ese número vive en SQL (`unit_completion_stability_days`), no en el dominio.
+
+### Tests
+
+- `npm test` en la raíz sale con 0 con el árbol de las 0:40, que incluye los commits de los planes 18, 19 y 20: vitest 1032/1032, jest 617/617 y los tres typecheck en verde. El pgTAP sale como SKIP porque no hay `SUPABASE_TEST_DATABASE_URL`.
+- Prueba SQL nueva `supabase/tests/level_path.sql`, en verde contra el Supabase local, y añadida a `scripts/run-supabase-tests.js`. `daily_plan.sql` sigue en verde.
+- Ajeno: `supabase/tests/learn_new_word_frontier.sql` ya fallaba en el paso 3 («recuerdo: 0 nuevas») con las funciones antiguas restauradas en una transacción; no está en `run-supabase-tests.js`.
+- A mitad del plan, `typecheck @hanyu/mobile` falló por `src/exam/*`, que eran cambios en curso del Plan 18. Al cerrar ya pasa.
+
+### Simulador (iPhone 18 Pro, Supabase local)
+
+Capturas en `docs/plan-16-camino-por-niveles/`:
+- `00`: la cuenta del Plan 15 en HSK 3 tiene ya una unidad activa de HSK 3 (方位名词, 0/9), no la de HSK 1 que vio el Plan 15.
+- **Subida** (cuenta sembrada por SQL en HSK 1 con 250/300 palabras asentadas y 49/49 puntos de gramática estudiados):
+  - `01`: al abrir Hoy, «Has subido a HSK 2» y la etiqueta «HSK 2»;
+  - en la base, `current_level = 2`, `level_up_pending = true`, mazo «HSK 2» de plantilla, unidad activa 后缀 de HSK 2 y las 10 palabras nuevas de HSK 2;
+  - `02`: «Entendido» lo oculta y deja `level_up_pending = false`;
+  - `03`: Tú ofrece el nivel 1–3;
+  - `04`: Progreso dice «Tu nivel: HSK 2», 0 de 203 palabras y lo que falta para HSK 3;
+  - `05`: «Añadir ya el mazo de HSK 3» añade el mazo y pasa a «Ya tienes el mazo de HSK 3».
+- **Diagnóstico** (cuenta nueva, «Ya sé algo», todo «Ya la sé»):
+  - `06`/`07`: seis palabras de HSK 1, de HSK 2 y de HSK 3;
+  - `08`: «Empiezas en HSK 3»;
+  - `09`: Hoy en HSK 3, con la unidad 方位名词 de HSK 3 y las nuevas de HSK 3. En la base, mazo «HSK 3» y 18 palabras suspendidas en reconocimiento (6 por nivel).
+- Las cuentas de prueba están en `supabase/seed-test-user.md`, que git ignora.
+
+### Pendiente o visto de paso
+
+- Tú no deja cambiar el objetivo ni el nivel del examen; sólo el nivel actual y la fecha.
+- El ritmo de examen no se probó en el simulador; lo cubren tests de dominio, datos y app.
+- Al subir con el 80 %, las palabras del nivel anterior que nunca se introdujeron ya no salen como nuevas. Las introducidas siguen en repaso.
+- Visto en el simulador, ajeno a este plan: la lectura «con ayuda» puede proponer una lectura que se conoce al 100 % si cuenta como familiares las palabras de hoy (`closestWithHelp`).
+- `LEVEL_NEARLY_COMPLETE_RATIO` (prueba de nivel al 90 % de unidades) y el umbral de subida (80 % de palabras) son independientes: puede subirse antes de que Hoy ofrezca la prueba de nivel.
+
