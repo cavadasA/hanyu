@@ -3,7 +3,7 @@
 // fichero fija su contrato: qué garantías debe cumplir el resultado,
 // independientemente de cómo se genere. Un fallo aquí significa que el
 // importador ha vuelto a mezclar sentidos, no que el test esté mal.
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadOfficialWords } from './lib/official-terms.js';
@@ -317,6 +317,28 @@ describe('contrato del corpus', () => {
       return !row || row.meaning_es !== entry.meaning_es;
     });
 
+    expect(missing).toEqual([]);
+  });
+
+  // P5: el sílabo titula unidades y gramática sólo en chino (方位名词,
+  // 时间副词…) y las lecturas también. Cada título lleva su traducción.
+  it('da título en español a cada punto de gramática y a cada unidad', () => {
+    const titles = JSON.parse(readFileSync(join(seedDir, 'grammar-titles-es.json'), 'utf8'));
+    const grammar = JSON.parse(readFileSync(join(seedDir, 'grammar-points.json'), 'utf8'));
+    const units = JSON.parse(readFileSync(join(seedDir, 'units.json'), 'utf8'));
+
+    const missing = [...grammar, ...units]
+      .map((entry) => entry.title)
+      .filter((title) => typeof titles[title] !== 'string' || titles[title].trim() === '');
+    expect([...new Set(missing)]).toEqual([]);
+  });
+
+  it('da título en español a cada lectura', () => {
+    const missing = readdirSync(join(seedDir, 'readings'))
+      .filter((file) => file.endsWith('.json'))
+      .map((file) => JSON.parse(readFileSync(join(seedDir, 'readings', file), 'utf8')))
+      .filter((reading) => typeof reading.title_es !== 'string' || reading.title_es.trim() === '')
+      .map((reading) => reading.slug);
     expect(missing).toEqual([]);
   });
 
