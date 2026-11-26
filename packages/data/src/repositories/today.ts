@@ -95,19 +95,19 @@ async function loadLearnQueue(client: HanyuClient) {
 
 /**
  * Unidades del nivel actual asentadas y totales, para saber si el nivel está
- * casi completo (Plan 15). `study_units()` sólo devuelve las incompletas: las
- * asentadas son el resto. Si algo falla, null: Hoy no ofrece la prueba de nivel.
+ * casi completo (Plan 15). level_unit_progress() cuenta también las unidades
+ * bloqueadas por un prerrequisito, que study_units() omite. Si algo falla,
+ * null: Hoy no ofrece la prueba de nivel.
  */
 async function loadLevelProgress(client: HanyuClient, level: number): Promise<LevelProgress | null> {
   try {
-    const [units, incomplete] = await Promise.all([
-      (client.from as any)('unit').select('code', { count: 'exact', head: true }).eq('hsk_level', level),
-      (client.rpc as any)('study_units', {}),
-    ]);
-    if (units?.error || incomplete?.error || typeof units?.count !== 'number') return null;
-    const rows = (Array.isArray(incomplete?.data) ? incomplete.data : []) as Array<{ hsk_level?: unknown }>;
-    const pending = rows.filter((row) => Number(row.hsk_level) === level).length;
-    return { settled_units: Math.max(0, units.count - pending), total_units: units.count };
+    const { data, error } = await (client.rpc as any)('level_unit_progress', { p_level: level });
+    const row = Array.isArray(data) ? data[0] : data;
+    if (error || !row) return null;
+    const total = Number(row.total_units);
+    const settled = Number(row.settled_units);
+    if (!Number.isFinite(total) || !Number.isFinite(settled)) return null;
+    return { settled_units: settled, total_units: total };
   } catch {
     return null;
   }

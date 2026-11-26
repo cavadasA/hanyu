@@ -41,11 +41,9 @@ function clientFor(options: {
   dueStateError?: RpcFailure;
   unitError?: RpcFailure;
   learnQueueError?: RpcFailure;
-  /** Filas de study_units (sólo las unidades incompletas). */
-  studyUnits?: unknown[];
-  studyUnitsError?: RpcFailure;
-  /** Unidades del nivel actual en la tabla unit. */
-  levelUnits?: number;
+  /** Respuesta de level_unit_progress para el nivel actual. */
+  levelProgress?: { total_units: number; settled_units: number };
+  levelProgressError?: RpcFailure;
 } = {}) {
   const ordered = vi
     .fn()
@@ -75,8 +73,11 @@ function clientFor(options: {
     });
 
   const rpc = vi.fn((name: string, args?: unknown) => {
-    if (name === 'study_units') {
-      return Promise.resolve({ data: options.studyUnits ?? [], error: rpcError(options.studyUnitsError) });
+    if (name === 'level_unit_progress') {
+      return Promise.resolve({
+        data: options.levelProgressError ? null : [options.levelProgress ?? { total_units: 45, settled_units: 0 }],
+        error: rpcError(options.levelProgressError),
+      });
     }
     return ordered(name, args);
   });
@@ -122,8 +123,6 @@ function clientFor(options: {
       query.select = vi.fn(() => query);
       query.eq = vi.fn(() => query);
       query.maybeSingle = vi.fn().mockResolvedValue({ data: { title_es: options.unitTitleEs ?? null }, error: null });
-      query.then = (resolve: (value: unknown) => unknown) =>
-        Promise.resolve({ data: null, count: options.levelUnits ?? 0, error: null }).then(resolve);
       return query;
     }
 
@@ -167,8 +166,7 @@ describe('getToday · objetivo y nivel (Plan 15)', () => {
   it('para aprender y al principio del nivel no hay simulacro', async () => {
     const today = await getToday(clientFor({
       settings: { current_level: 1, goal: 'learn' },
-      levelUnits: 45,
-      studyUnits: Array.from({ length: 40 }, (_, i) => ({ hsk_level: 1, code: `1.${i}` })),
+      levelProgress: { total_units: 45, settled_units: 5 },
     }));
 
     expect(today.steps.find((step) => step.kind === 'exam')).toBeUndefined();
@@ -177,13 +175,7 @@ describe('getToday · objetivo y nivel (Plan 15)', () => {
   it('para aprender y con el nivel casi completo ofrece la prueba de nivel', async () => {
     const today = await getToday(clientFor({
       settings: { current_level: 1, goal: 'learn' },
-      levelUnits: 45,
-      // Sólo cuentan las incompletas del nivel actual: las de HSK 2 no.
-      studyUnits: [
-        { hsk_level: 1, code: '1.44' },
-        { hsk_level: 1, code: '1.45' },
-        { hsk_level: 2, code: '2.1' },
-      ],
+      levelProgress: { total_units: 45, settled_units: 41 },
     }));
 
     expect(today.steps.find((step) => step.kind === 'exam')).toMatchObject({
@@ -191,11 +183,17 @@ describe('getToday · objetivo y nivel (Plan 15)', () => {
     });
   });
 
-  it('si study_units falla, Hoy carga sin simulacro', async () => {
+  it('pide el progreso del nivel actual a level_unit_progress', async () => {
+    const client = clientFor({ settings: { current_level: 3, goal: 'learn' } });
+    await getToday(client);
+
+    expect((client as any).rpc).toHaveBeenCalledWith('level_unit_progress', { p_level: 3 });
+  });
+
+  it('si level_unit_progress falla, Hoy carga sin simulacro', async () => {
     const today = await getToday(clientFor({
       settings: { current_level: 1, goal: 'learn' },
-      levelUnits: 45,
-      studyUnitsError: 'network',
+      levelProgressError: 'network',
     }));
 
     expect(today.steps.find((step) => step.kind === 'exam')).toBeUndefined();
