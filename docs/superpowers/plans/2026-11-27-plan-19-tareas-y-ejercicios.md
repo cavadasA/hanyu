@@ -128,3 +128,50 @@ Cada ejercicio: `unit_code` de la unidad, `target_word_id` de una palabra de la 
 - [ ] Supabase local: insertar sólo las filas nuevas de `communicative_task` y `generated_exercises` (generadas con las funciones de `build-supabase-seed.js`), sin `db reset`.
 - [ ] Simulador iPhone 18 Pro (`0D14C0F9-E956-491A-BFDC-05897D2396A6`): una tarea de HSK 1, una de HSK 3 y una unidad que antes era «repaso general», con capturas en `docs/screenshots/plan-19/`.
 - [ ] Sección «Resultado» en este plan. Commit `docs(plan 19): resultado`.
+
+## Resultado (27-nov)
+
+**Commits:**
+
+| Commit | Qué |
+|---|---|
+| `ab22a80` | Este plan |
+| `a28062b` | `orderCommunicativeTasks`: la cola de expresión sirve el nivel actual, luego los inferiores |
+| `16973ac` | 16 tareas comunicativas de HSK 1 y el test de ≥ 16 por nivel con todos los temas y funciones |
+| `f997ccc` | 17 tareas comunicativas de HSK 3, todas con un marcador de gramática de HSK 3 |
+| `45c37b6` | Banco para las 15 unidades de HSK 1 sin ejercicios, `scripts/lib/unit-exercises.js` y su test |
+| `83361dd` | Banco para las 17 unidades de HSK 2 |
+| `8955b43` | Banco para las 20 unidades de HSK 3 |
+| `c231fbc` | Ejercicio con `unit_code` para la 2.9.3 de HSK 1, que sólo estaba cubierta por palabra |
+| `763c478` | `levelCoverage` con la regla de la sesión; tareas y ejercicios pasan a `STRICT` |
+| `c75da2e` | El test del seed compara con el catálogo, sin las cifras fijas 24 y 90 |
+
+**Cambio de orden respecto al plan.** La Task 1 (`level-coverage.js`) se hizo al final: el Plan 20 tenía ese fichero sin commitear. Mientras tanto la regla vivió en `scripts/lib/unit-exercises.js`, que ahora usan el informe y el test del banco.
+
+**Cobertura** (`npm run coverage:levels`, estrictas: lecturas, tareas y ejercicios):
+
+| Nivel | Tareas comunicativas | Unidades con ejercicio propio |
+|---|---|---|
+| HSK 1 | 16/16 | 23/23 |
+| HSK 2 | 24/16 | 27/27 |
+| HSK 3 | 17/16 | 25/25 |
+
+El banco pasa de 90 a 143 ejercicios: 53 nuevos, de rellenar hueco, elegir, emparejar y ordenar, todos con vocabulario dentro de su nivel y sin excepciones en el validador. No hay dictados nuevos, porque necesitan audio.
+
+**Simulador** (iPhone 18 Pro, Supabase local; capturas en `docs/screenshots/plan-19/`):
+- Sólo se insertaron en la base local las filas de `communicative_task` y `generated_exercises`, con las mismas sentencias del seed y sin `db reset`.
+- Con la cuenta de prueba en HSK 3, Expresión sirve la tarea `3-13` («cuidar del gato», pide `把`): `01-tarea-hsk3.png`.
+- Con la misma cuenta bajada a HSK 1, sirve la `1-14` («esta tarde no puedo», pide `会/能/可以/想/要`): `02-tarea-hsk1.png`. Después se le devolvió el nivel 3.
+- La unidad activa de HSK 1, la 2.1.1 (方位名词), antes caía en «repaso general» y ahora tiene ejercicio propio: `03-unidad-con-ejercicio-propio.png`, `04-ejercicio-nuevo-corregido.png`. Hoy, en HSK 1: `05-hoy-hsk1.png`.
+- El simulador no deja pegar texto chino, así que no se envió ninguna respuesta. Que la respuesta modelo pasa las reglas lo comprueba la build.
+
+**Pendientes vistos al verificar (fuera de este plan):**
+- `ExercisesScreen`: con pista y respuesta correcta muestra a la vez «Correcto con ayuda» y «No es la respuesta correcta.». El diagnóstico se pinta con `!result.correct` y debería exigir también `!result.answer_correct`.
+- `ExercisesScreen`: «1 ejercicios» en singular.
+- Las unidades que este plan ha cubierto tienen un solo ejercicio, así que su sesión es de 1/1. El objetivo del Plan 17 era «al menos uno»; para que la sesión tenga sentido harían falta 4–6 por unidad.
+
+**`npm test` (27-nov, 00:30):** exit 1, por fallos ajenos a este plan.
+- En el árbol compartido fallan los typechecks de `@hanyu/domain` y `@hanyu/mobile` y siete ficheros de vitest del simulacro: `build-exam`, `synthesize-exam`, `exam-audio`, `media-owners-exam`, `build-media` y `exam/timeline`. Es el trabajo del Plan 18 sin commitear en `packages/domain/src/exam/*` y `scripts/lib/exam.js`.
+- `packages/data/src/factory.test.ts` falla también en `HEAD`, desde `0fdcf52` (Plan 16): la factoría tiene 17 repositorios y el test espera 16. Se ha avisado a esa sesión.
+- Sobre una exportación limpia de `HEAD` pasan todos los tests de este plan: tareas, banco, cobertura, seed y `order-tasks`. Fallan además los tests que leen `data/`, que está en `.gitignore` y no viaja en la exportación.
+- El jest de la app pasa entero: 602/602.
