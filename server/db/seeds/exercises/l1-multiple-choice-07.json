@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-07",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.6.3",
+  "target_word_id": 270,
+  "prompt": {
+    "question": "¿Qué indica 再 en «明天再来»?",
+    "options": [
+      "que la acción se hará más adelante",
+      "que la acción ya pasó",
+      "que la acción pasa ahora",
+      "que la acción no pasará"
+    ],
+    "correct": "que la acción se hará más adelante"
+  },
+  "explanation": "«再» coloca la acción en un momento posterior o la repite: «明天再来» invita a volver mañana."
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-17",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.10",
+  "target_word_id": 217,
+  "prompt": {
+    "sentence": "___，你好！今天晚上你在家吗？",
+    "options": [
+      "喂",
+      "吗",
+      "吧",
+      "呢"
+    ],
+    "correct": "喂"
+  },
+  "explanation": "«喂» es lo que se dice al empezar una llamada de teléfono, como «¿diga?»; las otras opciones son partículas de final de frase."
+}

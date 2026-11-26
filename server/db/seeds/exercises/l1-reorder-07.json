@@ -1,0 +1,23 @@
+{
+  "slug": "l1-reorder-07",
+  "type": "reorder",
+  "hsk_level": 1,
+  "unit_code": "2.2.2",
+  "target_word_id": 226,
+  "prompt": {
+    "words": [
+      "一天",
+      "昨天",
+      "雨",
+      "下了"
+    ],
+    "correct_order": [
+      "昨天",
+      "下了",
+      "一天",
+      "雨"
+    ],
+    "translation": "昨天下了一天雨"
+  },
+  "explanation": "«下雨» es un verbo separable: entre «下» y «雨» caben «了» y la duración, «下了一天雨», que dice que ayer llovió todo el día."
+}

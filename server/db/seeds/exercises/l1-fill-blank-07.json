@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-07",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.1.1",
+  "target_word_id": 211,
+  "prompt": {
+    "sentence": "同学们在学校___吃午饭。",
+    "options": [
+      "里",
+      "上",
+      "下",
+      "前"
+    ],
+    "correct": "里"
+  },
+  "explanation": "«里» indica el interior de un lugar: «在学校里吃午饭» es comer dentro del colegio, no encima ni delante."
+}

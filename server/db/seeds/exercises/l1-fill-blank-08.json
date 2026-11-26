@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-08",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.3.1",
+  "target_word_id": 276,
+  "prompt": {
+    "sentence": "你___去学校？我坐火车去。",
+    "options": [
+      "怎么",
+      "什么",
+      "谁",
+      "哪儿"
+    ],
+    "correct": "怎么"
+  },
+  "explanation": "La respuesta habla del medio de transporte, así que la pregunta es por el modo: «怎么» delante del verbo pregunta cómo se hace algo."
+}

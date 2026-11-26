@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-11",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.6.2",
+  "target_word_id": 40,
+  "prompt": {
+    "sentence": "这些东西___是我的。",
+    "options": [
+      "都",
+      "也",
+      "很",
+      "还"
+    ],
+    "correct": "都"
+  },
+  "explanation": "«都» abarca todo lo que se ha nombrado antes del verbo: «这些东西都是我的» dice que todas estas cosas son mías."
+}

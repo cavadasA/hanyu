@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-15",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.8.1",
+  "target_word_id": 76,
+  "prompt": {
+    "sentence": "我___弟弟都喜欢好玩儿的东西。",
+    "options": [
+      "和",
+      "也",
+      "很",
+      "是"
+    ],
+    "correct": "和"
+  },
+  "explanation": "«和» une dos nombres o pronombres, «我和弟弟», y después «都» recoge a los dos; no sirve para unir dos oraciones."
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-13",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.6.6",
+  "target_word_id": 12,
+  "prompt": {
+    "sentence": "昨天我___去学校，我病了。",
+    "options": [
+      "没有",
+      "不",
+      "也",
+      "都"
+    ],
+    "correct": "没有"
+  },
+  "explanation": "Para negar algo que ya pasó se usa «没有», no «不»: «昨天我没有去学校» cuenta que ayer no fui al colegio."
+}

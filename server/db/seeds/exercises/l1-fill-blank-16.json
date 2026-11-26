@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-16",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.9.1",
+  "target_word_id": 29,
+  "prompt": {
+    "sentence": "我姐姐是这个学校___大学生。",
+    "options": [
+      "的",
+      "了",
+      "吗",
+      "呢"
+    ],
+    "correct": "的"
+  },
+  "explanation": "«的» une el modificador con el nombre: «这个学校的大学生» es una estudiante de esta universidad."
+}

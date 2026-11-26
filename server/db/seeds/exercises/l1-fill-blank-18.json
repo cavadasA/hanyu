@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-18",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "7.2",
+  "target_word_id": 171,
+  "prompt": {
+    "sentence": "我们是去年九___三号认识的。",
+    "options": [
+      "月",
+      "日",
+      "年",
+      "点"
+    ],
+    "correct": "月"
+  },
+  "explanation": "Las fechas van de lo grande a lo pequeño: año, mes y día. Entre «九» y «三号» falta el mes: «九月三号» es el 3 de septiembre."
+}

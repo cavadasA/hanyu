@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-14",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.7.2",
+  "target_word_id": 76,
+  "prompt": {
+    "sentence": "我___妈妈说：这个很好玩儿。",
+    "options": [
+      "对",
+      "在",
+      "的",
+      "是"
+    ],
+    "correct": "对"
+  },
+  "explanation": "«对» presenta a la persona a la que se le dice algo: «我对妈妈说» es decirle algo a mi madre."
+}

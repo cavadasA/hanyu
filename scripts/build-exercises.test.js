@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { loadExercises, validateBank } from './build-exercises.js';
+import { defaultSeedDir, syllabusLevels } from './lib/corpus-levels.js';
+import { exerciseCoversUnit, unitsWithoutExercises } from './lib/unit-exercises.js';
 
 describe('banco de ejercicios', () => {
   it('carga un fichero por ejercicio con slug único', () => {
@@ -28,5 +32,21 @@ describe('banco de ejercicios', () => {
 
   it('todo el banco pasa los validadores', () => {
     expect(validateBank().filter((entry) => entry.issues.length > 0)).toEqual([]);
+  });
+
+  it('cada unidad con palabras tiene ejercicios propios, con la regla de la sesión de ejercicios', () => {
+    const units = JSON.parse(readFileSync(join(defaultSeedDir, 'units.json'), 'utf8'));
+    const exercises = loadExercises();
+    for (const level of syllabusLevels()) {
+      expect(unitsWithoutExercises(units, exercises, level).map((unit) => unit.code), `HSK ${level}`).toEqual([]);
+    }
+  });
+
+  it('un ejercicio cubre una unidad sólo en su nivel, por unit_code o por palabra objetivo', () => {
+    const unit = { code: '2.1.1', hsk_level: 1, word_ids: [7] };
+    expect(exerciseCoversUnit({ hsk_level: 2, unit_code: '2.1.1', target_word_id: 9 }, unit)).toBe(false);
+    expect(exerciseCoversUnit({ hsk_level: 1, unit_code: '2.1.1', target_word_id: 9 }, unit)).toBe(true);
+    expect(exerciseCoversUnit({ hsk_level: 1, unit_code: '4.1', target_word_id: 7 }, unit)).toBe(true);
+    expect(unitsWithoutExercises([unit, { code: '1.1', hsk_level: 1, word_ids: [] }], [], 1)).toEqual([unit]);
   });
 });

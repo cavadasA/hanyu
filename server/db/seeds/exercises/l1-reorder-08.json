@@ -1,0 +1,25 @@
+{
+  "slug": "l1-reorder-08",
+  "type": "reorder",
+  "hsk_level": 1,
+  "unit_code": "2.7.1",
+  "target_word_id": 270,
+  "prompt": {
+    "words": [
+      "再见",
+      "学校",
+      "明天",
+      "在",
+      "我们"
+    ],
+    "correct_order": [
+      "明天",
+      "我们",
+      "在",
+      "学校",
+      "再见"
+    ],
+    "translation": "明天我们在学校再见"
+  },
+  "explanation": "El tiempo va al principio y «在» + lugar va antes del verbo: «明天我们在学校再见», mañana nos vemos en el colegio."
+}

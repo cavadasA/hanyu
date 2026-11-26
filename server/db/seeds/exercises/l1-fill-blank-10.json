@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-10",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.5.1",
+  "target_word_id": 104,
+  "prompt": {
+    "sentence": "我家有四___人。",
+    "options": [
+      "口",
+      "本",
+      "件",
+      "只"
+    ],
+    "correct": "口"
+  },
+  "explanation": "«口» es el clasificador con el que se cuentan los miembros de una familia: «四口人» son cuatro personas en casa."
+}
