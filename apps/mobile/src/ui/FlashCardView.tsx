@@ -114,6 +114,8 @@ export function FlashCardView({
   const presentationMode: ReviewSkill = isStudyMode(mode) ? (skill ?? 'recognition') : mode;
   const hintsAllowed = allowHints ?? mode !== 'exam';
   const { colors } = useTheme();
+  // La lista de variantes incluye la propia forma: «Variantes: 右» no aporta.
+  const otherVariants = (card.variants ?? []).filter((variant) => variant !== card.hanzi);
   const supportLanguage = useSupportLanguage();
   const { speak, stop } = useSpeech();
   const entrance = useRef(new Animated.Value(MOTION_DISABLED ? 1 : 0)).current;
@@ -403,11 +405,11 @@ export function FlashCardView({
               <Text style={[styles.meaning, { color: colors.text }]}> 
                 {resolveGloss(card, supportLanguage)}
               </Text>
-              {card.traditional ? (
+              {card.traditional && card.traditional !== card.hanzi ? (
                 <Text style={[styles.detail, { color: colors.textMuted }]}>繁 {card.traditional}</Text>
               ) : null}
-              {card.variants && card.variants.length > 0 ? (
-                <Text style={[styles.detail, { color: colors.textMuted }]}>Variantes: {card.variants.join(' · ')}</Text>
+              {otherVariants.length > 0 ? (
+                <Text style={[styles.detail, { color: colors.textMuted }]}>{`Variantes: ${otherVariants.join(' · ')}`}</Text>
               ) : null}
               {card.sense_index !== null && card.sense_index !== undefined ? (
                 <Badge

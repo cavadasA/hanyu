@@ -58,6 +58,25 @@ describe('FlashCardView', () => {
     expect(screen.getByText('我明天还你钱。')).toBeTruthy();
   });
 
+  // La tarjeta de 右 decía «Variantes: 右»: la lista de variantes incluye la
+  // propia forma escrita, y una tradicional igual a la simplificada no aporta.
+  it('no repite la propia palabra como variante ni como tradicional', async () => {
+    const card = { ...baseCard, hanzi: '右', traditional: '右', variants: ['右'] };
+
+    await render(<FlashCardView card={card} mode="recognition" revealed onRate={jest.fn()} />);
+
+    expect(screen.queryByText(/Variantes/)).toBeNull();
+    expect(screen.queryByText('繁 右')).toBeNull();
+  });
+
+  it('enseña las variantes que son otra forma', async () => {
+    const card = { ...baseCard, hanzi: '里', variants: ['里', '裡'] };
+
+    await render(<FlashCardView card={card} mode="recognition" revealed onRate={jest.fn()} />);
+
+    expect(screen.getByText('Variantes: 裡')).toBeTruthy();
+  });
+
   it('distingue las acepciones de la misma forma escrita', async () => {
     const card = { ...baseCard, sense_index: 2 };
 
