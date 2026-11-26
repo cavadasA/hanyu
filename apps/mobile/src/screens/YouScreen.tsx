@@ -8,6 +8,7 @@ import {
   type ThemePreference,
   type UserSettings,
 } from '@hanyu/data';
+import { useRouter } from 'expo-router';
 import { getData } from '../lib/data';
 import { useOfflineReview } from '../offline/OfflineReviewProvider';
 import { useSession } from '../session/SessionProvider';
@@ -41,6 +42,7 @@ interface HeroStats {
 export default function YouScreen() {
   const { colors, setPreference } = useTheme();
   const { session, signOut, forgetDevice } = useSession();
+  const router = useRouter();
   const [deleteError, setDeleteError] = useState('');
   const [deleting, setDeleting] = useState(false);
 
@@ -403,6 +405,12 @@ export default function YouScreen() {
 
       <View style={styles.actionRow}>
         <Button label="Cerrar sesión" variant="secondary" onPress={signOut} />
+      </View>
+
+      <View style={styles.dangerZone}>
+        <Text style={[styles.sectionTitle, { color: colors.vermilion }]}>LEGAL</Text>
+        <Button label="Política de privacidad" variant="outline" onPress={() => router.push('/legal/privacidad')} />
+        <Button label="Términos de uso" variant="outline" onPress={() => router.push('/legal/terminos')} />
       </View>
 
       <View style={styles.dangerZone}>

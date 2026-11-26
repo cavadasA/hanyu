@@ -75,4 +75,11 @@ describe('SignUp', () => {
     await fireEvent.changeText(screen.getByLabelText('Correo electrónico'), 'l');
     expect(screen.queryByText('Escribe tu correo electrónico.')).toBeNull();
   });
+
+  it('enlaza los términos y la privacidad antes de crear la cuenta', async () => {
+    await render(<SignUp />);
+
+    expect(screen.getByText('Términos de uso')).toBeTruthy();
+    expect(screen.getByText('Política de privacidad')).toBeTruthy();
+  });
 });

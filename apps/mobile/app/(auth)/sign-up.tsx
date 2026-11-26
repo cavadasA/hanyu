@@ -85,6 +85,14 @@ export default function SignUp() {
 
       <AuthSubmit label="Crear cuenta" busyLabel="Creando…" busy={busy} onPress={submit} />
 
+      <Text style={[styles.legal, { color: colors.textMuted }]}>
+        Al crear la cuenta aceptas los{' '}
+        <Link href="/legal/terminos" style={{ color: colors.vermilion, fontWeight: '700' }}>Términos de uso</Link>
+        {' '}y la{' '}
+        <Link href="/legal/privacidad" style={{ color: colors.vermilion, fontWeight: '700' }}>Política de privacidad</Link>
+        .
+      </Text>
+
       <View style={styles.footer}>
         <Text style={{ color: colors.textMuted, fontSize: tokens.fontSize.sm }}>
           ¿Ya tienes cuenta?{' '}
@@ -105,4 +113,5 @@ const styles = StyleSheet.create({
     marginTop: tokens.spacing.lg,
   },
   footerLink: { fontSize: tokens.fontSize.sm, fontWeight: '700' },
+  legal: { fontSize: tokens.fontSize.sm, textAlign: 'center', marginTop: tokens.spacing.md, lineHeight: 20 },
 });

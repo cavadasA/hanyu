@@ -31,6 +31,9 @@ jest.mock('../lib/data', () => ({
   }),
 }));
 
+const mockPush = jest.fn();
+jest.mock('expo-router', () => ({ useRouter: () => ({ push: mockPush }) }));
+
 jest.mock('../offline/OfflineReviewProvider', () => ({
   useOfflineReview: () => ({ updateReviewSettings: mockUpdateReviewSettings }),
 }));
@@ -279,6 +282,16 @@ describe('YouScreen', () => {
       expect(screen.getByText('No se ha podido borrar la cuenta. No se ha borrado nada; inténtalo de nuevo.')).toBeTruthy();
       expect(mockSignOut).not.toHaveBeenCalled();
     });
+  });
+
+  it('enlaza la política de privacidad y los términos', async () => {
+    mockGetSettings.mockResolvedValue(settings);
+    await renderYou();
+
+    await fireEvent.press(screen.getByText('Política de privacidad'));
+    expect(mockPush).toHaveBeenLastCalledWith('/legal/privacidad');
+    await fireEvent.press(screen.getByText('Términos de uso'));
+    expect(mockPush).toHaveBeenLastCalledWith('/legal/terminos');
   });
 
   it('shows hero stats from the dashboard', async () => {
