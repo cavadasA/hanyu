@@ -29,7 +29,7 @@
 - **Ubicación sin diagnóstico:** «Empiezo de cero» → nivel 1. «Elijo mi nivel» → HSK 1, 2 o 3. «Ya sé algo» → diagnóstico actual (12 palabras de HSK 1 y 2); `placeFromDiagnostic` da nivel 2 si reconoce al menos 5 de las 6 de HSK 1 y nivel 1 en otro caso; saltarlo sin respuestas da nivel 1. El diagnóstico multinivel es del Plan 16.
 - **Mazos:** `createStudyPlan([current_level])`. `DiagnosticScreen` (desde Tarjetas vacías) usa también el nivel actual de los ajustes.
 - **Simulacro en Hoy:** `buildDailyPlan` recibe `goal`, `exam_level` y `level_progress: { settled_units: number; total_units: number } | null`. El paso `exam` sólo se añade si `goal === 'exam'` (payload `{ exam_date, level: exam_level, purpose: 'exam' }`) o si `isLevelNearlyComplete(level_progress)` (payload `{ exam_date: null, level: current_level, purpose: 'level_check' }`). `LEVEL_NEARLY_COMPLETE_RATIO = 0.9`. Sin `goal` (llamadas antiguas) se comporta como `'learn'`.
-- **Progreso del nivel en `getToday`:** `total_units` = unidades del nivel actual con contenido (`unit` con `hsk_level = current_level`); `settled_units` = `total_units` − filas de `study_units()` de ese nivel (sólo devuelve las incompletas). Si algo falla → `null` (no se ofrece la prueba de nivel).
+- **Progreso del nivel en `getToday`:** RPC nueva `level_unit_progress(p_level)` (migración `2026112619_level_unit_progress.sql`), que devuelve `total_units` y `settled_units` del nivel con el mismo criterio de «asentada» que `study_units()`. Al principio se restaban las filas de `study_units()`, pero esa función omite las unidades bloqueadas por un prerrequisito de gramática (6 en HSK 2 y 7 en HSK 3), que así contaban como asentadas; se cambió en la revisión final. Si algo falla → `null` (no se ofrece la prueba de nivel).
 - **Textos:** el paso de Hoy se llama «Simulacro»; subtítulo con examen y fecha «Tu examen de HSK 3: 17 de diciembre de 2026», sin fecha «Cuando quieras: te dice dónde estás», como prueba de nivel «Casi has terminado HSK N: comprueba tu nivel». Etiqueta de Hoy `HSK ${current_level}` (con espacio, sin `?? 2`).
 
 ## Inventario «HSK 2» literal en la interfaz (antes, sin tests)
@@ -70,11 +70,11 @@
 
 **Produce:** `getSettings()` devuelve también `goal: 'learn' | 'exam'` y `exam_level: number | null`; `updateSettings({ current_level, goal, exam_level, exam_date, onboarding_completed })`. `DEFAULT_SETTINGS.current_level = 1`, `goal = 'learn'`, `exam_level = null`.
 
-- [ ] Tests (fallan): `normaliza goal inválido a learn y exam_level fuera de rango`; `sin goal en la fila da learn y exam_level null`; `con goal learn anula exam_level al guardar`; `guarda goal exam con exam_level 3`.
-- [ ] Implementar en `settings.ts` (`SETTINGS_COLUMNS` con `goal, exam_level`).
-- [ ] Escribir la migración; aplicarla al Supabase local (`npx supabase migration up` o `db reset` si hace falta) y comprobar con `psql` que las columnas y los checks existen.
-- [ ] `npx vitest run packages/data/src/repositories/settings.test.ts` en verde.
-- [ ] Commit `feat(ajustes): objetivo del usuario (goal, exam_level) y nivel inicial 1`.
+- [x] Tests (fallan): `normaliza goal inválido a learn y exam_level fuera de rango`; `sin goal en la fila da learn y exam_level null`; `con goal learn anula exam_level al guardar`; `guarda goal exam con exam_level 3`.
+- [x] Implementar en `settings.ts` (`SETTINGS_COLUMNS` con `goal, exam_level`).
+- [x] Escribir la migración; aplicarla al Supabase local (`npx supabase migration up` o `db reset` si hace falta) y comprobar con `psql` que las columnas y los checks existen.
+- [x] `npx vitest run packages/data/src/repositories/settings.test.ts` en verde.
+- [x] Commit `feat(ajustes): objetivo del usuario (goal, exam_level) y nivel inicial 1`.
 
 ### Tarea 2: el planificador decide el simulacro
 
@@ -82,19 +82,19 @@
 
 **Produce:** `export const LEVEL_NEARLY_COMPLETE_RATIO = 0.9`; `export function isLevelNearlyComplete(progress: { settled_units: number; total_units: number } | null | undefined): boolean`; `DailyPlanInput` gana `goal?: 'learn' | 'exam'`, `exam_level?: number | null`, `current_level?: number`, `level_progress?: {…} | null`.
 
-- [ ] Tests (fallan): `sin objetivo de examen ni nivel casi completo no hay paso de simulacro`; `con goal exam hay paso con exam_date y level = exam_level y purpose exam`; `con el nivel al 90 % hay paso purpose level_check con el nivel actual`; `isLevelNearlyComplete: 0 unidades → false; 9/10 → true; 8/10 → false`. Ajustar los tests existentes que esperaban siempre el paso `exam` (pasan `goal: 'exam'`).
-- [ ] Implementar.
-- [ ] `npx vitest run packages/domain/src/planner` en verde.
-- [ ] Commit `feat(plan): el simulacro de Hoy sólo con examen o con el nivel casi completo`.
+- [x] Tests (fallan): `sin objetivo de examen ni nivel casi completo no hay paso de simulacro`; `con goal exam hay paso con exam_date y level = exam_level y purpose exam`; `con el nivel al 90 % hay paso purpose level_check con el nivel actual`; `isLevelNearlyComplete: 0 unidades → false; 9/10 → true; 8/10 → false`. Ajustar los tests existentes que esperaban siempre el paso `exam` (pasan `goal: 'exam'`).
+- [x] Implementar.
+- [x] `npx vitest run packages/domain/src/planner` en verde.
+- [x] Commit `feat(plan): el simulacro de Hoy sólo con examen o con el nivel casi completo`.
 
 ### Tarea 3: `getToday` pasa objetivo y progreso del nivel
 
 **Ficheros:** Modificar `packages/data/src/repositories/today.ts`; test `packages/data/src/repositories/today.test.ts`.
 
-- [ ] Tests (fallan): `pasa goal y exam_level al plan: con goal exam aparece el simulacro`; `con goal learn y el nivel casi completo ofrece la prueba de nivel`; `si study_units falla, Hoy carga sin simulacro`.
-- [ ] Implementar `loadLevelProgress(client, level): Promise<{ settled_units; total_units } | null>` con `study_units` y un `count` de `unit` (`head: true`), envuelto en `try`.
-- [ ] `npx vitest run packages/data/src/repositories/today.test.ts` en verde.
-- [ ] Commit `feat(hoy): el plan diario conoce el objetivo y el progreso del nivel`.
+- [x] Tests (fallan): `pasa goal y exam_level al plan: con goal exam aparece el simulacro`; `con goal learn y el nivel casi completo ofrece la prueba de nivel`; `si study_units falla, Hoy carga sin simulacro`.
+- [x] Implementar `loadLevelProgress(client, level): Promise<{ settled_units; total_units } | null>` con `study_units` y un `count` de `unit` (`head: true`), envuelto en `try`.
+- [x] `npx vitest run packages/data/src/repositories/today.test.ts` en verde.
+- [x] Commit `feat(hoy): el plan diario conoce el objetivo y el progreso del nivel`.
 
 ### Tarea 4: onboarding rehecho
 
@@ -112,41 +112,61 @@ Pasos (`Paso N de 4`):
 
 Al pulsar «Crear mi plan»: `createStudyPlan([level])`, `submitDiagnostic` si hubo respuestas, `updateSettings({ current_level, goal, exam_level, exam_date, onboarding_completed: true })`.
 
-- [ ] Tests (fallan) de `placement`: `5 de 6 de HSK 1 → 2`; `4 de 6 → 1`; `sin respuestas → 1`.
-- [ ] Tests (fallan) del flujo: `de cero y para aprender: crea el plan de HSK 1 y guarda goal learn`; `elijo HSK 3 y examen de HSK 3 con fecha: plan de HSK 3 y ajustes con exam_level 3 y fecha`; `ya sé algo: diagnóstico, manda lo reconocido y ubica`; `examen y vuelta a aprender no guarda exam_level ni fecha`; `«Atrás» conserva lo elegido`; `no deja continuar sin elegir`; `pulsar dos veces «Crear mi plan» no crea dos planes`; `el resumen dice el nivel y el objetivo y «Empezar» abre Hoy`.
-- [ ] Implementar. `DiagnosticScreen` lee `settings.getSettings().current_level` y crea ese plan; su test se ajusta.
-- [ ] `cd apps/mobile && npx jest src/onboarding src/screens/DiagnosticScreen` en verde.
-- [ ] Commit `feat(onboarding): desde dónde empiezas y para qué, con el plan del nivel actual`.
+- [x] Tests (fallan) de `placement`: `5 de 6 de HSK 1 → 2`; `4 de 6 → 1`; `sin respuestas → 1`.
+- [x] Tests (fallan) del flujo: `de cero y para aprender: crea el plan de HSK 1 y guarda goal learn`; `elijo HSK 3 y examen de HSK 3 con fecha: plan de HSK 3 y ajustes con exam_level 3 y fecha`; `ya sé algo: diagnóstico, manda lo reconocido y ubica`; `examen y vuelta a aprender no guarda exam_level ni fecha`; `«Atrás» conserva lo elegido`; `no deja continuar sin elegir`; `pulsar dos veces «Crear mi plan» no crea dos planes`; `el resumen dice el nivel y el objetivo y «Empezar» abre Hoy`.
+- [x] Implementar. `DiagnosticScreen` lee `settings.getSettings().current_level` y crea ese plan; su test se ajusta.
+- [x] `cd apps/mobile && npx jest src/onboarding src/screens/DiagnosticScreen` en verde.
+- [x] Commit `feat(onboarding): desde dónde empiezas y para qué, con el plan del nivel actual`.
 
 ### Tarea 5: Hoy enseña el nivel y el simulacro según el objetivo
 
 **Ficheros:** Modificar `apps/mobile/src/screens/TodayScreen.tsx`; test `TodayScreen.test.tsx`.
 
-- [ ] Tests (fallan): `la etiqueta muestra el nivel actual («HSK 3»)`; `el paso se llama Simulacro y dice «Tu examen de HSK 3: …»`; `como prueba de nivel dice «Casi has terminado HSK 1: comprueba tu nivel»`; `sin paso exam no hay tarjeta de simulacro`.
-- [ ] Implementar (`STEP_LABELS.exam = 'Simulacro'`, `examSub(payload)`, badge `HSK ${current_level}`).
-- [ ] `npx jest src/screens/TodayScreen` en verde.
-- [ ] Commit `feat(hoy): etiqueta del nivel actual y simulacro según el objetivo`.
+- [x] Tests (fallan): `la etiqueta muestra el nivel actual («HSK 3»)`; `el paso se llama Simulacro y dice «Tu examen de HSK 3: …»`; `como prueba de nivel dice «Casi has terminado HSK 1: comprueba tu nivel»`; `sin paso exam no hay tarjeta de simulacro`.
+- [x] Implementar (`STEP_LABELS.exam = 'Simulacro'`, `examSub(payload)`, badge `HSK ${current_level}`).
+- [x] `npx jest src/screens/TodayScreen` en verde.
+- [x] Commit `feat(hoy): etiqueta del nivel actual y simulacro según el objetivo`.
 
 ### Tarea 6: marca sin «HSK 2»
 
 **Ficheros:** `AuthScaffold.tsx`, `app/(auth)/welcome.tsx`, `PracticeHomeScreen.tsx`, `ExercisesScreen.tsx`, `CardsScreen.tsx`, `ExamRunner.tsx`, y sus tests si buscan esos textos.
 
-- [ ] Ajustar los tests que buscan los textos viejos a los nuevos (fallan).
-- [ ] Cambiar los textos según la tabla del inventario.
-- [ ] Repetir el grep del inventario: sólo quedan el filtro de `WordsScreen`, comentarios y `legal/texts.ts`.
-- [ ] `cd apps/mobile && npx jest` en verde.
-- [ ] Commit `feat(marca): chino en español, sin «HSK 2» fijo en la interfaz`.
+- [x] Ajustar los tests que buscan los textos viejos a los nuevos (fallan).
+- [x] Cambiar los textos según la tabla del inventario.
+- [x] Repetir el grep del inventario: sólo quedan el filtro de `WordsScreen`, comentarios y `legal/texts.ts`.
+- [x] `cd apps/mobile && npx jest` en verde.
+- [x] Commit `feat(marca): chino en español, sin «HSK 2» fijo en la interfaz`.
 
 ### Tarea 7: verificación
 
-- [ ] `npm test` en la raíz con exit 0 (si falla por ficheros de otra sesión, comprobar que no son míos y anotarlo).
-- [ ] Simulador iPhone 18 Pro contra el Supabase local («Cómo reproducir» en `docs/PRUEBA_INTEGRAL_2026-11.md`):
+- [x] `npm test` en la raíz con exit 0 (si falla por ficheros de otra sesión, comprobar que no son míos y anotarlo).
+- [x] Simulador iPhone 18 Pro contra el Supabase local («Cómo reproducir» en `docs/PRUEBA_INTEGRAL_2026-11.md`):
   - recorrido A: cuenta nueva, «Empiezo de cero», «Para aprender» → Hoy con «HSK 1», sin simulacro;
   - recorrido B: cuenta nueva, «Elijo mi nivel» HSK 3, «Para un examen» HSK 3 con fecha → Hoy con «HSK 3» y «Simulacro · Tu examen de HSK 3: …».
-  - Capturas en `docs/capturas/plan-15/`.
-- [ ] Anotar en este plan el resultado y lo que queda para el Plan 16; commit `docs(plan-15): ...`.
+  - Capturas en `docs/plan-15-objetivo-y-marca/`.
+- [x] Anotar en este plan el resultado y lo que queda para el Plan 16; commit `docs(plan-15): ...`.
+
+## Resultado (27-nov-2026)
+
+Commits: `3619fc0` (plan), `12995ac` (migración y ajustes), `ebe7ff0` (planificador), `66ab6fa` (Hoy en datos), `332712b` (onboarding), `ad197ea` (Hoy en la app), `f9121bf` (marca), `1a4df59` (progreso del nivel con prerrequisitos, de la revisión final) y el de este cierre, que también cambia una pista del onboarding.
+
+Migraciones nuevas: `supabase/migrations/2026112618_user_goal.sql` y `2026112619_level_unit_progress.sql`. Se aplicaron al Supabase local con `psql` y se registraron en `supabase_migrations.schema_migrations`, sin `db reset` para no borrar datos de otras sesiones.
+
+Tests:
+- `packages/domain` 388/388, `packages/data` 195/195, `apps/mobile` jest 595/595.
+- `npm test` en la raíz sale con 1 por dos tests de `scripts/` que no son de este plan: `build-readings.test.js` y `reading-questions.test.js`. Fallan por las lecturas nuevas sin commitear de otra sesión (`server/db/seeds/readings/*`), que aún no tienen audio ni pregunta inferencial.
+
+Inventario «HSK 2» después (sin tests): sólo quedan el filtro de `WordsScreen` (una opción por nivel), comentarios de `exam/*.tsx` y los textos legales, que no cambian.
+
+Simulador iPhone 18 Pro contra el Supabase local. Capturas en `docs/plan-15-objetivo-y-marca/`:
+- **A · de cero, para aprender** (`a1`–`a7`). Base: `current_level=1`, `goal=learn`, sin `exam_level` ni fecha, mazo «HSK 1» con 300 palabras. Hoy lleva la etiqueta «HSK 1», 10 palabras nuevas y ningún paso de simulacro. Práctica dice «Simulacro», sin nivel fijo.
+- **B · elijo HSK 3, examen de HSK 3 el 19-dic-2026** (`b1`–`b5`). Base: `current_level=3`, `goal=exam`, `exam_level=3`, `exam_date=2026-12-19`, mazo «HSK 3» con 506 palabras. Hoy lleva «HSK 3» y el paso «Simulacro · Tu examen de HSK 3: 19 de diciembre de 2026».
+- El acceso dice «CHINO EN ESPAÑOL» (`00`).
 
 ## Para el Plan 16 (lo que este plan deja abierto)
+
+- **Visto en el recorrido B:** con «Elijo mi nivel» HSK 3, la unidad activa de Hoy es 方位名词, una unidad de HSK 1, mientras que las palabras nuevas salen del mazo de HSK 3. Es el caso de abajo y se nota en la primera pantalla.
+- Tú sigue ofreciendo «Nivel actual» de 1 a 6, aunque sólo hay contenido de 1 a 3, y no deja cambiar el objetivo ni el nivel del examen.
 
 - El diagnóstico sigue siendo de HSK 1 y 2 (`DIAGNOSTIC_LEVELS`) y sólo ubica en 1 o 2.
 - Quien elige HSK 2 o 3 tiene sólo ese mazo; `study_units()` y `active_unit()` siguen recorriendo desde 1.1, así que la unidad activa puede ser de un nivel inferior al del mazo. El camino continuo y el salto de unidades sabidas son del Plan 16.
