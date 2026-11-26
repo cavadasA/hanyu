@@ -178,6 +178,6 @@ describe('Grammar screens', () => {
     await waitFor(() => expect(view.getByText('En lecturas')).toBeTruthy());
     expect(view.getByText('我看看。')).toBeTruthy();
     await fireEvent.press(view.getByRole('button', { name: '星期天的早上' }));
-    expect(mockPush).toHaveBeenLastCalledWith('/practice/readings/home-01-morning');
+    expect(mockPush).toHaveBeenLastCalledWith('/practice/readings/home-01-morning', { withAnchor: true });
   });
 });

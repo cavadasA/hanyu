@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useFocusEffect, useRouter } from 'expo-router';
+import { openInTab } from '../navigation/openInTab';
 import { Ionicons } from '@expo/vector-icons';
 import {
   AccessibilityInfo,
@@ -354,7 +355,7 @@ export default function TodayScreen() {
           done: isDone(today.exercises.completed, today.exercises.target),
           status: 'ready',
           cta: 'Empezar ejercicios',
-          go: () => router.push('/practice/exercises'),
+          go: () => openInTab('/practice/exercises', router),
         },
         {
           key: 'reading',
@@ -366,7 +367,7 @@ export default function TodayScreen() {
           done: isDone(today.reading.completed, today.reading.target),
           status: 'ready',
           cta: 'Empezar lectura',
-          go: () => router.push('/practice/readings'),
+          go: () => openInTab('/practice/readings', router),
         },
       ]
     : [];
@@ -378,17 +379,17 @@ export default function TodayScreen() {
     ? planSteps.map((step) => planStepTask(step, () => {
         const payload = step.payload ?? {};
         if (step.kind === 'new_items' && typeof payload.grammar_id === 'number') {
-          router.push({
+          openInTab({
             pathname: '/library/grammar/[id]',
             params: {
               id: String(payload.grammar_id),
               level: String(typeof payload.unit_level === 'number' ? payload.unit_level : today.profile.current_level),
             },
-          });
+          }, router);
         } else if (step.kind === 'exercises') {
-          router.push('/practice/exercises');
+          openInTab('/practice/exercises', router);
         } else if (step.kind === 'reading') {
-          router.push('/practice/readings');
+          openInTab('/practice/readings', router);
         } else {
           // Reviews abre en el modo del paso: «Start learning» abría en modo Review.
           router.push(studyModeHref(step.kind === 'new_items' ? 'learn' : 'review'));
@@ -485,8 +486,8 @@ export default function TodayScreen() {
                 </View>
                 <View style={styles.extraPracticeRow}>
                   <Button label="Repaso rápido" variant="outline" onPress={() => router.push('/cards')} />
-                  <Button label="Lectura libre" variant="outline" onPress={() => router.push('/practice/readings')} />
-                  <Button label="Ver gramática" variant="outline" onPress={() => router.push('/library/grammar')} />
+                  <Button label="Lectura libre" variant="outline" onPress={() => openInTab('/practice/readings', router)} />
+                  <Button label="Ver gramática" variant="outline" onPress={() => openInTab('/library/grammar', router)} />
                 </View>
               </Card>
             ) : (

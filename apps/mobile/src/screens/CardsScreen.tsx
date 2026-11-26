@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocalSearchParams, useRouter } from 'expo-router';
+import { openInTab } from '../navigation/openInTab';
 import { Ionicons } from '@expo/vector-icons';
 import { randomUUID } from 'expo-crypto';
 import {
@@ -632,7 +633,7 @@ export default function CardsScreen() {
               <Button
                 label="Volver al mazo"
                 variant="secondary"
-                onPress={() => router.push(`/library/decks/${focusedDeckId}`)}
+                onPress={() => openInTab(`/library/decks/${focusedDeckId}`, router)}
               />
             ) : null}
           </View>

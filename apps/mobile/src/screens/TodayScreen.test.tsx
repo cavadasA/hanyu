@@ -97,10 +97,10 @@ describe('TodayScreen', () => {
     await renderToday();
 
     await fireEvent.press(screen.getByText('Empezar ejercicios'));
-    expect(mockPush).toHaveBeenLastCalledWith('/practice/exercises');
+    expect(mockPush).toHaveBeenLastCalledWith('/practice/exercises', { withAnchor: true });
 
     await fireEvent.press(screen.getByText('Empezar lectura'));
-    expect(mockPush).toHaveBeenLastCalledWith('/practice/readings');
+    expect(mockPush).toHaveBeenLastCalledWith('/practice/readings', { withAnchor: true });
   });
 
   it('shows active session banner when a review is in progress', async () => {
@@ -214,7 +214,7 @@ describe('TodayScreen', () => {
     expect(mockPush).toHaveBeenLastCalledWith({
       pathname: '/library/grammar/[id]',
       params: { id: '42', level: '1' },
-    });
+    }, { withAnchor: true });
   });
 
   it('explica por qué propone una lectura', async () => {
