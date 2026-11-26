@@ -12,6 +12,7 @@ const mockClearLeech = jest.fn();
 const mockUpdateReviewSettings = jest.fn();
 const mockDeleteAccount = jest.fn();
 const mockForgetDevice = jest.fn();
+const mockSetCurrentLevel = jest.fn();
 
 jest.mock('../lib/data', () => ({
   getData: () => ({
@@ -23,6 +24,7 @@ jest.mock('../lib/data', () => ({
       getDashboard: () => mockGetDashboard(),
     },
     account: { deleteAccount: () => mockDeleteAccount() },
+    level: { setCurrentLevel: (level: number) => mockSetCurrentLevel(level) },
     skills: {
       getLeechStates: (skill: string) => mockGetLeechStates(skill),
       setSkillSuspended: (input: unknown) => mockSetSkillSuspended(input),
@@ -114,7 +116,26 @@ describe('YouScreen', () => {
     expect(screen.getByText('Tarjetas nuevas al día: 10')).toBeTruthy();
     expect(screen.getByText('Límite de repasos al día: 200')).toBeTruthy();
     expect(screen.getByText('Tamaño de la sesión: 20')).toBeTruthy();
-    expect(screen.getByText('6')).toBeTruthy();
+    // El nivel va de 1 a 3 (Plan 16): sólo los niveles con contenido.
+    expect(screen.getByRole('button', { name: '3' })).toBeTruthy();
+  });
+
+  // Plan 16: sólo los niveles con contenido, y cambiar de nivel trae su mazo.
+  it('«Nivel actual» ofrece HSK 1, 2 y 3', async () => {
+    mockGetSettings.mockResolvedValue(settings);
+    await renderYou();
+    expect(screen.getByRole('button', { name: '1' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: '3' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: '4' })).toBeNull();
+  });
+
+  it('cambiar el nivel guarda el nivel con su mazo', async () => {
+    mockGetSettings.mockResolvedValue(settings);
+    mockSetCurrentLevel.mockResolvedValue(undefined);
+    await renderYou();
+    await fireEvent.press(screen.getByRole('button', { name: '3' }));
+    expect(mockSetCurrentLevel).toHaveBeenCalledWith(3);
+    expect(mockUpdateSettings).not.toHaveBeenCalledWith(expect.objectContaining({ current_level: 3 }));
   });
 
   it('persists a theme change and applies it immediately', async () => {

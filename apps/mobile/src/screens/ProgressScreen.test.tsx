@@ -6,12 +6,15 @@ import { ProgressScreen } from './ProgressScreen';
 const mockGetReport = jest.fn();
 
 const mockListExamAttempts = jest.fn(async (_level: number): Promise<unknown[]> => []);
+const mockGetOverview = jest.fn();
+
 jest.mock('../lib/data', () => ({
   getData: () => ({
     stats: {
       getLearningReport: () => mockGetReport(),
     },
     exam: { listExamAttempts: (level: number) => mockListExamAttempts(level) },
+    level: { getOverview: () => mockGetOverview(), addLevelDeck: jest.fn() },
     settings: {
       getSettings: () => Promise.resolve({ request_retention: 0.9 }),
     },
@@ -286,5 +289,25 @@ describe('ProgressScreen', () => {
     expect(screen.getByText(/media de 2 simulacros completos/)).toBeTruthy();
     expect(screen.queryByText('Aún no has realizado simulacros de examen.')).toBeNull();
     expect(mockListExamAttempts).toHaveBeenCalledWith(2);
+  });
+
+  // Plan 16: el progreso por nivel va primero.
+  it('enseña el nivel actual antes que los simulacros', async () => {
+    mockGetOverview.mockResolvedValue({
+      current_level: 2,
+      mastery: { level: 2, total_words: 203, settled_words: 50, introduced_words: 80, total_grammar: 59, seen_grammar: 10 },
+      status: { ready: false, words_needed: 113, grammar_needed: 49, words_target: 163 },
+      next_level: 3,
+      next_deck_added: false,
+      exam: null,
+      pace: null,
+    });
+    mockGetReport.mockResolvedValue(reportWith());
+    mockListExamAttempts.mockResolvedValue([]);
+
+    await renderProgress();
+
+    expect(await screen.findByText('Tu nivel: HSK 2')).toBeTruthy();
+    expect(screen.getByText('Palabras asentadas: 50 de 203')).toBeTruthy();
   });
 });

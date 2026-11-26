@@ -19,10 +19,12 @@ import { ErrorBanner } from '../ui/ErrorBanner';
 import { NumberRow } from '../ui/NumberRow';
 import { OptionRow } from '../ui/OptionRow';
 import { Screen } from '../ui/Screen';
+import { OFFERED_LEVELS } from '../onboarding/placement';
 
 const THEMES: readonly ThemePreference[] = ['light', 'dark', 'system'];
 const ORDERS: readonly CardOrder[] = ['due', 'frequency'];
-const LEVELS = ['1', '2', '3', '4', '5', '6'] as const;
+// Plan 16: sólo los niveles con contenido (OFFERED_LEVELS).
+const LEVELS = OFFERED_LEVELS.map(String) as readonly string[];
 const SUPPORT_LANGUAGES = ['es', 'en'] as const;
 const THEME_LABELS: Record<ThemePreference, string> = { light: 'Claro', dark: 'Oscuro', system: 'Sistema' };
 const ORDER_LABELS: Record<CardOrder, string> = { due: 'Por vencimiento', frequency: 'Por frecuencia' };
@@ -133,6 +135,23 @@ export default function YouScreen() {
   useEffect(() => {
     void load();
   }, [load]);
+
+  /** Cambio de nivel a mano (Plan 16): el nivel y el mazo de ese nivel. */
+  async function changeLevel(level: number) {
+    if (saving || !settings) return;
+    const previous = settings;
+    setSaving(true);
+    setError('');
+    setSettings({ ...settings, current_level: level });
+    try {
+      await getData().level.setCurrentLevel(level);
+    } catch (caught) {
+      setSettings(previous);
+      setError(toUserMessage(caught));
+    } finally {
+      setSaving(false);
+    }
+  }
 
   async function save(patch: Partial<UserSettings>) {
     if (saving) {
@@ -251,9 +270,9 @@ export default function YouScreen() {
             <Text style={[styles.sectionTitle, { color: colors.vermilion }]}>OBJETIVOS DE ESTUDIO</Text>
             <OptionRow
               label="Nivel actual"
-              value={String(settings.current_level) as (typeof LEVELS)[number]}
+              value={String(settings.current_level)}
               options={LEVELS}
-              onChange={(level) => save({ current_level: Number(level) })}
+              onChange={(level) => changeLevel(Number(level))}
               disabled={saving}
             />
             <View style={[styles.divider, { backgroundColor: colors.border }]} />
