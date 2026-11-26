@@ -134,7 +134,7 @@
     "traditional": null,
     "pinyin": "běn",
     "meaning_en": "(bound form) root; stem; (bound form) origin; source; (bound form) one's own",
-    "meaning_es": null,
+    "meaning_es": "clasificador de libros y cuadernos; raíz; origen; propio",
     "classifier": null,
     "pos": "measure word",
     "frequency": 15546838
@@ -456,7 +456,7 @@
     "traditional": "點",
     "pinyin": "diǎn",
     "meaning_en": "to touch briefly; to tap; to mark with a dot; to check off (on a list); to order (food etc)",
-    "meaning_es": null,
+    "meaning_es": "en punto (hora: 三点, las tres); punto; un poco; pedir (comida)",
     "classifier": null,
     "pos": "measure word",
     "frequency": 0
@@ -1072,7 +1072,7 @@
     "traditional": "龢",
     "pinyin": "hé",
     "meaning_en": "(joining two nouns) and; together with; with (Taiwan pr. [han4]); (math.) sum; to make peace",
-    "meaning_es": null,
+    "meaning_es": "y; con",
     "classifier": null,
     "pos": "preposition",
     "frequency": 118878434
@@ -1142,7 +1142,7 @@
     "traditional": "會",
     "pinyin": "huì",
     "meaning_en": "can; to have the skill; to know how to; to be likely to; to be sure to",
-    "meaning_es": null,
+    "meaning_es": "saber (hacer algo aprendido); poder; ser probable que",
     "classifier": null,
     "pos": "verb",
     "frequency": 40026863
@@ -1548,7 +1548,7 @@
     "traditional": "兩",
     "pinyin": "liǎng",
     "meaning_en": "two; both; some; a few; tael, unit of weight equal to 50 grams (modern) or 1⁄16 of a catty 斤[jin1] (old)",
-    "meaning_es": null,
+    "meaning_es": "dos (delante de un clasificador); ambos",
     "classifier": null,
     "pos": "numeral",
     "frequency": 32745515
@@ -3047,7 +3047,7 @@
     "traditional": "餵",
     "pinyin": "wèi",
     "meaning_en": "hey; to feed (an animal, baby, invalid etc); to feed",
-    "meaning_es": null,
+    "meaning_es": "¡oiga!; ¿diga? (al teléfono); dar de comer",
     "classifier": null,
     "pos": "interjection",
     "frequency": 1042918
@@ -3720,7 +3720,7 @@
     "traditional": "有",
     "pinyin": "yǒudiǎnr",
     "meaning_en": "slightly; a little; somewhat",
-    "meaning_es": null,
+    "meaning_es": "un poco; algo (sobre todo con algo negativo)",
     "classifier": null,
     "pos": "adverb",
     "frequency": 131863

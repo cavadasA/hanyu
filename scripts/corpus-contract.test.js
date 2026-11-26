@@ -321,7 +321,9 @@ describe('contrato del corpus', () => {
   });
 
   it('mantiene un suelo de glosas españolas por nivel', () => {
-    const minimumByLevel = { 1: 293, 2: 194, 3: 500 };
+    // HSK 1 y 2 son el producto: una palabra sin glosa española enseñaba la
+    // inglesa en la tarjeta (面 «face; side; surface…», 和, 会, 点…).
+    const minimumByLevel = { 1: 300, 2: 203, 3: 500 };
 
     for (const level of [1, 2, 3]) {
       expect(rows.filter((row) => row.hsk_level === level && row.meaning_es).length)

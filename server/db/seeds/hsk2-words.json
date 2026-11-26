@@ -204,7 +204,7 @@
     "traditional": "彆",
     "pinyin": "bié",
     "meaning_en": "to leave; to part (from); (literary) to differentiate; to distinguish; (dialect) to turn away",
-    "meaning_es": null,
+    "meaning_es": "no (en órdenes: 别走, no te vayas); otro; separarse",
     "classifier": null,
     "pos": "adverb",
     "frequency": 5547188
@@ -428,7 +428,7 @@
     "traditional": null,
     "pinyin": "dǎ",
     "meaning_en": "a semantically light, transitive verb that is combined with various grammatical objects to form compound verbs and verb-object phrases with a diverse range of meanings (e.g. 打傘|打伞[da3 san3] 'to hold an umbrella', 打電話|打电话[da3 dian4 hua4] 'to make a phone call', 打針|打针[da3 zhen1] 'to get an injection', 打手套[da3 shou3 tao4] 'to knit gloves', 打氣|打气[da3 qi4] 'to inflate'); to hit; to strike; to fight; (coll.) from",
-    "meaning_es": null,
+    "meaning_es": "pegar; golpear; hacer (打电话, llamar por teléfono; 打球, jugar a la pelota)",
     "classifier": null,
     "pos": "verb",
     "frequency": 10141725
@@ -526,7 +526,7 @@
     "traditional": null,
     "pinyin": "děng",
     "meaning_en": "to wait for; to await; by the time; when; till",
-    "meaning_es": null,
+    "meaning_es": "esperar; cuando; hasta que",
     "classifier": null,
     "pos": "verb",
     "frequency": 36263392
@@ -750,7 +750,7 @@
     "traditional": "過",
     "pinyin": "guòqù",
     "meaning_en": "(in the) past; former; previous; to go over; to pass by",
-    "meaning_es": null,
+    "meaning_es": "pasado; antes; pasar (hacia allá)",
     "classifier": null,
     "pos": "verb",
     "frequency": 4956320
@@ -1478,7 +1478,7 @@
     "traditional": "麵",
     "pinyin": "miàn",
     "meaning_en": "face; side; surface; aspect; top",
-    "meaning_es": null,
+    "meaning_es": "lado; cara; superficie (en palabras de lugar: 上面, 里面)",
     "classifier": null,
     "pos": "suffix",
     "frequency": 5188966
@@ -2641,7 +2641,7 @@
     "traditional": null,
     "pinyin": "zhàn",
     "meaning_en": "station; to stand; to halt; to stop; branch of a company or organization",
-    "meaning_es": null,
+    "meaning_es": "estación; parada",
     "classifier": null,
     "pos": "noun",
     "frequency": 4876405

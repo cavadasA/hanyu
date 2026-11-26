@@ -10,5 +10,18 @@
   { "hanzi": "长", "pinyin": "cháng", "sense_index": null, "meaning_es": "largo; longitud; duración" },
   { "hanzi": "长", "pinyin": "zhǎng", "sense_index": null, "meaning_es": "crecer; desarrollarse; mayor; jefe" },
   { "hanzi": "过", "pinyin": "guò", "sense_index": null, "meaning_es": "pasar; cruzar; atravesar; transcurrir; celebrar" },
-  { "hanzi": "着", "pinyin": "zhe", "sense_index": null, "meaning_es": "zhe (partícula aspectual: acción en curso o estado resultante)" }
+  { "hanzi": "着", "pinyin": "zhe", "sense_index": null, "meaning_es": "zhe (partícula aspectual: acción en curso o estado resultante)" },
+  { "hanzi": "本", "pinyin": "běn", "sense_index": 1, "meaning_es": "clasificador de libros y cuadernos; raíz; origen; propio" },
+  { "hanzi": "点", "pinyin": "diǎn", "sense_index": 1, "meaning_es": "en punto (hora: 三点, las tres); punto; un poco; pedir (comida)" },
+  { "hanzi": "和", "pinyin": "hé", "sense_index": 1, "meaning_es": "y; con" },
+  { "hanzi": "会", "pinyin": "huì", "sense_index": 1, "meaning_es": "saber (hacer algo aprendido); poder; ser probable que" },
+  { "hanzi": "两", "pinyin": "liǎng", "sense_index": 1, "meaning_es": "dos (delante de un clasificador); ambos" },
+  { "hanzi": "喂", "pinyin": "wèi", "sense_index": 1, "meaning_es": "¡oiga!; ¿diga? (al teléfono); dar de comer" },
+  { "hanzi": "有一点儿", "pinyin": "yǒudiǎnr", "sense_index": null, "meaning_es": "un poco; algo (sobre todo con algo negativo)" },
+  { "hanzi": "别", "pinyin": "bié", "sense_index": 1, "meaning_es": "no (en órdenes: 别走, no te vayas); otro; separarse" },
+  { "hanzi": "打", "pinyin": "dǎ", "sense_index": 1, "meaning_es": "pegar; golpear; hacer (打电话, llamar por teléfono; 打球, jugar a la pelota)" },
+  { "hanzi": "等", "pinyin": "děng", "sense_index": 1, "meaning_es": "esperar; cuando; hasta que" },
+  { "hanzi": "过去", "pinyin": "guòqù", "sense_index": 1, "meaning_es": "pasado; antes; pasar (hacia allá)" },
+  { "hanzi": "面", "pinyin": "miàn", "sense_index": 1, "meaning_es": "lado; cara; superficie (en palabras de lugar: 上面, 里面)" },
+  { "hanzi": "站", "pinyin": "zhàn", "sense_index": 1, "meaning_es": "estación; parada" }
 ]
