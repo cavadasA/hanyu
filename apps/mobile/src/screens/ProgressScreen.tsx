@@ -30,6 +30,7 @@ import {
   type SkillStateRow,
 } from '@hanyu/domain';
 import { ExamReadinessCard } from '../exam/ExamReadinessCard';
+import { useExamAttemptsByLevel } from '../exam/useExamAttemptsByLevel';
 import { LevelProgressCard } from '../level/LevelProgressCard';
 import { getData } from '../lib/data';
 import { tokens } from '../theme/tokens';
@@ -81,24 +82,12 @@ export function ProgressScreen({ underHeader = false }: { underHeader?: boolean 
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  // Porcentajes de los simulacros completos (exam_attempt). La fila contaba antes los
-  // ejercicios del simulacro antiguo, retirado en el Plan 12, y decía que no había ninguno.
-  const [fullExamPercents, setFullExamPercents] = useState<number[]>([]);
-
-  useEffect(() => {
-    let cancelled = false;
-    Promise.resolve()
-      .then(() => getData().exam.listExamAttempts(2))
-      .then((attempts) => {
-        if (!cancelled) {
-          setFullExamPercents(attempts.filter((a) => a.scope === 'full').map((a) => a.total_percent));
-        }
-      })
-      .catch(() => undefined);
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+  // Porcentajes de los simulacros completos (exam_attempt), por nivel (Plan 18). La fila
+  // contaba antes los ejercicios del simulacro antiguo, retirado en el Plan 12.
+  const examAttempts = useExamAttemptsByLevel().byLevel ?? [];
+  const fullExamPercents = examAttempts
+    .map(({ level, attempts }) => ({ level, percents: attempts.filter((a) => a.scope === 'full').map((a) => a.total_percent) }))
+    .filter((entry) => entry.percents.length > 0);
 
   const loadData = useCallback(async () => {
     try {
@@ -494,14 +483,14 @@ export function ProgressScreen({ underHeader = false }: { underHeader?: boolean 
             <View style={styles.metricTextContainer}>
               <Text style={[styles.metricName, { color: colors.text }]}>Rendimiento en simulacros</Text>
               {fullExamPercents.length > 0 ? (
-                <Text style={[styles.metricValue, { color: colors.text }]}>
-                  {Math.round(fullExamPercents.reduce((sum, value) => sum + value, 0) / fullExamPercents.length)} %{' '}
-                  <Text style={[styles.sampleText, { color: colors.textMuted }]}>
-                    {fullExamPercents.length === 1
-                      ? '(1 simulacro completo)'
-                      : `(media de ${fullExamPercents.length} simulacros completos)`}
+                fullExamPercents.map(({ level, percents }) => (
+                  <Text key={level} style={[styles.metricValue, { color: colors.text }]}>
+                    {`HSK ${level}: ${Math.round(percents.reduce((sum, value) => sum + value, 0) / percents.length)} % `}
+                    <Text style={[styles.sampleText, { color: colors.textMuted }]}>
+                      {percents.length === 1 ? '(1 simulacro completo)' : `(media de ${percents.length} simulacros completos)`}
+                    </Text>
                   </Text>
-                </Text>
+                ))
               ) : (
                 <Text style={[styles.emptyNotice, { color: colors.textMuted }]}>
                   Aún no has realizado simulacros de examen.

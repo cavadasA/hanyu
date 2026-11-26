@@ -527,9 +527,9 @@ export default function TodayScreen() {
             <Card style={[styles.examBanner, { backgroundColor: colors.vermilion + '12', borderColor: colors.vermilion + '33' }]}>
               <Text style={[styles.sectionTitle, { color: colors.text }]}>Tienes un simulacro a medias</Text>
               <Text style={[styles.taskSub, { color: colors.textMuted }]}>
-                {`Forma ${examInProgress.form_code}. El reloj sigue corriendo: si se acaba el tiempo de una parte, pasarás a la siguiente.`}
+                {`HSK ${examInProgress.level}, forma ${examInProgress.form_code}. El reloj sigue corriendo: si se acaba el tiempo de una parte, pasarás a la siguiente.`}
               </Text>
-              <Button label="Reanudar simulacro" onPress={() => router.push(`/exam/${examInProgress.form_code}`)} />
+              <Button label="Reanudar simulacro" onPress={() => router.push(`/exam/${examInProgress.form_code}?level=${examInProgress.level}`)} />
             </Card>
           ) : null}
 

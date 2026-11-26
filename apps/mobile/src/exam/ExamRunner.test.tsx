@@ -462,5 +462,19 @@ describe('ExamRunner en otros niveles', () => {
       answers: expect.objectContaining({ 'a-w2': ['我已经吃饱了。'], 'a-r3-07': [null, null] }),
     })));
   });
-});
 
+  it('«Simulacro HSK N»: la pantalla previa cambia de nivel, con el actual marcado', async () => {
+    await startLevel(hsk1, 1);
+    expect(screen.getByLabelText('Simulacro HSK 1')).toBeSelected();
+    await fireEvent.press(screen.getByLabelText('Simulacro HSK 3'));
+    expect(mockReplace).toHaveBeenCalledWith('/exam/next?level=3');
+  });
+
+  it('un nivel sin formas lo dice y deja cambiar de nivel', async () => {
+    mockGetExamForm.mockResolvedValue(null);
+    await render(<ExamRunner formCode={null} level={3} />);
+    await waitFor(() => expect(screen.getByText('Todavía no hay ninguna forma del simulacro de HSK 3 publicada.')).toBeTruthy());
+    await fireEvent.press(screen.getByLabelText('Simulacro HSK 2'));
+    expect(mockReplace).toHaveBeenCalledWith('/exam/next?level=2');
+  });
+});

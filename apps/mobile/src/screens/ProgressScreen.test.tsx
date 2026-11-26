@@ -279,14 +279,17 @@ describe('ProgressScreen', () => {
   // Arriba decía «Último simulacro: 92 %» y abajo «Aún no has realizado simulacros»: la fila
   // contaba los ejercicios del simulacro antiguo, retirado en el Plan 12.
   it('el rendimiento en simulacros sale de los simulacros completos de verdad', async () => {
-    const full = (total_percent: number) => ({ scope: 'full', total_percent, repeated: false, part_scores: {}, section_scores: {} });
-    mockListExamAttempts.mockResolvedValueOnce([full(80), full(92), { ...full(50), scope: 'part' }]);
+    const full = (total_percent: number) => ({ scope: 'full', total_percent, repeated: false, finished_at: '2026-11-27T10:00:00Z', part_scores: {}, section_scores: {} });
+    mockListExamAttempts.mockImplementation(async (level: number) =>
+      level === 2 ? [full(80), full(92), { ...full(50), scope: 'part' }] : level === 3 ? [full(40)] : []);
     mockGetReport.mockResolvedValue(reportWith({}));
 
     await renderProgress();
 
-    await waitFor(() => expect(screen.getByText(/86 %/)).toBeTruthy());
+    await waitFor(() => expect(screen.getByText(/HSK 2: 86 %/)).toBeTruthy());
     expect(screen.getByText(/media de 2 simulacros completos/)).toBeTruthy();
+    expect(screen.getByText(/HSK 3: 40 %/)).toBeTruthy();
+    expect(screen.queryByText(/HSK 1: /)).toBeNull();
     expect(screen.queryByText('Aún no has realizado simulacros de examen.')).toBeNull();
     expect(mockListExamAttempts).toHaveBeenCalledWith(2);
   });

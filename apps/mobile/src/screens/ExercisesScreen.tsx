@@ -82,7 +82,7 @@ export function ExercisesScreen() {
         <Card>
           <Text style={[styles.unitLabel, { color: colors.textMuted }]}>Simulacro</Text>
           <Text style={[styles.unitMeta, { color: colors.textMuted }]}>
-            El examen HSK entero con el formato 3.0: 听力, 阅读 y 书写, con tiempo y sin ayudas.
+            El examen HSK 1, 2 o 3 entero con el formato 3.0, con tiempo y sin ayudas.
           </Text>
           <Button label="Simulacro completo" onPress={() => router.push('/exam/next')} disabled={busy} />
         </Card>

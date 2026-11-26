@@ -101,7 +101,7 @@ describe('TodayScreen', () => {
   // P4: salir del simulacro con «Guardar y salir» lo deja a medias; Hoy lo recuerda.
   it('avisa del simulacro a medias y lo reanuda', async () => {
     await saveExamProgress('user-1', {
-      level: 2,
+      level: 3,
       form_code: 'A',
       phase: 'reading',
       phase_start: Date.now(),
@@ -115,7 +115,8 @@ describe('TodayScreen', () => {
 
     expect(screen.getByText('Tienes un simulacro a medias')).toBeTruthy();
     await fireEvent.press(screen.getByText('Reanudar simulacro'));
-    expect(mockPush).toHaveBeenLastCalledWith('/exam/A');
+    expect(screen.getByText(/HSK 3, forma A/)).toBeTruthy();
+    expect(mockPush).toHaveBeenLastCalledWith('/exam/A?level=3');
   });
 
   it('sin simulacro a medias no hay aviso', async () => {

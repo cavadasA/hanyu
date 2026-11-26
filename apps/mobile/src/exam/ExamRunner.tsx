@@ -20,6 +20,7 @@ import { ListeningSection } from './ListeningSection';
 import { examPhases, listeningEndMs, mediaUrls, phaseMinutes, questionKey, questionNumbers, type TimedPhase } from './examModel';
 import { BankGroup, EXCLUSIVE_KINDS, HandwriteBlank, ImageChoiceGroup, pickInGroup, SentenceWrite, TextChoice, type Picks } from './parts';
 import { useExamDownload } from './useExamDownload';
+import { OFFERED_LEVELS } from '../onboarding/placement';
 
 type Phase = 'loading' | 'empty' | 'error' | 'ready' | TimedPhase | 'submitting' | 'result';
 
@@ -58,6 +59,30 @@ function phasesSummary(form: ServedExamForm): string {
 /** Lo que dura el examen sin los datos personales: secciones y hoja de respuestas. */
 const totalMinutes = (form: ServedExamForm) =>
   form.structure.sections.reduce((sum, section) => sum + section.minutes, 0) + form.structure.answer_sheet_minutes;
+
+/** «Simulacro HSK N»: cambia de nivel antes de empezar. Cada nivel tiene sus formas. */
+function LevelSwitch({ level, onChange }: { level: number; onChange(level: number): void }) {
+  const { colors } = useTheme();
+  return (
+    <View style={styles.levels} accessibilityRole="radiogroup" accessibilityLabel="Nivel del simulacro">
+      {OFFERED_LEVELS.map(option => {
+        const selected = option === level;
+        return (
+          <Pressable
+            key={option}
+            accessibilityRole="radio"
+            accessibilityLabel={`Simulacro HSK ${option}`}
+            accessibilityState={{ selected }}
+            onPress={() => (selected ? undefined : onChange(option))}
+            style={[styles.level, { borderColor: selected ? colors.vermilion : colors.border, backgroundColor: selected ? colors.vermilion : colors.surface }]}
+          >
+            <Text style={[styles.levelText, { color: selected ? colors.onAccent : colors.text }]}>{`HSK ${option}`}</Text>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}
 
 const clock = (ms: number) => {
   const seconds = Math.max(0, Math.ceil(ms / 1000));
@@ -258,7 +283,17 @@ export function ExamRunner({ formCode, level }: { formCode: string | null; level
   }, [form]);
 
   if (phase === 'loading') return <Screen><Text style={{ color: colors.textMuted }}>Cargando el simulacro…</Text></Screen>;
-  if (phase === 'empty') return <Screen><Text style={{ color: colors.text }}>Todavía no hay ninguna forma del simulacro publicada.</Text></Screen>;
+  const switchLevel = (next: number) => router.replace(`/exam/next?level=${next}`);
+  if (phase === 'empty') {
+    return (
+      <Screen>
+        <View style={styles.gap}>
+          <LevelSwitch level={level} onChange={switchLevel} />
+          <Text style={{ color: colors.text }}>{`Todavía no hay ninguna forma del simulacro de HSK ${level} publicada.`}</Text>
+        </View>
+      </Screen>
+    );
+  }
   if (phase === 'error' || !form) return <Screen><Text style={{ color: colors.vermilion }}>{error ?? 'No se pudo cargar el simulacro.'}</Text></Screen>;
   if (phase === 'result' && attempt) return <Screen><ExamResult attempt={attempt} onClose={leave} /></Screen>;
   if (phase === 'submitting') return <Screen><Text style={{ color: colors.textMuted }}>Entregando…</Text></Screen>;
@@ -270,6 +305,7 @@ export function ExamRunner({ formCode, level }: { formCode: string | null; level
           <Pressable accessibilityRole="button" accessibilityLabel="Volver" onPress={leave} style={styles.topLink}>
             <Text style={[styles.topLinkText, { color: colors.vermilion }]}>Volver</Text>
           </Pressable>
+          {saved ? null : <LevelSwitch level={form.level} onChange={switchLevel} />}
           <Text style={[styles.title, { color: colors.text }]}>{`Simulacro HSK ${form.level} · forma ${form.code}`}</Text>
           <Text style={{ color: colors.textMuted }}>{phasesSummary(form)}</Text>
           <Text style={{ color: colors.text }}>
@@ -398,5 +434,8 @@ const styles = StyleSheet.create({
   title: { fontSize: 20, fontWeight: '700' },
   clock: { fontSize: 20, fontVariant: ['tabular-nums'] },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
+  levels: { flexDirection: 'row', gap: 8 },
+  level: { borderWidth: 1, borderRadius: 18, paddingHorizontal: 14, height: 36, justifyContent: 'center' },
+  levelText: { fontSize: 15, fontWeight: '600' },
   cell: { width: 34, height: 30, borderWidth: 1, borderRadius: 6, textAlign: 'center', lineHeight: 28, overflow: 'hidden' },
 });
