@@ -10,13 +10,13 @@ Por debajo hay mucho producto: FSRS, lecturas con audio frase a frase, 165 punto
 
 **Los cinco problemas que más frenarían la venta:**
 
-1. **No hay primera experiencia** (pendiente de decisión).
+1. **No había primera experiencia** (**implementado**, P1).
    - Quien instala la app ve «Hola de nuevo», una pantalla de entrada para quien ya tiene cuenta.
    - Tras registrarse cae en Hoy con 4 de los 6 bloques en gris, «0 días de racha» y una instrucción en texto, sin botón: «Añade un mazo en Biblioteca → Mazos».
    - Nadie le pregunta su nivel, su objetivo ni la fecha del examen.
    - El diagnóstico existe (`/diagnostic`), pero sólo se llega a él desde un estado vacío de Repasos.
    - Ver H1, H2 y P1.
-2. **Faltan los requisitos de venta** (pendiente de decisión).
+2. **Faltaban los requisitos de venta** (borrado de cuenta y textos legales **implementados**, P2; el modelo de pago sigue **pendiente de decisión**).
    - No se puede borrar la cuenta desde la app. Apple lo exige a toda app que permita crear cuentas (guía 5.1.1(v)).
    - No hay política de privacidad ni términos.
    - No hay modelo de pago, ni pantalla de suscripción, ni «Restaurar compras».
@@ -25,7 +25,7 @@ Por debajo hay mucho producto: FSRS, lecturas con audio frase a frase, 165 punto
    - «Empezar ejercicios» desde Hoy dejaba la pestaña Práctica atrapada en Ejercicios: sin volver, sin gesto y sin que tocar la pestaña sirviera de nada.
    - Lecturas, Errores y Expresión dejaban de ser alcanzables hasta terminar los 8 ejercicios o cerrar la app.
    - Ver H6.
-4. **El simulacro, la función estrella, está escondido y se abandona con un toque** (pendiente de decisión).
+4. **El simulacro, la función estrella, estaba escondido y se abandonaba con un toque** (**implementado**, P3 y P4).
    - No aparece en el índice de Práctica: va dentro de Ejercicios, como segunda tarjeta.
    - En Hoy, «Práctica de examen» está en gris hasta que se escribe una fecha a mano en Tú.
    - Durante los 51 minutos la barra de pestañas sigue visible: tocar «Hoy» saca del examen sin aviso, y Hoy no ofrece volver.
@@ -34,10 +34,10 @@ Por debajo hay mucho producto: FSRS, lecturas con audio frase a frase, 165 punto
    - 13 de las palabras más frecuentes de HSK 1 y 2 (面, 和, 会, 点, 打…) enseñaban su glosa en inglés.
    - El catálogo de mazos estaba en inglés.
    - Progreso hablaba de «repasos anteriores a la migración» y de «cola de consolidación».
-   - Siguen sin traducir los títulos de unidades y gramática, que sólo están en chino (方位名词, 时间副词 2.7.3 · 副词).
+   - Los títulos de unidades, gramática y lecturas sólo estaban en chino (方位名词, 时间副词 2.7.3 · 副词); ahora llevan su título en español debajo (**implementado**, P5).
    - Ver H8, H9, H21 y P5.
 
-**Corregido en esta auditoría:** 9 errores claros, cada uno con un test que fallaba antes y su propio commit (tabla en «Lo corregido»). `npm test` en la raíz: exit 0. Pasan los tipos, vitest y jest; pgTAP se omite porque no hay `SUPABASE_TEST_DATABASE_URL`.
+**Después de la auditoría se implementaron las propuestas P1–P7** (sección «Estado de las propuestas»). **Corregido en la auditoría:** 9 errores claros, cada uno con un test que fallaba antes y su propio commit (tabla en «Lo corregido»). `npm test` en la raíz: exit 0. Pasan los tipos, vitest y jest; pgTAP se omite porque no hay `SUPABASE_TEST_DATABASE_URL`.
 
 ## Cómo se hizo
 
@@ -281,7 +281,37 @@ El resto se verificó con sus tests. Las dos migraciones nuevas se aplicaron a m
 - Una cuenta nueva (`auditoria.…@hanyu.test`, credenciales en `supabase/seed-test-user.md`).
 - El usuario de prueba con unas semanas de uso sembradas: `user_stats` de 17 días y 90 estados de reconocimiento pasados a repaso.
 
-## Propuestas de producto pendientes de decisión
+## Estado de las propuestas (26-11-2026)
+
+Se implementaron las siete propuestas en `master`, sin push, con TDD y un commit por paso lógico. Antes de cada una que no era trivial se escribió un plan corto en `docs/superpowers/plans/2026-11-26-ux-pN-*.md`. Cada propuesta se comprobó en el simulador; las capturas empiezan por `p1-`…`p7-`.
+
+| Propuesta | Qué quedó hecho | Commits | Capturas |
+| --- | --- | --- | --- |
+| **P1** · Onboarding | Bienvenida para instalaciones nuevas; tres pasos al registrarse (cómo funciona, nivel y fecha del examen en un calendario, diagnóstico opcional); plan de HSK 1 + 2 creado al terminar; marca `onboarding_completed_at` en la base; el primer día Hoy dice «Tu primer día» en vez de «0 días de racha». | `fcf16b2` `401e067` `cc390ed` `a32e903` `83e4c76` `cf9a9a6` | [bienvenida](auditoria-ux-2026-11/p1-bienvenida.png), [paso 1](auditoria-ux-2026-11/p1-paso1.png), [paso 2](auditoria-ux-2026-11/p1-paso2-nivel-y-fecha.png), [paso 3](auditoria-ux-2026-11/p1-paso3-diagnostico.png), [Hoy](auditoria-ux-2026-11/p1-hoy-tras-onboarding.png) |
+| **P2** · Cuenta y legal | Edge Function `delete-account` (service role sólo en el servidor, exige `{ confirm: true }`); «Eliminar cuenta» en Tú con doble confirmación; política de privacidad y términos en `docs/legal/`, en Tú y en el registro. `supabase-deploy.yml` despliega ahora todas las funciones, con un test que lo vigila. | `1e42817` `81cc6ac` `86bc840` `2f3c89d` | [Tú](auditoria-ux-2026-11/p2-tu-legal-y-cuenta.png), [privacidad](auditoria-ux-2026-11/p2-privacidad.png), [confirmación 1](auditoria-ux-2026-11/p2-eliminar-confirmacion-1.png), [confirmación 2](auditoria-ux-2026-11/p2-eliminar-confirmacion-2.png) |
+| **P3** · Pestañas | «Simulacro HSK 2» como primera tarjeta de Práctica; Progreso dentro de Tú con cabecera y «‹ Tú»; la ruta vieja `/progress` redirige; un test comprueba que ningún enlace interno apunta a una ruta que no existe. | `0f36381` `25f2b23` | [Práctica](auditoria-ux-2026-11/p3-practica-indice.png), [Progreso](auditoria-ux-2026-11/p3-progreso-en-tu.png) |
+| **P4** · Simulacro aparte | A pantalla completa (ruta raíz `/exam`, sin pestañas); «Salir del simulacro» con «Seguir», «Guardar y salir» y «Salir sin guardar»; aviso en Hoy con «Reanudar simulacro»; en Hoy se ofrece siempre, sin exigir fecha (antes «Empezar examen» abría Repasos); la pantalla previa pide auriculares y un sitio tranquilo. | `56e28a7` `50e4c45` `bace3cd` `675c6c2` | [sin pestañas](auditoria-ux-2026-11/p4-simulacro-sin-pestanas.png), [salir](auditoria-ux-2026-11/p4-salir-del-simulacro.png), [aviso](auditoria-ux-2026-11/p4-hoy-simulacro-a-medias.png), [Hoy](auditoria-ux-2026-11/p4-hoy-simulacro-sin-fecha.png), [pantalla previa](auditoria-ux-2026-11/p4-simulacro-pantalla-previa.png) |
+| **P5** · Títulos en español | `title_es` para los 165 puntos de gramática (107 títulos distintos), las unidades y las 48 lecturas, como contenido validado: el contrato del corpus y el generador del seed fallan si falta uno. Migración para las bases ya creadas. El español va debajo del chino en Gramática, el lector, Lecturas, Hoy y Ejercicios. | `de52ec3` `ac56d99` `d040fe9` `c21b5fc` | [gramática](auditoria-ux-2026-11/p5-gramatica-lista.png), [ficha](auditoria-ux-2026-11/p5-gramatica-ficha.png), [lecturas](auditoria-ux-2026-11/p5-lecturas-lista.png), [lector](auditoria-ux-2026-11/p5-lector.png), [Hoy](auditoria-ux-2026-11/p5-hoy-unidad-en-espanol.png) |
+| **P6** · Botón destacado | El destacado al valorar es «Bien»; «Fácil» pasa a secundario. | `c31dcfb` | [repaso](auditoria-ux-2026-11/p6-bien-destacado.png) |
+| **P7** · Lecturas en el plan | Regla en `packages/domain`: la lectura ideal si la hay; si no, la más asequible de las que quedan por leer (palabras conocidas, en estudio u objetivo; a igualdad, la primera del catálogo), con el pinyin activado. Sin lectura sólo si ya las has leído todas. «Empezar lectura» abre la lectura propuesta (H22). | `0b0ffed` `19fbff0` | [Hoy](auditoria-ux-2026-11/p7-hoy-lectura-con-ayuda.png), [lectura](auditoria-ux-2026-11/p7-lectura-propuesta-con-pinyin.png) |
+
+**Pendiente:**
+- **Modelo de pago** (P2): sin implementar, como se pidió. Falta la decisión de negocio (suscripción con prueba, pago único o freemium); después vendrían el muro de pago, «Restaurar compras» y la gestión de la suscripción. Los términos dejan el precio como `[PENDIENTE: modelo de pago…]`.
+- **Textos legales** (P2): son un borrador. Hay que rellenar `[RESPONSABLE]`, `[CORREO DE CONTACTO]`, `[DOMICILIO]` y `[FECHA]` y revisarlos con un profesional antes de publicar.
+- **Lecturas de HSK 1** (P7): sigue habiendo sólo lecturas de HSK 2 (48). Escribirlas es trabajo de contenido; la regla del plan las usará en cuanto existan.
+- **Umbral de comprensibilidad** (P7): no se ha tocado (92–98 %). La lectura con ayuda cubre el hueco mientras se decide con datos de la beta.
+- **«Conocida» exige 30 días de estabilidad** (H21): por eso las lecturas salen al «0 % conocido» durante las primeras semanas. Ahora la lectura con ayuda cuenta también las palabras en estudio, pero la etiqueta de la lista sigue con la definición estricta.
+- **Despliegue:** nada se ha subido; el push a `master` lanzaría `supabase-deploy.yml`, que aplica las migraciones `2026112616` y `2026112617` y despliega `delete-account`, `grade-communicative` y `pronunciation-assess`.
+
+**Decisiones de producto tomadas por la vía conservadora:**
+- **Mazos del plan:** el onboarding crea siempre HSK 1 + 2, sea cual sea el nivel declarado; el nivel sólo decide si se sugiere el diagnóstico, y el diagnóstico quita lo que ya se sabe.
+- **Fecha del examen:** se elige en un calendario propio en JS, sin dependencia nativa nueva, y se puede dejar para luego.
+- **Simulacro:** pasa a una ruta raíz `/exam`. La ruta vieja `/practice/exam/...` redirige, para no romper enlaces.
+- **Borrado de cuenta:** borra el usuario de auth y todo lo personal cae en cascada; el contenido generado compartido se queda sin autor.
+- **Simulacro en Hoy:** se ofrece siempre, pero nunca se destaca como lo siguiente por hacer, porque dura casi una hora.
+- **Lectura con ayuda:** se abre con el pinyin visible (`?pinyin=1`) y se puede ocultar.
+
+## Propuestas de producto
 
 **P1 · Onboarding de tres pasos y diagnóstico en el registro** (H1, H5, H7, H26)
 - **Por qué:** hoy el usuario nuevo no recibe ninguna pregunta y termina en un Hoy casi vacío.
@@ -291,6 +321,7 @@ El resto se verificó con sus tests. Las dos migraciones nuevas se aplicaron a m
   3. Diagnóstico corto, el que ya existe en `/diagnostic`, opcional.
   4. Con eso, crear los mazos que tocan (HSK 1 si no lo domina, HSK 2) y aterrizar en Hoy con «Empezar a aprender» como primera acción.
 - **Recomendación:** hacerlo antes de cualquier campaña. Es lo que más convierte instalación en uso.
+- **Estado:** implementado (ver «Estado de las propuestas»).
 
 **P2 · Cumplimiento y modelo de pago** (H25)
 - **Por qué:** sin estas piezas no se puede publicar ni cobrar.
@@ -299,6 +330,7 @@ El resto se verificó con sus tests. Las dos migraciones nuevas se aplicaron a m
   - Enlaces a la política de privacidad y a los términos, en el registro y en Tú.
   - Decidir el modelo: suscripción con prueba gratuita, pago único o freemium. Con eso, paywall, «Restaurar compras» y gestión de la suscripción, por ejemplo con RevenueCat.
 - **Recomendación:** el borrado de cuenta y la privacidad son obligatorios; el modelo de pago es la decisión de negocio que falta.
+- **Estado:** borrado de cuenta y textos legales implementados; el modelo de pago, pendiente de decisión.
 
 **P3 · Navegación: qué va en cada pestaña** (H11, H16, H27)
 - **Por qué:**
@@ -310,6 +342,7 @@ El resto se verificó con sus tests. Las dos migraciones nuevas se aplicaron a m
   - Práctica con el simulacro arriba.
   - Progreso dentro de Tú, con cabecera y «Volver».
 - **Recomendación:** empezar por lo barato: el simulacro en el índice de Práctica y Progreso enlazado desde Tú.
+- **Estado:** implementado lo barato (simulacro en Práctica, Progreso en Tú). La reorganización de Repasos y Práctica no se ha tocado.
 
 **P4 · El simulacro como experiencia aparte** (H16, H17)
 - **Por qué:** es la función que justifica pagar, y ahora se esconde y se abandona sin querer.
@@ -320,6 +353,7 @@ El resto se verificó con sus tests. Las dos migraciones nuevas se aplicaron a m
   - Aviso en Hoy cuando haya uno a medias.
   - En Hoy, ofrecerlo sin exigir una fecha de examen.
 - **Recomendación:** implementarlo antes de lanzar.
+- **Estado:** implementado.
 
 **P5 · Todo el contenido visible, en español** (H7, H19, H23)
 - **Por qué:**
@@ -327,11 +361,13 @@ El resto se verificó con sus tests. Las dos migraciones nuevas se aplicaron a m
   - Las lecturas no tienen título en español.
 - **Propuesta:** un `title_es` en unidades, gramática y lecturas: «方位名词 · Palabras de lugar».
 - **Recomendación:** hacerlo junto con la revisión de las tradicionales y del `meaning_en` (H9).
+- **Estado:** implementado para unidades, gramática y lecturas. La revisión de H9 sigue pendiente.
 
 **P6 · Botón destacado al calificar** (H13)
 - **Por qué:** «Fácil» destacado empuja a calificar alto y reduce la retención real que luego mide Progreso.
 - **Propuesta:** destacar «Bien», o ninguno, y medir el reparto de calificaciones antes y después.
 - **Recomendación:** destacar «Bien».
+- **Estado:** implementado. Falta medir el reparto de calificaciones antes y después.
 
 **P7 · Lecturas en el plan diario** (H21, H22)
 - **Por qué:** con el umbral actual, el plan casi nunca propone lectura.
@@ -340,3 +376,4 @@ El resto se verificó con sus tests. Las dos migraciones nuevas se aplicaron a m
   - Añadir lecturas de HSK 1 para el arranque.
   - Que «Empezar lectura» abra la lectura propuesta.
 - **Recomendación:** decidir el umbral con datos de la prueba beta. Que el botón abra la lectura propuesta es un arreglo pequeño que puede ir ya.
+- **Estado:** implementada la lectura con ayuda y el botón. El umbral y las lecturas de HSK 1 siguen pendientes.
