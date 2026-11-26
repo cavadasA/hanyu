@@ -42,6 +42,8 @@ export interface SeriesDeclaration {
   topic: ReadingTopic;
   characters: SeriesCharacter[];
   planned_episodes: number;
+  /** Nivel HSK de las lecturas de la serie. Sin él, 2: el catálogo empezó por HSK 2. */
+  hsk_level?: number;
   /** Voz que lee los textos que no son diálogo. */
   narrator_voice?: string;
 }

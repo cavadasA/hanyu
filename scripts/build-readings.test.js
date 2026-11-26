@@ -18,7 +18,7 @@ const scriptsDir = dirname(fileURLToPath(import.meta.url));
 const seedDir = join(scriptsDir, '..', 'server', 'db', 'seeds');
 
 /** Un catálogo mínimo en disco: una lectura real puesta en la serie que se pida. */
-function fixtureCatalog({ series, readingSeries, planned = 1, name = '小林' }) {
+function fixtureCatalog({ series, readingSeries, planned = 1, name = '小林', level = 2, seriesLevel = level }) {
   const dir = mkdtempSync(join(tmpdir(), 'hanyu-readings-'));
   const readingsDir = join(dir, 'readings');
   mkdirSync(readingsDir);
@@ -27,6 +27,7 @@ function fixtureCatalog({ series, readingSeries, planned = 1, name = '小林' })
   );
   const reading = {
     ...base,
+    hsk_level: level,
     series: readingSeries,
     series_index: 1,
     // Texto propio y sin más nombres que el del personaje: las lecturas reales
@@ -49,6 +50,7 @@ function fixtureCatalog({ series, readingSeries, planned = 1, name = '小林' })
   const seriesFile = join(dir, 'reading-series.json');
   writeFileSync(seriesFile, JSON.stringify(series.map(code => ({
     code,
+    hsk_level: seriesLevel,
     title: '小林买东西',
     topic: 'compras',
     planned_episodes: planned,
@@ -129,11 +131,27 @@ describe('catálogo de lecturas', () => {
       .toEqual([]);
   });
 
-  it('las series declaradas suman las 48 lecturas del plan y cubren los nueve temas', () => {
-    const series = loadSeries();
+  it('las series de HSK 2 suman las 48 lecturas del plan y cubren los nueve temas', () => {
+    const series = loadSeries().filter(entry => (entry.hsk_level ?? 2) === 2);
 
     expect(series.reduce((total, entry) => total + entry.planned_episodes, 0)).toBe(48);
     expect(new Set(series.map(entry => entry.topic)).size).toBe(9);
+  });
+
+  // HSK 1 y HSK 3 tienen sus propias series: no se les exigen los nueve temas.
+  it('una serie de HSK 1 completa sólo responde de su tema', () => {
+    const catalog = fixtureCatalog({ series: ['tienda'], readingSeries: 'tienda', level: 1 });
+
+    const kinds = validateCatalogStructure({ ...catalog, complete: true }).map(issue => issue.kind);
+
+    expect(kinds).not.toContain('topic_missing');
+    expect(kinds).not.toContain('series_gap');
+  });
+
+  it('una lectura de HSK 1 no puede ir en una serie de HSK 2', () => {
+    const catalog = fixtureCatalog({ series: ['tienda'], readingSeries: 'tienda', level: 1, seriesLevel: 2 });
+
+    expect(validateCatalogStructure(catalog).map(issue => issue.kind)).toContain('series_unknown');
   });
 
   it('acepta el nombre de un personaje sólo en las lecturas de su serie', () => {
