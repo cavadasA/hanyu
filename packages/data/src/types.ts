@@ -379,6 +379,8 @@ export interface UserSettings {
   request_retention: number;
   card_order: CardOrder;
   exam_date: string | null;
+  /** null mientras no se haya completado el onboarding. */
+  onboarding_completed_at: string | null;
   api_key: string;
   created_at?: string;
   updated_at?: string;

@@ -492,4 +492,12 @@ describe('contratos de migraciones', () => {
     expect(sql).toContain('update public.decks');
     expect(sql).not.toMatch(/'[^']*\b(vocabulary|Foundation|Greetings|polite)\b[^']*'\s*\)/);
   });
+  // P1: el onboarding se marca en el servidor (un dispositivo nuevo no lo
+  // repite) y los usuarios que ya existían no lo ven nunca.
+  it('marca el onboarding completado y lo da por hecho a los usuarios existentes', () => {
+    const migration = readMigration('2026112616_onboarding_completed.sql');
+
+    expectSqlToContain(migration, 'alter table public.user_settings add column if not exists onboarding_completed_at timestamptz');
+    expectSqlToContain(migration, 'update public.user_settings set onboarding_completed_at = coalesce(onboarding_completed_at, created_at)');
+  });
 });

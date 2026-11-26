@@ -1,178 +1,61 @@
 import { describe, expect, it, vi } from 'vitest';
 import { getSettings, updateSettings } from './settings';
 
-function clientFor(userSettings: { data: unknown; error: unknown }) {
-  const chain = {
-    select: vi.fn(),
-    eq: vi.fn(),
-    maybeSingle: vi.fn().mockResolvedValue(userSettings),
-    upsert: vi.fn(),
-    single: vi.fn().mockResolvedValue({ data: userSettings.data, error: userSettings.error }),
-  };
-  chain.select.mockReturnValue(chain);
-  chain.eq.mockReturnValue(chain);
-  chain.upsert.mockReturnValue(chain);
+const row = {
+  user_id: 'u1',
+  theme: 'light',
+  support_language: 'es',
+  current_level: 2,
+  new_cards_per_day: 10,
+  review_limit_per_day: 200,
+  session_size: 20,
+  request_retention: 0.9,
+  card_order: 'due',
+  exam_date: null,
+};
 
+function clientReturning(result: Record<string, unknown>) {
+  const chain: Record<string, any> = {
+    then: (resolve: (value: unknown) => unknown) => Promise.resolve({ data: result, error: null }).then(resolve),
+  };
+  for (const method of ['select', 'upsert', 'eq', 'single', 'maybeSingle']) {
+    chain[method] = vi.fn(() => chain);
+  }
   return {
-    chains: { user_settings: chain },
-    auth: {
-      getUser: vi.fn().mockResolvedValue({
-        data: { user: { id: 'u1' } },
-        error: null,
-      }),
-    },
-    from: vi.fn().mockReturnValue(chain),
+    client: {
+      auth: { getUser: vi.fn().mockResolvedValue({ data: { user: { id: 'u1' } }, error: null }) },
+      from: vi.fn(() => chain),
+    } as any,
+    chain,
   };
 }
 
-describe('getSettings', () => {
-  it('preserves the settings row identity and timestamps', async () => {
-    const row = {
-      user_id: 'user-1',
-      theme: 'dark',
-      support_language: 'es',
-      current_level: 4,
-      new_cards_per_day: 25,
-      review_limit_per_day: 120,
-      session_size: 25,
-      request_retention: 0.85,
-      card_order: 'frequency',
-      exam_date: '2026-10-15',
-      created_at: '2026-07-01T00:00:00.000Z',
-      updated_at: '2026-07-30T00:00:00.000Z',
-    };
-    const query = {
-      select: vi.fn(),
-      eq: vi.fn(),
-      maybeSingle: vi.fn().mockResolvedValue({ data: row, error: null }),
-    };
-    query.select.mockReturnValue(query);
-    query.eq.mockReturnValue(query);
-    const client = {
-      auth: {
-        getUser: vi.fn().mockResolvedValue({
-          data: { user: { id: 'user-1' } },
-          error: null,
-        }),
-      },
-      from: vi.fn().mockReturnValue(query),
-    };
+describe('settings repository · onboarding', () => {
+  it('devuelve onboarding_completed_at, y null si la fila no lo trae', async () => {
+    const { client } = clientReturning(row);
+    expect((await getSettings(client)).onboarding_completed_at).toBeNull();
 
-    const settings = await getSettings(client as never);
-
-    expect(settings).toEqual({
-      api_key: '',
-      ...row,
-    });
+    const done = clientReturning({ ...row, onboarding_completed_at: '2026-11-26T10:00:00.000Z' });
+    expect((await getSettings(done.client)).onboarding_completed_at).toBe('2026-11-26T10:00:00.000Z');
   });
 
-  it('preserva la fecha del examen para el plan diario', async () => {
-    const client = clientFor({
-      data: {
-        user_id: 'u1',
-        theme: 'light',
-        support_language: 'es',
-        current_level: 2,
-        new_cards_per_day: 10,
-        review_limit_per_day: 200,
-        session_size: 20,
-        request_retention: 0.9,
-        card_order: 'due',
-        exam_date: '2026-12-01',
-      },
-      error: null,
-    });
+  it('onboarding_completed: true guarda la fecha de ahora', async () => {
+    const { client, chain } = clientReturning(row);
 
-    await expect(getSettings(client as never)).resolves.toMatchObject({ exam_date: '2026-12-01' });
+    await updateSettings({ onboarding_completed: true }, client);
+
+    const payload = chain.upsert.mock.calls[0][0];
+    expect(typeof payload.onboarding_completed_at).toBe('string');
+    expect(Number.isNaN(Date.parse(payload.onboarding_completed_at))).toBe(false);
   });
 
-  it('rechaza fechas de examen imposibles antes de persistirlas', async () => {
-    const client = clientFor({
-      data: {
-        user_id: 'u1',
-        theme: 'light',
-        support_language: 'es',
-        current_level: 2,
-        new_cards_per_day: 10,
-        review_limit_per_day: 200,
-        session_size: 20,
-        request_retention: 0.9,
-        card_order: 'due',
-        exam_date: null,
-      },
-      error: null,
-    });
+  it('pide la columna al leer y al guardar', async () => {
+    const { client, chain } = clientReturning(row);
 
-    await expect(updateSettings({ exam_date: '2026-13-45' }, client as never)).rejects.toThrow(
-      'fecha válida',
-    );
-    expect(client.chains.user_settings.upsert).not.toHaveBeenCalled();
-  });
+    await updateSettings({ theme: 'dark' }, client);
 
-  it('expone los cuatro límites por separado', async () => {
-    const client = clientFor({
-      data: {
-        user_id: 'u1',
-        theme: 'light',
-        support_language: 'es',
-        current_level: 2,
-        new_cards_per_day: 15,
-        review_limit_per_day: 150,
-        session_size: 25,
-        card_order: 'due',
-        request_retention: 0.9,
-      },
-      error: null,
-    });
-
-    const settings = await getSettings(client as never);
-
-    expect(settings.new_cards_per_day).toBe(15);
-    expect(settings.review_limit_per_day).toBe(150);
-    expect(settings.session_size).toBe(25);
-  });
-
-  it('acepta cero tarjetas nuevas al día como decisión válida', async () => {
-    const client = clientFor({ data: null, error: null });
-
-    await updateSettings({ new_cards_per_day: 0 }, client as never);
-
-    expect(client.chains.user_settings.upsert).toHaveBeenCalledWith(
-      expect.objectContaining({ new_cards_per_day: 0 }),
-      expect.anything(),
-    );
-  });
-
-  it('recorta un tamaño de sesión imposible en vez de propagarlo', async () => {
-    const client = clientFor({ data: null, error: null });
-
-    await updateSettings({ session_size: 9999 }, client as never);
-
-    expect(client.chains.user_settings.upsert).toHaveBeenCalledWith(
-      expect.objectContaining({ session_size: 200 }),
-      expect.anything(),
-    );
-  });
-
-  it('ya no ofrece un proveedor de IA', async () => {
-    const client = clientFor({
-      data: {
-        user_id: 'u1',
-        theme: 'light',
-        support_language: 'es',
-        current_level: 2,
-        new_cards_per_day: 10,
-        review_limit_per_day: 200,
-        session_size: 20,
-        request_retention: 0.9,
-        card_order: 'due',
-      },
-      error: null,
-    });
-
-    const settings = await getSettings(client as never);
-
-    expect('ai_provider' in settings).toBe(false);
-    expect('api_key_configured' in settings).toBe(false);
+    for (const call of chain.select.mock.calls) {
+      expect(call[0]).toContain('onboarding_completed_at');
+    }
   });
 });

@@ -14,6 +14,9 @@ const DEFAULT_SETTINGS = {
   exam_date: null,
 };
 
+const SETTINGS_COLUMNS =
+  'user_id, theme, support_language, current_level, new_cards_per_day, review_limit_per_day, session_size, request_retention, card_order, exam_date, onboarding_completed_at, created_at, updated_at';
+
 const ALLOWED_THEMES = new Set(['light', 'dark', 'system']);
 const ALLOWED_CARD_ORDER = new Set(['due', 'frequency']);
 const ALLOWED_SUPPORT_LANGUAGES = new Set(['es', 'en']);
@@ -45,6 +48,7 @@ function normalizeSettings(row: any) {
     request_retention: clampDecimal(row?.request_retention, 0.7, 0.97, DEFAULT_SETTINGS.request_retention),
     card_order: normalizeCardOrder(row?.card_order),
     exam_date: normalizeExamDate(row?.exam_date),
+    onboarding_completed_at: typeof row?.onboarding_completed_at === 'string' ? row.onboarding_completed_at : null,
     api_key: '',
     created_at: row?.created_at,
     updated_at: row?.updated_at,
@@ -163,6 +167,10 @@ function sanitizeUpdates(data: Record<string, unknown>) {
     updates.exam_date = sanitizeExamDate(data.exam_date);
   }
 
+  if (data.onboarding_completed !== undefined) {
+    updates.onboarding_completed_at = data.onboarding_completed === true ? new Date().toISOString() : null;
+  }
+
   return updates;
 }
 
@@ -170,7 +178,7 @@ async function readSettingsRow(userId: string, client: HanyuClient) {
   const { data, error } = await client
     .from('user_settings')
     .select(
-      'user_id, theme, support_language, current_level, new_cards_per_day, review_limit_per_day, session_size, request_retention, card_order, exam_date, created_at, updated_at',
+      SETTINGS_COLUMNS,
     )
     .eq('user_id', userId)
     .maybeSingle();
@@ -187,7 +195,7 @@ async function ensureSettingsRow(userId: string, client: HanyuClient) {
     .from('user_settings')
     .upsert({ user_id: userId, ...DEFAULT_SETTINGS } as any, { onConflict: 'user_id' })
     .select(
-      'user_id, theme, support_language, current_level, new_cards_per_day, review_limit_per_day, session_size, request_retention, card_order, exam_date, created_at, updated_at',
+      SETTINGS_COLUMNS,
     )
     .single();
 
@@ -218,7 +226,7 @@ export async function updateSettings(input: Record<string, unknown>, client: Han
     .from('user_settings')
     .upsert(payload as any, { onConflict: 'user_id' })
     .select(
-      'user_id, theme, support_language, current_level, new_cards_per_day, review_limit_per_day, session_size, request_retention, card_order, exam_date, created_at, updated_at',
+      SETTINGS_COLUMNS,
     )
     .single();
 
