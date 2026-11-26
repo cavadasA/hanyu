@@ -11,6 +11,17 @@ import { AuthSubmit } from '../../src/ui/AuthSubmit';
 import { ErrorBanner } from '../../src/ui/ErrorBanner';
 import { NoticeBanner } from '../../src/ui/NoticeBanner';
 
+const MIN_PASSWORD = 8;
+
+/** Lo que se puede decir sin preguntar al servidor, que con campos vacíos sólo
+ * devolvía «No se pudo crear la cuenta». */
+function validate(email: string, password: string): string {
+  if (!email) return 'Escribe tu correo electrónico.';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return 'Ese correo no parece válido.';
+  if (password.length < MIN_PASSWORD) return `La contraseña necesita al menos ${MIN_PASSWORD} caracteres.`;
+  return '';
+}
+
 export default function SignUp() {
   const { colors } = useTheme();
   const [email, setEmail] = useState('');
@@ -20,9 +31,15 @@ export default function SignUp() {
   const [busy, setBusy] = useState(false);
 
   async function submit() {
+    setNotice('');
+    const invalid = validate(email.trim(), password);
+    if (invalid) {
+      setError(invalid);
+      return;
+    }
+
     setBusy(true);
     setError('');
-    setNotice('');
 
     try {
       const result = await getData().auth.signUp({ email: email.trim(), password });
@@ -48,16 +65,22 @@ export default function SignUp() {
         autoComplete="email"
         keyboardType="email-address"
         value={email}
-        onChangeText={setEmail}
+        onChangeText={(text) => {
+          setEmail(text);
+          setError('');
+        }}
       />
 
       <AuthField
         label="Contraseña"
-        placeholder="Al menos 8 caracteres"
+        placeholder={`Al menos ${MIN_PASSWORD} caracteres`}
         secure
         autoComplete="new-password"
         value={password}
-        onChangeText={setPassword}
+        onChangeText={(text) => {
+          setPassword(text);
+          setError('');
+        }}
       />
 
       <AuthSubmit label="Crear cuenta" busyLabel="Creando…" busy={busy} onPress={submit} />
