@@ -564,7 +564,7 @@ export function ProgressScreen() {
               <Text style={[styles.metricName, { color: colors.text }]}>Consultas por 100 caracteres</Text>
               {lookupRate !== null ? (
                 <Text style={[styles.metricValue, { color: colors.text }]}>
-                  {lookupRate} consultas / 100 car.{' '}
+                  {String(lookupRate).replace('.', ',')} consultas / 100 car.{' '}
                   <Text style={[styles.sampleText, { color: colors.textMuted }]}>
                     ({lookups} consultas en {totalTokens} caracteres chinos leídos)
                   </Text>

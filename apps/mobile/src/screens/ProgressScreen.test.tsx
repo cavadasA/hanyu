@@ -223,7 +223,8 @@ describe('ProgressScreen', () => {
 
     await waitFor(() => {
       expect(screen.getByText('180 car./min')).toBeTruthy();
-      expect(screen.getByText(/1\.7 consultas \/ 100 car\./)).toBeTruthy();
+      // En español el decimal va con coma: «1.7» era el formato inglés.
+      expect(screen.getByText(/1,7 consultas \/ 100 car\./)).toBeTruthy();
     });
   });
 
