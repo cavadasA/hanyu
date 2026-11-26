@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { AppState, type AppStateStatus } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getData } from '../lib/data';
 import { clearReviewSession } from '../lib/reviewSessionStore';
 import { clearAllExamProgress } from '../exam/examProgressStore';
@@ -9,18 +10,36 @@ type Session = { user?: { id: string; email?: string } } | null;
 interface SessionValue {
   session: Session;
   loading: boolean;
+  /** Este dispositivo ya tuvo una sesión: sin ella, se vuelve a «Hola de nuevo» y no a la bienvenida. */
+  knownDevice: boolean;
+  /**
+   * Si el usuario terminó el onboarding. undefined mientras se comprueba; null
+   * si no hay sesión o no se pudo saber (sin red): en ese caso no se le bloquea.
+   */
+  onboarded: boolean | null | undefined;
+  markOnboarded: () => Promise<void>;
   signOut: () => Promise<void>;
 }
+
+const KNOWN_DEVICE_KEY = 'hanyu:known-device';
+const onboardedKey = (userId: string) => `hanyu:onboarded:${userId}`;
 
 const SessionContext = createContext<SessionValue>({
   session: null,
   loading: true,
+  knownDevice: false,
+  onboarded: null,
+  markOnboarded: async () => undefined,
   signOut: async () => undefined,
 });
 
 export function SessionProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session>(null);
-  const [loading, setLoading] = useState(true);
+  const [sessionLoading, setSessionLoading] = useState(true);
+  const [deviceLoading, setDeviceLoading] = useState(true);
+  const [knownDevice, setKnownDevice] = useState(false);
+  const [onboarded, setOnboarded] = useState<boolean | null | undefined>(null);
+  const loading = sessionLoading || deviceLoading;
   // La sesión de repaso a medias se guarda en el dispositivo sin dueño. Cuando
   // cambia quién está dentro, deja de ser suya y se olvida.
   const userIdRef = useRef<string | null>(null);
@@ -51,14 +70,23 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       })
       .finally(() => {
         if (!disposed) {
-          setLoading(false);
+          setSessionLoading(false);
         }
+      });
+
+    AsyncStorage.getItem(KNOWN_DEVICE_KEY)
+      .then((value) => {
+        if (!disposed && value === '1') setKnownDevice(true);
+      })
+      .catch(() => undefined)
+      .finally(() => {
+        if (!disposed) setDeviceLoading(false);
       });
 
     const unsubscribe = data.auth.subscribeToAuthChanges(({ session: next }) => {
       if (!disposed) {
         setSession((next as Session) ?? null);
-        setLoading(false);
+        setSessionLoading(false);
       }
     });
 
@@ -67,6 +95,40 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       unsubscribe();
     };
   }, []);
+
+  // Quién terminó el onboarding se guarda en el servidor; el dispositivo
+  // recuerda la respuesta buena para no preguntar en cada arranque.
+  const userId = session?.user?.id ?? null;
+  useEffect(() => {
+    if (!userId) {
+      setOnboarded(null);
+      return;
+    }
+
+    let disposed = false;
+    setKnownDevice(true);
+    void AsyncStorage.setItem(KNOWN_DEVICE_KEY, '1').catch(() => undefined);
+    setOnboarded(undefined);
+
+    (async () => {
+      try {
+        if ((await AsyncStorage.getItem(onboardedKey(userId))) === '1') {
+          if (!disposed) setOnboarded(true);
+          return;
+        }
+        const settings = await getData().settings.getSettings();
+        const done = Boolean(settings?.onboarding_completed_at);
+        if (done) await AsyncStorage.setItem(onboardedKey(userId), '1');
+        if (!disposed) setOnboarded(done);
+      } catch {
+        if (!disposed) setOnboarded(null);
+      }
+    })();
+
+    return () => {
+      disposed = true;
+    };
+  }, [userId]);
 
   useEffect(() => {
     const auth = getData().client.auth;
@@ -92,6 +154,12 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     () => ({
       session,
       loading,
+      knownDevice,
+      onboarded,
+      markOnboarded: async () => {
+        if (userId) await AsyncStorage.setItem(onboardedKey(userId), '1').catch(() => undefined);
+        setOnboarded(true);
+      },
       signOut: async () => {
         await getData().auth.signOut();
         await clearReviewSession();
@@ -100,7 +168,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         setSession(null);
       },
     }),
-    [session, loading],
+    [session, loading, knownDevice, onboarded, userId],
   );
 
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;

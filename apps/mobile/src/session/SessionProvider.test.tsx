@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { AppState, Pressable, Text } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { SessionProvider, useSession } from './SessionProvider';
 
 const mockGetSession = jest.fn();
@@ -7,6 +8,7 @@ const mockSubscribeToAuthChanges = jest.fn((_handler: never) => () => undefined)
 const mockStartAutoRefresh = jest.fn();
 const mockStopAutoRefresh = jest.fn();
 const mockClearReviewSession = jest.fn(async () => undefined);
+const mockGetSettings = jest.fn();
 
 jest.mock('../lib/reviewSessionStore', () => ({
   clearReviewSession: () => mockClearReviewSession(),
@@ -24,6 +26,7 @@ jest.mock('../lib/data', () => ({
       subscribeToAuthChanges: (handler: unknown) => mockSubscribeToAuthChanges(handler as never),
       signOut: async () => undefined,
     },
+    settings: { getSettings: () => mockGetSettings() },
     client: { auth: { startAutoRefresh: mockStartAutoRefresh, stopAutoRefresh: mockStopAutoRefresh } },
   }),
 }));
@@ -38,7 +41,10 @@ function Probe() {
 }
 
 describe('SessionProvider', () => {
-  beforeEach(() => {
+  beforeEach(async () => {
+    await AsyncStorage.clear();
+    mockGetSettings.mockReset();
+    mockGetSettings.mockResolvedValue({ onboarding_completed_at: '2026-01-01T00:00:00.000Z' });
     mockGetSession.mockReset();
     mockStartAutoRefresh.mockClear();
     mockClearReviewSession.mockClear();
@@ -171,5 +177,61 @@ describe('SessionProvider', () => {
       emit({ session: { user: { id: 'user-2' } } });
     });
     expect(mockClearReviewSession).toHaveBeenCalled();
+  });
+
+  // P1: la puerta de entrada necesita saber si este dispositivo ya tuvo cuenta
+  // («Hola de nuevo» o bienvenida) y si el usuario terminó el onboarding.
+  function EntryProbe() {
+    const { knownDevice, onboarded, markOnboarded } = useSession();
+    return (
+      <Pressable onPress={() => void markOnboarded()}>
+        <Text>{`device:${knownDevice} onboarded:${String(onboarded)}`}</Text>
+      </Pressable>
+    );
+  }
+
+  async function renderEntry() {
+    await act(async () => {
+      render(
+        <SessionProvider>
+          <EntryProbe />
+        </SessionProvider>,
+      );
+    });
+  }
+
+  it('una instalación nueva sin sesión no es un dispositivo conocido', async () => {
+    mockGetSession.mockResolvedValue(null);
+    await renderEntry();
+    expect(screen.getByText('device:false onboarded:null')).toBeTruthy();
+  });
+
+  it('con sesión recuerda el dispositivo y lee el onboarding del servidor', async () => {
+    mockGetSession.mockResolvedValue({ user: { id: 'user-1' } });
+    mockGetSettings.mockResolvedValue({ onboarding_completed_at: null });
+    await renderEntry();
+
+    expect(screen.getByText('device:true onboarded:false')).toBeTruthy();
+    expect(await AsyncStorage.getItem('hanyu:known-device')).toBe('1');
+  });
+
+  it('sin red, el onboarding queda desconocido y no se bloquea al usuario', async () => {
+    mockGetSession.mockResolvedValue({ user: { id: 'user-1' } });
+    mockGetSettings.mockRejectedValue(new Error('Network request failed'));
+    await renderEntry();
+
+    expect(screen.getByText('device:true onboarded:null')).toBeTruthy();
+  });
+
+  it('markOnboarded lo da por hecho y lo recuerda sin volver a preguntar', async () => {
+    mockGetSession.mockResolvedValue({ user: { id: 'user-1' } });
+    mockGetSettings.mockResolvedValue({ onboarding_completed_at: null });
+    await renderEntry();
+
+    await act(async () => {
+      fireEvent.press(screen.getByText('device:true onboarded:false'));
+    });
+    expect(screen.getByText('device:true onboarded:true')).toBeTruthy();
+    expect(await AsyncStorage.getItem('hanyu:onboarded:user-1')).toBe('1');
   });
 });
