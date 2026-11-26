@@ -10,18 +10,21 @@ export function Screen({
   scrollEnabled = true,
   refreshControl,
   testID = 'screen-scroll',
+  topInset = true,
 }: {
   children: ReactNode;
   scroll?: boolean;
   scrollEnabled?: boolean;
   refreshControl?: ComponentProps<typeof ScrollView>['refreshControl'];
   testID?: string;
+  /** false bajo una cabecera nativa, que ya respeta la zona segura de arriba. */
+  topInset?: boolean;
 }) {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const style = [
     styles.base,
-    { backgroundColor: colors.bg, paddingTop: insets.top + tokens.spacing.lg },
+    { backgroundColor: colors.bg, paddingTop: (topInset ? insets.top : 0) + tokens.spacing.lg },
   ];
 
   if (!scroll) {

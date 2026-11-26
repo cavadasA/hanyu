@@ -73,7 +73,7 @@ function interpretRetention(retention: Retention): string | null {
   return 'En línea con la retención objetivo.';
 }
 
-export function ProgressScreen() {
+export function ProgressScreen({ underHeader = false }: { underHeader?: boolean } = {}) {
   const { colors } = useTheme();
   const [report, setReport] = useState<LearningReport | null>(null);
   const [targetRetention, setTargetRetention] = useState<number>(0.9);
@@ -210,7 +210,7 @@ export function ProgressScreen() {
 
   if (loading) {
     return (
-      <Screen>
+      <Screen topInset={!underHeader}>
         <View style={styles.centerContainer}>
           <ActivityIndicator size="large" color={colors.vermilion} />
         </View>
@@ -220,7 +220,7 @@ export function ProgressScreen() {
 
   if ((error && !report) || !metrics) {
     return (
-      <Screen>
+      <Screen topInset={!underHeader}>
         <View style={styles.centerContainer}>
           <ErrorBanner message={error ?? 'No se pudieron cargar los datos de progreso.'} />
           <Button
@@ -257,7 +257,7 @@ export function ProgressScreen() {
   } = metrics;
 
   return (
-    <Screen>
+    <Screen topInset={!underHeader}>
       <ScrollView
         contentContainerStyle={styles.scrollContent}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
