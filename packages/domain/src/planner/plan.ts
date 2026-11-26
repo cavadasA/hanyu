@@ -4,6 +4,7 @@
 // información; taparlo con contenido de relleno sería una mentira, y omitir el
 // paso escondería que falta trabajo por hacer.
 import { rankContent, type LearnerModel, type RankableContent, type RankReason } from './rank';
+import type { ExamPace } from './level';
 
 // El camino por niveles (Plan 16) se publica desde aquí: index.ts ya exporta este módulo.
 export * from './level';
@@ -85,6 +86,11 @@ export interface DailyPlanInput {
   current_level?: number;
   /** Unidades del nivel actual asentadas y totales. null si no se sabe. */
   level_progress?: LevelProgress | null;
+  /**
+   * Ritmo de examen (Plan 16). Si acelera, o si ni con el tope da tiempo, el
+   * paso de palabras nuevas lo lleva para que Hoy lo diga.
+   */
+  pace?: ExamPace | null;
   learner?: LearnerModel;
 }
 
@@ -219,12 +225,25 @@ export function buildDailyPlan(input: DailyPlanInput): { steps: PlanStep[] } {
         unit_title: activeUnit.title,
         ...(activeUnit.title_es ? { unit_title_es: activeUnit.title_es } : {}),
         unit_progress: `${settledItems}/${totalItems}`,
+        ...(input.pace && (input.pace.accelerated || !input.pace.reachable) ? { pace: input.pace } : {}),
       },
     });
   }
 
-  const reading = best(input.readings, learner);
-  const assisted = reading ? null : closestWithHelp(input.readings, learner, input.finished_reading_ids ?? []);
+  // La lectura sale del nivel actual (Plan 16): la ideal, o la más asequible
+  // con ayuda. Sólo cuando no queda ninguna del nivel por leer se mira el
+  // resto del catálogo (el nivel anterior).
+  const finished = input.finished_reading_ids ?? [];
+  const level = input.current_level;
+  const ofLevel = (item: RankableContent) => level == null || item.hsk_level == null || item.hsk_level === level;
+  const pools = [input.readings.filter(ofLevel), input.readings.filter((item) => !ofLevel(item))];
+  let reading: ReturnType<typeof best> = null;
+  let assisted: ReturnType<typeof closestWithHelp> = null;
+  for (const pool of pools) {
+    reading = best(pool, learner);
+    assisted = reading ? null : closestWithHelp(pool, learner, finished);
+    if (reading || assisted) break;
+  }
   steps.push(
     reading
       ? { kind: 'reading', status: 'ready', why: reading.reasons, payload: { id: reading.item.id } }

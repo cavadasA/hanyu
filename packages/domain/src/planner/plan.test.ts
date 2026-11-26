@@ -367,3 +367,68 @@ describe('isLevelNearlyComplete', () => {
     expect(isLevelNearlyComplete({ settled_units: 8, total_units: 10 })).toBe(false);
   });
 });
+
+// Plan 16: el plan sale del nivel actual.
+describe('buildDailyPlan por niveles', () => {
+  const learner = { target_word_ids: [1, 2, 3], known_word_ids: [], recent_content_ids: [], covered_topics: [] };
+
+  it('con current_level 2 elige la lectura ideal de HSK 2 aunque haya una de HSK 1 mejor', () => {
+    const plan = buildDailyPlan({
+      ...base,
+      current_level: 2,
+      readings: [
+        { id: 'hsk1', topic: null, word_ids: [1, 2, 3], hsk_level: 1 },
+        { id: 'hsk2', topic: null, word_ids: [1], hsk_level: 2 },
+      ],
+      learner,
+    });
+    expect(plan.steps.find((step) => step.kind === 'reading')?.payload?.id).toBe('hsk2');
+  });
+
+  it('sin lecturas de HSK 2 por leer, elige del nivel anterior', () => {
+    const plan = buildDailyPlan({
+      ...base,
+      current_level: 2,
+      readings: [
+        { id: 'leida', topic: null, word_ids: [90, 91], hsk_level: 2 },
+        { id: 'facil', topic: null, word_ids: [1, 2, 3], hsk_level: 1 },
+      ],
+      finished_reading_ids: ['leida'],
+      learner,
+    });
+    expect(plan.steps.find((step) => step.kind === 'reading')?.payload?.id).toBe('facil');
+  });
+
+  it('sin current_level ni hsk_level se comporta como antes', () => {
+    const plan = buildDailyPlan({
+      ...base,
+      readings: [
+        { id: 'a', topic: null, word_ids: [1] },
+        { id: 'b', topic: null, word_ids: [1, 2, 3] },
+      ],
+      learner,
+    });
+    expect(plan.steps.find((step) => step.kind === 'reading')?.payload?.id).toBe('b');
+  });
+
+  const pace = {
+    new_per_day: 25,
+    base_new_per_day: 10,
+    accelerated: true,
+    reachable: true,
+    remaining_words: 375,
+    days_left: 15,
+    exam_level: 3,
+    exam_date: '2026-12-19',
+  };
+
+  it('con ritmo acelerado, palabras nuevas lleva pace', () => {
+    const plan = buildDailyPlan({ ...base, pace });
+    expect(plan.steps.find((step) => step.kind === 'new_items')?.payload?.pace).toEqual(pace);
+  });
+
+  it('con ritmo no acelerado y alcanzable no lleva pace', () => {
+    const plan = buildDailyPlan({ ...base, pace: { ...pace, new_per_day: 10, accelerated: false } });
+    expect(plan.steps.find((step) => step.kind === 'new_items')?.payload).not.toHaveProperty('pace');
+  });
+});

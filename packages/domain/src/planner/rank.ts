@@ -27,6 +27,8 @@ export interface RankableContent {
   id: string;
   topic?: string | null;
   word_ids: number[];
+  /** Nivel del contenido: el plan prefiere el nivel actual (Plan 16). */
+  hsk_level?: number | null;
 }
 
 export interface LearnerModel {
