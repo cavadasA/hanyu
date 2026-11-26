@@ -1,5 +1,6 @@
 // Contenido del simulacro en el repositorio:
 //   server/db/seeds/exam-structure.json             estructura (HSK 2, formato 3.0)
+//   server/db/seeds/exam/hsk<n>/                    una carpeta por nivel; nada más bajo exam/
 //   server/db/seeds/exam/hsk<n>/instructions.json   instrucciones de 听力, comunes a las formas
 //   server/db/seeds/exam/hsk<n>/<forma>/<parte>-<nn>.json   un grupo por fichero
 // Los grupos de una forma van en el orden de sus ficheros (L1-01, L2-01, L2-02…).
@@ -45,4 +46,20 @@ export function listExamForms(level, dir = examDir) {
   return readdirSync(levelDir)
     .filter(entry => statSync(join(levelDir, entry)).isDirectory())
     .sort();
+}
+
+const LEVEL_DIR = /^hsk([1-9]\d*)$/;
+
+/**
+ * Niveles con simulacro: las carpetas hsk<n>/ de exam/, en orden. Cualquier otra
+ * carpeta (hsk-1, HSK3…) es un error y no se salta: su contenido no se validaría.
+ */
+export function listExamLevels(dir = examDir) {
+  if (!existsSync(dir)) return [];
+  const folders = readdirSync(dir).filter(entry => statSync(join(dir, entry)).isDirectory());
+  const wrong = folders.filter(entry => !LEVEL_DIR.test(entry));
+  if (wrong.length > 0) {
+    throw new Error(`Carpetas del simulacro que no son hsk<n>: ${wrong.join(', ')}`);
+  }
+  return folders.map(entry => Number(LEVEL_DIR.exec(entry)[1])).sort((a, b) => a - b);
 }

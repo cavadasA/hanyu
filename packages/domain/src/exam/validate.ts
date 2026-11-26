@@ -1,4 +1,5 @@
-// Reglas deterministas del contenido del simulacro, una por parte del HSK 2 (formato 3.0).
+// Reglas deterministas del contenido del simulacro (formato 3.0). Cada forma se valida
+// contra su propio nivel (`form.level`, que sale de su carpeta exam/hsk<n>/).
 // Como validateReading y validateGrammarEntry, una lista vacía es la única condición
 // para publicar una forma. La forma de cada grupo (cuántas opciones, si hay ejemplo,
 // cuántas preguntas) sale de exam-structure.json, no de constantes de aquí.
@@ -30,7 +31,8 @@ export type ExamIssueKind =
   | 'component_not_in_character'
   | 'component_ambiguous'
   | 'handwrite_not_allowed'
-  | 'handwrite_not_single';
+  | 'handwrite_not_single'
+  | 'structure_level_mismatch';
 
 export interface ExamIssue {
   kind: ExamIssueKind;
@@ -40,7 +42,7 @@ export interface ExamIssue {
 }
 
 export interface ExamValidationContext {
-  /** Diccionario del corpus; se admite hasta HSK 2, como en las lecturas. */
+  /** Diccionario del corpus; se admite hasta el nivel de la forma, como en las lecturas. */
   dictionary: Array<{ hanzi: string; hsk_level: number }>;
   /** Caracteres de escritura (书写字) que el examen puede pedir a mano. */
   handwriting: Set<string>;
@@ -51,7 +53,6 @@ export interface ExamValidationContext {
   images: Set<string>;
 }
 
-const MAX_LEVEL = 2;
 const BLANK = /（\s*）/;
 /** En las partes A/B/C ninguna letra puede ser la respuesta de más del 45 % de las preguntas. */
 const MAX_LETTER_SHARE = 0.45;
@@ -59,11 +60,11 @@ const ABC_PARTS: ExamPartCode[] = ['L1', 'L3', 'R4'];
 
 type Report = (issue: Omit<ExamIssue, 'group'>) => void;
 
-function vocabularyChecker(ctx: ExamValidationContext) {
+function vocabularyChecker(ctx: ExamValidationContext, level: number) {
   // Regla común (reading/vocabulary.ts): todo el diccionario, como el móvil,
   // y las mitades de un verbo separable del nivel cuentan como vocabulario.
   return (zh: string, report: Report, question_index?: number) => {
-    for (const finding of vocabularyFindings(zh, ctx.dictionary, MAX_LEVEL)) {
+    for (const finding of vocabularyFindings(zh, ctx.dictionary, level)) {
       report(
         finding.kind === 'word_above_level'
           ? { kind: 'word_above_level', question_index, detail: `${finding.text} (HSK ${finding.level})` }
@@ -146,10 +147,10 @@ function checkAbc(answer: number, report: Report, question_index: number) {
 const lines = (audio: ExamLine[] | undefined): Printed[] => audio ?? [];
 const fill = (text: string, word: string) => text.replace(BLANK, word);
 
-export function validateExamGroup(group: ExamGroup, ctx: ExamValidationContext): ExamIssue[] {
+export function validateExamGroup(group: ExamGroup, ctx: ExamValidationContext, level: number): ExamIssue[] {
   const issues: ExamIssue[] = [];
   const report: Report = issue => issues.push(issue);
-  const vocabulary = vocabularyChecker(ctx);
+  const vocabulary = vocabularyChecker(ctx, level);
 
   switch (group.part) {
     case 'L1': {
@@ -284,8 +285,15 @@ function answersOf(group: ExamGroup): number[] {
 
 export function validateExamForm(form: ExamForm, ctx: ExamValidationContext): ExamIssue[] {
   const issues: ExamIssue[] = form.groups.flatMap(group =>
-    validateExamGroup(group, ctx).map(issue => ({ ...issue, group: group.slug })),
+    validateExamGroup(group, ctx, form.level).map(issue => ({ ...issue, group: group.slug })),
   );
+
+  if (form.level !== ctx.structure.hsk_level) {
+    issues.push({
+      kind: 'structure_level_mismatch',
+      detail: `forma HSK ${form.level}, estructura HSK ${ctx.structure.hsk_level}`,
+    });
+  }
 
   for (const part of EXAM_PART_CODES) {
     const expected = examPartStructure(ctx.structure, part);

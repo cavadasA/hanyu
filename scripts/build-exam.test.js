@@ -4,6 +4,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { buildExam, characterImages, questionSignatures } from './build-exam.js';
+import { listExamLevels } from './lib/exam.js';
 
 const rootDir = dirname(dirname(fileURLToPath(import.meta.url)));
 const decomposition = JSON.parse(readFileSync(join(rootDir, 'server/db/seeds/hanzi-decomposition.json'), 'utf8'));
@@ -23,10 +24,10 @@ afterEach(() => {
   rmSync(imagesDir, { recursive: true, force: true });
 });
 
-function writeForm(code, groups) {
-  const dir = join(examDir, 'hsk2', code);
+function writeForm(code, groups, level = 2) {
+  const dir = join(examDir, `hsk${level}`, code);
   mkdirSync(dir, { recursive: true });
-  writeFileSync(join(examDir, 'hsk2', 'instructions.json'), JSON.stringify({
+  writeFileSync(join(examDir, `hsk${level}`, 'instructions.json'), JSON.stringify({
     opening: p('开始'), closing: p('结束'),
     parts: Object.fromEntries(['L1', 'L2', 'L3'].map(part => [part, { instruction: p('部分'), start: p('开始') }])),
   }));
@@ -79,6 +80,12 @@ describe('buildExam', () => {
     expect(issues.filter(issue => issue.kind === 'wrong_count').length).toBeGreaterThan(0);
   });
 
+  it('una forma de HSK 3 con la estructura del HSK 2 → structure_level_mismatch con su nivel', async () => {
+    writeForm('A', [r4('a-r4')], 3);
+    const { issues } = await run();
+    expect(issues).toContainEqual(expect.objectContaining({ form: 'A', level: 3, kind: 'structure_level_mismatch' }));
+  });
+
   it('el repositorio, tal como está, construye sin issues', async () => {
     const { issues } = await buildExam();
     expect(issues).toEqual([]);
@@ -91,6 +98,27 @@ describe('buildExam', () => {
       expect(form.content.groups.reduce((count, group) => count + group.items.length, 0)).toBe(60);
     }
     expect(issues.filter(issue => issue.kind === 'question_repeated')).toEqual([]);
+  });
+
+  it('cada forma del repositorio declara hsk_level, el de su carpeta, y no level', async () => {
+    const { forms } = await buildExam();
+    expect(forms.map(form => [form.code, form.hsk_level, 'level' in form])).toEqual([
+      ['A', 2, false], ['B', 2, false], ['C', 2, false],
+    ]);
+  });
+});
+
+describe('listExamLevels', () => {
+  it('lee los niveles de las carpetas hsk<n>, en orden', () => {
+    mkdirSync(join(examDir, 'hsk3'));
+    mkdirSync(join(examDir, 'hsk2'));
+    expect(listExamLevels(examDir)).toEqual([2, 3]);
+  });
+
+  it('una carpeta que no es hsk<n> rompe la build: no se ignora en silencio', () => {
+    mkdirSync(join(examDir, 'hsk2'));
+    mkdirSync(join(examDir, 'hsk-1'));
+    expect(() => listExamLevels(examDir)).toThrow(/hsk-1/);
   });
 });
 

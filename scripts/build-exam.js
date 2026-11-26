@@ -15,7 +15,15 @@ import { incompleteCharacterSvg } from '../packages/domain/src/exam/components.t
 import { validateImageManifest } from '../packages/domain/src/media/manifest.ts';
 import { loadDictionary } from './build-readings.js';
 import { examAudioExpectations, examOwner } from './lib/exam-audio.js';
-import { examDir as defaultExamDir, listExamForms, loadExamForm, loadExamInstructions, loadExamStructure, seedDir } from './lib/exam.js';
+import {
+  examDir as defaultExamDir,
+  listExamForms,
+  listExamLevels,
+  loadExamForm,
+  loadExamInstructions,
+  loadExamStructure,
+  seedDir,
+} from './lib/exam.js';
 import { fileSha256, storagePathFor } from './lib/media.js';
 
 const rootDir = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -67,11 +75,11 @@ function loadImageManifest(imagesDir, owner) {
   return existsSync(path) ? { dir, manifest: readJson(path) } : { dir, manifest: { owner, images: [] } };
 }
 
+/** Caracteres de escritura (书写字) que una forma de nivel `level` puede pedir a mano. */
 function loadHandwriting() {
-  return new Set(
-    readJson(join(seedDir, 'hsk-characters.json'))
-      .filter(entry => entry.handwriting && entry.hsk_level <= 2)
-      .map(entry => entry.hanzi),
+  const characters = readJson(join(seedDir, 'hsk-characters.json'));
+  return level => new Set(
+    characters.filter(entry => entry.handwriting && entry.hsk_level <= level).map(entry => entry.hanzi),
   );
 }
 
@@ -81,21 +89,21 @@ function loadMediaIndex() {
 }
 
 export async function buildExam({
-  level = 2,
   examDir = defaultExamDir,
+  levels = listExamLevels(examDir),
   imagesDir = defaultImagesDir,
   mediaIndex = loadMediaIndex(),
   structure = loadExamStructure(),
   dictionary = loadDictionary(),
-  handwriting = loadHandwriting(),
+  handwritingFor = loadHandwriting(),
   decomposition = readJson(join(seedDir, 'hanzi-decomposition.json')),
 } = {}) {
   const forms = [];
   const issues = [];
   const seen = new Map();
 
-  for (const code of listExamForms(level, examDir)) {
-    const report = issue => issues.push({ form: code, ...issue });
+  for (const [level, code] of levels.flatMap(level => listExamForms(level, examDir).map(code => [level, code]))) {
+    const report = issue => issues.push({ form: code, level, ...issue });
     const form = loadExamForm(level, code, examDir);
     const owner = examOwner(level, code);
 
@@ -105,7 +113,7 @@ export async function buildExam({
 
     validateExamForm(form, {
       dictionary,
-      handwriting,
+      handwriting: handwritingFor(level),
       decomposition,
       structure,
       images: new Set(manifest.images.map(image => image.key)),
@@ -144,7 +152,7 @@ export async function buildExam({
       .map(image => [image.key, { path: storagePathFor(fileSha256(join(dir, image.file)), image.file) }]));
 
     forms.push({
-      level,
+      hsk_level: level,
       code,
       content: form,
       timeline,
@@ -162,7 +170,7 @@ export async function buildExam({
 if (process.argv[1] && process.argv[1].endsWith('build-exam.js')) {
   const { forms, issues } = await buildExam();
   for (const issue of issues) {
-    const where = [issue.form, issue.group, issue.question_index].filter(part => part !== undefined).join(' ');
+    const where = [`HSK ${issue.level}`, issue.form, issue.group, issue.question_index].filter(part => part !== undefined).join(' ');
     console.error(`${where}: ${issue.kind}${issue.key ? ` (${issue.key})` : ''}${issue.detail ? ` — ${issue.detail}` : ''}`);
   }
   if (issues.length > 0) {

@@ -391,7 +391,7 @@ export function buildExamFormSql(forms = loadExamForms()) {
     'exam_form',
     ['level', 'code', 'content', 'timeline', 'media'],
     forms.map((form) => [
-      sqlInteger(form.level),
+      sqlInteger(form.hsk_level),
       sqlString(form.code),
       sqlJson(form.content),
       sqlJson(form.timeline),

@@ -146,19 +146,19 @@ describe('validateExamGroup', () => {
   it('L1 con 2 imágenes en una pregunta → wrong_count', () => {
     const l1 = group(formA(), 'L1');
     (l1.items[0] as { images: string[] }).images = ['img-0', 'img-1'];
-    expect(kinds(validateExamGroup(l1, ctx))).toContain('wrong_count');
+    expect(kinds(validateExamGroup(l1, ctx, 2))).toContain('wrong_count');
   });
 
   it('grupo 1 de L2 con 5 imágenes cuando group_shapes pide 6 → wrong_count', () => {
     const l2 = group(formA(), 'L2', 0);
     l2.images = l2.images.slice(0, 5);
-    expect(kinds(validateExamGroup(l2, ctx))).toContain('wrong_count');
+    expect(kinds(validateExamGroup(l2, ctx, 2))).toContain('wrong_count');
   });
 
   it('R2 con dos frases que responden con la palabra 3 → answer_reused', () => {
     const r2 = group(formA(), 'R2');
     r2.items[0].answer = 3;
-    expect(validateExamGroup(r2, ctx)).toContainEqual(
+    expect(validateExamGroup(r2, ctx, 2)).toContainEqual(
       expect.objectContaining({ kind: 'answer_reused', question_index: 2 }),
     );
   });
@@ -166,7 +166,7 @@ describe('validateExamGroup', () => {
   it('R2 sin （ ） → blank_missing', () => {
     const r2 = group(formA(), 'R2');
     r2.items[1].text = p('这是我的书。');
-    expect(validateExamGroup(r2, ctx)).toContainEqual(
+    expect(validateExamGroup(r2, ctx, 2)).toContainEqual(
       expect.objectContaining({ kind: 'blank_missing', question_index: 1 }),
     );
   });
@@ -174,15 +174,21 @@ describe('validateExamGroup', () => {
   it('L3 con una palabra HSK 3 → word_above_level', () => {
     const l3 = group(formA(), 'L3');
     l3.items[4].audio = [line('你有经验吗？', 'M'), line('没有。')];
-    expect(validateExamGroup(l3, ctx)).toContainEqual(
+    expect(validateExamGroup(l3, ctx, 2)).toContainEqual(
       expect.objectContaining({ kind: 'word_above_level', question_index: 4, detail: '经验 (HSK 3)' }),
     );
+  });
+
+  it('la misma palabra HSK 3 en un grupo de una forma HSK 3 → sin word_above_level', () => {
+    const l3 = group(formA(), 'L3');
+    l3.items[4].audio = [line('你有经验吗？', 'M'), line('没有。')];
+    expect(kinds(validateExamGroup(l3, ctx, 3))).not.toContain('word_above_level');
   });
 
   it('W1 con 学 y componente 日 → component_not_in_character', () => {
     const w1 = group(formA(), 'W1');
     w1.items[0] = { word: p('学生'), target_index: 0, answer: 3 };
-    expect(validateExamGroup(w1, ctx)).toContainEqual(
+    expect(validateExamGroup(w1, ctx, 2)).toContainEqual(
       expect.objectContaining({ kind: 'component_not_in_character', question_index: 0 }),
     );
   });
@@ -192,7 +198,7 @@ describe('validateExamGroup', () => {
     w1.bank[4] = '月';
     w1.items[3] = { word: p('朋友'), target_index: 0, answer: 4 };
     const dictionary = [...ctx.dictionary, { hanzi: '朋友', hsk_level: 1 }];
-    expect(validateExamGroup(w1, { ...ctx, dictionary })).toContainEqual(
+    expect(validateExamGroup(w1, { ...ctx, dictionary }, 2)).toContainEqual(
       expect.objectContaining({ kind: 'component_ambiguous', question_index: 3 }),
     );
   });
@@ -200,13 +206,13 @@ describe('validateExamGroup', () => {
   it("W2 con answer: '学习' → handwrite_not_single", () => {
     const w2 = group(formA(), 'W2');
     w2.items[0].answer = '学习';
-    expect(kinds(validateExamGroup(w2, ctx))).toContain('handwrite_not_single');
+    expect(kinds(validateExamGroup(w2, ctx, 2))).toContain('handwrite_not_single');
   });
 
   it('W2 con un carácter fuera de handwriting → handwrite_not_allowed', () => {
     const w2 = group(formA(), 'W2');
     w2.items[2] = { sentence: p('我们（ ）茶。'), answer: '喝' };
-    expect(validateExamGroup(w2, ctx)).toContainEqual(
+    expect(validateExamGroup(w2, ctx, 2)).toContainEqual(
       expect.objectContaining({ kind: 'handwrite_not_allowed', question_index: 2, detail: '喝' }),
     );
   });
@@ -214,13 +220,13 @@ describe('validateExamGroup', () => {
   it('texto impreso sin pinyin → missing_pinyin', () => {
     const r4 = group(formA(), 'R4');
     r4.items[0].options[1] = p('去学校', ' ');
-    expect(kinds(validateExamGroup(r4, ctx))).toContain('missing_pinyin');
+    expect(kinds(validateExamGroup(r4, ctx, 2))).toContain('missing_pinyin');
   });
 
   it('imagen sin manifiesto → image_unknown', () => {
     const r1 = group(formA(), 'R1');
     r1.images[2] = 'img-999';
-    expect(validateExamGroup(r1, ctx)).toContainEqual(
+    expect(validateExamGroup(r1, ctx, 2)).toContainEqual(
       expect.objectContaining({ kind: 'image_unknown', detail: 'img-999' }),
     );
   });
@@ -228,7 +234,7 @@ describe('validateExamGroup', () => {
   it('el ejemplo de L1 también se valida: imagen sin manifiesto → image_unknown', () => {
     const l1 = group(formA(), 'L1');
     l1.example = { audio: [line('我是老师。')], images: ['img-0', 'img-1', 'img-998'], answer: 0 };
-    expect(validateExamGroup(l1, ctx)).toContainEqual(
+    expect(validateExamGroup(l1, ctx, 2)).toContainEqual(
       expect.objectContaining({ kind: 'image_unknown', detail: 'img-998' }),
     );
   });
@@ -241,14 +247,14 @@ describe('validateExamGroup', () => {
       options: [p('书'), p('茶'), p('水')],
       answer: 0,
     };
-    const issue = validateExamGroup(l3, ctx).find(entry => entry.kind === 'word_above_level');
+    const issue = validateExamGroup(l3, ctx, 2).find(entry => entry.kind === 'word_above_level');
     expect(issue).toEqual({ kind: 'word_above_level', detail: '经验 (HSK 3)' });
   });
 
   it('respuesta fuera del banco → answer_out_of_range', () => {
     const r3 = group(formA(), 'R3', 1);
     r3.items[4].answer = 5;
-    expect(kinds(validateExamGroup(r3, ctx))).toContain('answer_out_of_range');
+    expect(kinds(validateExamGroup(r3, ctx, 2))).toContain('answer_out_of_range');
   });
 });
 
@@ -272,5 +278,13 @@ describe('validateExamForm', () => {
 
   it('forma A completa → []', () => {
     expect(validateExamForm(formA(), ctx)).toEqual([]);
+  });
+
+  it('forma HSK 3 validada con la estructura del HSK 2 → structure_level_mismatch', () => {
+    const form = { ...formA(), level: 3 };
+    expect(validateExamForm(form, ctx)).toContainEqual({
+      kind: 'structure_level_mismatch',
+      detail: 'forma HSK 3, estructura HSK 2',
+    });
   });
 });

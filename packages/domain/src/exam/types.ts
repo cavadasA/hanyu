@@ -48,7 +48,8 @@ export type ExamGroup =
 
 export interface ExamForm {
   code: string;
-  level: 2;
+  /** Nivel HSK de la forma: el de su carpeta exam/hsk<n>/. */
+  level: number;
   groups: Array<ExamGroup & { slug: string }>;
 }
 
