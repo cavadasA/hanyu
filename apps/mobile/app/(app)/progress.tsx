@@ -1,5 +1,6 @@
-import { ProgressScreen } from '../../src/screens/ProgressScreen';
+import { Redirect } from 'expo-router';
 
-export default function ProgressRoute() {
-  return <ProgressScreen />;
+// Progreso vive en /you/progress (P3). Esta ruta queda por los deep links antiguos.
+export default function OldProgressRoute() {
+  return <Redirect href="/you/progress" withAnchor />;
 }

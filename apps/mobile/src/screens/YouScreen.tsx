@@ -403,6 +403,11 @@ export default function YouScreen() {
         </View>
       ) : null}
 
+      <View style={styles.progressLink}>
+        <Text style={[styles.sectionTitle, { color: colors.vermilion }]}>PROGRESO</Text>
+        <Button label="Tu progreso" variant="outline" onPress={() => router.push('/you/progress')} />
+      </View>
+
       <View style={styles.actionRow}>
         <Button label="Cerrar sesión" variant="secondary" onPress={signOut} />
       </View>
@@ -428,6 +433,7 @@ export default function YouScreen() {
 }
 
 const styles = StyleSheet.create({
+  progressLink: { gap: tokens.spacing.sm, marginBottom: tokens.spacing.lg },
   dangerZone: { gap: tokens.spacing.sm, marginTop: tokens.spacing.lg },
   headerRow: {
     flexDirection: 'row',

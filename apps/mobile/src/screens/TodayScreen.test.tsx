@@ -125,6 +125,15 @@ describe('TodayScreen', () => {
     expect(screen.queryByText('Tienes un simulacro a medias')).toBeNull();
   });
 
+  it('«Ver analítica» abre Progreso dentro de Tú', async () => {
+    mockGetToday.mockResolvedValue(payload);
+    mockGetDashboard.mockResolvedValue(dashboard);
+    await renderToday();
+
+    await fireEvent.press(screen.getByText('Ver analítica'));
+    expect(mockPush).toHaveBeenLastCalledWith('/you/progress', { withAnchor: true });
+  });
+
   // El primer día, el héroe de Hoy decía «0 días de racha · Récord: 0 días».
   it('el primer día invita a empezar la racha en vez de enseñar ceros', async () => {
     mockGetToday.mockResolvedValue(payload);

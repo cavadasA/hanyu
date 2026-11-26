@@ -622,7 +622,7 @@ export default function TodayScreen() {
                 <Button
                   label="Ver analítica"
                   variant="outline"
-                  onPress={() => router.push('/progress')}
+                  onPress={() => openInTab('/you/progress', router)}
                 />
               </View>
               <Text style={[styles.taskSub, { color: colors.textMuted }]}>

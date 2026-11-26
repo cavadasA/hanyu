@@ -284,6 +284,15 @@ describe('YouScreen', () => {
     });
   });
 
+  // P3: Progreso no tenía pestaña ni botón de volver; ahora vive dentro de Tú.
+  it('«Tu progreso» abre Progreso dentro de Tú', async () => {
+    mockGetSettings.mockResolvedValue(settings);
+    await renderYou();
+
+    await fireEvent.press(screen.getByText('Tu progreso'));
+    expect(mockPush).toHaveBeenLastCalledWith('/you/progress');
+  });
+
   it('enlaza la política de privacidad y los términos', async () => {
     mockGetSettings.mockResolvedValue(settings);
     await renderYou();

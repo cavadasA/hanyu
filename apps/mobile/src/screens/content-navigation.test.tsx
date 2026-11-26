@@ -13,6 +13,18 @@ describe('content tab navigation', () => {
     mockPush.mockClear();
   });
 
+  // P3: el simulacro, lo que distingue a la app, iba escondido como segunda
+  // tarjeta dentro de Ejercicios. Ahora abre el índice de Práctica.
+  it('el simulacro HSK 2 es la primera entrada de Práctica', async () => {
+    const practice = await render(<PracticeHomeScreen />);
+    const buttons = practice.getAllByRole('button');
+
+    expect(buttons[0].props.accessibilityLabel).toBe('Simulacro HSK 2');
+    await fireEvent.press(practice.getByRole('button', { name: 'Simulacro HSK 2' }));
+    expect(mockPush).toHaveBeenLastCalledWith('/exam/next');
+    await practice.unmount();
+  });
+
   it('opens every content destination from its tab landing screen', async () => {
     const practice = await render(<PracticeHomeScreen />);
 

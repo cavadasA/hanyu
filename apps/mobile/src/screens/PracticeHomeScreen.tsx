@@ -14,9 +14,17 @@ export function PracticeHomeScreen() {
       <View style={styles.header}>
         <Text style={[styles.heading, { color: colors.text }]}>Práctica</Text>
         <Text style={[styles.subtitle, { color: colors.textMuted }]}>
-          Ejercicios y lecturas graduadas
+          Simulacros, ejercicios y lecturas graduadas
         </Text>
       </View>
+
+      <HubTile
+        icon="timer-outline"
+        title="Simulacro HSK 2"
+        description="El examen entero con el formato 3.0: 听力, 阅读 y 书写, con tiempo"
+        actionLabel="Simulacro HSK 2"
+        onPress={() => router.push('/exam/next')}
+      />
 
       <HubTile
         icon="create-outline"
