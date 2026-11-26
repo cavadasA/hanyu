@@ -227,10 +227,49 @@
 - [ ] Ejecutar `npm test` en la raíz → exit 0. Si algún paso falla por algo de otra sesión, se comprueba que no es de este plan y se anota.
 - [ ] Ejecutar `npm run coverage:levels` y copiar la cobertura a la sección «Resultado» de este plan. Commit: `docs(plan 17): resultado y cobertura por nivel`.
 
-## Lo que necesitan los planes 18–20 (se completa al cerrar)
+## Resultado (26-nov)
+
+**Commits:**
+
+| Commit | Qué |
+|---|---|
+| `8a60ea8` | Este plan |
+| `1daf05c` | Simulacro por nivel de forma |
+| `8a8e4ef` | Lecturas por nivel de serie y `syllabusLevels()` |
+| `eadb236` | Tareas y ejercicios |
+| `83310f8` | Contrato de niveles del corpus |
+| `deb68fb` | Informe de cobertura |
+| `85eef23` | Plan maestro |
+
+**Verificación:**
+- `npm test` sobre una exportación limpia de `HEAD`: vitest 103/103 ficheros y 923/923 tests.
+- En el árbol compartido pasan los typechecks y el jest de la app.
+- En ese árbol fallan 2 tests de lecturas, por las 16 lecturas y 7 series de HSK 1 que otra sesión tiene sin commitear: `series_gap` y una inferencial pendiente. Ninguna de esas lecturas está en git.
+
+**Cobertura en `master`** (`npm run coverage:levels`):
+
+| Nivel | Lecturas | Tareas comunicativas | Unidades con ejercicio | Formas del simulacro |
+|---|---|---|---|---|
+| HSK 1 | 12/30 | 0/16 | 7/23 | 0/3 |
+| HSK 2 | 48/48 | 24/16 | 11/27 | 3/3 |
+| HSK 3 | 12/40 | 0/16 | 9/25 | 0/3 |
+
+Con las 16 lecturas de HSK 1 que hay en curso, HSK 1 tendría 28/30 lecturas.
+
+**Lo que no se ha generalizado.** Siguen con los niveles 1–3 escritos a mano:
+- los importadores del sílabo (`import-syllabus.js`, `import-hsk-data.js`, `coverage-report.js`) y `build-grammar.js`. Deciden qué parte del sílabo se importa; no validan contenido.
+- los recursos de escritura (`import-hanzi-data.js` y `build-handwriting-assets.js`), con `<= 2`.
+
+## Lo que necesitan los planes 18–20
 
 - **Plan 18:**
   - `exam-structure.json` por nivel. Hoy una forma de HSK 1 o 3 da `structure_level_mismatch`, que es lo esperado.
   - `hanzi-decomposition.json` y `build-handwriting-assets.js` sólo cubren caracteres hasta HSK 2 (`hsk_level <= 2`). Una parte 书写 1 de HSK 3 necesita los 150 caracteres de escritura de HSK 3.
-- **Plan 19:** tareas y ejercicios por nivel, según el informe.
-- **Plan 20:** lecturas por nivel, según el informe. Al terminar, `STRICT = true`.
+- **Plan 19:**
+  - 16 tareas comunicativas de HSK 1 y 16 de HSK 3;
+  - ejercicios para las 16 unidades con palabras sin ejercicio de cada nivel (los códigos salen en el informe), también en HSK 2: 11/27.
+- **Plan 20:**
+  - lecturas: 18 de HSK 1 (2 con las que hay en curso) y 28 de HSK 3;
+  - al terminar, poner `STRICT = true` en `scripts/level-coverage.js`;
+  - las tres entradas de HSK 3 sin `meaning_es` (`点`, `才`, `该`).
+- **Usuario:** confirmar en el PDF oficial las filas repetidas `过` (HSK 2) y `得` (HSK 3).
