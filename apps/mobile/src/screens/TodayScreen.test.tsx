@@ -75,13 +75,13 @@ describe('TodayScreen', () => {
     jest.restoreAllMocks();
   });
 
-  it('renders date and HSK badge without greeting', async () => {
-    mockGetToday.mockResolvedValue(payload);
+  it('renders date and the current level badge without greeting', async () => {
+    mockGetToday.mockResolvedValue({ ...payload, profile: { ...payload.profile, current_level: 3 } });
     mockGetDashboard.mockResolvedValue(dashboard);
 
     await renderToday();
 
-    expect(screen.getByText(/HSK2/)).toBeTruthy();
+    expect(screen.getByText('HSK 3')).toBeTruthy();
     expect(screen.queryByText('Good morning')).toBeNull();
   });
 
@@ -383,30 +383,57 @@ describe('TodayScreen', () => {
 
   // P4: «Empezar examen» abría Repasos en modo Repasar; ahora el paso es el
   // simulacro, sin exigir fecha, y no se destaca como lo siguiente por hacer.
+  // Plan 15: se llama «Simulacro», sin nivel fijo, y sólo sale si el plan lo trae.
   it('el paso de examen abre el simulacro, con o sin fecha, sin destacarse', async () => {
     mockGetToday.mockResolvedValue({
       ...payload,
-      steps: [{ kind: 'exam', status: 'ready', payload: { exam_date: null } }],
+      steps: [{ kind: 'exam', status: 'ready', payload: { exam_date: null, level: 2, purpose: 'exam' } }],
     });
     mockGetDashboard.mockResolvedValue(dashboard);
 
     await renderToday();
 
-    expect(screen.getByText('Simulacro HSK 2')).toBeTruthy();
+    expect(screen.getByText('Simulacro')).toBeTruthy();
+    expect(screen.queryByText(/Simulacro HSK/)).toBeNull();
     expect(screen.getByText('Cuando quieras: te dice dónde estás')).toBeTruthy();
     await fireEvent.press(screen.getByText('Hacer un simulacro'));
     expect(mockPush).toHaveBeenLastCalledWith('/exam/next');
   });
 
-  it('con fecha de examen, el paso la dice', async () => {
+  it('con fecha de examen, el paso dice el nivel y la fecha', async () => {
     mockGetToday.mockResolvedValue({
       ...payload,
-      steps: [{ kind: 'exam', status: 'ready', payload: { exam_date: '2027-05-15' } }],
+      steps: [{ kind: 'exam', status: 'ready', payload: { exam_date: '2027-05-15', level: 3, purpose: 'exam' } }],
     });
     mockGetDashboard.mockResolvedValue(dashboard);
 
     await renderToday();
 
-    expect(screen.getByText('Tu examen: 15 de mayo de 2027')).toBeTruthy();
+    expect(screen.getByText('Tu examen de HSK 3: 15 de mayo de 2027')).toBeTruthy();
+  });
+
+  it('como prueba de nivel, el paso lo dice', async () => {
+    mockGetToday.mockResolvedValue({
+      ...payload,
+      steps: [{ kind: 'exam', status: 'ready', payload: { exam_date: null, level: 1, purpose: 'level_check' } }],
+    });
+    mockGetDashboard.mockResolvedValue(dashboard);
+
+    await renderToday();
+
+    expect(screen.getByText('Casi has terminado HSK 1: comprueba tu nivel')).toBeTruthy();
+  });
+
+  it('sin paso de examen en el plan no hay simulacro', async () => {
+    mockGetToday.mockResolvedValue({
+      ...payload,
+      steps: [{ kind: 'reviews', status: 'ready', payload: { count: 3, completed: 0, target: 200 } }],
+    });
+    mockGetDashboard.mockResolvedValue(dashboard);
+
+    await renderToday();
+
+    expect(screen.queryByText('Simulacro')).toBeNull();
+    expect(screen.queryByText('Hacer un simulacro')).toBeNull();
   });
 });

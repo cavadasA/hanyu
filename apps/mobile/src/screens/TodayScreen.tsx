@@ -120,14 +120,23 @@ const STEP_LABELS: Record<PlanStep['kind'], string> = {
   new_items: 'Palabras nuevas',
   reading: 'Lectura',
   exercises: 'Ejercicios',
-  exam: 'Simulacro HSK 2',
+  exam: 'Simulacro',
 };
 
-/** «Tu examen: 15 de mayo de 2027», o una invitación si aún no hay fecha. */
-function examSub(examDate: unknown): string {
+/**
+ * «Tu examen de HSK 3: 15 de mayo de 2027»; sin fecha, una invitación; como
+ * prueba de nivel (Plan 15), «Casi has terminado HSK 1: comprueba tu nivel».
+ */
+function examSub(payload: Record<string, unknown>): string {
+  const level = typeof payload.level === 'number' ? payload.level : null;
+  if (payload.purpose === 'level_check' && level !== null) {
+    return `Casi has terminado HSK ${level}: comprueba tu nivel`;
+  }
+  const examDate = payload.exam_date;
   const match = typeof examDate === 'string' ? /^(\d{4})-(\d{2})-(\d{2})/.exec(examDate) : null;
   if (!match) return 'Cuando quieras: te dice dónde estás';
-  return `Tu examen: ${Number(match[3])} de ${MONTHS[Number(match[2]) - 1]} de ${match[1]}`;
+  const which = level !== null ? `Tu examen de HSK ${level}` : 'Tu examen';
+  return `${which}: ${Number(match[3])} de ${MONTHS[Number(match[2]) - 1]} de ${match[1]}`;
 }
 
 /** «18 repasos», «3 en reaprendizaje», «10 palabras nuevas». */
@@ -188,7 +197,7 @@ function planStepTask(
     sub: step.status === 'unavailable'
       ? unavailableToText(step.reason, step.kind)
       : step.kind === 'exam'
-        ? examSub(payload.exam_date)
+        ? examSub(payload)
         : progressSub,
     why,
     unitTitle,
@@ -467,7 +476,7 @@ export default function TodayScreen() {
           </Text>
         </View>
         {today ? (
-          <Badge label={`HSK${today.profile.current_level ?? 2}`} />
+          <Badge label={`HSK ${today.profile.current_level ?? 1}`} />
         ) : null}
       </View>
 
