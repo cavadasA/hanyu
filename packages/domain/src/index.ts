@@ -31,6 +31,7 @@ export { checkAnswerRules, checkAnswerShape, hanziLength, markerSegments, type A
 export { validateCommunicativeTask, type TaskIssue, type TaskIssueKind } from './expression/validate-task';
 export * from './exam/timeline';
 export * from './exam/components';
+export * from './exam/sentence';
 export { IMAGE_MAX_BYTES, validateImageManifest, type ImageIssue, type ImageIssueKind, type ImageManifest } from './media/manifest';
 export * from './expression/recognize-handwriting';
 export { planExpressionSession, type ExpressionItem, type ExpressionSessionInput } from './expression/plan-session';

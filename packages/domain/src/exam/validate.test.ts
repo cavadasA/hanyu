@@ -1,13 +1,14 @@
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import type { ExamForm, ExamGroup, ExamLine, ExamStructure, Printed } from './types.ts';
+import { examPartKind, type ExamForm, type ExamGroup, type ExamLine, type ExamStructure, type Printed } from './types.ts';
 import { validateExamForm, validateExamGroup, type ExamValidationContext } from './validate.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../../..');
-const structure = JSON.parse(
-  readFileSync(resolve(root, 'server/db/seeds/exam/hsk2/structure.json'), 'utf8'),
+const structureOf = (level: number) => JSON.parse(
+  readFileSync(resolve(root, `server/db/seeds/exam/hsk${level}/structure.json`), 'utf8'),
 ) as ExamStructure;
+const structure = structureOf(2);
 
 const WORDS_1_2 = [
   '我', '你', '他', '她', '是', '好', '吗', '呢', '的', '了', '不', '很', '在', '去', '喝', '茶',
@@ -39,8 +40,12 @@ const p = (zh: string, pinyin = 'pīnyīn'): Printed => ({ zh, pinyin });
 const line = (zh: string, speaker: 'F' | 'M' = 'F'): ExamLine => ({ zh, pinyin: 'pīnyīn', speaker });
 const images = (from: number, count: number) => Array.from({ length: count }, (_, index) => `img-${from + index}`);
 
+/** Los grupos llevan el tipo de su parte, como hace el cargador (scripts/lib/exam.js). */
+const withKinds = (groups: Array<Record<string, unknown> & { slug: string; part: string }>, from = structure) =>
+  groups.map(entry => ({ ...entry, kind: examPartKind(from, entry.part) })) as unknown as Array<ExamGroup & { slug: string }>;
+
 function formA(): ExamForm {
-  const groups: Array<ExamGroup & { slug: string }> = [
+  const groups = withKinds([
     {
       slug: 'a-l1',
       part: 'L1',
@@ -134,12 +139,12 @@ function formA(): ExamForm {
         { sentence: p('这是我的（ ）。'), answer: '书' },
       ],
     },
-  ];
+  ]);
   return { code: 'A', level: 2, groups };
 }
 
-const group = <P extends ExamGroup['part']>(form: ExamForm, part: P, index = 0) =>
-  form.groups.filter(entry => entry.part === part)[index] as ExamGroup & { part: P; slug: string };
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const group = (form: ExamForm, part: string, index = 0): any => form.groups.filter(entry => entry.part === part)[index];
 const kinds = (issues: Array<{ kind: string }>) => issues.map(issue => issue.kind);
 
 describe('validateExamGroup', () => {
@@ -285,6 +290,115 @@ describe('validateExamForm', () => {
     expect(validateExamForm(form, ctx)).toContainEqual({
       kind: 'structure_level_mismatch',
       detail: 'forma HSK 3, estructura HSK 2',
+    });
+  });
+});
+
+describe('tipos de parte en otros niveles', () => {
+  const ctx1: ExamValidationContext = { ...ctx, structure: structureOf(1) };
+  const ctx3: ExamValidationContext = { ...ctx, structure: structureOf(3) };
+  const z = (zh: string): Printed => ({ zh });
+  const zl = (zh: string, speaker: 'F' | 'M' = 'F'): ExamLine => ({ zh, speaker });
+  const abc = [z('家'), z('学校'), z('朋友家')] as [Printed, Printed, Printed];
+
+  it('un grupo con un tipo distinto del de su parte → kind_mismatch', () => {
+    const l1 = { ...group(formA(), 'L1'), kind: 'image_match' };
+    expect(validateExamGroup(l1, ctx, 2)).toEqual([
+      { kind: 'kind_mismatch', detail: 'L1 es image_triple, el grupo es image_match' },
+    ]);
+  });
+
+  it('una parte que el nivel no tiene → kind_mismatch', () => {
+    const w1 = group(formA(), 'W1');
+    expect(kinds(validateExamGroup(w1, ctx1, 1))).toEqual(['kind_mismatch']);
+  });
+
+  it('HSK 1 L2: la pregunta es el audio; sin pregunta aparte no hay issues, con ella → question_invalid', () => {
+    const l2 = {
+      slug: 'l2', part: 'L2', kind: 'audio_choice',
+      items: [{ audio: [line('你去哪儿？', 'M')], options: [p('学校'), p('家'), p('朋友家')], answer: 0 }],
+    } as unknown as ExamGroup;
+    expect(validateExamGroup(l2, ctx1, 1)).toEqual([]);
+    const withQuestion = { ...l2, items: [{ ...(l2 as any).items[0], question: line('他去哪儿？') }] } as unknown as ExamGroup;
+    expect(kinds(validateExamGroup(withQuestion, ctx1, 1))).toEqual(['question_invalid']);
+  });
+
+  it('HSK 2 L3 sin pregunta en audio → question_invalid', () => {
+    const l3 = group(formA(), 'L3');
+    delete l3.items[0].question;
+    expect(validateExamGroup(l3, ctx, 2)).toContainEqual(
+      { kind: 'question_invalid', question_index: 0, detail: 'falta la pregunta en audio' },
+    );
+  });
+
+  it('HSK 3 no imprime pinyin: un texto con pinyin → pinyin_not_printed', () => {
+    const r3 = {
+      slug: 'r3', part: 'R3', kind: 'passage_choice',
+      items: [{ passage: p('我在家看书。'), question: z('★ 他在：'), options: abc, answer: 0 }],
+    } as unknown as ExamGroup;
+    expect(validateExamGroup(r3, ctx3, 3)).toEqual([{ kind: 'pinyin_not_printed', question_index: 0, detail: '我在家看书。' }]);
+  });
+
+  it('HSK 3 书写 1 sin el pinyin del hueco → missing_pinyin; con él, sin issues', () => {
+    const w1 = { slug: 'w1', part: 'W1', kind: 'handwrite', items: [{ sentence: z('我是（ ）生。'), answer: '学' }] } as unknown as ExamGroup;
+    expect(kinds(validateExamGroup(w1, ctx3, 3))).toEqual(['missing_pinyin']);
+    const ok = { ...w1, items: [{ sentence: z('我是（ ）生。'), blank_pinyin: 'xué', answer: '学' }] } as unknown as ExamGroup;
+    expect(validateExamGroup(ok, ctx3, 3)).toEqual([]);
+  });
+
+  it('texto compartido y texto propio a la vez → shared_stimulus_invalid', () => {
+    const r3 = {
+      slug: 'r3', part: 'R3', kind: 'passage_choice', passage: z('我在家看书。'),
+      items: [
+        { question: z('★ 他在：'), options: abc, answer: 0 },
+        { passage: z('我在家看书。'), question: z('★ 他在：'), options: abc, answer: 1 },
+      ],
+    } as unknown as ExamGroup;
+    expect(validateExamGroup(r3, ctx3, 3)).toEqual([
+      { kind: 'shared_stimulus_invalid', question_index: 1, detail: 'texto propio en un grupo de texto compartido' },
+    ]);
+  });
+
+  it('texto compartido en una parte que no lo tiene → shared_stimulus_invalid', () => {
+    const r4 = {
+      slug: 'r4', part: 'R4', kind: 'passage_choice', passage: p('我在家看书。'),
+      items: [{ question: p('★ 他在：'), options: [p('家'), p('学校'), p('朋友家')], answer: 0 }],
+    } as unknown as ExamGroup;
+    expect(kinds(validateExamGroup(r4, ctx1, 1))).toContain('shared_stimulus_invalid');
+  });
+
+  it('HSK 3 L3 con texto compartido: el audio de grupo y cada pregunta, sin audio propio', () => {
+    const shared = {
+      slug: 'l3', part: 'L3', kind: 'audio_choice', audio: [zl('我明天去学校。')],
+      items: [
+        { question: zl('他明天去哪儿？', 'M'), options: abc, answer: 1 },
+        { question: zl('他什么时候去学校？', 'M'), options: [z('今天'), z('明天'), z('朋友家')], answer: 1 },
+      ],
+    } as unknown as ExamGroup;
+    expect(kinds(validateExamGroup(shared, ctx3, 3)).filter(kind => kind !== 'unknown_vocabulary')).toEqual([]);
+  });
+
+  it('造句 con una referencia que no cumple la regla → sentence_invalid', () => {
+    const w2 = {
+      slug: 'w2', part: 'W2', kind: 'sentence',
+      items: [{ word: z('朋友'), answer: '我有一个朋友。' }, { word: z('学校'), answer: '我明天去学校' }],
+    } as unknown as ExamGroup;
+    expect(validateExamGroup(w2, ctx3, 3)).toEqual([
+      { kind: 'sentence_invalid', question_index: 1, detail: '我明天去学校: no_final_punctuation' },
+    ]);
+  });
+
+  it('una forma de HSK 3 con un solo texto compartido en R3 → shared_stimulus_invalid', () => {
+    const r3 = (slug: string, passage: boolean, count: number) => ({
+      slug, part: 'R3', kind: 'passage_choice', ...(passage ? { passage: z('我在家看书。') } : {}),
+      items: Array.from({ length: count }, (_, index) => ({
+        ...(passage ? {} : { passage: z('我在家看书。') }), question: z('★ 他在：'), options: abc, answer: index % 3,
+      })),
+    });
+    const form = { code: 'A', level: 3, groups: [r3('r3-1', false, 6), r3('r3-2', true, 4)] } as unknown as ExamForm;
+    expect(validateExamForm(form, ctx3)).toContainEqual({
+      kind: 'shared_stimulus_invalid',
+      detail: 'R3: textos compartidos de [4] preguntas, la estructura pide [2, 2]',
     });
   });
 });

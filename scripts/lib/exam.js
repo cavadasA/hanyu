@@ -13,7 +13,8 @@ export const seedDir = join(rootDir, 'server', 'db', 'seeds');
 export const examDir = join(seedDir, 'exam');
 
 const readJson = path => JSON.parse(readFileSync(path, 'utf8'));
-const PART_ORDER = ['L1', 'L2', 'L3', 'R1', 'R2', 'R3', 'R4', 'W1', 'W2'];
+const SECTION_OF = { L: 'listening', R: 'reading', W: 'writing' };
+const SECTION_ORDER = 'LRW';
 
 /** La estructura de un nivel. Una carpeta de nivel sin structure.json es un error. */
 export function loadExamStructure(level, dir = examDir) {
@@ -26,20 +27,38 @@ export function loadExamInstructions(level, dir = examDir) {
   return readJson(join(dir, `hsk${level}`, 'instructions.json'));
 }
 
+/** L1-01 < L2-01 < … < R1-01 < … < W2-01: sección, parte y número de grupo. */
 function groupOrder(file) {
   const [part, number] = file.replace(/\.json$/, '').split('-');
-  return [PART_ORDER.indexOf(part), Number(number)];
+  return [SECTION_ORDER.indexOf(part[0]) * 10 + Number(part.slice(1)), Number(number)];
 }
 
+/** Tipo de la parte de un grupo según la estructura del nivel (`L2` → `audio_choice` en HSK 1). */
+function kindOf(structure, part) {
+  const section = structure.sections.find(entry => entry.code === SECTION_OF[part[0]]);
+  return section?.parts.find(entry => entry.code === part.slice(1))?.kind;
+}
+
+/**
+ * Los grupos de una forma, cada uno con el `kind` de su parte. El tipo lo declara solo la
+ * estructura: un fichero de grupo que lo repite es un error, no una segunda fuente de verdad.
+ * Una parte que la estructura no tiene queda sin `kind` y el validador la rechaza.
+ */
 export function loadExamForm(level, code, dir = examDir) {
   const formDir = join(dir, `hsk${level}`, code);
+  const structure = loadExamStructure(level, dir);
   const files = readdirSync(formDir)
     .filter(file => /^[LRW]\d-\d{2}\.json$/.test(file))
     .sort((left, right) => {
       const [a, b] = [groupOrder(left), groupOrder(right)];
       return a[0] - b[0] || a[1] - b[1];
     });
-  return { code, level, groups: files.map(file => readJson(join(formDir, file))) };
+  const groups = files.map(file => {
+    const group = readJson(join(formDir, file));
+    if ('kind' in group) throw new Error(`${formDir}/${file}: el tipo de la parte lo da structure.json, no el grupo`);
+    return { ...group, kind: kindOf(structure, group.part) };
+  });
+  return { code, level, groups };
 }
 
 /** Códigos de las formas de un nivel (directorios bajo exam/hsk<n>/), en orden. */

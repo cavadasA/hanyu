@@ -33,20 +33,25 @@ export const defaultOutFile = join(seedDir, 'exam-forms.json');
 const readJson = path => JSON.parse(readFileSync(path, 'utf8'));
 const joinZh = lines => lines.map(line => line.zh).join('/');
 
-/** Una firma por pregunta: lo que se oye o se lee, sin las opciones. */
+/**
+ * Una firma por pregunta: lo que se oye o se lee, sin las opciones, con el tipo de parte.
+ * Sin nivel: la misma pregunta tampoco se repite entre el simulacro de un nivel y el de otro.
+ */
 export function questionSignatures(group) {
+  const tag = group.kind;
   return group.items.map(item => {
-    switch (group.part) {
-      case 'L1': return `L1|${joinZh(item.audio)}`;
-      case 'L2': return `L2|${joinZh(item.audio)}`;
-      case 'R1': return `R1|${item.text.zh}`;
-      case 'L3': return `L3|${joinZh([...item.audio, item.question])}`;
-      case 'R2':
-      case 'R3': return `${group.part}|${item.text.zh}`;
-      case 'R4': return `R4|${item.passage.zh}/${item.question.zh}`;
-      case 'W1': return `W1|${item.word.zh}#${item.target_index}`;
-      case 'W2': return `W2|${item.sentence.zh}`;
-      default: throw new Error(`Parte desconocida: ${group.part}`);
+    switch (group.kind) {
+      case 'image_triple': return `${tag}|${joinZh(item.audio)}`;
+      case 'image_match': return `${tag}|${item.audio ? joinZh(item.audio) : item.text.zh}`;
+      case 'audio_choice':
+        return `${tag}|${joinZh([...(item.audio ?? group.audio ?? []), ...(item.question ? [item.question] : [])])}`;
+      case 'bank_match':
+      case 'bank_fill': return `${tag}|${item.text.zh}`;
+      case 'passage_choice': return `${tag}|${(item.passage ?? group.passage).zh}/${item.question.zh}`;
+      case 'component': return `${tag}|${item.word.zh}#${item.target_index}`;
+      case 'handwrite': return `${tag}|${item.sentence.zh}`;
+      case 'sentence': return `${tag}|${item.word.zh}`;
+      default: throw new Error(`Tipo de parte desconocido en ${group.part}: ${group.kind}`);
     }
   });
 }
@@ -54,7 +59,7 @@ export function questionSignatures(group) {
 /** SVG del carácter incompleto de cada pregunta de 书写 1 (y de su ejemplo): `<slug>:<índice>`. */
 export function characterImages(form, decomposition) {
   const images = {};
-  for (const group of form.groups.filter(entry => entry.part === 'W1')) {
+  for (const group of form.groups.filter(entry => entry.kind === 'component')) {
     const entries = [
       ...(group.example ? [['example', group.example]] : []),
       ...group.items.map((item, index) => [String(index), item]),

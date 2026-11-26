@@ -137,9 +137,10 @@ describe('questionSignatures', () => {
     const l3 = {
       slug: 'a-l3',
       part: 'L3',
+      kind: 'audio_choice',
       items: [{ audio: [line('你去哪儿？'), line('去学校。', 'M')], question: line('他去哪儿？'), options: [p('a'), p('b'), p('c')], answer: 0 }],
     };
-    expect(questionSignatures(l3)).toEqual(['L3|你去哪儿？/去学校。/他去哪儿？']);
+    expect(questionSignatures(l3)).toEqual(['audio_choice|你去哪儿？/去学校。/他去哪儿？']);
   });
 });
 
@@ -148,6 +149,7 @@ describe('characterImages', () => {
     const w1 = {
       slug: 'a-w1',
       part: 'W1',
+      kind: 'component',
       bank: ['亻', '子', '讠', '日', '女', '口'],
       example: { word: p('你好'), target_index: 0, answer: 0 },
       items: [{ word: p('写字'), target_index: 1, answer: 1 }],
