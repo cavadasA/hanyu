@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { buildSeedSql, spanishTitle } from './build-supabase-seed.js';
+import { loadCommunicativeTasks } from './build-communicative.js';
+import { loadExercises } from './build-exercises.js';
 
 describe('buildSeedSql', () => {
   const { sql, counts } = buildSeedSql();
@@ -20,7 +22,9 @@ describe('buildSeedSql', () => {
     expect(sql).toContain("('2-22-rechazar-una-invitacion', 2, ");
     expect(sql).toContain("array['rechazar la invitación', 'dar un motivo', 'proponer otro día']::text[]");
     expect(sql).toContain('on conflict (slug) do update set hsk_level = excluded.hsk_level');
-    expect(counts.communicative_tasks).toBe(24);
+    // Todas las del catálogo, de todos los niveles (24 de HSK 2 y las del Plan 19).
+    expect(counts.communicative_tasks).toBe(loadCommunicativeTasks().length);
+    expect(counts.communicative_tasks).toBeGreaterThanOrEqual(56);
   });
 
   it('builds seed SQL for words, grammar, and exercises', () => {
@@ -49,7 +53,8 @@ describe('buildSeedSql', () => {
     expect(generated.counts.characters).toBe(655);
     expect(generated.counts.grammar_points).toBeGreaterThan(0);
     expect(generated.counts.grammar_prerequisites).toBe(13);
-    expect(generated.counts.generated_exercises).toBe(90);
+    expect(generated.counts.generated_exercises).toBe(loadExercises().length);
+    expect(generated.counts.generated_exercises).toBeGreaterThanOrEqual(143);
     expect(generated.counts.exam_structures).toBe(3);
     expect(generated.sql).toContain('introduce la causa');
   });
