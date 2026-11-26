@@ -42,8 +42,8 @@ export interface SeriesDeclaration {
   topic: ReadingTopic;
   characters: SeriesCharacter[];
   planned_episodes: number;
-  /** Nivel HSK de las lecturas de la serie. Sin él, 2: el catálogo empezó por HSK 2. */
-  hsk_level?: number;
+  /** Nivel HSK de las lecturas de la serie: su vocabulario se valida contra él. Obligatorio. */
+  hsk_level: number;
   /** Voz que lee los textos que no son diálogo. */
   narrator_voice?: string;
 }
@@ -56,14 +56,16 @@ export type CatalogIssueKind =
   | 'topic_missing'
   | 'orphan_reading'
   | 'character_absent'
-  | 'format_unbalanced';
+  | 'format_unbalanced'
+  | 'series_level_missing'
+  | 'level_mismatch';
 
 export interface CatalogIssue {
   kind: CatalogIssueKind;
   detail: string;
 }
 
-export type CatalogReading = Pick<ReadingSource, 'slug' | 'topic' | 'sentences'> & {
+export type CatalogReading = Pick<ReadingSource, 'slug' | 'topic' | 'sentences' | 'hsk_level'> & {
   series: string | null;
   series_index: number | null;
   format?: string;
@@ -72,6 +74,35 @@ export type CatalogReading = Pick<ReadingSource, 'slug' | 'topic' | 'sentences'>
 const FORMATS = ['short_text', 'story', 'dialogue'] as const;
 /** Mínimo de cada formato en el corpus: ninguno puede quedar por debajo. */
 const MIN_FORMAT_SHARE = 0.25;
+
+/**
+ * El nivel de una lectura es el de su serie. Cada serie lo declara con un nivel del
+ * sílabo presente (`levels`), y cada lectura repite el de su serie: sin valores por
+ * defecto, porque un nivel supuesto valida el vocabulario contra el nivel equivocado.
+ */
+export function validateSeriesLevels(
+  readings: CatalogReading[],
+  series: SeriesDeclaration[],
+  levels: number[],
+): CatalogIssue[] {
+  const issues: CatalogIssue[] = [];
+  for (const declaration of series) {
+    if (!Number.isInteger(declaration.hsk_level) || !levels.includes(declaration.hsk_level)) {
+      issues.push({ kind: 'series_level_missing', detail: declaration.code });
+    }
+  }
+  const byCode = new Map(series.map(declaration => [declaration.code, declaration]));
+  for (const reading of readings) {
+    const declaration = reading.series ? byCode.get(reading.series) : undefined;
+    if (declaration && Number.isInteger(declaration.hsk_level) && declaration.hsk_level !== reading.hsk_level) {
+      issues.push({
+        kind: 'level_mismatch',
+        detail: `${reading.slug}: lectura HSK ${reading.hsk_level}, serie HSK ${declaration.hsk_level}`,
+      });
+    }
+  }
+  return issues;
+}
 
 export function validateCatalogShape(
   readings: CatalogReading[],

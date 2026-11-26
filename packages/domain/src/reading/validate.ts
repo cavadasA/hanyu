@@ -22,7 +22,8 @@ export type IssueKind =
   | 'inference_is_literal'
   | 'rationale_missing'
   | 'inference_not_last'
-  | 'no_inferential';
+  | 'no_inferential'
+  | 'invalid_level';
 
 export interface ValidationIssue {
   kind: IssueKind;
@@ -142,12 +143,14 @@ export function validateReading(
 
   const text = reading.sentences.map(sentence => sentence.zh).join('');
   const length = [...text].filter(character => !/[。！？…，、；："'（）]/.test(character)).length;
-  const bounds = LENGTH[reading.hsk_level as 1 | 2 | 3] ?? LENGTH[2];
+  const bounds = LENGTH[reading.hsk_level as keyof typeof LENGTH] as { min: number; max: number } | undefined;
 
-  if (length < bounds.min) {
+  if (!bounds) {
+    issues.push({ kind: 'invalid_level', detail: String(reading.hsk_level) });
+  } else if (length < bounds.min) {
     issues.push({ kind: 'too_short', detail: `${length} < ${bounds.min}` });
   }
-  if (length > bounds.max) {
+  if (bounds && length > bounds.max) {
     issues.push({ kind: 'too_long', detail: `${length} > ${bounds.max}` });
   }
 

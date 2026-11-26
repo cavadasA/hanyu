@@ -97,6 +97,12 @@ describe('validateReading', () => {
     expect(validateReading(reading, context).map(i => i.kind)).toContain('too_long');
   });
 
+  it('una lectura de un nivel sin longitudes definidas → invalid_level, no las de HSK 2', () => {
+    const reading = { ...valid, hsk_level: 4 };
+
+    expect(validateReading(reading, { ...context, max_level: 4 })).toContainEqual({ kind: 'invalid_level', detail: '4' });
+  });
+
   it('exige que la respuesta correcta no esté siempre en la misma posición', () => {
     const reading = {
       ...valid,

@@ -1,6 +1,7 @@
 [
   {
     "code": "casa",
+    "hsk_level": 2,
     "title": "我们一家",
     "topic": "vida diaria",
     "planned_episodes": 6,
@@ -15,6 +16,7 @@
   },
   {
     "code": "escuela",
+    "hsk_level": 2,
     "title": "新同学",
     "topic": "estudio",
     "planned_episodes": 6,
@@ -27,6 +29,7 @@
   },
   {
     "code": "oficina",
+    "hsk_level": 2,
     "title": "新工作",
     "topic": "trabajo",
     "planned_episodes": 5,
@@ -39,6 +42,7 @@
   },
   {
     "code": "fiesta",
+    "hsk_level": 2,
     "title": "小雨的生日",
     "topic": "eventos",
     "planned_episodes": 5,
@@ -51,6 +55,7 @@
   },
   {
     "code": "viaje",
+    "hsk_level": 2,
     "title": "第一次去中国",
     "topic": "lugares",
     "planned_episodes": 5,
@@ -62,6 +67,7 @@
   },
   {
     "code": "tienda",
+    "hsk_level": 2,
     "title": "小林买东西",
     "topic": "compras",
     "planned_episodes": 6,
@@ -74,6 +80,7 @@
   },
   {
     "code": "salud",
+    "hsk_level": 2,
     "title": "陈东生病了",
     "topic": "salud",
     "planned_episodes": 5,
@@ -86,6 +93,7 @@
   },
   {
     "code": "ocio",
+    "hsk_level": 2,
     "title": "周末做什么",
     "topic": "ocio",
     "planned_episodes": 5,
@@ -97,6 +105,7 @@
   },
   {
     "code": "vecinos",
+    "hsk_level": 2,
     "title": "楼上的人",
     "topic": "comunicación interpersonal",
     "planned_episodes": 5,

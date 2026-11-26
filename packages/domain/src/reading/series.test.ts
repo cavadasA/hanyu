@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { validateCatalogShape, type SeriesDeclaration } from './series';
+import { validateCatalogShape, validateSeriesLevels, type SeriesDeclaration } from './series';
 
 const tienda: SeriesDeclaration = {
   code: 'tienda',
@@ -7,6 +7,7 @@ const tienda: SeriesDeclaration = {
   topic: 'compras',
   characters: [{ name: '小林', role_es: 'estudiante' }],
   planned_episodes: 2,
+  hsk_level: 2,
 };
 
 const trabajo: SeriesDeclaration = {
@@ -15,6 +16,7 @@ const trabajo: SeriesDeclaration = {
   topic: 'trabajo',
   characters: [{ name: '王明', role_es: 'oficinista' }],
   planned_episodes: 2,
+  hsk_level: 2,
 };
 
 function episode(series: string | null, series_index: number | null, topic: string, zh = '小林去商店。王明也去。') {
@@ -23,6 +25,7 @@ function episode(series: string | null, series_index: number | null, topic: stri
     topic,
     series,
     series_index,
+    hsk_level: 2,
     sentences: [{ zh, pinyin: '', es: '' }],
   };
 }
@@ -131,5 +134,33 @@ describe('reparto de formatos', () => {
 
     expect(validateCatalogShape(readings, [{ ...tienda, planned_episodes: 4 }], { topics: ['compras'] })
       .filter(issue => issue.kind === 'format_unbalanced')).toEqual([]);
+  });
+});
+
+describe('validateSeriesLevels', () => {
+  it('un catálogo en el que cada serie declara su nivel y sus lecturas lo comparten → []', () => {
+    expect(validateSeriesLevels(complete, [tienda, trabajo], [1, 2, 3])).toEqual([]);
+  });
+
+  it('una serie sin hsk_level → series_level_missing: no se supone HSK 2', () => {
+    const { hsk_level: _, ...sinNivel } = tienda;
+    expect(validateSeriesLevels(complete, [sinNivel as SeriesDeclaration, trabajo], [1, 2, 3])).toContainEqual({
+      kind: 'series_level_missing',
+      detail: 'tienda',
+    });
+  });
+
+  it('una serie de un nivel que no está en el sílabo → series_level_missing', () => {
+    expect(validateSeriesLevels(complete, [{ ...tienda, hsk_level: 7 }, trabajo], [1, 2, 3])).toContainEqual({
+      kind: 'series_level_missing',
+      detail: 'tienda',
+    });
+  });
+
+  it('una lectura de HSK 1 en una serie de HSK 2 → level_mismatch', () => {
+    const readings = [{ ...episode('tienda', 1, 'compras'), hsk_level: 1 }];
+    expect(validateSeriesLevels(readings, [tienda], [1, 2, 3])).toEqual([
+      { kind: 'level_mismatch', detail: 'tienda-1: lectura HSK 1, serie HSK 2' },
+    ]);
   });
 });

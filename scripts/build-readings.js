@@ -9,7 +9,9 @@ import { validateReading } from '../packages/domain/src/reading/validate.ts';
 import {
   COMPLETENESS_KINDS,
   validateCatalogShape,
+  validateSeriesLevels,
 } from '../packages/domain/src/reading/series.ts';
+import { syllabusLevels } from './lib/corpus-levels.js';
 import { defaultContentDir, defaultIndexFile, findManifests } from './lib/media.js';
 import { clipKey } from './lib/reading-audio.js';
 import { loadWordRows, readingSenses } from './lib/reading-senses.js';
@@ -54,7 +56,7 @@ export function loadReadings(readingDir = defaultReadingDir) {
 
 export function loadDictionary() {
   const dictionary = [];
-  for (const level of [1, 2, 3]) {
+  for (const level of syllabusLevels(seedDir)) {
     for (const word of JSON.parse(
       readFileSync(join(seedDir, `hsk${level}-words.json`), 'utf8'),
     )) {
@@ -124,12 +126,16 @@ export function validateCatalog({ readingsDir, seriesFile, audioDir, mediaIndexF
   const audioOf = loadReadingAudio({ audioDir, mediaIndexFile });
   const words = loadWordRows();
 
+  const levelOfSeries = new Map(series.map(declaration => [declaration.code, declaration.hsk_level]));
+
   return loadReadings(readingsDir).map(reading => ({
     slug: reading.slug,
     issues: [
       ...validateReading(reading, {
         dictionary,
-        max_level: reading.hsk_level,
+        // El nivel de la lectura es el de su serie. Una lectura sin serie conocida, o
+        // de otro nivel, ya rompe validateCatalogStructure; aquí se valida con el suyo.
+        max_level: levelOfSeries.get(reading.series) ?? reading.hsk_level,
         target_word_ids: [],
         grammar_points,
         proper_nouns: properNounsFor(reading, series),
@@ -150,17 +156,18 @@ export function validateCatalog({ readingsDir, seriesFile, audioDir, mediaIndexF
 export function validateCatalogStructure({ readingsDir, seriesFile, complete = false } = {}) {
   const readings = loadReadings(readingsDir);
   const series = loadSeries(seriesFile);
-  const levelOf = declaration => declaration.hsk_level ?? 2;
-  const levels = [...new Set([...readings.map(reading => reading.hsk_level), ...series.map(levelOf)])].sort();
+  const levels = [...new Set([...readings.map(reading => reading.hsk_level), ...series.map(entry => entry.hsk_level)])]
+    .filter(Number.isInteger)
+    .sort((a, b) => a - b);
 
-  const issues = levels.flatMap(level => {
-    const levelSeries = series.filter(declaration => levelOf(declaration) === level);
+  const issues = [...validateSeriesLevels(readings, series, syllabusLevels(seedDir)), ...levels.flatMap(level => {
+    const levelSeries = series.filter(declaration => declaration.hsk_level === level);
     return validateCatalogShape(
       readings.filter(reading => reading.hsk_level === level),
       levelSeries,
       level === 2 ? {} : { topics: [...new Set(levelSeries.map(declaration => declaration.topic))] },
     );
-  });
+  })];
   return complete ? issues : issues.filter(issue => !COMPLETENESS_KINDS.includes(issue.kind));
 }
 

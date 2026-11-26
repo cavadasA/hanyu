@@ -132,7 +132,7 @@ describe('catálogo de lecturas', () => {
   });
 
   it('las series de HSK 2 suman las 48 lecturas del plan y cubren los nueve temas', () => {
-    const series = loadSeries().filter(entry => (entry.hsk_level ?? 2) === 2);
+    const series = loadSeries().filter(entry => entry.hsk_level === 2);
 
     expect(series.reduce((total, entry) => total + entry.planned_episodes, 0)).toBe(48);
     expect(new Set(series.map(entry => entry.topic)).size).toBe(9);
@@ -151,7 +151,28 @@ describe('catálogo de lecturas', () => {
   it('una lectura de HSK 1 no puede ir en una serie de HSK 2', () => {
     const catalog = fixtureCatalog({ series: ['tienda'], readingSeries: 'tienda', level: 1, seriesLevel: 2 });
 
-    expect(validateCatalogStructure(catalog).map(issue => issue.kind)).toContain('series_unknown');
+    expect(validateCatalogStructure(catalog)).toContainEqual({
+      kind: 'level_mismatch',
+      detail: 'market-03-buying-fruit: lectura HSK 1, serie HSK 2',
+    });
+  });
+
+  it('una serie sin hsk_level rompe la build: no se supone HSK 2', () => {
+    const catalog = fixtureCatalog({ series: ['tienda'], readingSeries: 'tienda', seriesLevel: null });
+
+    expect(validateCatalogStructure(catalog)).toContainEqual({ kind: 'series_level_missing', detail: 'tienda' });
+  });
+
+  it('el vocabulario de una lectura se valida contra el nivel de su serie', () => {
+    // 比 es HSK 2: en una serie de HSK 1 sobra, aunque la lectura diga HSK 2.
+    const catalog = fixtureCatalog({ series: ['tienda'], readingSeries: 'tienda', level: 2, seriesLevel: 1 });
+    const [entry] = validateCatalog(catalog);
+
+    expect(entry.issues).toContainEqual(expect.objectContaining({ kind: 'word_above_level' }));
+  });
+
+  it('cada serie del repositorio declara su nivel', () => {
+    expect(loadSeries().filter(entry => !Number.isInteger(entry.hsk_level)).map(entry => entry.code)).toEqual([]);
   });
 
   it('acepta el nombre de un personaje sólo en las lecturas de su serie', () => {
