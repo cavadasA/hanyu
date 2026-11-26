@@ -1,4 +1,4 @@
-import { buildDailyPlan } from './plan';
+import { buildDailyPlan, isLevelNearlyComplete, LEVEL_NEARLY_COMPLETE_RATIO } from './plan';
 
 const base = {
   due_reviews: 12,
@@ -40,17 +40,52 @@ describe('buildDailyPlan', () => {
     expect(reading?.payload?.id).toBe('r1');
   });
 
-  // P4: el simulacro se ofrece en Hoy sin exigir antes una fecha de examen.
-  it('ofrece el simulacro aunque no haya fecha de examen', () => {
-    const exam = buildDailyPlan(base).steps.find((step) => step.kind === 'exam');
+  // Plan 15: el simulacro deja de ofrecerse a todos. Quien sólo quiere
+  // aprender no ve nada del examen que no haya pedido.
+  it('sin objetivo de examen ni nivel casi completo no hay paso de simulacro', () => {
+    const plan = buildDailyPlan({
+      ...base,
+      goal: 'learn',
+      current_level: 1,
+      level_progress: { settled_units: 3, total_units: 45 },
+    });
 
-    expect(exam).toMatchObject({ status: 'ready', payload: { exam_date: null } });
+    expect(plan.steps.find((step) => step.kind === 'exam')).toBeUndefined();
+    expect(buildDailyPlan(base).steps.find((step) => step.kind === 'exam')).toBeUndefined();
   });
 
-  it('con fecha de examen, el paso la lleva', () => {
-    const exam = buildDailyPlan({ ...base, exam_date: '2027-05-15' }).steps.find((step) => step.kind === 'exam');
+  it('con objetivo de examen hay paso con la fecha, el nivel del examen y purpose exam', () => {
+    const exam = buildDailyPlan({ ...base, goal: 'exam', exam_level: 3, current_level: 1, exam_date: '2027-05-15' })
+      .steps.find((step) => step.kind === 'exam');
 
-    expect(exam).toMatchObject({ status: 'ready', payload: { exam_date: '2027-05-15' } });
+    expect(exam).toMatchObject({
+      status: 'ready',
+      payload: { exam_date: '2027-05-15', level: 3, purpose: 'exam' },
+    });
+  });
+
+  it('con objetivo de examen y sin fecha el paso aparece igual', () => {
+    const exam = buildDailyPlan({ ...base, goal: 'exam', exam_level: 2, current_level: 2 })
+      .steps.find((step) => step.kind === 'exam');
+
+    expect(exam).toMatchObject({ status: 'ready', payload: { exam_date: null, level: 2, purpose: 'exam' } });
+  });
+
+  it('con el nivel actual casi completo ofrece el simulacro como prueba de nivel', () => {
+    const exam = buildDailyPlan({
+      ...base,
+      goal: 'learn',
+      current_level: 1,
+      level_progress: { settled_units: 41, total_units: 45 },
+    }).steps.find((step) => step.kind === 'exam');
+
+    expect(exam).toMatchObject({ status: 'ready', payload: { exam_date: null, level: 1, purpose: 'level_check' } });
+  });
+
+  it('el simulacro va al final del plan', () => {
+    const plan = buildDailyPlan({ ...base, goal: 'exam', exam_level: 2, current_level: 2 });
+
+    expect(plan.steps[plan.steps.length - 1].kind).toBe('exam');
   });
 
   it('omite las palabras nuevas cuando el cupo diario está agotado', () => {
@@ -313,5 +348,22 @@ describe('buildDailyPlan', () => {
 
     expect(exercises?.status).toBe('unavailable');
     expect(exercises?.reason).toBe('no_content');
+  });
+});
+
+describe('isLevelNearlyComplete', () => {
+  it('usa un umbral explícito del 90 %', () => {
+    expect(LEVEL_NEARLY_COMPLETE_RATIO).toBe(0.9);
+  });
+
+  it('un nivel sin unidades, o sin datos, no está casi completo', () => {
+    expect(isLevelNearlyComplete({ settled_units: 0, total_units: 0 })).toBe(false);
+    expect(isLevelNearlyComplete(null)).toBe(false);
+    expect(isLevelNearlyComplete(undefined)).toBe(false);
+  });
+
+  it('9 de 10 sí; 8 de 10 no', () => {
+    expect(isLevelNearlyComplete({ settled_units: 9, total_units: 10 })).toBe(true);
+    expect(isLevelNearlyComplete({ settled_units: 8, total_units: 10 })).toBe(false);
   });
 });

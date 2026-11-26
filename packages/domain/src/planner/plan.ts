@@ -74,7 +74,31 @@ export interface DailyPlanInput {
    */
   unit_exercises?: { completed: number; target: number };
   exam_date: string | null;
+  /** Para qué estudia (Plan 15). Sin él, 'learn'. */
+  goal?: 'learn' | 'exam';
+  /** Nivel del examen que prepara, con goal = 'exam'. */
+  exam_level?: number | null;
+  /** Nivel actual del usuario. */
+  current_level?: number;
+  /** Unidades del nivel actual asentadas y totales. null si no se sabe. */
+  level_progress?: LevelProgress | null;
   learner?: LearnerModel;
+}
+
+export interface LevelProgress {
+  settled_units: number;
+  total_units: number;
+}
+
+/**
+ * Parte del nivel actual, en unidades asentadas, a partir de la cual Hoy ofrece
+ * el simulacro como prueba de nivel aunque el objetivo no sea un examen.
+ */
+export const LEVEL_NEARLY_COMPLETE_RATIO = 0.9;
+
+export function isLevelNearlyComplete(progress: LevelProgress | null | undefined): boolean {
+  if (!progress || progress.total_units <= 0) return false;
+  return progress.settled_units / progress.total_units >= LEVEL_NEARLY_COMPLETE_RATIO;
 }
 
 const EMPTY_LEARNER: LearnerModel = {
@@ -232,9 +256,26 @@ export function buildDailyPlan(input: DailyPlanInput): { steps: PlanStep[] } {
           },
   );
 
-  // El simulacro se ofrece siempre (P4 de la auditoría UX): antes exigía
-  // escribir una fecha de examen en Tú. La fecha, si la hay, va en el paso.
-  steps.push({ kind: 'exam', status: 'ready', payload: { exam_date: input.exam_date } });
+  // El simulacro sólo aparece si se pidió (Plan 15): con objetivo de examen,
+  // con su nivel y su fecha si la hay; o como prueba de nivel cuando el nivel
+  // actual está casi completo. Quien sólo aprende no ve nada del examen.
+  if (input.goal === 'exam') {
+    steps.push({
+      kind: 'exam',
+      status: 'ready',
+      payload: {
+        exam_date: input.exam_date,
+        level: input.exam_level ?? input.current_level ?? null,
+        purpose: 'exam',
+      },
+    });
+  } else if (isLevelNearlyComplete(input.level_progress)) {
+    steps.push({
+      kind: 'exam',
+      status: 'ready',
+      payload: { exam_date: null, level: input.current_level ?? null, purpose: 'level_check' },
+    });
+  }
 
   return { steps };
 }
