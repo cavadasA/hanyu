@@ -35,7 +35,7 @@ describe('levelCoverage', () => {
   it('cuenta por nivel lecturas, tareas, unidades con ejercicio y formas del simulacro', () => {
     smallCorpus();
     expect(levelCoverage(seedDir)).toEqual([
-      { level: 1, piece: 'readings', have: 2, target: 30, missing: [] },
+      { level: 1, piece: 'readings', have: 2, target: 48, missing: [] },
       { level: 1, piece: 'communicative', have: 1, target: 16, missing: [] },
       { level: 1, piece: 'exercises', have: 1, target: 2, missing: ['U2'] },
       { level: 1, piece: 'exam_forms', have: 1, target: 3, missing: [] },
@@ -53,20 +53,26 @@ describe('levelCoverage', () => {
   it('el informe dice qué falta, con las unidades sin ejercicio', () => {
     smallCorpus();
     const report = formatCoverage(levelCoverage(seedDir));
-    expect(report).toContain('HSK 1  lecturas             2/30  faltan 28');
+    expect(report).toContain('HSK 1  lecturas             2/48  faltan 46');
     expect(report).toContain('HSK 1  ejercicios (unidades) 1/2  faltan 1: U2');
     expect(report).toContain('HSK 1  simulacro (formas)   1/3  faltan 2');
   });
 
-  it('los objetivos son los del plan maestro', () => {
-    expect(LEVEL_TARGETS).toEqual({ readings: { 1: 30, 2: 48, 3: 40 }, communicative: 16, exam_forms: 3 });
+  // Plan 20: lecturas igualadas a HSK 2 en los tres niveles.
+  it('los objetivos son los del plan maestro, con las lecturas igualadas a 48', () => {
+    expect(LEVEL_TARGETS).toEqual({ readings: { 1: 48, 2: 48, 3: 48 }, communicative: 16, exam_forms: 3 });
   });
 
-  // Modo informe: imprime lo que falta y no rompe npm test. El Plan 20 pone STRICT a true.
-  it('en el repositorio, cada nivel del sílabo tiene su informe de cobertura', () => {
+  // La estrictez es por pieza: el Plan 20 cierra las lecturas; las demás piezas
+  // siguen en modo informe hasta sus planes.
+  it('las lecturas son estrictas y el resto, de momento, informe', () => {
+    expect(STRICT).toEqual(['readings']);
+  });
+
+  it('en el repositorio, cada nivel del sílabo tiene su informe y las piezas estrictas no tienen huecos', () => {
     const rows = levelCoverage();
-    console.log(`\nCobertura mínima por nivel (${STRICT ? 'estricta' : 'informe'}):\n${formatCoverage(rows)}`);
+    console.log(`\nCobertura mínima por nivel (estrictas: ${STRICT.join(', ') || 'ninguna'}):\n${formatCoverage(rows)}`);
     expect([...new Set(rows.map(row => row.level))]).toEqual([1, 2, 3]);
-    if (STRICT) expect(coverageGaps(rows)).toEqual([]);
+    expect(coverageGaps(rows).filter(row => STRICT.includes(row.piece))).toEqual([]);
   });
 });

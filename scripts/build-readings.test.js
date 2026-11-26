@@ -131,20 +131,23 @@ describe('catálogo de lecturas', () => {
       .toEqual([]);
   });
 
-  it('las series de HSK 2 suman las 48 lecturas del plan y cubren los nueve temas', () => {
-    const series = loadSeries().filter(entry => entry.hsk_level === 2);
+  it('en cada nivel, las series suman 48 lecturas y cubren los nueve temas', () => {
+    for (const level of [1, 2, 3]) {
+      const series = loadSeries().filter(entry => entry.hsk_level === level);
 
-    expect(series.reduce((total, entry) => total + entry.planned_episodes, 0)).toBe(48);
-    expect(new Set(series.map(entry => entry.topic)).size).toBe(9);
+      expect(series.reduce((total, entry) => total + entry.planned_episodes, 0), `HSK ${level}`).toBe(48);
+      expect(new Set(series.map(entry => entry.topic)).size, `HSK ${level}`).toBe(9);
+    }
   });
 
-  // HSK 1 y HSK 3 tienen sus propias series: no se les exigen los nueve temas.
-  it('una serie de HSK 1 completa sólo responde de su tema', () => {
+  // Cada nivel es un catálogo completo: con --complete, también HSK 1 y HSK 3
+  // deben cubrir los nueve temas.
+  it('con --complete, un nivel con un solo tema no está completo', () => {
     const catalog = fixtureCatalog({ series: ['tienda'], readingSeries: 'tienda', level: 1 });
 
     const kinds = validateCatalogStructure({ ...catalog, complete: true }).map(issue => issue.kind);
 
-    expect(kinds).not.toContain('topic_missing');
+    expect(kinds).toContain('topic_missing');
     expect(kinds).not.toContain('series_gap');
   });
 

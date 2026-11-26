@@ -148,10 +148,10 @@ export function validateCatalog({ readingsDir, seriesFile, audioDir, mediaIndexF
 }
 
 /**
- * Forma del catálogo, nivel a nivel: cada nivel tiene sus series. HSK 2, el del
- * examen, debe cubrir los nueve temas; HSK 1 y HSK 3, sólo los de sus series.
- * Mientras las series se van llenando, los huecos y los temas sin serie no
- * cuentan; con `complete` (el corpus se declara terminado) cuentan todos.
+ * Forma del catálogo, nivel a nivel: cada nivel tiene sus series y cubre los
+ * nueve temas, con 48 lecturas como HSK 2. Mientras las series se van llenando,
+ * los huecos y los temas sin serie no cuentan; con `complete` (el corpus se
+ * declara terminado) cuentan todos.
  */
 export function validateCatalogStructure({ readingsDir, seriesFile, complete = false } = {}) {
   const readings = loadReadings(readingsDir);
@@ -162,11 +162,7 @@ export function validateCatalogStructure({ readingsDir, seriesFile, complete = f
 
   const issues = [...validateSeriesLevels(readings, series, syllabusLevels(seedDir)), ...levels.flatMap(level => {
     const levelSeries = series.filter(declaration => declaration.hsk_level === level);
-    return validateCatalogShape(
-      readings.filter(reading => reading.hsk_level === level),
-      levelSeries,
-      level === 2 ? {} : { topics: [...new Set(levelSeries.map(declaration => declaration.topic))] },
-    );
+    return validateCatalogShape(readings.filter(reading => reading.hsk_level === level), levelSeries);
   })];
   return complete ? issues : issues.filter(issue => !COMPLETENESS_KINDS.includes(issue.kind));
 }

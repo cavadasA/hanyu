@@ -1,7 +1,7 @@
 // Cobertura mínima por nivel (Plan 17): cuánto contenido hay de cada tipo en cada
-// nivel del sílabo frente a lo que pide el plan maestro multinivel. Hoy es un
-// informe: imprime lo que falta sin romper la build. El Plan 20 pone STRICT a true
-// y entonces cualquier hueco la rompe, como el modo `complete` del catálogo de lecturas.
+// nivel del sílabo frente a lo que pide el plan maestro multinivel. Las piezas de
+// STRICT rompen la build si les falta algo, como el modo `complete` del catálogo
+// de lecturas; las demás sólo se informan hasta que su plan las cierre.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { defaultSeedDir, syllabusLevels } from './lib/corpus-levels.js';
@@ -9,12 +9,14 @@ import { listExamForms } from './lib/exam.js';
 
 /** Cifras de partida del plan maestro (docs/PLAN_MAESTRO_MULTINIVEL.md, Plan 17). */
 export const LEVEL_TARGETS = {
-  readings: { 1: 30, 2: 48, 3: 40 },
+  // Plan 20: igualadas con HSK 2 por decisión del usuario (el mínimo era 30 y 40).
+  readings: { 1: 48, 2: 48, 3: 48 },
   communicative: 16,
   exam_forms: 3,
 };
 
-export const STRICT = false;
+/** Piezas cuya cobertura ya es obligatoria. El Plan 20 cerró las lecturas. */
+export const STRICT = ['readings'];
 
 const LABELS = {
   readings: 'lecturas',
@@ -97,8 +99,8 @@ export function formatCoverage(rows) {
 
 if (process.argv[1] && process.argv[1].endsWith('level-coverage.js')) {
   const rows = levelCoverage();
-  console.log(`Cobertura mínima por nivel (${STRICT ? 'estricta' : 'informe'}):\n${formatCoverage(rows)}`);
+  console.log(`Cobertura mínima por nivel (estrictas: ${STRICT.join(', ') || 'ninguna'}):\n${formatCoverage(rows)}`);
   const gaps = coverageGaps(rows);
   console.log(`\n${gaps.length} huecos.`);
-  if (STRICT && gaps.length > 0) process.exit(1);
+  if (gaps.some(gap => STRICT.includes(gap.piece))) process.exit(1);
 }
