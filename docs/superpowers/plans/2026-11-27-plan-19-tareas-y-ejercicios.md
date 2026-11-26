@@ -175,3 +175,8 @@ El banco pasa de 90 a 143 ejercicios: 53 nuevos, de rellenar hueco, elegir, empa
 - `packages/data/src/factory.test.ts` falla también en `HEAD`, desde `0fdcf52` (Plan 16): la factoría tiene 17 repositorios y el test espera 16. Se ha avisado a esa sesión.
 - Sobre una exportación limpia de `HEAD` pasan todos los tests de este plan: tareas, banco, cobertura, seed y `order-tasks`. Fallan además los tests que leen `data/`, que está en `.gitignore` y no viaja en la exportación.
 - El jest de la app pasa entero: 602/602.
+
+**Actualización (27-nov, tras `9f76e16` y `e4b7678`):**
+- vitest pasa entero: 107/107 ficheros y 1032/1032 tests.
+- El Plan 16 arregló `factory.test.ts`, y el Plan 18 ya ha commiteado el simulacro.
+- Sólo falla 1 de los 619 tests de jest, en `ProgressScreen.test.tsx`, que otra sesión tiene sin commitear: `finished_at` llega sin definir a `analytics/exam.ts`.
