@@ -2,6 +2,7 @@ import { Redirect, Tabs } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { ActivityIndicator, View } from 'react-native';
 import { useSession } from '../../src/session/SessionProvider';
+import { entryRedirect } from '../../src/onboarding/entry';
 import { tokens } from '../../src/theme/tokens';
 import { useTheme } from '../../src/theme/ThemeProvider';
 
@@ -30,10 +31,10 @@ function title(name: (typeof TABS)[number]): string {
 }
 
 export default function AppLayout() {
-  const { session, loading } = useSession();
+  const { session, loading, knownDevice, onboarded } = useSession();
   const { colors } = useTheme();
 
-  if (loading) {
+  if (loading || (session && onboarded === undefined)) {
     return (
       <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
         <ActivityIndicator />
@@ -41,8 +42,13 @@ export default function AppLayout() {
     );
   }
 
-  if (!session) {
-    return <Redirect href="/sign-in" />;
+  const redirect = entryRedirect({
+    session: Boolean(session),
+    knownDevice,
+    onboarded: onboarded ?? null,
+  });
+  if (redirect) {
+    return <Redirect href={redirect} />;
   }
 
   return (
