@@ -46,7 +46,7 @@ export function AuthScaffold({ title, children }: { title: string; children: Rea
               汉语
             </Text>
             <Text style={styles.wordmark}>Hanyu</Text>
-            <Text style={styles.tag}>HSK 2 EN ESPAÑOL</Text>
+            <Text style={styles.tag}>CHINO EN ESPAÑOL</Text>
           </View>
 
           <View

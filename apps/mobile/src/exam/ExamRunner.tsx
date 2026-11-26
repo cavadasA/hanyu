@@ -253,7 +253,7 @@ export function ExamRunner({ formCode }: { formCode: string | null }) {
           <Pressable accessibilityRole="button" accessibilityLabel="Volver" onPress={leave} style={styles.topLink}>
             <Text style={[styles.topLinkText, { color: colors.vermilion }]}>Volver</Text>
           </Pressable>
-          <Text style={[styles.title, { color: colors.text }]}>Simulacro HSK 2 · forma {form.code}</Text>
+          <Text style={[styles.title, { color: colors.text }]}>{`Simulacro HSK ${form.level} · forma ${form.code}`}</Text>
           <Text style={{ color: colors.textMuted }}>
             听力 unos 17 min (sin pausas), 3 min de hoja de respuestas, 阅读 25 min y 书写 10 min. Sin pinyin al tocar ni traducción.
           </Text>

@@ -730,8 +730,8 @@ export default function CardsScreen() {
           {dueCount === 0 ? (
             deckSize === 0 && !focusedDeckId ? (
               <EmptyState
-                title="Prepara tu plan de estudio de HSK 2"
-                body="Crea el plan completo de HSK 1–2 y sáltate las palabras que ya reconoces."
+                title="Prepara tu plan de estudio"
+                body="Crea el plan de tu nivel y sáltate las palabras que ya reconoces."
                 actionLabel="Empezar el diagnóstico"
                 onAction={() => router.push('/diagnostic')}
                 actionDisabled={loading}

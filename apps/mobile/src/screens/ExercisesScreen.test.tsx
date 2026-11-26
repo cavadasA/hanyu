@@ -164,6 +164,8 @@ describe('ExercisesScreen', () => {
   it('el simulacro abre el examen HSK 2 completo, con la siguiente forma por hacer', async () => {
     mockBuildExerciseSession.mockResolvedValue({ unit_title: '离合词', exercises: [], length: 8 });
     await renderExercises();
+    expect(screen.getByText('Simulacro')).toBeTruthy();
+    expect(screen.queryByText('Simulacro HSK 2')).toBeNull();
     await fireEvent.press(screen.getByText('Simulacro completo'));
     expect(mockPush).toHaveBeenCalledWith('/exam/next');
     expect(screen.queryByText(/aún no se puede simular/)).toBeNull();

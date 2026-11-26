@@ -8,7 +8,8 @@ import { Button } from '../../src/ui/Button';
 const POINTS = [
   'Un plan de estudio para cada día, con repasos espaciados para no olvidar.',
   'Lecturas graduadas con audio y el significado de cada palabra en su frase.',
-  'Simulacros del examen HSK 2 con el formato 3.0, con tiempo y corrección.',
+  'De cero o desde tu nivel, por niveles HSK 1, 2 y 3.',
+  'Si preparas el examen HSK, simulacros con el formato 3.0, con tiempo y corrección.',
 ];
 
 /** Primera pantalla de una instalación nueva: qué es la app, antes de pedir datos. */
@@ -17,7 +18,7 @@ export default function Welcome() {
   const router = useRouter();
 
   return (
-    <AuthScaffold title="Prepara el HSK 2 en español">
+    <AuthScaffold title="Aprende chino en español">
       <View style={styles.points}>
         {POINTS.map((point) => (
           <View key={point} style={styles.point}>

@@ -14,7 +14,9 @@ describe('Welcome', () => {
     await render(<Welcome />);
 
     expect(screen.queryByText(/Hola de nuevo/)).toBeNull();
-    expect(screen.getByText('Prepara el HSK 2 en español')).toBeTruthy();
+    expect(screen.getByText('Aprende chino en español')).toBeTruthy();
+    expect(screen.getByText('CHINO EN ESPAÑOL')).toBeTruthy();
+    expect(screen.queryByText(/HSK 2/)).toBeNull();
   });
 
   it('«Empezar» lleva al registro y «Ya tengo cuenta» a la entrada', async () => {

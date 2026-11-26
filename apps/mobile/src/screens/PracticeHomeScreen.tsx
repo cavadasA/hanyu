@@ -20,9 +20,9 @@ export function PracticeHomeScreen() {
 
       <HubTile
         icon="timer-outline"
-        title="Simulacro HSK 2"
-        description="El examen entero con el formato 3.0: 听力, 阅读 y 书写, con tiempo"
-        actionLabel="Simulacro HSK 2"
+        title="Simulacro"
+        description="El examen HSK entero con el formato 3.0: 听力, 阅读 y 书写, con tiempo"
+        actionLabel="Hacer un simulacro"
         onPress={() => router.push('/exam/next')}
       />
 

@@ -259,6 +259,18 @@ describe('CardsScreen', () => {
     expect(screen.getByText('谢谢')).toBeTruthy();
   });
 
+  it('sin mazos propone preparar el plan sin nombrar un nivel fijo', async () => {
+    mockSearchParams = {};
+    mockOfflineService.lastDeckSize = 0;
+    mockGetDashboard.mockResolvedValueOnce({ cards: { total: 0, due: 0, by_status: {} } });
+    mockLoadQueue.mockResolvedValue([]);
+
+    await renderCards();
+
+    expect(screen.getByText('Prepara tu plan de estudio')).toBeTruthy();
+    expect(screen.queryByText(/HSK 2|HSK 1–2/)).toBeNull();
+  });
+
   it('does not open the diagnostic for an explicitly focused empty deck', async () => {
     mockOfflineService.lastDeckSize = 0;
     mockGetDashboard.mockResolvedValueOnce({ cards: { total: 0, due: 0, by_status: {} } });
