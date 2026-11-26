@@ -5,6 +5,7 @@ import { clearAllExamProgress, saveExamProgress } from '../exam/examProgressStor
 import TodayScreen from './TodayScreen';
 
 const mockGetToday = jest.fn();
+const mockAcknowledgeLevelUp = jest.fn();
 const mockGetDashboard = jest.fn();
 const mockPush = jest.fn();
 
@@ -12,6 +13,7 @@ jest.mock('../lib/data', () => ({
   getData: () => ({
     today: { getToday: () => mockGetToday() },
     stats: { getDashboard: () => mockGetDashboard() },
+    level: { acknowledgeLevelUp: () => mockAcknowledgeLevelUp() },
   }),
 }));
 
@@ -435,5 +437,73 @@ describe('TodayScreen', () => {
 
     expect(screen.queryByText('Simulacro')).toBeNull();
     expect(screen.queryByText('Hacer un simulacro')).toBeNull();
+  });
+
+  // Plan 16: el camino por niveles.
+  it('con level_up avisa de la subida y «Entendido» la da por vista', async () => {
+    mockAcknowledgeLevelUp.mockResolvedValue(undefined);
+    mockGetToday.mockResolvedValue({
+      ...payload,
+      profile: { current_level: 2 },
+      level_up: { from: 1, to: 2 },
+      steps: [],
+    });
+    mockGetDashboard.mockResolvedValue(dashboard);
+
+    await renderToday();
+
+    expect(screen.getByText('Has subido a HSK 2')).toBeTruthy();
+    expect(screen.getByText(
+      'Has asentado el 80 % de las palabras de HSK 1 y has visto toda su gramática. Ya tienes el mazo de HSK 2: las palabras nuevas salen de ahí.',
+    )).toBeTruthy();
+    await act(async () => {
+      fireEvent.press(screen.getByText('Entendido'));
+    });
+    expect(mockAcknowledgeLevelUp).toHaveBeenCalled();
+    expect(screen.queryByText('Has subido a HSK 2')).toBeNull();
+  });
+
+  it('sin level_up no hay aviso', async () => {
+    mockGetToday.mockResolvedValue({ ...payload, level_up: null, steps: [] });
+    mockGetDashboard.mockResolvedValue(dashboard);
+    await renderToday();
+    expect(screen.queryByText(/Has subido a HSK/)).toBeNull();
+  });
+
+  const pace = {
+    new_per_day: 25,
+    base_new_per_day: 10,
+    accelerated: true,
+    reachable: true,
+    remaining_words: 375,
+    days_left: 15,
+    exam_level: 3,
+    exam_date: '2026-12-19',
+  };
+
+  it('con ritmo de examen lo dice en palabras nuevas', async () => {
+    mockGetToday.mockResolvedValue({
+      ...payload,
+      steps: [{ kind: 'new_items', status: 'ready', payload: { count: 20, unit_title: '离合词', unit_progress: '1/4', pace } }],
+    });
+    mockGetDashboard.mockResolvedValue(dashboard);
+    await renderToday();
+    expect(screen.getByText('Ritmo de examen: 25 al día para llegar a HSK 3 el 19 de diciembre de 2026.')).toBeTruthy();
+  });
+
+  it('si ni con el máximo da tiempo, lo dice', async () => {
+    mockGetToday.mockResolvedValue({
+      ...payload,
+      steps: [{
+        kind: 'new_items',
+        status: 'ready',
+        payload: { count: 20, unit_title: '离合词', unit_progress: '1/4', pace: { ...pace, new_per_day: 30, reachable: false } },
+      }],
+    });
+    mockGetDashboard.mockResolvedValue(dashboard);
+    await renderToday();
+    expect(screen.getByText(
+      'Ritmo de examen: 30 al día, el máximo. Aun así no da tiempo a ver todo HSK 3 antes del 19 de diciembre de 2026.',
+    )).toBeTruthy();
   });
 });

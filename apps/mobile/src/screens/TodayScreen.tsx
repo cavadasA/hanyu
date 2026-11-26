@@ -21,6 +21,7 @@ import {
   type StreakPayload,
   type TodayPayload,
 } from '@hanyu/data';
+import { LEVEL_UP_WORD_RATIO } from '@hanyu/domain';
 import { getData } from '../lib/data';
 import {
   clearReviewSession,
@@ -127,16 +128,35 @@ const STEP_LABELS: Record<PlanStep['kind'], string> = {
  * «Tu examen de HSK 3: 15 de mayo de 2027»; sin fecha, una invitación; como
  * prueba de nivel (Plan 15), «Casi has terminado HSK 1: comprueba tu nivel».
  */
+/** «19 de diciembre de 2026», o null si no es una fecha AAAA-MM-DD. */
+function longDate(value: unknown): string | null {
+  const match = typeof value === 'string' ? /^(\d{4})-(\d{2})-(\d{2})/.exec(value) : null;
+  return match ? `${Number(match[3])} de ${MONTHS[Number(match[2]) - 1]} de ${match[1]}` : null;
+}
+
 function examSub(payload: Record<string, unknown>): string {
   const level = typeof payload.level === 'number' ? payload.level : null;
   if (payload.purpose === 'level_check' && level !== null) {
     return `Casi has terminado HSK ${level}: comprueba tu nivel`;
   }
-  const examDate = payload.exam_date;
-  const match = typeof examDate === 'string' ? /^(\d{4})-(\d{2})-(\d{2})/.exec(examDate) : null;
-  if (!match) return 'Cuando quieras: te dice dónde estás';
+  const date = longDate(payload.exam_date);
+  if (!date) return 'Cuando quieras: te dice dónde estás';
   const which = level !== null ? `Tu examen de HSK ${level}` : 'Tu examen';
-  return `${which}: ${Number(match[3])} de ${MONTHS[Number(match[2]) - 1]} de ${match[1]}`;
+  return `${which}: ${date}`;
+}
+
+/**
+ * Plan 16: el ritmo de examen, cuando acelera o cuando ni con el máximo da
+ * tiempo. Lo calcula el dominio (examPace); aquí sólo se dice.
+ */
+function paceText(pace: unknown): string | null {
+  if (!pace || typeof pace !== 'object') return null;
+  const { new_per_day: perDay, exam_level: level, exam_date: examDate, reachable } = pace as Record<string, unknown>;
+  const date = longDate(examDate);
+  if (typeof perDay !== 'number' || typeof level !== 'number' || !date) return null;
+  return reachable === false
+    ? `Ritmo de examen: ${perDay} al día, el máximo. Aun así no da tiempo a ver todo HSK ${level} antes del ${date}.`
+    : `Ritmo de examen: ${perDay} al día para llegar a HSK ${level} el ${date}.`;
 }
 
 /** «18 repasos», «3 en reaprendizaje», «10 palabras nuevas». */
@@ -180,7 +200,8 @@ function planStepTask(
     ? payload.unit_title_es
     : undefined;
   const unitProgress = typeof payload.unit_progress === 'string' ? payload.unit_progress : undefined;
-  const why = step.why?.map(reasonToText) ?? [];
+  const pace = step.kind === 'new_items' ? paceText(payload.pace) : null;
+  const why = [...(step.why?.map(reasonToText) ?? []), ...(pace ? [pace] : [])];
   const unitProgressMatch = unitProgress?.match(/^(\d+)\/(\d+)$/);
   const unitCompleted = unitProgressMatch ? Number(unitProgressMatch[1]) : null;
   const unitTarget = unitProgressMatch ? Number(unitProgressMatch[2]) : null;
@@ -286,6 +307,8 @@ export default function TodayScreen() {
   // P4: tras «Guardar y salir», el simulacro a medias se recuerda aquí.
   const userId = useSession().session?.user?.id ?? null;
   const [examInProgress, setExamInProgress] = useState<ExamProgress | null>(null);
+  // Plan 16: el aviso de subida se oculta al pulsar «Entendido», aunque falle guardarlo.
+  const [levelUpSeen, setLevelUpSeen] = useState(false);
 
   const load = useCallback(async () => {
     setError('');
@@ -484,6 +507,22 @@ export default function TodayScreen() {
 
       {today ? (
         <>
+          {today.level_up && !levelUpSeen ? (
+            <Card style={[styles.examBanner, { backgroundColor: colors.gold + '1F', borderColor: colors.gold + '55' }]}>
+              <Text style={[styles.sectionTitle, { color: colors.text }]}>{`Has subido a HSK ${today.level_up.to}`}</Text>
+              <Text style={[styles.taskSub, { color: colors.textMuted }]}>
+                {`Has asentado el ${Math.round(LEVEL_UP_WORD_RATIO * 100)} % de las palabras de HSK ${today.level_up.from} y has visto toda su gramática. Ya tienes el mazo de HSK ${today.level_up.to}: las palabras nuevas salen de ahí.`}
+              </Text>
+              <Button
+                label="Entendido"
+                onPress={() => {
+                  setLevelUpSeen(true);
+                  void getData().level.acknowledgeLevelUp().catch(() => undefined);
+                }}
+              />
+            </Card>
+          ) : null}
+
           {examInProgress ? (
             <Card style={[styles.examBanner, { backgroundColor: colors.vermilion + '12', borderColor: colors.vermilion + '33' }]}>
               <Text style={[styles.sectionTitle, { color: colors.text }]}>Tienes un simulacro a medias</Text>

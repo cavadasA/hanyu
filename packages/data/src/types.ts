@@ -495,6 +495,8 @@ export interface TodayPayload {
     completed_blocks: number;
     total_blocks: number;
   };
+  /** Plan 16: subida de nivel que Hoy aún no ha enseñado. */
+  level_up?: { from: number; to: number } | null;
   steps: PlanStep[];
 }
 
