@@ -244,7 +244,7 @@
 **Verificación:**
 - `npm test` sobre una exportación limpia de `HEAD`: vitest 103/103 ficheros y 923/923 tests.
 - En el árbol compartido pasan los typechecks y el jest de la app.
-- En ese árbol fallan 2 tests de lecturas, por las 16 lecturas y 7 series de HSK 1 que otra sesión tiene sin commitear: `series_gap` y una inferencial pendiente. Ninguna de esas lecturas está en git.
+- En ese árbol fallan 2 tests de lecturas, por el trabajo que otra sesión tiene sin commitear (16 lecturas de HSK 1 y 14 series nuevas, 7 de HSK 1 y 7 de HSK 3): `series_gap` y una inferencial pendiente. Ninguna de esas lecturas está en git.
 
 **Cobertura en `master`** (`npm run coverage:levels`):
 
