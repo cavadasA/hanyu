@@ -6,6 +6,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { defaultSeedDir, syllabusLevels } from './lib/corpus-levels.js';
 import { listExamForms } from './lib/exam.js';
+import { unitsWithoutExercises } from './lib/unit-exercises.js';
 
 /** Cifras de partida del plan maestro (docs/PLAN_MAESTRO_MULTINIVEL.md, Plan 17). */
 export const LEVEL_TARGETS = {
@@ -15,8 +16,11 @@ export const LEVEL_TARGETS = {
   exam_forms: 3,
 };
 
-/** Piezas cuya cobertura ya es obligatoria. El Plan 20 cerró las lecturas. */
-export const STRICT = ['readings'];
+/**
+ * Piezas cuya cobertura ya es obligatoria. El Plan 20 cerró las lecturas y el
+ * Plan 19, las tareas comunicativas y los ejercicios.
+ */
+export const STRICT = ['readings', 'communicative', 'exercises'];
 
 const LABELS = {
   readings: 'lecturas',
@@ -44,11 +48,11 @@ export function levelCoverage(seedDir = defaultSeedDir) {
   const tasks = dirPieces(seedDir, 'communicative');
   const exercises = dirPieces(seedDir, 'exercises');
   const units = listFile(seedDir, 'units.json');
-  const practised = new Set(exercises.map(exercise => exercise.unit_code));
 
   return syllabusLevels(seedDir).flatMap(level => {
     const withWords = units.filter(unit => unit.hsk_level === level && unit.word_ids?.length > 0);
-    const unpractised = withWords.filter(unit => !practised.has(unit.code)).map(unit => unit.code);
+    // La regla de la sesión de ejercicios: mismo nivel, y su unit_code o una de sus palabras.
+    const unpractised = unitsWithoutExercises(units, exercises, level).map(unit => unit.code);
     return [
       {
         level,

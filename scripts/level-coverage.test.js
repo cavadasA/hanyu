@@ -63,10 +63,26 @@ describe('levelCoverage', () => {
     expect(LEVEL_TARGETS).toEqual({ readings: { 1: 48, 2: 48, 3: 48 }, communicative: 16, exam_forms: 3 });
   });
 
-  // La estrictez es por pieza: el Plan 20 cierra las lecturas; las demás piezas
-  // siguen en modo informe hasta sus planes.
-  it('las lecturas son estrictas y el resto, de momento, informe', () => {
-    expect(STRICT).toEqual(['readings']);
+  // La estrictez es por pieza: el Plan 20 cierra las lecturas y el Plan 19, las
+  // tareas comunicativas y los ejercicios; el simulacro sigue en modo informe.
+  it('lecturas, tareas y ejercicios son estrictos; el simulacro, de momento, informe', () => {
+    expect(STRICT).toEqual(['readings', 'communicative', 'exercises']);
+  });
+
+  // Los códigos de unidad se repiten entre niveles; la sesión de ejercicios
+  // (start_exercise_session) exige el mismo nivel y acepta la palabra objetivo.
+  it('una unidad sólo cuenta como practicada con ejercicios de su nivel, por código o por palabra', () => {
+    write('hsk1-words.json', []);
+    write('hsk2-words.json', []);
+    write('units.json', [
+      { code: '2.1.1', hsk_level: 1, word_ids: [7] },
+      { code: '4.1', hsk_level: 1, word_ids: [8] },
+    ]);
+    write('exercises/l2-x.json', { slug: 'l2-x', hsk_level: 2, unit_code: '2.1.1', target_word_id: 9 });
+    write('exercises/l1-y.json', { slug: 'l1-y', hsk_level: 1, unit_code: '9.9', target_word_id: 8 });
+
+    const row = levelCoverage(seedDir).find(r => r.level === 1 && r.piece === 'exercises');
+    expect(row).toEqual({ level: 1, piece: 'exercises', have: 1, target: 2, missing: ['2.1.1'] });
   });
 
   it('en el repositorio, cada nivel del sílabo tiene su informe y las piezas estrictas no tienen huecos', () => {
