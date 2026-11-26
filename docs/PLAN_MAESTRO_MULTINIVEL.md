@@ -33,7 +33,12 @@ Sigue fuera de alcance el modelo de pago, que decide el usuario.
 | Marca y textos | — | — | — | «HSK 2 EN ESPAÑOL», «Así vas a preparar el HSK 2», «Simulacro HSK 2», «Prepara tu plan de estudio de HSK 2», etiqueta HSK2 en Hoy |
 | Plan y progreso | — | — | — | El onboarding crea siempre HSK 1 + 2; el progreso responde a «¿estoy listo para HSK 2?» |
 
-Hay que comprobar una cosa antes de seguir. El número de palabras por nivel (300/203/506) no coincide con lo que se espera del vocabulario oficial HSK 3.0 por banda. El Plan 1 dice que importó el syllabus oficial, pero estas cifras parecen las del corpus comunitario. El Plan 17 lo verifica antes de generar contenido nuevo.
+**Sílabo verificado por el Plan 17 (26-nov):** las cifras 300/203/506 son las del **sílabo oficial 2025** (新版HSK考试大纲), no las del corpus comunitario ni las de la norma de 2021 (500/772/973).
+- El Plan 1B lo importó de la transcripción `krmanik/HSK-3.0` «New HSK (2025)», fijada por SHA-256 en `data/sources.json`.
+- Palabras: 300/500/1000 acumuladas, que la transcripción da en 300/204/507 filas porque numera las acepciones.
+- Caracteres: 246/125/284; de escritura, 100 hasta HSK 2 y 150 en HSK 3.
+- No hay que reimportar nada.
+- Queda por confirmar en el PDF oficial si las dos filas repetidas (`过` en HSK 2, `得` en HSK 3) son dos acepciones. Detalle en `docs/superpowers/plans/2026-11-26-plan-17-contenido-por-nivel.md`.
 
 ## Planes
 
