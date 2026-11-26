@@ -129,4 +129,19 @@ describe('ReadingsScreen', () => {
     await fireEvent.press(view.getByRole('button', { name: 'HSK 1' }));
     await waitFor(() => expect(mockGetReadings).toHaveBeenLastCalledWith(expect.objectContaining({ level: 1 })));
   });
+
+  // Faltaban trabajo, eventos y comunicación: 15 lecturas de HSK 2 no se podían filtrar.
+  it('ofrece un filtro para cada uno de los nueve temas', async () => {
+    mockGetReadings.mockResolvedValue([]);
+    const view = await render(<ReadingsScreen />);
+    await waitFor(() => expect(mockGetReadings).toHaveBeenCalled());
+
+    for (const topic of ['vida diaria', 'estudio', 'trabajo', 'eventos', 'lugares', 'compras', 'salud', 'ocio', 'comunicación']) {
+      expect(view.getByRole('button', { name: topic })).toBeTruthy();
+    }
+    await fireEvent.press(view.getByRole('button', { name: 'comunicación' }));
+    await waitFor(() => expect(mockGetReadings).toHaveBeenLastCalledWith(
+      expect.objectContaining({ topic: 'comunicación interpersonal' }),
+    ));
+  });
 });

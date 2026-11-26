@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import { COMPREHENSIBLE_MAX, COMPREHENSIBLE_MIN, type HskLevel, type ReadingFormat } from '@hanyu/data';
 import { bilingualLabel } from '../lib/bilingual';
+import { READING_TOPICS, type ReadingTopic } from '@hanyu/domain';
 import { useReadings } from '../readings/useReadings';
 import { tokens } from '../theme/tokens';
 import { useTheme } from '../theme/ThemeProvider';
@@ -12,14 +13,12 @@ import { ErrorBanner } from '../ui/ErrorBanner';
 import { Screen } from '../ui/Screen';
 
 const LEVELS: HskLevel[] = [1, 2, 3];
+// Los nueve temas del catálogo, de la misma lista que valida las series: una
+// lista escrita a mano dejaba fuera trabajo, eventos y comunicación.
+const TOPIC_LABELS: Partial<Record<ReadingTopic, string>> = { 'comunicación interpersonal': 'comunicación' };
 const TOPICS: Array<{ value?: string; label: string }> = [
   { label: 'Todos los temas' },
-  { value: 'compras', label: 'compras' },
-  { value: 'estudio', label: 'estudio' },
-  { value: 'vida diaria', label: 'vida diaria' },
-  { value: 'salud', label: 'salud' },
-  { value: 'lugares', label: 'lugares' },
-  { value: 'ocio', label: 'ocio' },
+  ...READING_TOPICS.map(topic => ({ value: topic, label: TOPIC_LABELS[topic] ?? topic })),
 ];
 const FORMAT_LABELS: Record<ReadingFormat, string> = {
   short_text: 'Texto corto',
