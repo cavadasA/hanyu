@@ -31,6 +31,15 @@ const form = {
   },
   timeline: [],
   media: { audio: {}, images: {}, characters: {} },
+  structure: {
+    total_minutes: 60,
+    answer_sheet_minutes: 3,
+    sections: [
+      { code: 'listening', title: '听力', minutes: 17 },
+      { code: 'reading', title: '阅读', minutes: 25 },
+      { code: 'writing', title: '书写', minutes: 10 },
+    ],
+  },
   repeated: false,
 };
 
@@ -40,6 +49,10 @@ describe('getExamForm', () => {
     await expect(getExamForm(2, null, withForm)).resolves.toEqual(form);
     expect(withForm.rpc).toHaveBeenCalledWith('get_exam_form', { p_level: 2, p_form: null });
     await expect(getExamForm(2, 'B', client(null))).resolves.toBeNull();
+  });
+
+  it('sin la estructura del nivel no hay simulacro: error, no minutos inventados', async () => {
+    await expect(getExamForm(1, null, client({ ...form, level: 1, structure: null }))).rejects.toThrow(/HSK 1 no tiene estructura/);
   });
 });
 

@@ -344,6 +344,21 @@ describe('contratos de migraciones', () => {
     expect(integrationTest).not.toContain('build_mock_exam');
   });
 
+  it('corrige el simulacro de cualquier nivel por tipo de parte, con la regla de 造句 del dominio (Plan 18)', () => {
+    const migration = readMigration('2026112710_exam_levels.sql');
+    const integrationTest = readFileSync(join(rootDir, 'supabase', 'tests', 'exam_forms.sql'), 'utf8');
+    const domain = readFileSync(join(rootDir, 'packages', 'domain', 'src', 'exam', 'sentence.ts'), 'utf8');
+    expectSqlToContain(migration, "part_code ~ '^[LRW][1-9]$'");
+    expectSqlToContain(migration, "when 'sentence' then jsonb_typeof(v_given) = 'string'");
+    expectSqlToContain(migration, "when 'handwrite' then v_given #>> '{}' = v_item ->> 'answer'");
+    expectSqlToContain(migration, "raise exception 'El grupo % de la forma % no tiene kind'");
+    // La regla de 造句 es la misma en SQL y en el dominio: 3 caracteres más y 。！？ al final.
+    expect(domain).toContain('SENTENCE_EXTRA_CHARACTERS = 3');
+    expectSqlToContain(migration, '+ 3');
+    expectSqlToContain(migration, "~ '[。！？]$'");
+    expectSqlToContain(integrationTest, "'una parte suelta L4 (HSK 1) se puede guardar'");
+  });
+
   it('hace idempotente el seed de ejercicios por slug natural', () => {
     const migration = readMigration('2026090501_generated_exercise_seed_identity.sql');
     const normalized = normalizeSql(migration);

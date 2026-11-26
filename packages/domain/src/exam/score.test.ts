@@ -24,9 +24,9 @@ describe('scoreExam', () => {
 
   it('(20, 15, 5): 80, 60 y 50 %, y el total es round(40/60·100) = 67', () => {
     const result = scoreExam({ listening: 20, reading: 15, writing: 5 }, structure);
-    expect(result.sections.listening.percent).toBe(80);
-    expect(result.sections.reading.percent).toBe(60);
-    expect(result.sections.writing.percent).toBe(50);
+    expect(result.sections.listening!.percent).toBe(80);
+    expect(result.sections.reading!.percent).toBe(60);
+    expect(result.sections.writing!.percent).toBe(50);
     expect(result.total_percent).toBe(67);
     expect(result.official).toBeNull();
   });
@@ -34,7 +34,7 @@ describe('scoreExam', () => {
   it('nada bien: 0 % y nunca un denominador menor', () => {
     const result = scoreExam({ listening: 0, reading: 0, writing: 0 }, structure);
     expect(result.total_percent).toBe(0);
-    expect(result.sections.reading.total).toBe(25);
+    expect(result.sections.reading!.total).toBe(25);
   });
 
   it('cuando llegue la escala oficial se enchufa sin tocar código (cálculo lineal por sección)', () => {
@@ -57,5 +57,16 @@ describe('scoreExam', () => {
 
   it('rechaza más aciertos que preguntas', () => {
     expect(() => scoreExam({ listening: 26, reading: 0, writing: 0 }, structure)).toThrow(/listening/);
+  });
+});
+
+describe('scoreExam en HSK 1, sin 书写', () => {
+  const hsk1 = JSON.parse(readFileSync(resolve(root, 'server/db/seeds/exam/hsk1/structure.json'), 'utf8')) as ExamStructure;
+
+  it('solo puntúa las secciones del nivel: 15 + 10 de 40 → 63 %', () => {
+    const result = scoreExam({ listening: 15, reading: 10 }, hsk1);
+    expect(Object.keys(result.sections)).toEqual(['listening', 'reading']);
+    expect(result.sections.listening!.total).toBe(20);
+    expect(result.total_percent).toBe(63);
   });
 });

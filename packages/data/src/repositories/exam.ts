@@ -1,4 +1,4 @@
-// Simulacro HSK 2 (formato 3.0, Plan 12). La forma llega del servidor sin respuestas y el
+// Simulacro por nivel (formato 3.0, planes 12 y 18). La forma llega del servidor sin respuestas y el
 // intento se corrige en el servidor (get_exam_form / submit_exam_attempt): el cliente
 // nunca sabe qué opción era la buena hasta que ha entregado.
 import type { ExamGroup, ExamPartCode, ExamSectionCode, TimelineEntry } from '@hanyu/domain';
@@ -19,18 +19,27 @@ export interface ExamMedia {
   characters: Record<string, string>;
 }
 
+/** Lo que la app necesita de la estructura del nivel: los minutos de cada fase. */
+export interface ServedExamStructure {
+  total_minutes: number;
+  answer_sheet_minutes: number;
+  /** En el orden del examen; HSK 1 no tiene `writing`. */
+  sections: Array<{ code: ExamSectionCode; title: string; minutes: number }>;
+}
+
 export interface ServedExamForm {
   level: number;
   code: string;
   content: { code: string; level: number; groups: ServedExamGroup[] };
   timeline: TimelineEntry[];
   media: ExamMedia;
+  structure: ServedExamStructure;
   /** El usuario ya completó esta forma: el resultado no cuenta como estimación de nivel. */
   repeated: boolean;
 }
 
 export type ExamScope = 'part' | 'section' | 'full';
-/** Índice de la opción elegida, carácter escrito en 书写 2, o null si no se respondió. */
+/** Índice de la opción elegida, carácter escrito (handwrite), frase (sentence), o null si no se respondió. */
 export type ExamResponse = number | string | null;
 
 export interface ExamAttemptInput {
@@ -38,7 +47,7 @@ export interface ExamAttemptInput {
   form_code: string;
   scope: ExamScope;
   /** La parte (`'R2'`) con scope 'part'; la sección (`'reading'`) con scope 'section'. */
-  part_code?: ExamPartCode | ExamSectionCode | null;
+  part_code?: ExamPartCode | null;
   started_at: string;
   answers: Record<string, ExamResponse[]>;
 }
@@ -62,6 +71,8 @@ export interface ExamAttempt {
   part_scores: Partial<Record<ExamPartCode, ScoreLine>>;
   total_percent: number;
   repeated: boolean;
+  /** Solo al entregar: cada pregunta de 造句 con lo escrito, si cuenta y la frase de referencia. */
+  sentence_review?: Array<{ slug: string; index: number; word: string; given: ExamResponse; correct: boolean; reference: string }>;
 }
 
 export async function getExamForm(level: number, form: string | null, client: HanyuClient): Promise<ServedExamForm | null> {
@@ -69,6 +80,10 @@ export async function getExamForm(level: number, form: string | null, client: Ha
   if (error) throw createRepositoryError(error, 'No se pudo cargar el simulacro');
   if (!data) return null;
   const served = data as ServedExamForm;
+  // Sin estructura no hay minutos para las fases: mejor un error claro que un examen a ciegas.
+  if (!served.structure?.sections?.length) {
+    throw createRepositoryError({ message: `El simulacro de HSK ${served.level} no tiene estructura en el servidor` }, 'No se pudo cargar el simulacro');
+  }
   const url = (path: string) => {
     const [bucket, ...object] = path.split('/');
     return client.storage.from(bucket).getPublicUrl(object.join('/')).data.publicUrl;
