@@ -280,8 +280,7 @@ export function ProgressScreen() {
             <Badge label={`Objetivo: ${Math.round(targetRetention * 100)} %`} />
           </View>
           <Text style={[styles.sectionCaption, { color: colors.textMuted }]}>
-            Medido exclusivamente sobre repasos con registro de fase (los repasos anteriores a la migración
-            quedan excluidos para no mezclar aprendizaje con repaso consolidado).
+            Qué parte de tus repasos aciertas, sin contar las palabras que aún estás aprendiendo.
           </Text>
 
           {/* Ventana a 7 días */}
@@ -351,10 +350,10 @@ export function ProgressScreen() {
         <Card style={styles.sectionCard}>
           <View testID="section-header" style={styles.sectionHeader}>
             <Text style={[styles.sectionTitle, { color: colors.text }]}>Vocabulario demostrado</Text>
-            <Badge label="Estabilidad ≥ 30 d y retención activa" />
+            <Badge label="Recordadas 30 días o más" />
           </View>
           <Text style={[styles.sectionCaption, { color: colors.textMuted }]}>
-            Demostrado por competencia individual con retención vigente según tu objetivo ({Math.round(targetRetention * 100)} %).
+            Palabras que recuerdas de forma estable en cada habilidad, con la retención que elegiste ({Math.round(targetRetention * 100)} %).
           </Text>
 
           {/* Cobertura del vocabulario */}
@@ -514,7 +513,7 @@ export function ProgressScreen() {
               <Text style={[styles.metricValue, { color: colors.text }]}>
                 {mistakesCount}{' '}
                 <Text style={[styles.sampleText, { color: colors.textMuted }]}>
-                  {mistakesCount === 1 ? 'error en cola de consolidación' : 'errores en cola de consolidación'}
+                  {mistakesCount === 1 ? 'error que todavía repites' : 'errores que todavía repites'}
                 </Text>
               </Text>
             </View>
@@ -662,7 +661,7 @@ const styles = StyleSheet.create({
   },
   sectionHeader: {
     flexDirection: 'row',
-    // Una etiqueta larga («Estabilidad ≥ 30 d y retención activa») baja de línea
+    // Una etiqueta larga baja de línea
     // en vez de salirse por la derecha.
     flexWrap: 'wrap',
     justifyContent: 'space-between',

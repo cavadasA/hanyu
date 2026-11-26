@@ -102,16 +102,29 @@ describe('ProgressScreen', () => {
     expect(screen.queryByText('Sin datos todavía')).toBeNull();
   });
 
-  // «Estabilidad ≥ 30 d y retención activa» se cortaba por la derecha.
+  // Una etiqueta larga de cabecera se cortaba por la derecha.
   it('las cabeceras de sección dejan bajar la etiqueta a otra línea', async () => {
     mockGetReport.mockResolvedValue(reportWith({}));
     await renderProgress();
 
-    const badge = await screen.findByText('Estabilidad ≥ 30 d y retención activa');
+    const badge = await screen.findByText('Recordadas 30 días o más');
     let node: any = badge.parent;
     while (node && !(node.props?.testID === 'section-header')) node = node.parent;
     expect(node).toBeTruthy();
     expect(StyleSheet.flatten(node.props.style)).toMatchObject({ flexWrap: 'wrap' });
+  });
+
+  // Progreso explicaba sus métricas con términos internos: «registro de fase»,
+  // «los repasos anteriores a la migración», «competencia individual»,
+  // «estabilidad ≥ 30 d», «cola de consolidación».
+  it('explica las métricas sin términos internos', async () => {
+    mockGetReport.mockResolvedValue(reportWith({}));
+    await renderProgress();
+
+    await screen.findByText('Recordadas 30 días o más');
+    for (const jargon of [/migración/, /registro de fase/, /competencia individual/, /Estabilidad/, /consolidación/]) {
+      expect(screen.queryByText(jargon)).toBeNull();
+    }
   });
 
   it('separa la comprensión inferencial de la literal', async () => {
@@ -256,7 +269,7 @@ describe('ProgressScreen', () => {
       expect(screen.getByText('Precisión de dictado')).toBeTruthy();
       expect(screen.getByText('Precisión de producción')).toBeTruthy();
       expect(screen.getByText('Rendimiento en simulacros')).toBeTruthy();
-      expect(screen.getByText(/5 errores en cola de consolidación/)).toBeTruthy();
+      expect(screen.getByText(/5 errores que todavía repites/)).toBeTruthy();
     });
   });
 
