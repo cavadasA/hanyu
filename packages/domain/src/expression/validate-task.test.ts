@@ -54,6 +54,16 @@ describe('validateCommunicativeTask', () => {
     expect(kinds(task({ slug: 'rechazar' }))).toEqual(['invalid_slug']);
   });
 
+  it('rechaza un nivel que no está en el diccionario del sílabo', () => {
+    expect(kinds(task({ hsk_level: 4, slug: '4-03-rechazar-invitacion' }))).toEqual(['invalid_level']);
+  });
+
+  it('acepta un nivel nuevo en cuanto el sílabo lo trae: los niveles no están escritos en el código', () => {
+    const withHsk4 = { ...ctx, dictionary: [...ctx.dictionary, { hanzi: '经验', hsk_level: 4 }] };
+    const hsk4 = task({ hsk_level: 4, slug: '4-03-rechazar-invitacion' });
+    expect(validateCommunicativeTask(hsk4, withHsk4)).toEqual([]);
+  });
+
   it('rechaza un modo desconocido', () => {
     expect(kinds(task({ mode: 'sing' as never }))).toEqual(['invalid_mode']);
   });

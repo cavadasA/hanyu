@@ -4,6 +4,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateExercise } from '../packages/domain/src/exercises/validate.ts';
+import { syllabusLevels } from './lib/corpus-levels.js';
 
 const rootDir = dirname(dirname(fileURLToPath(import.meta.url)));
 const seedDir = join(rootDir, 'server', 'db', 'seeds');
@@ -30,7 +31,7 @@ export function loadExercises() {
 function loadDictionary() {
   const dictionary = [];
   let id = 1;
-  for (const level of [1, 2, 3]) {
+  for (const level of syllabusLevels(seedDir)) {
     for (const word of JSON.parse(readFileSync(join(seedDir, `hsk${level}-words.json`), 'utf8'))) {
       dictionary.push({ id, hanzi: word.hanzi, pinyin: word.pinyin, hsk_level: level });
       id += 1;
@@ -70,7 +71,7 @@ export function missingCombinations(exercises = loadExercises()) {
   const counts = countByCombination(exercises);
   const missing = [];
 
-  for (const level of [1, 2, 3]) {
+  for (const level of syllabusLevels(seedDir)) {
     for (const type of TYPES) {
       const count = counts.get(`${level}:${type}`) ?? 0;
       if (count < MINIMUM_PER_COMBINATION) {

@@ -29,7 +29,7 @@ export interface TaskIssue {
   detail?: string;
 }
 
-const SLUG = /^([1-3])-\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const SLUG = /^([1-9]\d*)-\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 export function validateCommunicativeTask(
   task: CommunicativeTask,
@@ -37,7 +37,8 @@ export function validateCommunicativeTask(
 ): TaskIssue[] {
   const issues: TaskIssue[] = [];
 
-  if (![1, 2, 3].includes(task.hsk_level)) {
+  // Los niveles válidos son los del sílabo que trae el diccionario: un HSK 4 es contenido.
+  if (!Number.isInteger(task.hsk_level) || !ctx.dictionary.some((entry) => entry.hsk_level === task.hsk_level)) {
     issues.push({ kind: 'invalid_level', detail: String(task.hsk_level) });
   }
   const slug = SLUG.exec(task.slug);

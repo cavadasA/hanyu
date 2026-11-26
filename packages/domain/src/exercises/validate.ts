@@ -10,7 +10,8 @@ export type ExerciseIssueKind =
   | 'explanation_not_spanish'
   | 'unit_level_mismatch'
   | 'invalid_target'
-  | 'no_unit';
+  | 'no_unit'
+  | 'invalid_level';
 
 export interface ExerciseIssue {
   kind: ExerciseIssueKind;
@@ -58,6 +59,7 @@ const GLOSS_ONLY = [
 interface ExerciseLike {
   slug: string;
   type: string;
+  hsk_level?: number;
   unit_code?: string;
   prompt?: Record<string, unknown>;
   explanation?: string | null;
@@ -143,6 +145,14 @@ export function validateExercise(
   const prompt = exercise.prompt ?? {};
   const options = Array.isArray(prompt.options) ? prompt.options.map(String) : [];
   const correct = prompt.correct ?? prompt.answer;
+
+  // Un nivel que no trae el diccionario del sílabo no es un nivel: ni se supone uno.
+  if (
+    !Number.isInteger(exercise.hsk_level) ||
+    !context.dictionary.some((entry) => entry.hsk_level === exercise.hsk_level)
+  ) {
+    issues.push({ kind: 'invalid_level', detail: String(exercise.hsk_level) });
+  }
 
   if (!exercise.unit_code) issues.push({ kind: 'no_unit' });
   else if (

@@ -145,6 +145,15 @@ describe('validateExercise', () => {
     }
   });
 
+  it('exige que el ejercicio declare su nivel', () => {
+    const { hsk_level: _, ...sinNivel } = valid;
+    expect(validateExercise(sinNivel as typeof valid, context)).toContainEqual({ kind: 'invalid_level', detail: 'undefined' });
+  });
+
+  it('rechaza un nivel que no está en el sílabo', () => {
+    expect(validateExercise({ ...valid, hsk_level: 5 }, context)).toContainEqual({ kind: 'invalid_level', detail: '5' });
+  });
+
   it('exige que el ejercicio declare a qué unidad pertenece', () => {
     const broken = { ...valid, unit_code: '' };
 
