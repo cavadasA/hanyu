@@ -2,6 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
   clearAllExamProgress,
   clearExamProgress,
+  findExamInProgress,
   loadExamProgress,
   saveExamProgress,
   type ExamProgress,
@@ -60,5 +61,23 @@ describe('examProgressStore', () => {
     await expect(loadExamProgress('u1', 2, 'A')).resolves.toBeNull();
     await expect(loadExamProgress('u2', 2, 'C')).resolves.toBeNull();
     await expect(AsyncStorage.getItem('hanyu.review-session')).resolves.toBe('{}');
+  });
+
+  // P4: Hoy avisa del simulacro a medias para que no se pierda al salir.
+  describe('findExamInProgress', () => {
+    it('devuelve el más reciente del usuario', async () => {
+      await saveExamProgress('u1', progress({ form_code: 'A', started_at: new Date(Date.now() - 60 * 60_000).toISOString() }));
+      await saveExamProgress('u1', progress({ form_code: 'B' }));
+      await saveExamProgress('u2', progress({ form_code: 'C', started_at: new Date().toISOString() }));
+
+      expect((await findExamInProgress('u1'))?.form_code).toBe('B');
+    });
+
+    it('no ofrece los de otro usuario ni los caducados', async () => {
+      await saveExamProgress('u2', progress());
+      await saveExamProgress('u1', progress({ started_at: new Date(Date.now() - 25 * 60 * 60_000).toISOString() }));
+
+      expect(await findExamInProgress('u1')).toBeNull();
+    });
   });
 });

@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { AppState, type AppStateStatus } from 'react-native';
 import { clearReviewSession, saveReviewSession } from '../lib/reviewSessionStore';
+import { clearAllExamProgress, saveExamProgress } from '../exam/examProgressStore';
 import TodayScreen from './TodayScreen';
 
 const mockGetToday = jest.fn();
@@ -12,6 +13,10 @@ jest.mock('../lib/data', () => ({
     today: { getToday: () => mockGetToday() },
     stats: { getDashboard: () => mockGetDashboard() },
   }),
+}));
+
+jest.mock('../session/SessionProvider', () => ({
+  useSession: () => ({ session: { user: { id: 'user-1' } } }),
 }));
 
 jest.mock('expo-router', () => {
@@ -63,6 +68,7 @@ describe('TodayScreen', () => {
     mockGetDashboard.mockReset();
     mockPush.mockReset();
     await clearReviewSession();
+    await clearAllExamProgress();
   });
 
   afterEach(() => {
@@ -88,6 +94,35 @@ describe('TodayScreen', () => {
     expect(screen.getByTestId('progress-ring')).toBeTruthy();
     expect(screen.getByText('12 días de racha')).toBeTruthy();
     expect(screen.getByText(/1 de 3 bloques completados hoy/)).toBeTruthy();
+  });
+
+  // P4: salir del simulacro con «Guardar y salir» lo deja a medias; Hoy lo recuerda.
+  it('avisa del simulacro a medias y lo reanuda', async () => {
+    await saveExamProgress('user-1', {
+      level: 2,
+      form_code: 'A',
+      phase: 'reading',
+      phase_start: Date.now(),
+      started_at: new Date().toISOString(),
+      picks: {},
+    });
+    mockGetToday.mockResolvedValue(payload);
+    mockGetDashboard.mockResolvedValue(dashboard);
+
+    await renderToday();
+
+    expect(screen.getByText('Tienes un simulacro a medias')).toBeTruthy();
+    await fireEvent.press(screen.getByText('Reanudar simulacro'));
+    expect(mockPush).toHaveBeenLastCalledWith('/exam/A');
+  });
+
+  it('sin simulacro a medias no hay aviso', async () => {
+    mockGetToday.mockResolvedValue(payload);
+    mockGetDashboard.mockResolvedValue(dashboard);
+
+    await renderToday();
+
+    expect(screen.queryByText('Tienes un simulacro a medias')).toBeNull();
   });
 
   // El primer día, el héroe de Hoy decía «0 días de racha · Récord: 0 días».

@@ -90,6 +90,28 @@ export async function clearExamProgress(userId: string, level: number, formCode:
   }
 }
 
+/**
+ * El simulacro a medias más reciente del usuario, para que Hoy lo recuerde tras
+ * «Guardar y salir». Los caducados se descartan como en loadExamProgress.
+ */
+export async function findExamInProgress(userId: string): Promise<ExamProgress | null> {
+  let keys: readonly string[];
+  try {
+    keys = await AsyncStorage.getAllKeys();
+  } catch {
+    return null;
+  }
+  const mine = keys.filter(key => key.startsWith(`${PREFIX}${userId}.`));
+  const found: ExamProgress[] = [];
+  for (const key of mine) {
+    const [level, formCode] = key.slice(`${PREFIX}${userId}.`.length).split('.');
+    const progress = await loadExamProgress(userId, Number(level), formCode);
+    if (progress) found.push(progress);
+  }
+  found.sort((a, b) => Date.parse(b.started_at) - Date.parse(a.started_at));
+  return found[0] ?? null;
+}
+
 /** Al cerrar sesión: ningún simulacro a medias se queda en el dispositivo. */
 export async function clearAllExamProgress(): Promise<void> {
   try {

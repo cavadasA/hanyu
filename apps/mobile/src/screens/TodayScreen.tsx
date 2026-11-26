@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { openInTab } from '../navigation/openInTab';
+import { findExamInProgress, type ExamProgress } from '../exam/examProgressStore';
+import { useSession } from '../session/SessionProvider';
 import { Ionicons } from '@expo/vector-icons';
 import {
   AccessibilityInfo,
@@ -258,6 +260,9 @@ export default function TodayScreen() {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [sessionSnapshot, setSessionSnapshot] = useState<ReviewSessionSnapshot | null>(null);
+  // P4: tras «Guardar y salir», el simulacro a medias se recuerda aquí.
+  const userId = useSession().session?.user?.id ?? null;
+  const [examInProgress, setExamInProgress] = useState<ExamProgress | null>(null);
 
   const load = useCallback(async () => {
     setError('');
@@ -294,8 +299,9 @@ export default function TodayScreen() {
     }
 
     setSessionSnapshot(await loadReviewSession());
+    setExamInProgress(userId ? await findExamInProgress(userId) : null);
     setLoading(false);
-  }, [sync]);
+  }, [sync, userId]);
 
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
@@ -438,6 +444,16 @@ export default function TodayScreen() {
 
       {today ? (
         <>
+          {examInProgress ? (
+            <Card style={[styles.examBanner, { backgroundColor: colors.vermilion + '12', borderColor: colors.vermilion + '33' }]}>
+              <Text style={[styles.sectionTitle, { color: colors.text }]}>Tienes un simulacro a medias</Text>
+              <Text style={[styles.taskSub, { color: colors.textMuted }]}>
+                {`Forma ${examInProgress.form_code}. El reloj sigue corriendo: si se acaba el tiempo de una parte, pasarás a la siguiente.`}
+              </Text>
+              <Button label="Reanudar simulacro" onPress={() => router.push(`/exam/${examInProgress.form_code}`)} />
+            </Card>
+          ) : null}
+
           <ActiveSessionBanner
             snapshot={sessionSnapshot}
             onContinue={() => router.push('/cards')}
@@ -628,6 +644,7 @@ export default function TodayScreen() {
 }
 
 const styles = StyleSheet.create({
+  examBanner: { gap: tokens.spacing.sm },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
