@@ -75,7 +75,17 @@ export function OnboardingFlow({ today }: { today?: Date }) {
 
   return (
     <View style={styles.container}>
-      <Text style={[styles.stepLabel, { color: colors.textMuted }]}>{`Paso ${stepNumber} de 3`}</Text>
+      <View style={styles.stepRow}>
+        <Text style={[styles.stepLabel, { color: colors.textMuted }]}>{`Paso ${stepNumber} de 3`}</Text>
+        {step !== 'welcome' && !busy ? (
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => setStep(step === 'start' ? 'welcome' : step === 'diagnostic-intro' ? 'start' : 'diagnostic-intro')}
+          >
+            <Text style={[styles.back, { color: colors.vermilion }]}>Atrás</Text>
+          </Pressable>
+        ) : null}
+      </View>
       {error ? <ErrorBanner message={error} onRetry={() => void finish([])} /> : null}
 
       {step === 'welcome' ? (
@@ -171,6 +181,8 @@ export function OnboardingFlow({ today }: { today?: Date }) {
 
 const styles = StyleSheet.create({
   container: { gap: tokens.spacing.md },
+  stepRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  back: { fontSize: tokens.fontSize.md, fontWeight: '700' },
   stepLabel: { fontSize: tokens.fontSize.sm, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 1 },
   title: { fontSize: tokens.fontSize.xl, fontWeight: '800' },
   body: { fontSize: tokens.fontSize.md, lineHeight: 22 },

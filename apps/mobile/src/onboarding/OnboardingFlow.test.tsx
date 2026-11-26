@@ -86,6 +86,20 @@ describe('OnboardingFlow', () => {
     expect(mockUpdateSettings).toHaveBeenCalledWith({ exam_date: '2026-12-17', onboarding_completed: true });
   });
 
+  it('«Atrás» vuelve al paso anterior conservando lo elegido', async () => {
+    await renderFlow();
+    await press('Continuar');
+    await press('Ya sé HSK 1');
+    await press('Aún no tengo fecha');
+    await press('Continuar');
+    await press('Atrás');
+
+    expect(screen.getByText('Paso 2 de 3')).toBeTruthy();
+    await press('Atrás');
+    expect(screen.getByText('Paso 1 de 3')).toBeTruthy();
+    expect(screen.queryByText('Atrás')).toBeNull();
+  });
+
   it('no deja continuar sin nivel ni fecha', async () => {
     await renderFlow();
     await press('Continuar');

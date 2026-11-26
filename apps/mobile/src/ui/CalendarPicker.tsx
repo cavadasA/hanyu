@@ -128,7 +128,8 @@ const styles = StyleSheet.create({
   arrow: { padding: tokens.spacing.sm },
   title: { fontSize: tokens.fontSize.md, fontWeight: '700' },
   grid: { flexDirection: 'row', flexWrap: 'wrap' },
-  cell: { width: `${100 / 7}%`, aspectRatio: 1, alignItems: 'center', justifyContent: 'center' },
+  // Altura fija: con aspectRatio, Yoga reservaba filas de más al envolver la cuadrícula.
+  cell: { width: `${100 / 7}%`, height: 40, alignItems: 'center', justifyContent: 'center' },
   weekday: { fontSize: tokens.fontSize.xs, fontWeight: '700', textAlign: 'center', textAlignVertical: 'center' },
   day: { fontSize: tokens.fontSize.sm, fontWeight: '600' },
 });
