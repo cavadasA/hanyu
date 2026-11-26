@@ -18,6 +18,8 @@ interface SessionValue {
    */
   onboarded: boolean | null | undefined;
   markOnboarded: () => Promise<void>;
+  /** Olvida que el dispositivo tuvo cuenta: tras borrarla, vuelve la bienvenida. */
+  forgetDevice: () => Promise<void>;
   signOut: () => Promise<void>;
 }
 
@@ -30,6 +32,7 @@ const SessionContext = createContext<SessionValue>({
   knownDevice: false,
   onboarded: null,
   markOnboarded: async () => undefined,
+  forgetDevice: async () => undefined,
   signOut: async () => undefined,
 });
 
@@ -159,6 +162,11 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       markOnboarded: async () => {
         if (userId) await AsyncStorage.setItem(onboardedKey(userId), '1').catch(() => undefined);
         setOnboarded(true);
+      },
+      forgetDevice: async () => {
+        await AsyncStorage.removeItem(KNOWN_DEVICE_KEY).catch(() => undefined);
+        if (userId) await AsyncStorage.removeItem(onboardedKey(userId)).catch(() => undefined);
+        setKnownDevice(false);
       },
       signOut: async () => {
         await getData().auth.signOut();

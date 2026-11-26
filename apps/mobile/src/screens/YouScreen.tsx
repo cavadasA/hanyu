@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Alert, StyleSheet, Text, TextInput, View } from 'react-native';
 import {
   toUserMessage,
   isValidExamDate,
@@ -40,7 +40,43 @@ interface HeroStats {
 
 export default function YouScreen() {
   const { colors, setPreference } = useTheme();
-  const { session, signOut } = useSession();
+  const { session, signOut, forgetDevice } = useSession();
+  const [deleteError, setDeleteError] = useState('');
+  const [deleting, setDeleting] = useState(false);
+
+  // P2: Apple exige poder borrar la cuenta desde la app. Dos confirmaciones;
+  // el borrado lo hace el servidor (Edge Function delete-account).
+  async function deleteAccountNow() {
+    setDeleteError('');
+    setDeleting(true);
+    try {
+      await getData().account.deleteAccount();
+      await forgetDevice();
+      await signOut().catch(() => undefined);
+    } catch (caught) {
+      setDeleteError(toUserMessage(caught));
+    } finally {
+      setDeleting(false);
+    }
+  }
+
+  function confirmDeleteAccount() {
+    Alert.alert(
+      '¿Eliminar tu cuenta?',
+      'Se borrarán tu progreso, tus mazos, tus repasos y tus simulacros. No se puede deshacer.',
+      [
+        { text: 'Cancelar', style: 'cancel' },
+        {
+          text: 'Continuar',
+          onPress: () =>
+            Alert.alert('Última confirmación', 'Tu cuenta y todos tus datos se borrarán ahora.', [
+              { text: 'Cancelar', style: 'cancel' },
+              { text: 'Eliminar mi cuenta', style: 'destructive', onPress: () => void deleteAccountNow() },
+            ]),
+        },
+      ],
+    );
+  }
   const { updateReviewSettings } = useOfflineReview();
   const [settings, setSettings] = useState<UserSettings | null>(null);
   const [heroStats, setHeroStats] = useState<HeroStats | null>(null);
@@ -368,11 +404,23 @@ export default function YouScreen() {
       <View style={styles.actionRow}>
         <Button label="Cerrar sesión" variant="secondary" onPress={signOut} />
       </View>
+
+      <View style={styles.dangerZone}>
+        <Text style={[styles.sectionTitle, { color: colors.vermilion }]}>CUENTA</Text>
+        {deleteError ? <ErrorBanner message={deleteError} /> : null}
+        <Button
+          label={deleting ? 'Eliminando…' : 'Eliminar cuenta'}
+          variant="outline"
+          disabled={deleting}
+          onPress={confirmDeleteAccount}
+        />
+      </View>
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
+  dangerZone: { gap: tokens.spacing.sm, marginTop: tokens.spacing.lg },
   headerRow: {
     flexDirection: 'row',
     alignItems: 'center',

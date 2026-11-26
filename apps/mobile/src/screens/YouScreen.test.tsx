@@ -1,4 +1,5 @@
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { Alert } from 'react-native';
 import YouScreen from './YouScreen';
 
 const mockGetSettings = jest.fn();
@@ -9,6 +10,8 @@ const mockGetLeechStates = jest.fn();
 const mockSetSkillSuspended = jest.fn();
 const mockClearLeech = jest.fn();
 const mockUpdateReviewSettings = jest.fn();
+const mockDeleteAccount = jest.fn();
+const mockForgetDevice = jest.fn();
 
 jest.mock('../lib/data', () => ({
   getData: () => ({
@@ -19,6 +22,7 @@ jest.mock('../lib/data', () => ({
     stats: {
       getDashboard: () => mockGetDashboard(),
     },
+    account: { deleteAccount: () => mockDeleteAccount() },
     skills: {
       getLeechStates: (skill: string) => mockGetLeechStates(skill),
       setSkillSuspended: (input: unknown) => mockSetSkillSuspended(input),
@@ -37,6 +41,7 @@ jest.mock('../session/SessionProvider', () => ({
     session: { user: { id: 'user-1', email: 'learner@example.com' } },
     loading: false,
     signOut: () => mockSignOut(),
+    forgetDevice: () => mockForgetDevice(),
   }),
 }));
 
@@ -205,6 +210,75 @@ describe('YouScreen', () => {
     await fireEvent.press(screen.getByText('Cerrar sesión'));
 
     expect(mockSignOut).toHaveBeenCalledTimes(1);
+  });
+
+  // P2: Apple exige poder borrar la cuenta desde la app. Dos confirmaciones;
+  // sólo la segunda borra, y si el servidor falla no se cierra la sesión.
+  describe('eliminar la cuenta', () => {
+    type AlertButton = { text?: string; onPress?: () => void };
+    let alerts: { title: string; buttons: AlertButton[] }[];
+
+    beforeEach(() => {
+      alerts = [];
+      mockDeleteAccount.mockReset();
+      mockSignOut.mockReset().mockResolvedValue(undefined);
+      mockForgetDevice.mockReset().mockResolvedValue(undefined);
+      mockGetSettings.mockResolvedValue(settings);
+      jest.spyOn(Alert, 'alert').mockImplementation((title, _message, buttons) => {
+        alerts.push({ title, buttons: (buttons ?? []) as AlertButton[] });
+      });
+    });
+
+    async function pressAlertButton(index: number, text: string) {
+      await act(async () => {
+        alerts[index].buttons.find((button) => button.text === text)?.onPress?.();
+      });
+    }
+
+    it('pide dos confirmaciones y después borra y cierra la sesión', async () => {
+      mockDeleteAccount.mockResolvedValue(undefined);
+      await renderYou();
+
+      await fireEvent.press(screen.getByText('Eliminar cuenta'));
+      expect(alerts[0].title).toBe('¿Eliminar tu cuenta?');
+      expect(mockDeleteAccount).not.toHaveBeenCalled();
+
+      await pressAlertButton(0, 'Continuar');
+      expect(alerts[1].title).toBe('Última confirmación');
+      expect(mockDeleteAccount).not.toHaveBeenCalled();
+
+      await pressAlertButton(1, 'Eliminar mi cuenta');
+      expect(mockDeleteAccount).toHaveBeenCalledTimes(1);
+      expect(mockForgetDevice).toHaveBeenCalled();
+      expect(mockSignOut).toHaveBeenCalled();
+    });
+
+    it('«Cancelar» en cualquiera de los dos pasos no borra', async () => {
+      await renderYou();
+      await fireEvent.press(screen.getByText('Eliminar cuenta'));
+      await pressAlertButton(0, 'Cancelar');
+      expect(alerts).toHaveLength(1);
+
+      await fireEvent.press(screen.getByText('Eliminar cuenta'));
+      await pressAlertButton(1, 'Continuar');
+      await pressAlertButton(2, 'Cancelar');
+      expect(mockDeleteAccount).not.toHaveBeenCalled();
+    });
+
+    it('si el borrado falla, lo dice y no cierra la sesión', async () => {
+      mockDeleteAccount.mockRejectedValue(
+        Object.assign(new Error('500'), {
+          userMessage: 'No se ha podido borrar la cuenta. No se ha borrado nada; inténtalo de nuevo.',
+        }),
+      );
+      await renderYou();
+      await fireEvent.press(screen.getByText('Eliminar cuenta'));
+      await pressAlertButton(0, 'Continuar');
+      await pressAlertButton(1, 'Eliminar mi cuenta');
+
+      expect(screen.getByText('No se ha podido borrar la cuenta. No se ha borrado nada; inténtalo de nuevo.')).toBeTruthy();
+      expect(mockSignOut).not.toHaveBeenCalled();
+    });
   });
 
   it('shows hero stats from the dashboard', async () => {

@@ -51,6 +51,7 @@ import {
   toggleBookmark,
 } from './repositories/readings';
 import { getSettings, updateSettings } from './repositories/settings';
+import { deleteAccount } from './repositories/account';
 import {
   clearLeech,
   getLeechStates,
@@ -364,6 +365,9 @@ export function createHanyuData(config: HanyuDataConfig) {
       toggleBookmark: (slug: string) => toggleBookmark(slug, client),
       completeReading: (slug: string, answers: Record<string, string>) =>
         completeReading(slug, answers, client),
+    },
+    account: {
+      deleteAccount: () => deleteAccount(client),
     },
     settings: {
       getSettings: () => getSettings(client),
