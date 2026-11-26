@@ -39,11 +39,21 @@
 
 ### Task 2: lecturas, audio y seed
 - [x] 36 lecturas de HSK 1 y 36 de HSK 3, en 14 series nuevas.
-- [ ] Audio con edge-tts, `build-media`, seed regenerado y aplicado en local, `sync-media` local.
+- [x] Audio con edge-tts, `build-media`, seed regenerado y aplicado en local, `sync-media` local.
 
 ### Task 3: cobertura estricta de lecturas — `scripts/level-coverage.js` y su test
-- [ ] Tests: `LEVEL_TARGETS.readings` es `{ 1: 48, 2: 48, 3: 48 }`; `STRICT` es `['readings']`; en el repositorio no hay huecos de lecturas.
+- [x] Tests: `LEVEL_TARGETS.readings` es `{ 1: 48, 2: 48, 3: 48 }`; `STRICT` es `['readings']`; en el repositorio no hay huecos de lecturas.
 
 ### Task 4: verificación
-- [ ] En el simulador, una lectura de HSK 1 y otra de HSK 3 con audio.
-- [ ] `npm test` en exit 0.
+- [x] En el simulador, una lectura de HSK 1 y otra de HSK 3 con audio.
+- [x] `npm test`: las lecturas y la cobertura pasan. Al cerrar, fallaban 3 tests de otros planes en curso: tareas comunicativas del Plan 19 (57 tareas frente a las 24 esperadas en el seed) y `planner/level.test.ts` del Plan 16, sin commitear.
+
+## Resultado (27-nov)
+
+- **Commits:** `de4c070` (nueve temas por nivel, cobertura de lecturas estricta y este plan) y `3c62ef0` (72 lecturas con audio). Antes, `40d6323`, `46dde46` y `d94770f` con las 24 primeras.
+- **Catálogo:** 144 lecturas, 48 por nivel, nueve temas y formatos 16/16/16 en HSK 1 y HSK 3; 0 problemas con `--complete`. Base local: 48/48/48, todas con voz neuronal.
+- **Cobertura:** las lecturas, 48/48 en los tres niveles, ya son estrictas. Las tareas comunicativas, los ejercicios y el simulacro siguen en modo informe para los planes 18 y 19.
+- **Simulador:** [HSK 1, 我是医生](../../auditoria-ux-2026-11/l5-hsk1-medico.png) y [HSK 3, 聊天儿](../../auditoria-ux-2026-11/l6-hsk3-vecinos.png), con voz neuronal.
+- **Pendiente:**
+  - el audio es provisional (edge-tts), como el de HSK 2; los polífonos se revisan de oído en `content/audio/POLIFONOS.md`;
+  - el título de la serie de bodas en HSK 3 (哥哥结婚) y otras series usan 结婚, que es HSK 3 y vale en su nivel.
