@@ -204,6 +204,23 @@ describe('ExpressionSessionScreen', () => {
     }));
   });
 
+  it('la tarea comunicativa es del nivel actual, aunque haya de niveles anteriores', async () => {
+    mockData.settings.getSettings.mockResolvedValue({ current_level: 3, request_retention: 0.9 });
+    mockData.expression.getWritingQueue.mockResolvedValue([]);
+    mockData.flashcards.buildQueue.mockResolvedValue({ cards: [], deck_size: null });
+    mockData.expression.getCommunicativeTasks.mockResolvedValue([
+      { slug: '1-01-presentarte', hsk_level: 1 },
+      TASK,
+      { slug: '3-05-mudanza', hsk_level: 3 },
+    ]);
+
+    await render(<ExpressionSessionScreen />);
+
+    expect(await screen.findByLabelText('aprobar 3-05-mudanza')).toBeTruthy();
+    expect(mockData.expression.getCommunicativeTasks).toHaveBeenCalledWith(3);
+    expect(mockData.expression.getCommunicativeContext).toHaveBeenCalledWith(3);
+  });
+
   it('una tarea sin corregir no deja ningún evento', async () => {
     mockData.expression.getWritingQueue.mockResolvedValue([]);
     mockData.flashcards.buildQueue.mockResolvedValue({ cards: [], deck_size: null });

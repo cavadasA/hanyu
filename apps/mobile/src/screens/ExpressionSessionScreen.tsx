@@ -14,6 +14,7 @@ import { randomUUID } from 'expo-crypto';
 import { useRouter } from 'expo-router';
 import {
   applyReview,
+  orderCommunicativeTasks,
   planExpressionSession,
   schedulingParams,
   writingGrade,
@@ -47,15 +48,6 @@ const PRONUNCIATION_LIMIT = 5;
  * Supabase). Mientras la app siga abierta no se vuelven a ofrecer: no se pueden corregir.
  */
 let communicativeNotConfigured = false;
-
-function shuffle<T>(items: T[]): T[] {
-  const copy = [...items];
-  for (let index = copy.length - 1; index > 0; index -= 1) {
-    const other = Math.floor(Math.random() * (index + 1));
-    [copy[index], copy[other]] = [copy[other], copy[index]];
-  }
-  return copy;
-}
 
 /** «学生» con 学 → «□生»: se pide el carácter sin enseñarlo. */
 function blanked(word: string, hanzi: string): string {
@@ -93,7 +85,7 @@ export function ExpressionSessionScreen() {
         communicativeAvailable: !communicativeNotConfigured,
         writing: writingQueue,
         pronunciation: pronunciationQueue.cards,
-        communicative: shuffle(tasks),
+        communicative: orderCommunicativeTasks(tasks, settings.current_level),
       });
       const communicative = plan.find((item) => item.kind === 'communicative');
       if (communicative?.kind === 'communicative') {
