@@ -1,0 +1,104 @@
+// Cobertura mínima por nivel (Plan 17): cuánto contenido hay de cada tipo en cada
+// nivel del sílabo frente a lo que pide el plan maestro multinivel. Hoy es un
+// informe: imprime lo que falta sin romper la build. El Plan 20 pone STRICT a true
+// y entonces cualquier hueco la rompe, como el modo `complete` del catálogo de lecturas.
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { defaultSeedDir, syllabusLevels } from './lib/corpus-levels.js';
+import { listExamForms } from './lib/exam.js';
+
+/** Cifras de partida del plan maestro (docs/PLAN_MAESTRO_MULTINIVEL.md, Plan 17). */
+export const LEVEL_TARGETS = {
+  readings: { 1: 30, 2: 48, 3: 40 },
+  communicative: 16,
+  exam_forms: 3,
+};
+
+export const STRICT = false;
+
+const LABELS = {
+  readings: 'lecturas',
+  communicative: 'tareas comunicativas',
+  exercises: 'ejercicios (unidades)',
+  exam_forms: 'simulacro (formas)',
+};
+const MAX_LISTED = 8;
+
+const readJson = path => JSON.parse(readFileSync(path, 'utf8'));
+const listFile = (seedDir, name) => (existsSync(join(seedDir, name)) ? readJson(join(seedDir, name)) : []);
+const dirPieces = (seedDir, name) => {
+  const dir = join(seedDir, name);
+  return existsSync(dir)
+    ? readdirSync(dir).filter(file => file.endsWith('.json')).map(file => readJson(join(dir, file)))
+    : [];
+};
+
+/**
+ * Una fila por nivel y tipo de pieza. Los ejercicios cuentan unidades: `target` son
+ * las unidades del nivel con palabras y `missing`, las que no tienen ningún ejercicio.
+ */
+export function levelCoverage(seedDir = defaultSeedDir) {
+  const readings = dirPieces(seedDir, 'readings');
+  const tasks = dirPieces(seedDir, 'communicative');
+  const exercises = dirPieces(seedDir, 'exercises');
+  const units = listFile(seedDir, 'units.json');
+  const practised = new Set(exercises.map(exercise => exercise.unit_code));
+
+  return syllabusLevels(seedDir).flatMap(level => {
+    const withWords = units.filter(unit => unit.hsk_level === level && unit.word_ids?.length > 0);
+    const unpractised = withWords.filter(unit => !practised.has(unit.code)).map(unit => unit.code);
+    return [
+      {
+        level,
+        piece: 'readings',
+        have: readings.filter(reading => reading.hsk_level === level).length,
+        target: LEVEL_TARGETS.readings[level] ?? 0,
+        missing: [],
+      },
+      {
+        level,
+        piece: 'communicative',
+        have: tasks.filter(task => task.hsk_level === level).length,
+        target: LEVEL_TARGETS.communicative,
+        missing: [],
+      },
+      {
+        level,
+        piece: 'exercises',
+        have: withWords.length - unpractised.length,
+        target: withWords.length,
+        missing: unpractised,
+      },
+      {
+        level,
+        piece: 'exam_forms',
+        have: listExamForms(level, join(seedDir, 'exam')).length,
+        target: LEVEL_TARGETS.exam_forms,
+        missing: [],
+      },
+    ];
+  });
+}
+
+export function coverageGaps(rows) {
+  return rows.filter(row => row.have < row.target);
+}
+
+export function formatCoverage(rows) {
+  return rows.map(row => {
+    const count = `HSK ${row.level}  ${LABELS[row.piece].padEnd(20)} ${row.have}/${row.target}`;
+    if (row.have >= row.target) return `${count}  completo`;
+    const listed = row.missing.length > 0
+      ? `: ${row.missing.slice(0, MAX_LISTED).join(', ')}${row.missing.length > MAX_LISTED ? ', …' : ''}`
+      : '';
+    return `${count}  faltan ${row.target - row.have}${listed}`;
+  }).join('\n');
+}
+
+if (process.argv[1] && process.argv[1].endsWith('level-coverage.js')) {
+  const rows = levelCoverage();
+  console.log(`Cobertura mínima por nivel (${STRICT ? 'estricta' : 'informe'}):\n${formatCoverage(rows)}`);
+  const gaps = coverageGaps(rows);
+  console.log(`\n${gaps.length} huecos.`);
+  if (STRICT && gaps.length > 0) process.exit(1);
+}

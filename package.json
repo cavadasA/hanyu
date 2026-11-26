@@ -30,6 +30,7 @@
     "fetch-syllabus": "node scripts/fetch-syllabus.js",
     "import-syllabus": "node scripts/import-syllabus.js",
     "coverage": "node scripts/coverage-report.js",
+    "coverage:levels": "node scripts/level-coverage.js",
     "start": "node server/app.js",
     "test": "node scripts/verify.js",
     "test:web": "vitest run",
