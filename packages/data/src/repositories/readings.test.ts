@@ -480,9 +480,10 @@ describe('getReadingPlannerInput', () => {
 
     const input = await getReadingPlannerInput(2, 'u1', client as never);
 
+    // Con su nivel: el plan prefiere las del nivel actual (Plan 16).
     expect(input.rankable).toEqual([
-      { id: 'r1', topic: 'compras', word_ids: [1, 2] },
-      { id: 'r2', topic: 'lugares', word_ids: [3] },
+      { id: 'r1', topic: 'compras', word_ids: [1, 2], hsk_level: 2 },
+      { id: 'r2', topic: 'lugares', word_ids: [3], hsk_level: 2 },
     ]);
   });
 

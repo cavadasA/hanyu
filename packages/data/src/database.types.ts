@@ -1006,6 +1006,7 @@ export type Database = {
           exam_date: string | null
           exam_level: number | null
           goal: string
+          level_up_pending: boolean
           onboarding_completed_at: string | null
           new_cards_per_day: number
           review_limit_per_day: number
@@ -1023,6 +1024,7 @@ export type Database = {
           exam_date?: string | null
           exam_level?: number | null
           goal?: string
+          level_up_pending?: boolean
           onboarding_completed_at?: string | null
           new_cards_per_day?: number
           review_limit_per_day?: number
@@ -1040,6 +1042,7 @@ export type Database = {
           exam_date?: string | null
           exam_level?: number | null
           goal?: string
+          level_up_pending?: boolean
           onboarding_completed_at?: string | null
           new_cards_per_day?: number
           review_limit_per_day?: number
@@ -1284,6 +1287,7 @@ export type Database = {
           p_deck_id?: string | null
           p_limit?: number | null
           p_mode: string
+          p_new_per_day?: number | null
           p_skill?: string
         }
         Returns: {

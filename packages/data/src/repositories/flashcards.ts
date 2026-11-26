@@ -18,6 +18,7 @@ import {
   createRepositoryError,
   getRequiredUserId,
 } from './shared';
+import { resolveNewPerDay } from './level';
 
 const WORD_SELECT =
   'id, hanzi, traditional, pinyin, meaning_en, meaning_es, classifier, hsk_level, pos, frequency, sense_index, variants';
@@ -114,7 +115,15 @@ export async function buildQueue(
       ? input.mode
       : 'review',
   };
-  const { data, error } = await client.rpc('build_review_queue_mode', queueArgs);
+  // Ritmo de examen (Plan 16): sólo en Learn de reconocimiento, que es la cola
+  // de palabras nuevas; si no acelera, el ajuste del usuario.
+  const newPerDay = queueArgs.p_mode === 'learn' && queueArgs.p_skill === 'recognition'
+    ? await resolveNewPerDay(client)
+    : null;
+  const { data, error } = await client.rpc(
+    'build_review_queue_mode',
+    newPerDay !== null ? { ...queueArgs, p_new_per_day: newPerDay } : queueArgs,
+  );
 
   if (error) {
     throw createRepositoryError(error, 'No se pudo preparar la cola de estudio');

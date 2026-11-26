@@ -108,3 +108,23 @@ describe('settings repository · objetivo', () => {
     expect(chain.select.mock.calls[0][0]).toContain('exam_level');
   });
 });
+
+describe('settings repository · subida de nivel (Plan 16)', () => {
+  it('level_up_pending es false si la fila no lo trae y true sólo si es true', async () => {
+    expect((await getSettings(clientReturning(row).client)).level_up_pending).toBe(false);
+    expect((await getSettings(clientReturning({ ...row, level_up_pending: 'sí' }).client)).level_up_pending).toBe(false);
+    expect((await getSettings(clientReturning({ ...row, level_up_pending: true }).client)).level_up_pending).toBe(true);
+  });
+
+  it('guarda level_up_pending false al dar el aviso por visto', async () => {
+    const { client, chain } = clientReturning({ ...row, level_up_pending: true });
+    await updateSettings({ level_up_pending: false }, client);
+    expect(chain.upsert.mock.calls[0][0].level_up_pending).toBe(false);
+  });
+
+  it('pide level_up_pending al leer', async () => {
+    const { client, chain } = clientReturning(row);
+    await getSettings(client);
+    expect(chain.select.mock.calls[0][0]).toContain('level_up_pending');
+  });
+});

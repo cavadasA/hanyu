@@ -380,7 +380,7 @@ export interface ReadingPlannerInput {
   /** Las filas del catálogo, en el orden del catálogo. */
   rows: any[];
   /** Lo que `rankContent` puntúa. Vacío si no se pudo tokenizar. */
-  rankable: Array<{ id: string; topic: string | null; word_ids: number[] }>;
+  rankable: Array<{ id: string; topic: string | null; word_ids: number[]; hsk_level: number }>;
   known_word_ids: number[];
   /** En el SRS pero sin llegar a «conocidas»: el planificador las usa para la lectura con ayuda. */
   learning_word_ids: number[];
@@ -508,6 +508,7 @@ export async function getReadingPlannerInput(
     rankable.push({
       id: summary.slug,
       topic: summary.topic || null,
+      hsk_level: summary.hsk_level,
       word_ids: [...new Set(
         tokens
           .filter(token => token.type !== 'punctuation' && token.word)

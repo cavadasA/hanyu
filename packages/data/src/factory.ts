@@ -61,6 +61,7 @@ import {
 } from './repositories/skills';
 import { getDashboard, getLearningReport, getStreak, logTime } from './repositories/stats';
 import { getToday } from './repositories/today';
+import { acknowledgeLevelUp, addLevelDeck, getLevelOverview, setCurrentLevel } from './repositories/level';
 import { getWord, getWords } from './repositories/words';
 import type {
   ExerciseAnswer,
@@ -381,6 +382,12 @@ export function createHanyuData(config: HanyuDataConfig) {
     },
     today: {
       getToday: () => getToday(client),
+    },
+    level: {
+      getOverview: () => getLevelOverview(client),
+      addLevelDeck: (level: number) => addLevelDeck(level, client),
+      acknowledgeLevelUp: () => acknowledgeLevelUp(client),
+      setCurrentLevel: (level: number) => setCurrentLevel(level, client),
     },
   };
 }

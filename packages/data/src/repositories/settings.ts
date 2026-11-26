@@ -14,10 +14,11 @@ const DEFAULT_SETTINGS = {
   exam_date: null,
   goal: 'learn',
   exam_level: null,
+  level_up_pending: false,
 };
 
 const SETTINGS_COLUMNS =
-  'user_id, theme, support_language, current_level, new_cards_per_day, review_limit_per_day, session_size, request_retention, card_order, exam_date, goal, exam_level, onboarding_completed_at, created_at, updated_at';
+  'user_id, theme, support_language, current_level, new_cards_per_day, review_limit_per_day, session_size, request_retention, card_order, exam_date, goal, exam_level, level_up_pending, onboarding_completed_at, created_at, updated_at';
 
 const ALLOWED_THEMES = new Set(['light', 'dark', 'system']);
 const ALLOWED_CARD_ORDER = new Set(['due', 'frequency']);
@@ -65,6 +66,8 @@ function normalizeSettings(row: any) {
     exam_date: normalizeExamDate(row?.exam_date),
     goal: normalizeGoal(row?.goal),
     exam_level: normalizeExamLevel(row?.exam_level, normalizeGoal(row?.goal)),
+    // Plan 16: la app avisa de la subida de nivel hasta que se da por vista.
+    level_up_pending: row?.level_up_pending === true,
     onboarding_completed_at: typeof row?.onboarding_completed_at === 'string' ? row.onboarding_completed_at : null,
     api_key: '',
     created_at: row?.created_at,
@@ -190,6 +193,10 @@ function sanitizeUpdates(data: Record<string, unknown>) {
 
   if (data.exam_level !== undefined) {
     updates.exam_level = data.exam_level;
+  }
+
+  if (data.level_up_pending !== undefined) {
+    updates.level_up_pending = data.level_up_pending === true;
   }
 
   if (data.onboarding_completed !== undefined) {

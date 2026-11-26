@@ -1,4 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
+
+const levelMock = vi.hoisted(() => ({ resolveNewPerDay: vi.fn().mockResolvedValue(null) }));
+vi.mock('./level', () => levelMock);
+
 import {
   addCard,
   buildQueue,
@@ -84,6 +88,28 @@ describe('buildQueue', () => {
     const queue = await buildQueue({ skill: 'recognition' }, queueClient([]));
 
     expect(queue.cards).toEqual([]);
+  });
+
+  it('con ritmo de examen, Learn de reconocimiento pasa p_new_per_day (Plan 16)', async () => {
+    levelMock.resolveNewPerDay.mockResolvedValueOnce(25);
+    const client = queueClient([]);
+
+    await buildQueue({ skill: 'recognition', mode: 'learn' }, client);
+
+    expect((client as any).rpc).toHaveBeenCalledWith('build_review_queue_mode', {
+      p_deck_id: null,
+      p_skill: 'recognition',
+      p_limit: null,
+      p_mode: 'learn',
+      p_new_per_day: 25,
+    });
+  });
+
+  it('el ritmo de examen no se pide fuera de Learn de reconocimiento', async () => {
+    levelMock.resolveNewPerDay.mockClear();
+    await buildQueue({ skill: 'recognition', mode: 'review' }, queueClient([]));
+    await buildQueue({ skill: 'pronunciation', mode: 'learn' }, queueClient([]));
+    expect(levelMock.resolveNewPerDay).not.toHaveBeenCalled();
   });
 
   it('pasa el modo de estudio al planificador del servidor', async () => {

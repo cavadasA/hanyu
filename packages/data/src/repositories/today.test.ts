@@ -44,6 +44,10 @@ function clientFor(options: {
   /** Respuesta de level_unit_progress para el nivel actual. */
   levelProgress?: { total_units: number; settled_units: number };
   levelProgressError?: RpcFailure;
+  /** Respuesta de level_mastery (Plan 16). Sin ella, []. */
+  mastery?: unknown[];
+  masteryError?: RpcFailure;
+  promote?: { promoted: boolean; current_level: number };
 } = {}) {
   const ordered = vi
     .fn()
@@ -73,6 +77,15 @@ function clientFor(options: {
     });
 
   const rpc = vi.fn((name: string, args?: unknown) => {
+    if (name === 'level_mastery') {
+      return Promise.resolve({
+        data: options.masteryError ? null : options.mastery ?? [],
+        error: rpcError(options.masteryError),
+      });
+    }
+    if (name === 'promote_level') {
+      return Promise.resolve({ data: options.promote ? [options.promote] : [], error: null });
+    }
     if (name === 'level_unit_progress') {
       return Promise.resolve({
         data: options.levelProgressError ? null : [options.levelProgress ?? { total_units: 45, settled_units: 0 }],
@@ -242,15 +255,16 @@ describe('getToday', () => {
 
     const today = await getToday(client as never);
 
-    expect((client as any).rpc).toHaveBeenNthCalledWith(1, 'count_deck_cards', {
+    // La primera llamada es level_mastery (Plan 16).
+    expect((client as any).rpc).toHaveBeenNthCalledWith(2, 'count_deck_cards', {
       p_deck_id: null,
       p_due_only: false,
     });
-    expect((client as any).rpc).toHaveBeenNthCalledWith(2, 'count_deck_cards', {
+    expect((client as any).rpc).toHaveBeenNthCalledWith(3, 'count_deck_cards', {
       p_deck_id: null,
       p_due_only: true,
     });
-    expect((client as any).rpc).toHaveBeenNthCalledWith(5, 'build_review_queue_mode', {
+    expect((client as any).rpc).toHaveBeenNthCalledWith(6, 'build_review_queue_mode', {
       p_mode: 'learn',
       p_deck_id: null,
       p_skill: 'recognition',
@@ -372,7 +386,7 @@ describe('getToday', () => {
     const today = await getToday(client);
 
     expect(today.steps[2]).toMatchObject({ payload: { count: 2 } });
-    expect((client as any).rpc).toHaveBeenNthCalledWith(6, 'build_review_queue', {
+    expect((client as any).rpc).toHaveBeenNthCalledWith(7, 'build_review_queue', {
       p_deck_id: null,
       p_skill: 'recognition',
       p_limit: null,
@@ -481,4 +495,77 @@ describe('getToday', () => {
     expect(reading?.why?.map(r => r.kind)).toContain('reinforces_targets');
   });
 
+});
+
+describe('getToday · camino por niveles (Plan 16)', () => {
+  const mastery = (level: number, overrides: Record<string, number> = {}) => {
+    const totals: Record<number, [number, number]> = { 1: [300, 49], 2: [203, 59], 3: [506, 57] };
+    const [words, grammar] = totals[level] ?? [0, 0];
+    return { level, total_words: words, settled_words: 0, introduced_words: 0, total_grammar: grammar, seen_grammar: 0, ...overrides };
+  };
+
+  it('con el umbral cumplido sube, planifica con el nivel nuevo y devuelve level_up', async () => {
+    const client = clientFor({
+      settings: { current_level: 1, goal: 'learn' },
+      mastery: [mastery(1, { settled_words: 240, seen_grammar: 49 }), mastery(2)],
+      promote: { promoted: true, current_level: 2 },
+    });
+    const today = await getToday(client);
+    const rpc = (client as any).rpc;
+    expect(rpc).toHaveBeenCalledWith('promote_level', { p_from: 1 });
+    expect(today.profile.current_level).toBe(2);
+    expect(today.reading.level).toBe(2);
+    expect(today.level_up).toEqual({ from: 1, to: 2 });
+  });
+
+  it('sin el umbral no sube ni avisa', async () => {
+    const client = clientFor({ settings: { current_level: 1 }, mastery: [mastery(1, { settled_words: 10 }), mastery(2)] });
+    const today = await getToday(client);
+    expect((client as any).rpc).not.toHaveBeenCalledWith('promote_level', expect.anything());
+    expect(today.level_up).toBeNull();
+  });
+
+  it('con level_up_pending devuelve level_up aunque no suba ahora', async () => {
+    const today = await getToday(clientFor({ settings: { current_level: 2, level_up_pending: true } }));
+    expect(today.level_up).toEqual({ from: 1, to: 2 });
+  });
+
+  it('con examen de nivel superior pasa p_new_per_day a la cola y lo dice el plan', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-11-27T10:00:00Z'));
+    try {
+      const client = clientFor({
+        settings: { current_level: 2, goal: 'exam', exam_level: 3, exam_date: '2026-12-19', new_cards_per_day: 10 },
+        mastery: [mastery(2, { introduced_words: 203 }), mastery(3, { introduced_words: 206 })],
+      });
+      const today = await getToday(client);
+      const queueCall = (client as any).rpc.mock.calls.find(
+        ([name, args]: [string, any]) => name === 'build_review_queue_mode' && args?.p_mode === 'learn',
+      );
+      expect(queueCall[1].p_new_per_day).toBe(20);
+      expect(today.steps.find((step) => step.kind === 'new_items')?.payload?.pace).toMatchObject({
+        new_per_day: 20,
+        accelerated: true,
+        exam_level: 3,
+      });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('sin ritmo la cola no lleva p_new_per_day', async () => {
+    const client = clientFor({ settings: { current_level: 1, goal: 'learn' } });
+    await getToday(client);
+    const queueCall = (client as any).rpc.mock.calls.find(
+      ([name, args]: [string, any]) => name === 'build_review_queue_mode' && args?.p_mode === 'learn',
+    );
+    expect(queueCall[1]).not.toHaveProperty('p_new_per_day');
+  });
+
+  it('si level_mastery falla, Hoy carga sin subida ni ritmo', async () => {
+    const client = clientFor({ settings: { current_level: 1 }, masteryError: 'network' });
+    const today = await getToday(client);
+    expect(today.profile.current_level).toBe(1);
+    expect(today.level_up).toBeNull();
+  });
 });

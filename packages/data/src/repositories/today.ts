@@ -1,6 +1,7 @@
 import type { HanyuClient } from '../client';
-import { buildDailyPlan, type LearnerModel, type LevelProgress } from '@hanyu/domain';
+import { buildDailyPlan, type LearnerModel, type LevelMastery, type LevelProgress } from '@hanyu/domain';
 import type { HskLevel } from '../types';
+import { getLevelMastery, paceFor, promoteIfReady } from './level';
 import { getReadingPlannerInput } from './readings';
 import { getSettings } from './settings';
 import { callRpcVariants, createRepositoryError, getRequiredUserId, toDateString } from './shared';
@@ -74,12 +75,14 @@ async function optionalRpc(
   }
 }
 
-async function loadLearnQueue(client: HanyuClient) {
+async function loadLearnQueue(client: HanyuClient, newPerDay: number | null) {
   const modeQueue = await optionalRpc(client, 'build_review_queue_mode', {
     p_mode: 'learn',
     p_deck_id: null,
     p_skill: 'recognition',
     p_limit: null,
+    // Ritmo de examen (Plan 16): sólo cuando acelera; si no, el ajuste.
+    ...(newPerDay !== null ? { p_new_per_day: newPerDay } : {}),
   });
 
   if (modeQueue !== null) {
@@ -113,11 +116,39 @@ async function loadLevelProgress(client: HanyuClient, level: number): Promise<Le
   }
 }
 
+/** Recuentos por nivel para la subida y el ritmo. Si fallan, null: Hoy carga igual. */
+async function loadMasteries(client: HanyuClient, levels: number[]): Promise<LevelMastery[] | null> {
+  try {
+    return await getLevelMastery(levels, client);
+  } catch {
+    return null;
+  }
+}
+
 export async function getToday(client: HanyuClient) {
   const [userId, settings] = await Promise.all([getRequiredUserId(client), getSettings(client)]);
   const today = toDateString();
-  const currentLevel = Number(settings.current_level ?? 1);
   const goal = settings.goal === 'exam' ? 'exam' : 'learn';
+  let currentLevel = Number(settings.current_level ?? 1);
+
+  // Plan 16: antes de planificar, la subida de nivel. Se pide del nivel actual
+  // al del examen (para el ritmo), y al menos el siguiente (para saber si
+  // tiene contenido).
+  const examLevel = goal === 'exam' ? Number(settings.exam_level ?? 0) : 0;
+  const levels: number[] = [];
+  for (let level = currentLevel; level <= Math.max(currentLevel + 1, examLevel); level += 1) levels.push(level);
+  const masteries = await loadMasteries(client, levels);
+  let promoted = false;
+  if (masteries) {
+    const promotion = await promoteIfReady(currentLevel, masteries, client);
+    promoted = promotion.promoted;
+    currentLevel = promotion.current_level;
+  }
+  const levelUp = promoted || settings.level_up_pending
+    ? { from: currentLevel - 1, to: currentLevel }
+    : null;
+  const pace = masteries ? paceFor(settings, currentLevel, masteries) : null;
+  const newPerDay = pace && pace.new_per_day > pace.base_new_per_day ? pace.new_per_day : null;
 
   const [deckSizeRpc, dueRpc, dueStateRpc, statsResult, readingInput, unitData, queueData] = await Promise.all([
     callRpcVariants(client, 'count_deck_cards', [{ p_deck_id: null, p_due_only: false }]),
@@ -126,7 +157,7 @@ export async function getToday(client: HanyuClient) {
     client.from('user_stats').select('*').eq('user_id', userId).eq('date', today).maybeSingle(),
     getReadingPlannerInput(currentLevel as HskLevel, userId, client),
     optionalRpc(client, 'active_unit', {}),
-    loadLearnQueue(client),
+    loadLearnQueue(client, newPerDay),
   ]);
   // Con objetivo de examen el simulacro ya está en el plan: no hace falta medir.
   const levelProgress = goal === 'exam' ? null : await loadLevelProgress(client, currentLevel);
@@ -210,6 +241,7 @@ export async function getToday(client: HanyuClient) {
     exam_level: settings.exam_level ?? null,
     current_level: currentLevel,
     level_progress: levelProgress,
+    pace,
     learner,
   });
 
@@ -227,6 +259,8 @@ export async function getToday(client: HanyuClient) {
     profile: {
       current_level: currentLevel,
     },
+    /** Plan 16: subida de nivel que Hoy aún no ha enseñado. */
+    level_up: levelUp,
     flashcards: {
       deck_size: countFromRpc(deckSizeRpc),
       due: countFromRpc(dueRpc),
