@@ -64,6 +64,8 @@ export interface DailyPlanInput {
   readings: RankableContent[];
   /** El catálogo existe pero no se ha podido puntuar. Ver `content_unavailable`. */
   readings_unavailable?: boolean;
+  /** Lecturas ya terminadas: la lectura con ayuda no las repite. */
+  finished_reading_ids?: string[];
   exercises: RankableContent[];
   /**
    * La sesión de ejercicios de la unidad activa (Practice → Exercises), con lo
@@ -97,6 +99,33 @@ function best(items: RankableContent[], learner: LearnerModel) {
   }
 
   return winner && winner.value > 0 ? winner : null;
+}
+
+/**
+ * Sin lectura ideal, la más asequible de las que quedan por leer (P7 de la
+ * auditoría UX): la de mayor proporción de palabras conocidas, en estudio u
+ * objetivo. Con empate, la primera del catálogo, que viene ordenado por serie
+ * e índice: así las series se empiezan por el principio. Se lee con el pinyin
+ * activado.
+ */
+function closestWithHelp(items: RankableContent[], learner: LearnerModel, finished: string[]) {
+  const familiar = new Set([
+    ...learner.known_word_ids,
+    ...learner.target_word_ids,
+    ...(learner.learning_word_ids ?? []),
+  ]);
+  let winner: { item: RankableContent; ratio: number } | null = null;
+
+  for (const item of items) {
+    if (item.word_ids.length === 0) continue;
+    if (finished.includes(item.id) || learner.recent_content_ids.includes(item.id)) continue;
+    const ratio = item.word_ids.filter((id) => familiar.has(id)).length / item.word_ids.length;
+    if (!winner || ratio > winner.ratio) {
+      winner = { item, ratio };
+    }
+  }
+
+  return winner;
 }
 
 export function buildDailyPlan(input: DailyPlanInput): { steps: PlanStep[] } {
@@ -168,18 +197,26 @@ export function buildDailyPlan(input: DailyPlanInput): { steps: PlanStep[] } {
   }
 
   const reading = best(input.readings, learner);
+  const assisted = reading ? null : closestWithHelp(input.readings, learner, input.finished_reading_ids ?? []);
   steps.push(
     reading
       ? { kind: 'reading', status: 'ready', why: reading.reasons, payload: { id: reading.item.id } }
-      : {
-          kind: 'reading',
-          status: 'unavailable',
-          reason: input.readings.length > 0
-            ? 'no_suitable_content'
-            : input.readings_unavailable
-              ? 'content_unavailable'
-              : 'no_content',
-        },
+      : assisted
+        ? {
+            kind: 'reading',
+            status: 'ready',
+            why: [{ kind: 'with_help', ratio: assisted.ratio }],
+            payload: { id: assisted.item.id, assisted: true },
+          }
+        : {
+            kind: 'reading',
+            status: 'unavailable',
+            reason: input.readings.length > 0
+              ? 'no_suitable_content'
+              : input.readings_unavailable
+                ? 'content_unavailable'
+                : 'no_content',
+          },
   );
 
   const exercise = best(input.exercises, learner);

@@ -13,7 +13,9 @@ export type RankReasonKind =
   | 'too_easy'
   | 'too_many_unknown'
   | 'new_topic'
-  | 'seen_recently';
+  | 'seen_recently'
+  /** Sin lectura ideal, la más asequible, con pinyin para ayudar (ver `buildDailyPlan`). */
+  | 'with_help';
 
 export interface RankReason {
   kind: RankReasonKind;
@@ -32,6 +34,8 @@ export interface LearnerModel {
   target_word_ids: number[];
   /** Lo que ya se sostiene: no cuesta leerlo. */
   known_word_ids: number[];
+  /** En el SRS pero aún sin consolidar: no cuentan como conocidas, sí para elegir la lectura con ayuda. */
+  learning_word_ids?: number[];
   recent_content_ids: string[];
   covered_topics: string[];
 }

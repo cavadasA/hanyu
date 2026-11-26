@@ -177,15 +177,96 @@ describe('buildDailyPlan', () => {
     expect(reviews?.payload).toMatchObject({ count: 12, completed: 12, target: 200 });
   });
 
-  it('no propone material cuyo valor total sea negativo', () => {
-    const plan = buildDailyPlan({
-      ...base,
-      readings: [{ id: 'opaque', topic: null, word_ids: [90, 91, 92, 93, 94] }],
-      learner: { target_word_ids: [], known_word_ids: [], recent_content_ids: [], covered_topics: [] },
-    });
-    const reading = plan.steps.find((step) => step.kind === 'reading');
+  // P7: con el umbral de comprensibilidad casi ninguna lectura encajaba, y el
+  // plan no proponía lectura casi nunca. Ahora, sin una ideal, propone la más
+  // asequible con ayuda (pinyin activado).
+  describe('sin lectura ideal', () => {
+    const noLearner = { target_word_ids: [], known_word_ids: [], recent_content_ids: [], covered_topics: [] };
+    const readingStep = (plan: ReturnType<typeof buildDailyPlan>) =>
+      plan.steps.find((step) => step.kind === 'reading');
 
-    expect(reading).toMatchObject({ status: 'unavailable', reason: 'no_suitable_content' });
+    it('propone la más asequible, con ayuda', () => {
+      const reading = readingStep(buildDailyPlan({
+        ...base,
+        readings: [
+          { id: 'dificil', topic: null, word_ids: [90, 91, 92, 93] },
+          { id: 'asequible', topic: null, word_ids: [1, 2, 93, 94] },
+        ],
+        learner: { ...noLearner, known_word_ids: [1, 2] },
+      }));
+
+      expect(reading).toMatchObject({
+        status: 'ready',
+        payload: { id: 'asequible', assisted: true },
+        why: [{ kind: 'with_help', ratio: 0.5 }],
+      });
+    });
+
+    it('a igualdad, empieza por la primera del catálogo', () => {
+      const reading = readingStep(buildDailyPlan({
+        ...base,
+        readings: [
+          { id: 'serie-1', topic: null, word_ids: [90, 91] },
+          { id: 'aaa-otra', topic: null, word_ids: [92, 93] },
+        ],
+        learner: noLearner,
+      }));
+
+      expect(reading?.payload).toMatchObject({ id: 'serie-1', assisted: true });
+    });
+
+    it('cuenta las palabras que estás estudiando para elegirla', () => {
+      const reading = readingStep(buildDailyPlan({
+        ...base,
+        readings: [
+          { id: 'a', topic: null, word_ids: [90, 91] },
+          { id: 'b', topic: null, word_ids: [5, 91] },
+        ],
+        learner: { ...noLearner, learning_word_ids: [5] },
+      }));
+
+      expect(reading?.payload).toMatchObject({ id: 'b', assisted: true });
+    });
+
+    it('no repite una lectura terminada ni una vista hace poco', () => {
+      const reading = readingStep(buildDailyPlan({
+        ...base,
+        readings: [
+          { id: 'leida', topic: null, word_ids: [1, 90] },
+          { id: 'reciente', topic: null, word_ids: [1, 91] },
+          { id: 'pendiente', topic: null, word_ids: [92, 93] },
+        ],
+        finished_reading_ids: ['leida'],
+        learner: { ...noLearner, known_word_ids: [1], recent_content_ids: ['reciente'] },
+      }));
+
+      expect(reading?.payload).toMatchObject({ id: 'pendiente', assisted: true });
+    });
+
+    it('si ya las has leído todas, lo dice', () => {
+      const reading = readingStep(buildDailyPlan({
+        ...base,
+        readings: [{ id: 'leida', topic: null, word_ids: [90, 91] }],
+        finished_reading_ids: ['leida'],
+        learner: noLearner,
+      }));
+
+      expect(reading).toMatchObject({ status: 'unavailable', reason: 'no_suitable_content' });
+    });
+
+    it('si hay una ideal, gana esa y sin ayuda', () => {
+      const ideal = Array.from({ length: 25 }, (_, index) => index + 1);
+      const reading = readingStep(buildDailyPlan({
+        ...base,
+        readings: [
+          { id: 'facilisima', topic: null, word_ids: [1, 2] },
+          { id: 'ideal', topic: null, word_ids: [...ideal, 99] },
+        ],
+        learner: { ...noLearner, known_word_ids: ideal },
+      }));
+
+      expect(reading?.payload).toEqual({ id: 'ideal' });
+    });
   });
 
   it('resuelve los empates de contenido con un orden estable', () => {

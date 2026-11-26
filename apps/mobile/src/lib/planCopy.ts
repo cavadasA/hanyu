@@ -14,6 +14,8 @@ export function reasonToText(reason: RankReason): string {
       return 'Cubre un tema del examen que aún no has tocado';
     case 'seen_recently':
       return 'La has visto hace poco';
+    case 'with_help':
+      return `Con el pinyin activado para ayudarte: conoces el ${Math.round((reason.ratio ?? 0) * 100)} % de las palabras`;
   }
 }
 
@@ -30,7 +32,7 @@ export function unavailableToText(
         : 'Todavía no hay ejercicios disponibles';
     case 'no_suitable_content':
       return kind === 'reading'
-        ? 'Hay lecturas, pero ninguna encaja con tu nivel ahora'
+        ? 'Ya has leído todas las lecturas de tu nivel'
         : 'Hay ejercicios, pero ninguno encaja con tu nivel ahora';
     case 'content_unavailable':
       return kind === 'reading'

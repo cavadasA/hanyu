@@ -13,9 +13,11 @@ describe('planCopy', () => {
     );
   });
 
-  it('distingue contenido existente que no encaja con el nivel', () => {
+  // P7: sin lectura ideal el plan propone una con ayuda; sólo se queda sin
+  // lectura cuando ya las has leído todas.
+  it('dice que ya has leído todas cuando no queda ninguna lectura por proponer', () => {
     expect(unavailableToText('no_suitable_content', 'reading')).toBe(
-      'Hay lecturas, pero ninguna encaja con tu nivel ahora',
+      'Ya has leído todas las lecturas de tu nivel',
     );
   });
 
@@ -35,5 +37,10 @@ describe('planCopy', () => {
     expect(unavailableToText('no_new_words', 'new_items')).toBe(
       'No quedan palabras nuevas en tus mazos activos',
     );
+  });
+
+  it('explica la lectura con ayuda', () => {
+    expect(reasonToText({ kind: 'with_help', ratio: 0.4 }))
+      .toBe('Con el pinyin activado para ayudarte: conoces el 40 % de las palabras');
   });
 });
