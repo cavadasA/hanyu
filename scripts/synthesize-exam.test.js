@@ -110,4 +110,37 @@ describe('synthesizeExam', () => {
     await run(provider, { form: form('我喝水。') });
     expect(provider.requests.map(request => request.text)).toEqual(['我喝水。']);
   });
+
+  it('HSK 3 no lleva pinyin: el audio se sintetiza del texto, sin fonemas forzados', async () => {
+    const hsk3 = JSON.parse(readFileSync(join(rootDir, 'server/db/seeds/exam/hsk3/structure.json'), 'utf8'));
+    const z = zh => ({ zh });
+    const provider = fakeProvider();
+    await synthesizeExam({
+      form: {
+        code: 'A',
+        level: 3,
+        groups: [{
+          slug: 'a-l2', part: 'L2', kind: 'audio_choice',
+          items: [{ audio: [{ zh: '你去哪儿？', speaker: 'F' }, { zh: '去学校。', speaker: 'M' }], question: { zh: '男的去哪儿？', speaker: 'F' }, options: [z('学校'), z('家'), z('商店')], answer: 0 }],
+        }],
+      },
+      instructions: {
+        opening: z('开始。'),
+        closing: z('结束。'),
+        parts: Object.fromEntries(['L1', 'L2', 'L3'].map(part => [part, { instruction: z('部分。'), start: z('现在开始。') }])),
+      },
+      structure: hsk3,
+      dictionary: [{ hanzi: '学校', pinyin: 'xuéxiào' }],
+      provider,
+      contentDir,
+      concat: (parts, out) => writeFileSync(out, 'm4a'),
+      durationOf: async () => 2500,
+    });
+    const said = provider.requests.find(request => request.text === '男的去哪儿？');
+    expect(said.ssml).toContain('男的去哪儿？');
+    expect(said.ssml).not.toContain('phoneme');
+    expect(JSON.parse(readFileSync(join(contentDir, 'exam/hsk3/A/manifest.json'), 'utf8')).clips.map(clip => clip.key))
+      .toContain('L2-q01');
+  });
 });
+

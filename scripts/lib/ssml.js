@@ -47,7 +47,10 @@ function escapeXml(text) {
 }
 
 export function sentenceToSsml(sentence, voice, dictionary, options = {}) {
-  const forced = new Map(polyphonesIn(sentence, dictionary, options).map(entry => [entry.index, entry]));
+  // Sin pinyin (HSK 3 del simulacro, que no lo imprime) no hay lectura que forzar: el texto tal cual.
+  const forced = new Map(
+    sentence.pinyin ? polyphonesIn(sentence, dictionary, options).map(entry => [entry.index, entry]) : [],
+  );
   const { offset } = stripSpeaker(sentence, options.speaker);
 
   let body = '';
