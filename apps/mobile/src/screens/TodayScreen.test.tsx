@@ -90,6 +90,19 @@ describe('TodayScreen', () => {
     expect(screen.getByText(/1 de 3 bloques completados hoy/)).toBeTruthy();
   });
 
+  // El primer día, el héroe de Hoy decía «0 días de racha · Récord: 0 días».
+  it('el primer día invita a empezar la racha en vez de enseñar ceros', async () => {
+    mockGetToday.mockResolvedValue(payload);
+    mockGetDashboard.mockResolvedValue({ ...dashboard, streak: { current: 0, longest: 0 } });
+
+    await renderToday();
+
+    expect(screen.getByText('Tu primer día')).toBeTruthy();
+    expect(screen.getByText('Empieza hoy tu racha')).toBeTruthy();
+    expect(screen.queryByText(/0 días de racha/)).toBeNull();
+    expect(screen.queryByText(/Récord: 0/)).toBeNull();
+  });
+
   it('opens mobile exercises and readings from the plan card', async () => {
     mockGetToday.mockResolvedValue(payload);
     mockGetDashboard.mockResolvedValue(dashboard);

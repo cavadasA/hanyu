@@ -336,6 +336,7 @@ export default function TodayScreen() {
   const blocks = today?.progress.total_blocks ?? 0;
   const blocksDone = today?.progress.completed_blocks ?? 0;
   const allDone = blocks > 0 && blocksDone >= blocks;
+  const firstDay = streak.current === 0 && streak.longest === 0;
 
   const legacyTasks: TodayTask[] = today
     ? [
@@ -449,15 +450,20 @@ export default function TodayScreen() {
             <View style={[styles.hero, { backgroundColor: colors.vermilion }]}>
               <View style={styles.heroTop}>
                 <View style={styles.heroCopy}>
+                  {/* El primer día no hay racha que enseñar: «0 días · Récord: 0» desanimaba. */}
                   <Text style={[styles.heroLabel, { color: colors.onAccentMuted }]}>
-                    Racha actual
+                    {firstDay ? 'Tu primer día' : 'Racha actual'}
                   </Text>
                   <Text style={[styles.heroMetric, { color: colors.onAccent }]}>
-                    {`${streak.current} ${streak.current === 1 ? 'día' : 'días'} de racha`}
+                    {firstDay
+                      ? 'Empieza hoy tu racha'
+                      : `${streak.current} ${streak.current === 1 ? 'día' : 'días'} de racha`}
                   </Text>
-                  <Text style={[styles.heroMuted, { color: colors.onAccentMuted }]}>
-                    {`Récord: ${streak.longest} ${streak.longest === 1 ? 'día' : 'días'}`}
-                  </Text>
+                  {firstDay ? null : (
+                    <Text style={[styles.heroMuted, { color: colors.onAccentMuted }]}>
+                      {`Récord: ${streak.longest} ${streak.longest === 1 ? 'día' : 'días'}`}
+                    </Text>
+                  )}
                 </View>
                 <View style={[styles.heroIcon, { backgroundColor: colors.onAccent + '1F' }]}>
                   <Ionicons name="flame" size={24} color={colors.gold} />
