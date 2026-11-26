@@ -5,6 +5,9 @@
 // paso escondería que falta trabajo por hacer.
 import { rankContent, type LearnerModel, type RankableContent, type RankReason } from './rank';
 
+// El camino por niveles (Plan 16) se publica desde aquí: index.ts ya exporta este módulo.
+export * from './level';
+
 export type PlanStepKind =
   | 'reviews'
   | 'relearning'
