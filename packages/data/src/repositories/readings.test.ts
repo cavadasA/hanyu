@@ -38,6 +38,17 @@ describe('readings repository', () => {
     });
   });
 
+  // P5: el título de la lectura, también en español.
+  it('lee y devuelve title_es', async () => {
+    const client = readingClient([{ slug: 'home-01-morning', title: '奶奶要来了', title_es: 'Viene la abuela' }]);
+
+    const [reading] = await getReadings({ level: 2 }, client as never);
+
+    const select = ((client as any).from.mock.results[0].value.select.mock.calls[0] as [string])[0];
+    expect(select).toContain('title_es');
+    expect(reading.title_es).toBe('Viene la abuela');
+  });
+
   it('mapea sentence_audio y resuelve cada clip con la URL pública del bucket', async () => {
     const client = {
       ...readingClient([{

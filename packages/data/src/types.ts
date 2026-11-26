@@ -148,6 +148,8 @@ export interface Exercise {
 export interface ExerciseSession {
   unit_code: string | null;
   unit_title: string;
+  /** Traducción del título de la unidad (P5); null si no hay. */
+  unit_title_es?: string | null;
   /** La unidad aún no tiene ejercicios propios: es un repaso general de su nivel. */
   review_fallback: boolean;
   hsk_level: HskLevel;
@@ -269,6 +271,8 @@ export interface ReadingSummary {
   id: string;
   slug: string;
   title: string;
+  /** Traducción del título (P5); null en una base sin migrar. */
+  title_es?: string | null;
   hsk_level: HskLevel;
   format: ReadingFormat;
   topic: string;
@@ -346,6 +350,7 @@ export interface GrammarError {
 export interface GrammarReading {
   slug: string;
   title: string;
+  title_es?: string | null;
   /** Primera frase de la lectura que contiene un marcador del punto; '' si ninguna. */
   sentence: string;
 }
@@ -358,6 +363,8 @@ export interface GrammarPoint {
   category: string | null;
   detail: string | null;
   title: string;
+  /** Traducción del título del sílabo (P5); null en una base sin migrar. */
+  title_es?: string | null;
   pattern: string | null;
   explanation: string | null;
   items: string[];

@@ -45,6 +45,8 @@ export interface DailyPlanInput {
   active_unit: {
     code: string;
     title: string;
+    /** Traducción del título del sílabo (P5). */
+    title_es?: string | null;
     total_words: number;
     settled_words: number;
     hsk_level?: number;
@@ -135,6 +137,7 @@ export function buildDailyPlan(input: DailyPlanInput): { steps: PlanStep[] } {
         grammar_only: true,
         unit_code: activeUnit.code,
         unit_title: activeUnit.title,
+        ...(activeUnit.title_es ? { unit_title_es: activeUnit.title_es } : {}),
         unit_level: activeUnit.hsk_level,
         unit_progress: `${activeUnit.settled_items ?? 0}/${activeUnit.total_items ?? 1}`,
       },
@@ -158,6 +161,7 @@ export function buildDailyPlan(input: DailyPlanInput): { steps: PlanStep[] } {
         count: input.new_allowance,
         unit_code: activeUnit.code,
         unit_title: activeUnit.title,
+        ...(activeUnit.title_es ? { unit_title_es: activeUnit.title_es } : {}),
         unit_progress: `${settledItems}/${totalItems}`,
       },
     });

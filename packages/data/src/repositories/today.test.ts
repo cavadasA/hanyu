@@ -37,6 +37,7 @@ function clientFor(options: {
   dueState?: { regular_due_count: number; relearning_count: number };
   queue?: unknown[];
   unit?: unknown;
+  unitTitleEs?: string | null;
   dueStateError?: RpcFailure;
   unitError?: RpcFailure;
   learnQueueError?: RpcFailure;
@@ -104,6 +105,14 @@ function clientFor(options: {
       return tableQuery(rows);
     }
 
+    if (table === 'unit') {
+      const query: Record<string, any> = {};
+      query.select = vi.fn(() => query);
+      query.eq = vi.fn(() => query);
+      query.maybeSingle = vi.fn().mockResolvedValue({ data: { title_es: options.unitTitleEs ?? null }, error: null });
+      return query;
+    }
+
     if (table === 'reading_progress') return tableQuery(options.progress ?? []);
     if (table === 'learning_event') return tableQuery(options.events ?? []);
     if (table === 'learner_skill_state') return tableQuery(options.states ?? []);
@@ -151,6 +160,20 @@ const KNOWN_STATES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
   .map(id => ({ target_id: id, stability: 40 }));
 
 describe('getToday', () => {
+  // P5: el título de la unidad activa, también en español.
+  it('lleva el título en español de la unidad activa', async () => {
+    const client = clientFor({
+      unit: [{ code: '2.2.3', hsk_level: 2, title: '离合词', total_words: 4, settled_words: 1 }],
+      unitTitleEs: 'Verbos separables',
+    });
+
+    const today = await getToday(client as never);
+    const newItems = today.steps?.find((step) => step.kind === 'new_items');
+
+    expect((client as any).from).toHaveBeenCalledWith('unit');
+    expect(newItems?.payload?.unit_title_es).toBe('Verbos separables');
+  });
+
   it('counts due and deck size via the scoped count RPC', async () => {
     const client = clientFor();
 

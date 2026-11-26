@@ -124,6 +124,7 @@ export async function getToday(client: HanyuClient) {
   ];
 
   const unitRow = Array.isArray(unitData) ? unitData[0] : unitData;
+  const unitTitleEs = unitRow ? await spanishUnitTitle(client, unitRow.hsk_level, unitRow.code) : null;
   const dueStateRow = (Array.isArray(dueStateRpc) ? dueStateRpc[0] : dueStateRpc) as {
     regular_due_count?: number;
     relearning_count?: number;
@@ -151,6 +152,7 @@ export async function getToday(client: HanyuClient) {
       ? {
           code: String(unitRow.code),
           title: String(unitRow.title),
+          title_es: unitTitleEs,
           total_words: Number(unitRow.total_words),
           settled_words: Number(unitRow.settled_words),
           hsk_level: Number(unitRow.hsk_level),
@@ -219,4 +221,22 @@ export async function getToday(client: HanyuClient) {
     },
     steps: plan.steps,
   };
+}
+
+/**
+ * Título en español de una unidad (P5). active_unit sólo devuelve el chino; se
+ * busca en unit por (nivel, código). Sin él (base sin migrar, sin red), null:
+ * la app enseña sólo el chino.
+ */
+export async function spanishUnitTitle(client: HanyuClient, level: unknown, code: unknown): Promise<string | null> {
+  if (code === null || code === undefined) return null;
+  try {
+    let query: any = (client.from as any)('unit').select('title_es').eq('code', String(code));
+    if (level !== null && level !== undefined) query = query.eq('hsk_level', Number(level));
+    const { data, error } = await query.maybeSingle();
+    if (error || !data?.title_es) return null;
+    return String(data.title_es);
+  } catch {
+    return null;
+  }
 }

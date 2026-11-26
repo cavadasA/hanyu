@@ -200,7 +200,28 @@ export async function buildExerciseSession(
     throw createRepositoryError(error, 'No se pudo preparar la sesión de ejercicios');
   }
 
-  return normalizeExerciseSession(data);
+  const session = normalizeExerciseSession(data);
+  return { ...session, unit_title_es: await spanishTitleByUnitTitle(client, session.unit_title) };
+}
+
+/**
+ * Título en español de la unidad de la sesión (P5). El repaso general no trae
+ * código, así que se busca por el título: las unidades que comparten título
+ * comparten traducción. Sin él, null y la app enseña sólo el chino.
+ */
+async function spanishTitleByUnitTitle(client: HanyuClient, title: string): Promise<string | null> {
+  if (!title) return null;
+  try {
+    const { data, error } = await (client.from as any)('unit')
+      .select('title_es')
+      .eq('title', title)
+      .limit(1)
+      .maybeSingle();
+    if (error || !data?.title_es) return null;
+    return String(data.title_es);
+  } catch {
+    return null;
+  }
 }
 
 export async function generateExercise(

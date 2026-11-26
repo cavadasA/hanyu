@@ -22,7 +22,7 @@ import {
 const VALID_FORMATS = new Set(['short_text', 'story', 'dialogue']);
 const KNOWN_MIN_STABILITY_DAYS = 30;
 const READING_SELECT =
-  'slug, hsk_level, format, title, topic, series, series_index, sentences, questions, target_words, target_grammar, audio_kind, sentence_audio';
+  'slug, hsk_level, format, title, title_es, topic, series, series_index, sentences, questions, target_words, target_grammar, audio_kind, sentence_audio';
 const READING_PROGRESS_SELECT = 'reading_slug, bookmarked, last_sentence, started_at, finished_at, pinyin_shown, updated_at';
 
 function normalizeQuestions(questions: unknown) {
@@ -57,6 +57,7 @@ function normalizeGrammarPoint(point: any): GrammarPoint {
     category: point.category ?? null,
     detail: point.detail ?? null,
     title: String(point.title ?? ''),
+    title_es: point.title_es ? String(point.title_es) : null,
     pattern: point.pattern ?? null,
     explanation: point.explanation ?? null,
     items: parseJsonField(point.items, []),
@@ -79,7 +80,7 @@ async function getReadingGrammarPoints(
   const codes = [...new Set(targets.map(target => target.code))];
   const { data, error } = await client
     .from('grammar_points')
-    .select('id, hsk_level, code, "group", category, detail, title, pattern, explanation, items, examples, order_idx')
+    .select('id, hsk_level, code, "group", category, detail, title, title_es, pattern, explanation, items, examples, order_idx')
     .in('code', codes);
 
   if (error) {
@@ -103,7 +104,7 @@ async function getReadingGrammarPointMap(
 
   const { data, error } = await client
     .from('grammar_points')
-    .select('id, hsk_level, code, "group", category, detail, title, pattern, explanation, items, examples, order_idx')
+    .select('id, hsk_level, code, "group", category, detail, title, title_es, pattern, explanation, items, examples, order_idx')
     .in('code', codes);
   if (error) {
     throw createRepositoryError(error, 'No se pudo cargar la gramática de la lectura');
@@ -625,6 +626,7 @@ function normalizeSummary(row: any, client: HanyuClient): ReadingSummary {
     hsk_level: Number(row.hsk_level) as HskLevel,
     format: row.format as ReadingFormat,
     title: String(row.title),
+    title_es: row.title_es ? String(row.title_es) : null,
     topic: String(row.topic ?? ''),
     series: row.series === null || row.series === undefined ? null : String(row.series),
     series_index: row.series_index === null || row.series_index === undefined

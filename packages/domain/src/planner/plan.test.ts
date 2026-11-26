@@ -155,6 +155,17 @@ describe('buildDailyPlan', () => {
     expect(newItems?.payload?.unit_title).toBe('离合词');
   });
 
+  // P5: el título de la unidad va con su traducción.
+  it('lleva también el título en español de la unidad', () => {
+    const plan = buildDailyPlan({
+      ...base,
+      active_unit: { ...base.active_unit!, title_es: 'Verbos separables' },
+    });
+    const newItems = plan.steps.find((step) => step.kind === 'new_items');
+
+    expect(newItems?.payload).toMatchObject({ unit_title: '离合词', unit_title_es: 'Verbos separables' });
+  });
+
   it('conserva el progreso de la meta de repasos para la pantalla', () => {
     const plan = buildDailyPlan({
       ...base,

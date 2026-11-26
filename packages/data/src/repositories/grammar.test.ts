@@ -20,6 +20,14 @@ describe('normalizeGrammarPoint', () => {
   });
 });
 
+// P5: el título chino del sílabo va con su traducción.
+describe('title_es', () => {
+  it('normalizeGrammarPoint lo lleva, y null si falta', () => {
+    expect(normalizeGrammarPoint({ id: 1, title: '方位名词', title_es: 'Palabras de lugar', examples: [] }).title_es).toBe('Palabras de lugar');
+    expect(normalizeGrammarPoint({ id: 1, title: '方位名词', examples: [] }).title_es).toBeNull();
+  });
+});
+
 describe('getGrammarPoint', () => {
   it('pide a la base de datos los errores típicos, see_also y los marcadores', async () => {
     const select = vi.fn(() => query);
@@ -39,7 +47,7 @@ describe('getGrammarPoint', () => {
     const point = await getGrammarPoint(2, 7, client);
 
     const columns = (select.mock.calls[0] as unknown as [string])[0].split(',').map(column => column.trim());
-    expect(columns).toEqual(expect.arrayContaining(['markers', 'common_errors', 'see_also']));
+    expect(columns).toEqual(expect.arrayContaining(['markers', 'common_errors', 'see_also', 'title_es']));
     expect(point.common_errors).toEqual([{ wrong: 'a', right: 'b', why: 'c' }]);
     expect(point.markers).toEqual(['因为']);
   });
@@ -108,7 +116,7 @@ describe('getGrammarReadings', () => {
     ]);
 
     await expect(getGrammarReadings(2, '2.2.1', client)).resolves.toEqual([
-      { slug: 'home-01-morning', title: '星期天', sentence: '我想试一试。' },
+      { slug: 'home-01-morning', title: '星期天', title_es: null, sentence: '我想试一试。' },
     ]);
   });
 
@@ -118,7 +126,7 @@ describe('getGrammarReadings', () => {
     ]);
 
     await expect(getGrammarReadings(2, '2.2.1', client)).resolves.toEqual([
-      { slug: 'x', title: 'X', sentence: '' },
+      { slug: 'x', title: 'X', title_es: null, sentence: '' },
     ]);
   });
 });

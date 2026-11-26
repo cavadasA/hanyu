@@ -5,6 +5,7 @@ import { createRepositoryError, parseJsonField } from './shared';
 export function normalizeGrammarPoint(point: any): GrammarPoint {
   return {
     ...point,
+    title_es: point.title_es ? String(point.title_es) : null,
     pattern: point.pattern ?? null,
     items: point.items ?? [],
     markers: point.markers ?? [],
@@ -22,7 +23,7 @@ export async function getGrammar(level: HskLevel | string, client: HanyuClient):
 
   const { data, error } = await client
     .from('grammar_points')
-    .select('id, hsk_level, code, "group", category, detail, title, pattern, explanation, items, examples, order_idx')
+    .select('id, hsk_level, code, "group", category, detail, title, title_es, pattern, explanation, items, examples, order_idx')
     .eq('hsk_level', numericLevel)
     .order('order_idx', { ascending: true, nullsFirst: false });
 
@@ -46,7 +47,7 @@ export async function getGrammarPoint(
 
   const { data, error } = await client
     .from('grammar_points')
-    .select('id, hsk_level, code, "group", category, detail, title, pattern, explanation, items, examples, order_idx, markers, common_errors, see_also')
+    .select('id, hsk_level, code, "group", category, detail, title, title_es, pattern, explanation, items, examples, order_idx, markers, common_errors, see_also')
     .eq('id', numericId)
     .eq('hsk_level', numericLevel)
     .single();
@@ -86,7 +87,7 @@ export async function getGrammarReadings(
 
   const { data, error } = await client
     .from('reading')
-    .select('slug, title, sentences')
+    .select('slug, title, title_es, sentences')
     // target_grammar es jsonb: el filtro va como JSON. Un array JS lo convertiría
     // postgrest-js en un literal de array de Postgres y PostgREST lo rechazaría.
     .contains('target_grammar', JSON.stringify([{ code, level }]))
@@ -103,7 +104,7 @@ export async function getGrammarReadings(
     const match = sentences.find(sentence =>
       markers.some(marker => String(sentence.zh ?? '').includes(marker)),
     );
-    return { slug: String(row.slug), title: String(row.title), sentence: match?.zh ?? '' };
+    return { slug: String(row.slug), title: String(row.title), title_es: row.title_es ? String(row.title_es) : null, sentence: match?.zh ?? '' };
   });
 }
 

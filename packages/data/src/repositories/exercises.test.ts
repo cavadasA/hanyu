@@ -122,6 +122,28 @@ describe('exercises repository', () => {
     expect((await buildExerciseSession('2.2.2', 3, client)).review_fallback).toBe(false);
   });
 
+  // P5: el título de la unidad, también en español; el repaso general no trae
+  // código, así que se busca por el título.
+  it('lleva el título en español de la unidad', async () => {
+    const client = clientFor({});
+    const unitQuery: Record<string, any> = {};
+    unitQuery.select = vi.fn(() => unitQuery);
+    unitQuery.eq = vi.fn(() => unitQuery);
+    unitQuery.limit = vi.fn(() => unitQuery);
+    unitQuery.maybeSingle = vi.fn().mockResolvedValue({ data: { title_es: 'Palabras de lugar' }, error: null });
+    client.from = vi.fn(() => unitQuery);
+    client.rpc.mockResolvedValueOnce({
+      data: { unit_code: null, unit_title: '方位名词', review_fallback: true, hsk_level: 1, length: 1, exercises: [reorderRow] },
+      error: null,
+    });
+
+    const session = await buildExerciseSession(null, 3, client);
+
+    expect(client.from).toHaveBeenCalledWith('unit');
+    expect(unitQuery.eq).toHaveBeenCalledWith('title', '方位名词');
+    expect(session.unit_title_es).toBe('Palabras de lugar');
+  });
+
   it('checkExercise marca correcto un matching completo y bien emparejado', async () => {
     const client = clientFor({
       generated_exercises: { data: matchingRow, error: null },
