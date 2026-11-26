@@ -1,0 +1,131 @@
+{
+  "slug": "sur-01-plan",
+  "title": "旅游的打算",
+  "title_es": "Planes de viaje",
+  "hsk_level": 3,
+  "format": "short_text",
+  "topic": "lugares",
+  "series": "sur",
+  "series_index": 1,
+  "target_words": [
+    "打算",
+    "放假",
+    "南方",
+    "地图"
+  ],
+  "target_grammar": [
+    {
+      "code": "6.3.5",
+      "level": 3
+    },
+    {
+      "code": "2.4.1",
+      "level": 3
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "十月一日放假的时候，安娜打算和王明去南方旅游。",
+      "pinyin": "Shí yuè yī rì fàngjià de shíhou, Ānnà dǎsuàn hé Wáng Míng qù nánfāng lǚyóu.",
+      "es": "Para las vacaciones del uno de octubre, Ana piensa ir de viaje al sur con Wang Ming."
+    },
+    {
+      "zh": "王明是安娜在中国的第一个朋友，他现在在一家银行工作。",
+      "pinyin": "Wáng Míng shì Ānnà zài Zhōngguó de dì-yī gè péngyou, tā xiànzài zài yì jiā yínháng gōngzuò.",
+      "es": "Wang Ming fue el primer amigo de Ana en China; ahora trabaja en un banco."
+    },
+    {
+      "zh": "他们打算去七天，先坐高铁，然后坐船。",
+      "pinyin": "Tāmen dǎsuàn qù qī tiān, xiān zuò gāotiě, ránhòu zuò chuán.",
+      "es": "Piensan ir siete días: primero en tren de alta velocidad y luego en barco."
+    },
+    {
+      "zh": "安娜买了一张地图，在上面找了很多有名的地方。",
+      "pinyin": "Ānnà mǎi le yì zhāng dìtú, zài shàngmiàn zhǎo le hěn duō yǒumíng de dìfang.",
+      "es": "Ana se compra un mapa y busca en él muchos sitios famosos."
+    },
+    {
+      "zh": "王明说南方的秋天不冷，可是常常下雨，最好带一把伞。",
+      "pinyin": "Wáng Míng shuō nánfāng de qiūtiān bù lěng, kěshì chángcháng xià yǔ, zuìhǎo dài yì bǎ sǎn.",
+      "es": "Wang Ming dice que el otoño en el sur no es frío pero llueve a menudo, así que mejor llevar paraguas."
+    },
+    {
+      "zh": "安娜还想尝尝南方的菜，听说那儿的鱼特别新鲜。",
+      "pinyin": "Ānnà hái xiǎng chángchang nánfāng de cài, tīngshuō nàr de yú tèbié xīnxiān.",
+      "es": "Ana también quiere probar la comida del sur; dicen que allí el pescado es especialmente fresco."
+    },
+    {
+      "zh": "他们两个人大概要花三千块钱。",
+      "pinyin": "Tāmen liǎng gè rén dàgài yào huā sānqiān kuài qián.",
+      "es": "Entre los dos calculan que gastarán unos tres mil yuanes."
+    },
+    {
+      "zh": "虽然有一点儿贵，但是他们都觉得这次旅游一定会很有意思。",
+      "pinyin": "Suīrán yǒu yìdiǎnr guì, dànshì tāmen dōu juéde zhè cì lǚyóu yídìng huì hěn yǒu yìsi.",
+      "es": "Aunque es un poco caro, los dos creen que el viaje va a ser muy interesante."
+    }
+  ],
+  "senses": [
+    {
+      "sentence": 6,
+      "hanzi": "花",
+      "occurrence": 0,
+      "hsk_level": 2,
+      "sense_index": 2
+    },
+    {
+      "sentence": 7,
+      "hanzi": "会",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "他们什么时候去旅游？",
+      "options": [
+        "十月一日放假的时候",
+        "周末",
+        "新年"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 0
+    },
+    {
+      "prompt": "王明在哪儿工作？",
+      "options": [
+        "公司",
+        "银行",
+        "学校"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 1
+    },
+    {
+      "prompt": "王明让安娜带什么？",
+      "options": [
+        "地图",
+        "相机",
+        "伞"
+      ],
+      "answer_index": 2,
+      "evidence_sentence": 4
+    },
+    {
+      "kind": "inferential",
+      "prompt": "这次旅游，安娜大概要花多少钱？",
+      "options": [
+        "三千块",
+        "一千五百块",
+        "六千块"
+      ],
+      "answer_index": 1,
+      "evidence_sentences": [
+        0,
+        6
+      ],
+      "rationale_es": "Viajan Ana y Wang Ming, y entre los dos gastarán unos tres mil yuanes: unos mil quinientos cada uno."
+    }
+  ]
+}

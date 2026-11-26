@@ -1,0 +1,128 @@
+{
+  "slug": "hola-03-restaurant",
+  "title": "在饭店",
+  "title_es": "En el restaurante",
+  "hsk_level": 1,
+  "format": "dialogue",
+  "topic": "vida diaria",
+  "series": "hola",
+  "series_index": 3,
+  "target_words": [
+    "饭店",
+    "面条儿",
+    "米饭"
+  ],
+  "target_grammar": [
+    {
+      "code": "5.2.2",
+      "level": 1
+    },
+    {
+      "code": "2.9.3",
+      "level": 1
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "王明：现在十二点了，安娜，你想吃什么？",
+      "pinyin": "Wáng Míng: Xiànzài shí'èr diǎn le, Ānnà, nǐ xiǎng chī shénme?",
+      "es": "Wang Ming: Ya son las doce. Ana, ¿qué te apetece comer?"
+    },
+    {
+      "zh": "安娜：我不知道，这个饭店什么菜好吃？",
+      "pinyin": "Ānnà: Wǒ bù zhīdào, zhège fàndiàn shénme cài hǎochī?",
+      "es": "Ana: No sé. ¿Qué está bueno en este restaurante?"
+    },
+    {
+      "zh": "王明：这里的面条儿很好吃，米饭也很好吃。",
+      "pinyin": "Wáng Míng: Zhèlǐ de miàntiáor hěn hǎochī, mǐfàn yě hěn hǎochī.",
+      "es": "Wang Ming: Aquí los fideos están muy buenos, y el arroz también."
+    },
+    {
+      "zh": "安娜：我想吃面条儿，你呢？",
+      "pinyin": "Ānnà: Wǒ xiǎng chī miàntiáor, nǐ ne?",
+      "es": "Ana: Yo quiero fideos, ¿y tú?"
+    },
+    {
+      "zh": "王明：我要米饭和鸡蛋。你喝茶吗？",
+      "pinyin": "Wáng Míng: Wǒ yào mǐfàn hé jīdàn. Nǐ hē chá ma?",
+      "es": "Wang Ming: Yo quiero arroz con huevo. ¿Tomas té?"
+    },
+    {
+      "zh": "安娜：我不喝茶，我喝水。",
+      "pinyin": "Ānnà: Wǒ bù hē chá, wǒ hē shuǐ.",
+      "es": "Ana: No tomo té; tomo agua."
+    },
+    {
+      "zh": "王明：好。下午我们还要上课。",
+      "pinyin": "Wáng Míng: Hǎo. Xiàwǔ wǒmen hái yào shàngkè.",
+      "es": "Wang Ming: Vale. Esta tarde todavía tenemos clase."
+    },
+    {
+      "zh": "安娜：今天我请你吃饭吧！",
+      "pinyin": "Ānnà: Jīntiān wǒ qǐng nǐ chī fàn ba!",
+      "es": "Ana: ¡Hoy invito yo!"
+    },
+    {
+      "zh": "王明：谢谢你！明天我请你。",
+      "pinyin": "Wáng Míng: Xièxie nǐ! Míngtiān wǒ qǐng nǐ.",
+      "es": "Wang Ming: ¡Gracias! Mañana invito yo."
+    }
+  ],
+  "senses": [
+    {
+      "sentence": 0,
+      "hanzi": "点",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "安娜想吃什么？",
+      "options": [
+        "米饭",
+        "饺子",
+        "面条儿"
+      ],
+      "answer_index": 2,
+      "evidence_sentence": 3
+    },
+    {
+      "prompt": "安娜喝什么？",
+      "options": [
+        "水",
+        "茶",
+        "牛奶"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 5
+    },
+    {
+      "prompt": "今天谁请吃饭？",
+      "options": [
+        "王明",
+        "安娜",
+        "老师"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 7
+    },
+    {
+      "kind": "inferential",
+      "prompt": "他们现在吃的是什么饭？",
+      "options": [
+        "早饭",
+        "晚饭",
+        "午饭"
+      ],
+      "answer_index": 2,
+      "evidence_sentences": [
+        0,
+        6
+      ],
+      "rationale_es": "Son las doce y por la tarde todavía tienen clase: es la comida del mediodía."
+    }
+  ]
+}

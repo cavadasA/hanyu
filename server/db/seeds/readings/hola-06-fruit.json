@@ -1,0 +1,115 @@
+{
+  "slug": "hola-06-fruit",
+  "title": "买水果",
+  "title_es": "Comprando fruta",
+  "hsk_level": 1,
+  "format": "dialogue",
+  "topic": "vida diaria",
+  "series": "hola",
+  "series_index": 6,
+  "target_words": [
+    "苹果",
+    "便宜",
+    "贵"
+  ],
+  "target_grammar": [
+    {
+      "code": "7.1",
+      "level": 1
+    },
+    {
+      "code": "2.5.1",
+      "level": 1
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "安娜：王明，这些苹果多少钱？",
+      "pinyin": "Ānnà: Wáng Míng, zhèxiē píngguǒ duōshao qián?",
+      "es": "Ana: Wang Ming, ¿cuánto cuestan estas manzanas?"
+    },
+    {
+      "zh": "王明：一个苹果三块钱。",
+      "pinyin": "Wáng Míng: Yí gè píngguǒ sān kuài qián.",
+      "es": "Wang Ming: Cada manzana cuesta tres yuanes."
+    },
+    {
+      "zh": "安娜：太贵了！那边的苹果呢？",
+      "pinyin": "Ānnà: Tài guì le! Nàbiān de píngguǒ ne?",
+      "es": "Ana: ¡Qué caras! ¿Y las de allí?"
+    },
+    {
+      "zh": "王明：那边的苹果便宜，一个两块。",
+      "pinyin": "Wáng Míng: Nàbiān de píngguǒ piányi, yí gè liǎng kuài.",
+      "es": "Wang Ming: Las de allí son más baratas: dos yuanes cada una."
+    },
+    {
+      "zh": "安娜：好，我买六个。你想吃什么水果？",
+      "pinyin": "Ānnà: Hǎo, wǒ mǎi liù gè. Nǐ xiǎng chī shénme shuǐguǒ?",
+      "es": "Ana: Vale, compro seis. ¿Qué fruta te apetece a ti?"
+    },
+    {
+      "zh": "王明：我不太喜欢吃水果，我想买牛奶。",
+      "pinyin": "Wáng Míng: Wǒ bú tài xǐhuan chī shuǐguǒ, wǒ xiǎng mǎi niúnǎi.",
+      "es": "Wang Ming: A mí no me gusta mucho la fruta; quiero comprar leche."
+    },
+    {
+      "zh": "安娜：牛奶在那边，我们去看看吧。",
+      "pinyin": "Ānnà: Niúnǎi zài nàbiān, wǒmen qù kànkan ba.",
+      "es": "Ana: La leche está allí; vamos a verla."
+    },
+    {
+      "zh": "王明：好，买了东西我们回家做饭。",
+      "pinyin": "Wáng Míng: Hǎo, mǎi le dōngxi wǒmen huí jiā zuò fàn.",
+      "es": "Wang Ming: Vale; después de comprar volvemos a casa a cocinar."
+    }
+  ],
+  "senses": [],
+  "questions": [
+    {
+      "prompt": "这些苹果一个多少钱？",
+      "options": [
+        "两块",
+        "三块",
+        "六块"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 1
+    },
+    {
+      "prompt": "安娜买了几个苹果？",
+      "options": [
+        "六个",
+        "两个",
+        "三个"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 4
+    },
+    {
+      "prompt": "王明想买什么？",
+      "options": [
+        "水果",
+        "牛奶",
+        "面包"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 5
+    },
+    {
+      "kind": "inferential",
+      "prompt": "安娜买苹果要给多少钱？",
+      "options": [
+        "十二块",
+        "十八块",
+        "六块"
+      ],
+      "answer_index": 0,
+      "evidence_sentences": [
+        3,
+        4
+      ],
+      "rationale_es": "Compra seis manzanas de las baratas, a dos yuanes cada una: en total, doce yuanes."
+    }
+  ]
+}

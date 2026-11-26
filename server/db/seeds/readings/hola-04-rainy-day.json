@@ -1,0 +1,115 @@
+{
+  "slug": "hola-04-rainy-day",
+  "title": "下雨了",
+  "title_es": "Llueve",
+  "hsk_level": 1,
+  "format": "short_text",
+  "topic": "vida diaria",
+  "series": "hola",
+  "series_index": 4,
+  "target_words": [
+    "下雨",
+    "天气",
+    "冷"
+  ],
+  "target_grammar": [
+    {
+      "code": "6.1.2",
+      "level": 1
+    },
+    {
+      "code": "2.6.1",
+      "level": 1
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "今天是星期天，天气不好，下雨了。",
+      "pinyin": "Jīntiān shì xīngqītiān, tiānqì bù hǎo, xià yǔ le.",
+      "es": "Hoy es domingo; hace mal tiempo y llueve."
+    },
+    {
+      "zh": "外边有一点儿冷，安娜不想去外边玩。",
+      "pinyin": "Wàibian yǒu yìdiǎnr lěng, Ānnà bù xiǎng qù wàibian wán.",
+      "es": "Fuera hace un poco de frío y Ana no tiene ganas de salir."
+    },
+    {
+      "zh": "她在家里看书，也看电视。",
+      "pinyin": "Tā zài jiā lǐ kàn shū, yě kàn diànshì.",
+      "es": "Se queda en casa leyendo y viendo la tele."
+    },
+    {
+      "zh": "中午，她给王明打电话。",
+      "pinyin": "Zhōngwǔ, tā gěi Wáng Míng dǎ diànhuà.",
+      "es": "Al mediodía llama por teléfono a Wang Ming."
+    },
+    {
+      "zh": "王明说他也在家，他正在做饭。",
+      "pinyin": "Wáng Míng shuō tā yě zài jiā, tā zhèngzài zuò fàn.",
+      "es": "Wang Ming dice que él también está en casa: está cocinando."
+    },
+    {
+      "zh": "王明问安娜吃饭了没有。",
+      "pinyin": "Wáng Míng wèn Ānnà chī fàn le méiyǒu.",
+      "es": "Wang Ming le pregunta a Ana si ya ha comido."
+    },
+    {
+      "zh": "安娜说她还没吃饭，她不想吃面包。",
+      "pinyin": "Ānnà shuō tā hái méi chī fàn, tā bù xiǎng chī miànbāo.",
+      "es": "Ana dice que todavía no ha comido y que no le apetece comer pan."
+    },
+    {
+      "zh": "王明请她来他家吃面条儿。",
+      "pinyin": "Wáng Míng qǐng tā lái tā jiā chī miàntiáor.",
+      "es": "Wang Ming la invita a su casa a comer fideos."
+    }
+  ],
+  "senses": [],
+  "questions": [
+    {
+      "prompt": "今天天气怎么样？",
+      "options": [
+        "很热",
+        "下雨了",
+        "下雪了"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 0
+    },
+    {
+      "prompt": "安娜在家做什么？",
+      "options": [
+        "做饭",
+        "睡觉",
+        "看书，看电视"
+      ],
+      "answer_index": 2,
+      "evidence_sentence": 2
+    },
+    {
+      "prompt": "安娜吃饭了吗？",
+      "options": [
+        "还没吃",
+        "吃了饺子",
+        "吃了面包"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 6
+    },
+    {
+      "kind": "inferential",
+      "prompt": "中午安娜会去哪儿？",
+      "options": [
+        "学校",
+        "王明家",
+        "医院"
+      ],
+      "answer_index": 1,
+      "evidence_sentences": [
+        6,
+        7
+      ],
+      "rationale_es": "No ha comido, no le apetece el pan que tiene y Wang Ming la invita a comer fideos a su casa: lo normal es que vaya allí."
+    }
+  ]
+}

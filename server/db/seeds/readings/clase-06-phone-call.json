@@ -1,0 +1,138 @@
+{
+  "slug": "clase-06-phone-call",
+  "title": "打电话",
+  "title_es": "Una llamada",
+  "hsk_level": 1,
+  "format": "dialogue",
+  "topic": "estudio",
+  "series": "clase",
+  "series_index": 6,
+  "target_words": [
+    "电话",
+    "电影",
+    "电影院"
+  ],
+  "target_grammar": [
+    {
+      "code": "5.2.2",
+      "level": 1
+    },
+    {
+      "code": "7.2",
+      "level": 1
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "大山：喂，安娜，你好！你现在在哪儿？",
+      "pinyin": "Dàshān: Wèi, Ānnà, nǐ hǎo! Nǐ xiànzài zài nǎr?",
+      "es": "Dashan: ¿Diga? Hola, Ana. ¿Dónde estás?"
+    },
+    {
+      "zh": "安娜：我在家里，正在看书。有什么事吗？",
+      "pinyin": "Ānnà: Wǒ zài jiā lǐ, zhèngzài kàn shū. Yǒu shénme shì ma?",
+      "es": "Ana: Estoy en casa leyendo. ¿Pasa algo?"
+    },
+    {
+      "zh": "大山：明天是星期天，你想去看电影吗？",
+      "pinyin": "Dàshān: Míngtiān shì xīngqītiān, nǐ xiǎng qù kàn diànyǐng ma?",
+      "es": "Dashan: Mañana es domingo. ¿Te apetece ir al cine?"
+    },
+    {
+      "zh": "安娜：好，我很想去！几点的电影？",
+      "pinyin": "Ānnà: Hǎo, wǒ hěn xiǎng qù! Jǐ diǎn de diànyǐng?",
+      "es": "Ana: ¡Sí, me apetece mucho! ¿A qué hora es la película?"
+    },
+    {
+      "zh": "大山：下午三点。我们两点半在电影院前边见，好吗？",
+      "pinyin": "Dàshān: Xiàwǔ sān diǎn. Wǒmen liǎng diǎn bàn zài diànyǐngyuàn qiánbian jiàn, hǎo ma?",
+      "es": "Dashan: A las tres de la tarde. ¿Quedamos a las dos y media delante del cine?"
+    },
+    {
+      "zh": "安娜：好。李老师也想看，我可以请她来吗？",
+      "pinyin": "Ānnà: Hǎo. Lǐ lǎoshī yě xiǎng kàn, wǒ kěyǐ qǐng tā lái ma?",
+      "es": "Ana: Vale. La profesora Li también quiere verla, ¿puedo invitarla?"
+    },
+    {
+      "zh": "大山：可以！你给她打电话吧。",
+      "pinyin": "Dàshān: Kěyǐ! Nǐ gěi tā dǎ diànhuà ba.",
+      "es": "Dashan: ¡Claro! Llámala por teléfono."
+    },
+    {
+      "zh": "安娜：好，明天见！",
+      "pinyin": "Ānnà: Hǎo, míngtiān jiàn!",
+      "es": "Ana: ¡Vale, hasta mañana!"
+    }
+  ],
+  "senses": [
+    {
+      "sentence": 3,
+      "hanzi": "点",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    },
+    {
+      "sentence": 4,
+      "hanzi": "点",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    },
+    {
+      "sentence": 4,
+      "hanzi": "点",
+      "occurrence": 1,
+      "hsk_level": 1,
+      "sense_index": 1
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "大山打电话的时候，安娜在做什么？",
+      "options": [
+        "看书",
+        "睡觉",
+        "做饭"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 1
+    },
+    {
+      "prompt": "电影是几点的？",
+      "options": [
+        "两点半",
+        "三点",
+        "三点半"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 4
+    },
+    {
+      "prompt": "他们在哪儿见？",
+      "options": [
+        "学校里",
+        "安娜家",
+        "电影院前边"
+      ],
+      "answer_index": 2,
+      "evidence_sentence": 4
+    },
+    {
+      "kind": "inferential",
+      "prompt": "明天看电影的可能有几个人？",
+      "options": [
+        "两个",
+        "三个",
+        "四个"
+      ],
+      "answer_index": 1,
+      "evidence_sentences": [
+        2,
+        5,
+        6
+      ],
+      "rationale_es": "Van Dashan y Ana, y Dashan le dice a Ana que llame a la profesora Li, que también quiere verla: serán tres."
+    }
+  ]
+}

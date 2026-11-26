@@ -1,0 +1,122 @@
+{
+  "slug": "sur-05-lost-phone",
+  "title": "手机丢了",
+  "title_es": "El móvil perdido",
+  "hsk_level": 3,
+  "format": "story",
+  "topic": "lugares",
+  "series": "sur",
+  "series_index": 5,
+  "target_words": [
+    "丢",
+    "发现",
+    "司机",
+    "着急"
+  ],
+  "target_grammar": [
+    {
+      "code": "6.2.1",
+      "level": 3
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "第五天晚上，他们坐出租车回宾馆。",
+      "pinyin": "Dì-wǔ tiān wǎnshang, tāmen zuò chūzūchē huí bīnguǎn.",
+      "es": "El quinto día por la noche vuelven al hotel en taxi."
+    },
+    {
+      "zh": "下车以后，安娜突然发现她的手机不见了。",
+      "pinyin": "Xià chē yǐhòu, Ānnà tūrán fāxiàn tā de shǒujī bújiàn le.",
+      "es": "Al bajar, Ana se da cuenta de repente de que no tiene el móvil."
+    },
+    {
+      "zh": "手机里有很多这次旅游的照片，她非常着急。",
+      "pinyin": "Shǒujī lǐ yǒu hěn duō zhè cì lǚyóu de zhàopiàn, tā fēicháng zháojí.",
+      "es": "En el móvil tiene muchas fotos del viaje y se pone muy nerviosa."
+    },
+    {
+      "zh": "王明让她别着急，他觉得手机可能丢在车上了。",
+      "pinyin": "Wáng Míng ràng tā bié zháojí, tā juéde shǒujī kěnéng diū zài chē shàng le.",
+      "es": "Wang Ming le dice que no se preocupe; cree que puede que se le haya quedado en el taxi."
+    },
+    {
+      "zh": "他用自己的手机给安娜的手机打电话。",
+      "pinyin": "Tā yòng zìjǐ de shǒujī gěi Ānnà de shǒujī dǎ diànhuà.",
+      "es": "Llama al móvil de Ana desde el suyo."
+    },
+    {
+      "zh": "过了一会儿，一个男人接了电话。",
+      "pinyin": "Guò le yíhuìr, yí gè nánrén jiē le diànhuà.",
+      "es": "Al rato, un hombre contesta."
+    },
+    {
+      "zh": "他说他是出租车司机，在车上发现了一个手机。",
+      "pinyin": "Tā shuō tā shì chūzūchē sījī, zài chē shàng fāxiàn le yí gè shǒujī.",
+      "es": "Dice que es el taxista y que ha encontrado un móvil en el coche."
+    },
+    {
+      "zh": "二十分钟以后，司机回到宾馆，把手机还给了安娜。",
+      "pinyin": "Èrshí fēnzhōng yǐhòu, sījī huí dào bīnguǎn, bǎ shǒujī huán gěi le Ānnà.",
+      "es": "Veinte minutos después, el taxista vuelve al hotel y le devuelve el móvil a Ana."
+    },
+    {
+      "zh": "安娜想给他一些钱，可是司机不要，说这是应该的。",
+      "pinyin": "Ānnà xiǎng gěi tā yìxiē qián, kěshì sījī búyào, shuō zhè shì yīnggāi de.",
+      "es": "Ana quiere darle algo de dinero, pero el taxista no lo acepta: dice que es lo que tiene que hacer."
+    },
+    {
+      "zh": "安娜觉得这里的人真热情。",
+      "pinyin": "Ānnà juéde zhèlǐ de rén zhēn rèqíng.",
+      "es": "Ana piensa que la gente de aquí es muy amable."
+    }
+  ],
+  "senses": [],
+  "questions": [
+    {
+      "prompt": "安娜的手机丢在哪儿了？",
+      "options": [
+        "宾馆里",
+        "饭馆里",
+        "出租车上"
+      ],
+      "answer_index": 2,
+      "evidence_sentence": 6
+    },
+    {
+      "prompt": "谁给安娜的手机打电话？",
+      "options": [
+        "王明",
+        "司机",
+        "安娜"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 4
+    },
+    {
+      "prompt": "司机要安娜的钱了吗？",
+      "options": [
+        "要了",
+        "没要",
+        "要了一些"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 8
+    },
+    {
+      "kind": "inferential",
+      "prompt": "安娜为什么觉得这里的人热情？",
+      "options": [
+        "司机送回手机，也不要钱",
+        "王明帮她找手机",
+        "宾馆很好"
+      ],
+      "answer_index": 0,
+      "evidence_sentences": [
+        7,
+        8
+      ],
+      "rationale_es": "El taxista vuelve expresamente al hotel a devolverle el móvil y no acepta dinero: por eso le parece amable la gente de allí."
+    }
+  ]
+}

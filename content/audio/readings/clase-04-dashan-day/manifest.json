@@ -1,0 +1,58 @@
+{
+  "kind": "neural",
+  "owner": "readings/clase-04-dashan-day",
+  "produced_by": "edge-tts:zh-CN-XiaoxiaoNeural",
+  "license": "provisional: edge-tts, no apto para publicar",
+  "provisional": true,
+  "clips": [
+    {
+      "key": "00",
+      "file": "00.m4a",
+      "duration_ms": 2635,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "source_hash": "a180bdc529f8f8c1c8e3b91767f2d077287fb7cf6fdd84fbae7601c3c2c8e476"
+    },
+    {
+      "key": "01",
+      "file": "01.m4a",
+      "duration_ms": 3187,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "source_hash": "961482997f7ddc8ab26ae925f1d9b8ff1f58e9f8d95b2028b0deae733d95ee63"
+    },
+    {
+      "key": "02",
+      "file": "02.m4a",
+      "duration_ms": 3355,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "source_hash": "2acc51646d2d09bcb573c037bbac59e72178aafa9b3d73bb44eb39d0c02afc43"
+    },
+    {
+      "key": "03",
+      "file": "03.m4a",
+      "duration_ms": 4123,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "source_hash": "acc6afc2df2161bab2542415cdaba9de306efe241302f6748d305f4118c2ac6b"
+    },
+    {
+      "key": "04",
+      "file": "04.m4a",
+      "duration_ms": 2995,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "source_hash": "7f2626b01afc0260cb2004a969c3630bd7300ec677616ecc7baa8def3095dc76"
+    },
+    {
+      "key": "05",
+      "file": "05.m4a",
+      "duration_ms": 3643,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "source_hash": "183c10f218d556c455a9829d7f9bb91311471eeb56dcd05cf4e24bdec61aafa2"
+    },
+    {
+      "key": "06",
+      "file": "06.m4a",
+      "duration_ms": 3451,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "source_hash": "ec9681967fc8c4055a122bcdbfde32211c2b45f13a80190bf23a07c0200133e9"
+    }
+  ]
+}

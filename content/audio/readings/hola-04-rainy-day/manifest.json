@@ -1,0 +1,65 @@
+{
+  "kind": "neural",
+  "owner": "readings/hola-04-rainy-day",
+  "produced_by": "edge-tts:zh-CN-XiaoyiNeural",
+  "license": "provisional: edge-tts, no apto para publicar",
+  "provisional": true,
+  "clips": [
+    {
+      "key": "00",
+      "file": "00.m4a",
+      "duration_ms": 4219,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "87dad3d936291aaeaa94643be7d894a38df5a2300a25e84e96ee4f8116aeb2df"
+    },
+    {
+      "key": "01",
+      "file": "01.m4a",
+      "duration_ms": 3787,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "561e040e765b731ad2fd96b94f8dccbc01f650820e4e5e097efafb456b1b3124"
+    },
+    {
+      "key": "02",
+      "file": "02.m4a",
+      "duration_ms": 3235,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "ae0d5d384a9d1222c0b200fcdac23b2331524420a996a353ed1749a966f8f635"
+    },
+    {
+      "key": "03",
+      "file": "03.m4a",
+      "duration_ms": 2851,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "bf322c43b6d0c8147bea767eb57203e92c2bd81657b50a40c8ed5dc2e8372850"
+    },
+    {
+      "key": "04",
+      "file": "04.m4a",
+      "duration_ms": 3739,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "038d2724ae0dc222f5548dfe36373148954678239fe1464e503c8b6584dc7919"
+    },
+    {
+      "key": "05",
+      "file": "05.m4a",
+      "duration_ms": 2755,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "709fba0d36be5285d3071855493744a15feabd17fda23293dddc8cc8bef65592"
+    },
+    {
+      "key": "06",
+      "file": "06.m4a",
+      "duration_ms": 3859,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "e501977dad9526c3d4501912ec63fd85783226a85307cbed1a69992a39115528"
+    },
+    {
+      "key": "07",
+      "file": "07.m4a",
+      "duration_ms": 3091,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "7309c4c0e38446d4a3f35d1579b73341eb34e702bb62372132ad60653ca87d09"
+    }
+  ]
+}

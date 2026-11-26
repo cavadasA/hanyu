@@ -1,0 +1,72 @@
+{
+  "kind": "neural",
+  "owner": "readings/practicas-04-weekend",
+  "produced_by": "edge-tts:zh-CN-XiaoyiNeural",
+  "license": "provisional: edge-tts, no apto para publicar",
+  "provisional": true,
+  "clips": [
+    {
+      "key": "00",
+      "file": "00.m4a",
+      "duration_ms": 4267,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "41c3260c4cb3fe7b2badf757cde80c601171d887a6bfe89728b8da4e5c2023d4"
+    },
+    {
+      "key": "01",
+      "file": "01.m4a",
+      "duration_ms": 5251,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "326108ca3b5addb8e0097334db62da41d1fa02d061e7990ab993ff1781f63007"
+    },
+    {
+      "key": "02",
+      "file": "02.m4a",
+      "duration_ms": 4123,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "06ef21d31224a8acb572cb95b827469c60e40f440585e054bcdc75cfb4482d32"
+    },
+    {
+      "key": "03",
+      "file": "03.m4a",
+      "duration_ms": 4411,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "2a8dcc7246d5c53f3103a6273efc75c98612f6572af7e993b8ace2708711dd6b"
+    },
+    {
+      "key": "04",
+      "file": "04.m4a",
+      "duration_ms": 5491,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "591f46b886f0de4992262b6449bcad114520d9c4f6e646b14d6231ec99e10ea5"
+    },
+    {
+      "key": "05",
+      "file": "05.m4a",
+      "duration_ms": 4291,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "d444be4d31d61bcc9d4c358619cdd00601913f0375dbdb6b94e88d967b2b9c2a"
+    },
+    {
+      "key": "06",
+      "file": "06.m4a",
+      "duration_ms": 3883,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "8b76f7a06da29c74adcaeb30d52e0ae3b80d224ae97f63e1fb1f08915876a44a"
+    },
+    {
+      "key": "07",
+      "file": "07.m4a",
+      "duration_ms": 6331,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "c4c26d30052edacc50cc1032f2dd5edc40da9570c90146f22224ccb3f2ee59bd"
+    },
+    {
+      "key": "08",
+      "file": "08.m4a",
+      "duration_ms": 4291,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "9e02c054fc3857a82cc7832c79ff504f5acf47a6ed3f1e48a37d65ae7b54bfaa"
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "slug": "clase-04-dashan-day",
+  "title": "大山的一天",
+  "title_es": "Un día de Dashan",
+  "hsk_level": 1,
+  "format": "short_text",
+  "topic": "estudio",
+  "series": "clase",
+  "series_index": 4,
+  "target_words": [
+    "起床",
+    "睡觉",
+    "时间"
+  ],
+  "target_grammar": [
+    {
+      "code": "7.2",
+      "level": 1
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "大山早上六点半起床。",
+      "pinyin": "Dàshān zǎoshang liù diǎn bàn qǐchuáng.",
+      "es": "Dashan se levanta a las seis y media."
+    },
+    {
+      "zh": "七点，他吃面包，喝牛奶。",
+      "pinyin": "Qī diǎn, tā chī miànbāo, hē niúnǎi.",
+      "es": "A las siete come pan y bebe leche."
+    },
+    {
+      "zh": "八点到十二点，他在学校上课。",
+      "pinyin": "Bā diǎn dào shí'èr diǎn, tā zài xuéxiào shàngkè.",
+      "es": "De ocho a doce está en clase."
+    },
+    {
+      "zh": "中午他在学校吃午饭，下午去公司工作。",
+      "pinyin": "Zhōngwǔ tā zài xuéxiào chī wǔfàn, xiàwǔ qù gōngsī gōngzuò.",
+      "es": "Al mediodía come en la escuela y por la tarde va a trabajar a una empresa."
+    },
+    {
+      "zh": "他的工作不太忙，他很喜欢。",
+      "pinyin": "Tā de gōngzuò bú tài máng, tā hěn xǐhuan.",
+      "es": "Su trabajo no es muy duro y le gusta mucho."
+    },
+    {
+      "zh": "晚上回家后，他做饭，看一点儿书。",
+      "pinyin": "Wǎnshang huí jiā hòu, tā zuò fàn, kàn yìdiǎnr shū.",
+      "es": "Por la noche, al volver a casa, cocina y lee un poco."
+    },
+    {
+      "zh": "他十一点睡觉，没有时间看电视。",
+      "pinyin": "Tā shíyī diǎn shuìjiào, méiyǒu shíjiān kàn diànshì.",
+      "es": "Se acuesta a las once y no tiene tiempo para ver la tele."
+    }
+  ],
+  "senses": [
+    {
+      "sentence": 0,
+      "hanzi": "点",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    },
+    {
+      "sentence": 1,
+      "hanzi": "点",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    },
+    {
+      "sentence": 2,
+      "hanzi": "点",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    },
+    {
+      "sentence": 2,
+      "hanzi": "点",
+      "occurrence": 1,
+      "hsk_level": 1,
+      "sense_index": 1
+    },
+    {
+      "sentence": 6,
+      "hanzi": "点",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "大山几点起床？",
+      "options": [
+        "六点",
+        "六点半",
+        "七点"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 0
+    },
+    {
+      "prompt": "下午大山做什么？",
+      "options": [
+        "上课",
+        "睡觉",
+        "去公司工作"
+      ],
+      "answer_index": 2,
+      "evidence_sentence": 3
+    },
+    {
+      "prompt": "大山几点睡觉？",
+      "options": [
+        "十一点",
+        "十点",
+        "十二点"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 6
+    },
+    {
+      "kind": "inferential",
+      "prompt": "大山的一天怎么样？",
+      "options": [
+        "很忙",
+        "没有事",
+        "只上课"
+      ],
+      "answer_index": 0,
+      "evidence_sentences": [
+        2,
+        3,
+        6
+      ],
+      "rationale_es": "Por la mañana clase, por la tarde trabajo y por la noche ni siquiera tiene tiempo para la tele: su día está muy lleno."
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "slug": "practicas-02-late",
+  "title": "迟到了",
+  "title_es": "Llega tarde",
+  "hsk_level": 3,
+  "format": "story",
+  "topic": "trabajo",
+  "series": "practicas",
+  "series_index": 2,
+  "target_words": [
+    "迟到",
+    "地铁",
+    "着急",
+    "终于"
+  ],
+  "target_grammar": [
+    {
+      "code": "2.5.3",
+      "level": 3
+    },
+    {
+      "code": "6.3.1",
+      "level": 3
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "星期一早上，安娜七点半就出门了。",
+      "pinyin": "Xīngqīyī zǎoshang, Ānnà qī diǎn bàn jiù chūmén le.",
+      "es": "El lunes por la mañana, Ana sale de casa a las siete y media."
+    },
+    {
+      "zh": "平时她坐地铁上班，四十分钟就能到公司。",
+      "pinyin": "Píngshí tā zuò dìtiě shàngbān, sìshí fēnzhōng jiù néng dào gōngsī.",
+      "es": "Normalmente va a trabajar en metro y en cuarenta minutos llega a la empresa."
+    },
+    {
+      "zh": "可是那天地铁出了问题，车站里有很多人。",
+      "pinyin": "Kěshì nà tiān dìtiě chū le wèntí, chēzhàn lǐ yǒu hěn duō rén.",
+      "es": "Pero ese día hay un problema en el metro y la estación está llena de gente."
+    },
+    {
+      "zh": "她等了二十分钟，车还没来，她越来越着急。",
+      "pinyin": "Tā děng le èrshí fēnzhōng, chē hái méi lái, tā yuè lái yuè zháojí.",
+      "es": "Espera veinte minutos, el tren no llega y cada vez está más nerviosa."
+    },
+    {
+      "zh": "九点要开会，她担心自己会迟到。",
+      "pinyin": "Jiǔ diǎn yào kāihuì, tā dānxīn zìjǐ huì chídào.",
+      "es": "A las nueve hay una reunión y le preocupa llegar tarde."
+    },
+    {
+      "zh": "她马上给小林打电话，告诉他地铁的事情。",
+      "pinyin": "Tā mǎshàng gěi Xiǎolín dǎ diànhuà, gàosu tā dìtiě de shìqing.",
+      "es": "Llama enseguida a Xiaolin y le cuenta lo del metro."
+    },
+    {
+      "zh": "小林让她别着急，他会先跟张经理说一下。",
+      "pinyin": "Xiǎolín ràng tā bié zháojí, tā huì xiān gēn Zhāng jīnglǐ shuō yíxià.",
+      "es": "Xiaolin le dice que no se preocupe, que él hablará primero con el director Zhang."
+    },
+    {
+      "zh": "后来安娜坐了一辆出租车，可是路上的车也很多。",
+      "pinyin": "Hòulái Ānnà zuò le yí liàng chūzūchē, kěshì lùshang de chē yě hěn duō.",
+      "es": "Luego Ana coge un taxi, pero en la calle también hay muchísimo tráfico."
+    },
+    {
+      "zh": "九点二十，她终于到了公司。",
+      "pinyin": "Jiǔ diǎn èrshí, tā zhōngyú dào le gōngsī.",
+      "es": "A las nueve y veinte, por fin llega a la empresa."
+    },
+    {
+      "zh": "张经理看见她，笑着让她先坐下。",
+      "pinyin": "Zhāng jīnglǐ kànjiàn tā, xiào zhe ràng tā xiān zuò xià.",
+      "es": "El director Zhang la ve y, sonriendo, le dice que se siente."
+    },
+    {
+      "zh": "开完会以后，张经理告诉大家，以后地铁出问题的时候，可以晚一点儿来。",
+      "pinyin": "Kāi wán huì yǐhòu, Zhāng jīnglǐ gàosu dàjiā, yǐhòu dìtiě chū wèntí de shíhou, kěyǐ wǎn yìdiǎnr lái.",
+      "es": "Al terminar la reunión, el director Zhang les dice a todos que, cuando haya problemas en el metro, pueden llegar un poco más tarde."
+    }
+  ],
+  "senses": [
+    {
+      "sentence": 0,
+      "hanzi": "点",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    },
+    {
+      "sentence": 4,
+      "hanzi": "点",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    },
+    {
+      "sentence": 4,
+      "hanzi": "会",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    },
+    {
+      "sentence": 6,
+      "hanzi": "会",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    },
+    {
+      "sentence": 8,
+      "hanzi": "点",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    },
+    {
+      "sentence": 10,
+      "hanzi": "会",
+      "occurrence": 0,
+      "hsk_level": 3,
+      "sense_index": 2
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "安娜平时怎么上班？",
+      "options": [
+        "坐出租车",
+        "坐地铁",
+        "骑自行车"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 1
+    },
+    {
+      "prompt": "安娜给谁打了电话？",
+      "options": [
+        "小林",
+        "张经理",
+        "她妈妈"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 5
+    },
+    {
+      "prompt": "安娜几点到公司？",
+      "options": [
+        "九点",
+        "九点半",
+        "九点二十"
+      ],
+      "answer_index": 2,
+      "evidence_sentence": 8
+    },
+    {
+      "kind": "inferential",
+      "prompt": "张经理生安娜的气了吗？",
+      "options": [
+        "生气了",
+        "没有生气",
+        "不知道她迟到了"
+      ],
+      "answer_index": 1,
+      "evidence_sentences": [
+        9,
+        10
+      ],
+      "rationale_es": "La recibe sonriendo, la deja sentarse y después permite a todos llegar más tarde si falla el metro: no está enfadado."
+    }
+  ]
+}

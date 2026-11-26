@@ -593,6 +593,206 @@
       "duration_ms": 3451
     }
   },
+  "readings/clase-01-chinese-class": {
+    "00": {
+      "path": "media/1c53fc5beecefdeab6421bd0a0731122516daadd65f046bb058dc7a60fa95374.m4a",
+      "duration_ms": 4171
+    },
+    "01": {
+      "path": "media/72b6f8998c59d73e186ea40b3773fc1b43de719bff8b6b5010eaf3d90950f5ed.m4a",
+      "duration_ms": 3955
+    },
+    "02": {
+      "path": "media/a6eba034111f9f3cabb20294b038664ef56ffeba15647f93d2f1686c9ab5c7e0.m4a",
+      "duration_ms": 4243
+    },
+    "03": {
+      "path": "media/ae059bcc23f3b48e6b6952ec04ae97f82da6a3931e0c69c07c3eac7d80faf4a7.m4a",
+      "duration_ms": 3859
+    },
+    "04": {
+      "path": "media/bc49f4200c8aa0f3a1769c819c9e4baf1f019afa93c80e0740f95ad00be73cc4.m4a",
+      "duration_ms": 3379
+    },
+    "05": {
+      "path": "media/7ae151a6f43ccbd8ab0848595239f9d9547baf58710c0bead63633c871ef94f7.m4a",
+      "duration_ms": 4483
+    },
+    "06": {
+      "path": "media/8c55421b46081773aea88c9f7d34432198bdeb05cb2c15870cd6dd7ae8bd238c.m4a",
+      "duration_ms": 4771
+    }
+  },
+  "readings/clase-02-characters": {
+    "00": {
+      "path": "media/204b1bdff489f6508532ff4b8261494dea3d281ecf24346a08e1094ab0c46c97.m4a",
+      "duration_ms": 4171
+    },
+    "01": {
+      "path": "media/c7fa19c6f3a20af191e9bb3a543bf6685426cd1ba5bb3ab7aa4f2660416a85b3.m4a",
+      "duration_ms": 2179
+    },
+    "02": {
+      "path": "media/bfddc8980107ed1ff5dbc17d9eb1751b48cc296a02bc5c27f6c14f53d3dd07c3.m4a",
+      "duration_ms": 3307
+    },
+    "03": {
+      "path": "media/849e1c3b8bcdf34b27c0989394d0652e8e4278d1740e08706dc44d34731e7ebc.m4a",
+      "duration_ms": 3715
+    },
+    "04": {
+      "path": "media/4037c540d0dbc3aad92d39fbbb59f0b872c72eb4387321496dd7273c7084864a.m4a",
+      "duration_ms": 2851
+    },
+    "05": {
+      "path": "media/0b0ea30483932b90749b7f8923d971ad6eaa30054d52a97c900fac9ed3b137c4.m4a",
+      "duration_ms": 3907
+    },
+    "06": {
+      "path": "media/9a245d80c140a78808e9bae936677105ba6d13c66c988af8b62615434fe35381.m4a",
+      "duration_ms": 3931
+    },
+    "07": {
+      "path": "media/091e81cb6b938151ee6aecdee41da06afc5f50e148e82398b927744301802ac7.m4a",
+      "duration_ms": 4099
+    }
+  },
+  "readings/clase-03-questions": {
+    "00": {
+      "path": "media/5528ff67d04cb26d10678c6470007b8d1ef9b14e33bdf92f1886b97329fcbde5.m4a",
+      "duration_ms": 3307
+    },
+    "01": {
+      "path": "media/0a1c330b9779067acfb9fcf5376f96adb2704066d7dec44d55387a6d835b5e55.m4a",
+      "duration_ms": 2035
+    },
+    "02": {
+      "path": "media/e2d5177b9d1513c40f0ace8ca5723a60429ca3d3b569963c74241e4a81289ea3.m4a",
+      "duration_ms": 1963
+    },
+    "03": {
+      "path": "media/772a7d08b94bb6d3c80b23c1fafcc9abcb413faf29a4a19c64891f07569b954e.m4a",
+      "duration_ms": 2827
+    },
+    "04": {
+      "path": "media/919bfde118486a65fc60a101788b222b232a778c78957b7e6c02602e3d53634b.m4a",
+      "duration_ms": 3955
+    },
+    "05": {
+      "path": "media/d7aac748a3e3db55a508d3511f5a9f82a7fccbb54a513e38c2b8b33ee63f4e1c.m4a",
+      "duration_ms": 3283
+    },
+    "06": {
+      "path": "media/085dfaa761f8d7c77178316843f9d41547f19e670c5659574cebad43e7e13d31.m4a",
+      "duration_ms": 2539
+    },
+    "07": {
+      "path": "media/5ca609cb69e4dc6960676a7e6de08d5f810fe68a8f763be21082dc4b25e01a1c.m4a",
+      "duration_ms": 4051
+    },
+    "08": {
+      "path": "media/e635ee6296aa532d6c949c2815f9d8b96316343874ed8f5f60328d26b1b85800.m4a",
+      "duration_ms": 4435
+    }
+  },
+  "readings/clase-04-dashan-day": {
+    "00": {
+      "path": "media/22cbd88e4dc1b670da2db57648e19cc55ec32bcdca77c445eee515ea3e0233ff.m4a",
+      "duration_ms": 2635
+    },
+    "01": {
+      "path": "media/974cd4f9ee8349dc5cb3a496622d41f762d18a9b14a3fed1b4287c8329bc71b0.m4a",
+      "duration_ms": 3187
+    },
+    "02": {
+      "path": "media/ff3c3e0aae417cd0df9d29a6ca36f040011ec33db47747b2744c6816629921c9.m4a",
+      "duration_ms": 3355
+    },
+    "03": {
+      "path": "media/84e5f81cd87dd720759e4df8a3b73ec4b755fb60ea8e58b27dad4e41917be87f.m4a",
+      "duration_ms": 4123
+    },
+    "04": {
+      "path": "media/f1c3696a432620233a06227ac541b07274307a680ae84702edbf25e31a323cba.m4a",
+      "duration_ms": 2995
+    },
+    "05": {
+      "path": "media/dfcb8ab28487aaef3708a3b78f15d252f6221b442c775605f623ad28cea03565.m4a",
+      "duration_ms": 3643
+    },
+    "06": {
+      "path": "media/5b587983b0353b8ad9dc5881e0d4d02ada54967d2373a56c23a6b1a0a3980f94.m4a",
+      "duration_ms": 3451
+    }
+  },
+  "readings/clase-05-bookstore": {
+    "00": {
+      "path": "media/5d344c56d6bb7518c8b648348025544cf4db73f92b1de18163759ebcf743e80d.m4a",
+      "duration_ms": 4099
+    },
+    "01": {
+      "path": "media/b2548cf5bed828407b1c21a9003a8a4d914703d166c163655f31df84175a89f3.m4a",
+      "duration_ms": 3595
+    },
+    "02": {
+      "path": "media/75574f32923ef06ea8df99b2fc7156382237cd4cc9597f124ab08bf384895134.m4a",
+      "duration_ms": 5155
+    },
+    "03": {
+      "path": "media/a26b6ac5c79b196db0e9a1ef9d8c7d04113ef5ceeb994ec27351f507e5c8ab03.m4a",
+      "duration_ms": 3883
+    },
+    "04": {
+      "path": "media/169160b7d4c07a9feb98657d8125cfca5ceeec715568215f776e447606f600ce.m4a",
+      "duration_ms": 3115
+    },
+    "05": {
+      "path": "media/591a709cfd63e18863e12325d6e649f8c2cf0d111c42735034883a20557d8db5.m4a",
+      "duration_ms": 3643
+    },
+    "06": {
+      "path": "media/27bbee6cd1a4979a30b962309ee9bc3c36ac0a125ad16e950cfb5054afeedda1.m4a",
+      "duration_ms": 3379
+    },
+    "07": {
+      "path": "media/1c97ac84501a08cb9b764cb3160b17677d97fbe8536fdf80d0b46f7c1703f512.m4a",
+      "duration_ms": 3163
+    }
+  },
+  "readings/clase-06-phone-call": {
+    "00": {
+      "path": "media/16a71b6c803481dc4f16f35a4688d5da19beb80f92e2282ff69b17640c3f63b9.m4a",
+      "duration_ms": 4387
+    },
+    "01": {
+      "path": "media/fee09faaa85991c1336d355e71c6e44add4df8ba3b3de2db894ce1de1ef166bd.m4a",
+      "duration_ms": 4075
+    },
+    "02": {
+      "path": "media/1ea7b1b3e938bf85a6b98a02441b474fef6cb876daad1adefa94e37a1deb948d.m4a",
+      "duration_ms": 3787
+    },
+    "03": {
+      "path": "media/a9d02a639bd7a7f4e2b45e1a770d8be911ac56fe6f6a78f436104a09a2bcc739.m4a",
+      "duration_ms": 3763
+    },
+    "04": {
+      "path": "media/92e3d0b3bb4148e85874906ca389fabad864d0192c037f98beddcff645272b36.m4a",
+      "duration_ms": 5323
+    },
+    "05": {
+      "path": "media/20bbd34c4005417442ffe3a24cf46e6d5470f4424994ae0015e9d2831bcf9f19.m4a",
+      "duration_ms": 4507
+    },
+    "06": {
+      "path": "media/b25f27f020c4f842a4275801c9936ae633484274bee2aece795378bb4e259c85.m4a",
+      "duration_ms": 3595
+    },
+    "07": {
+      "path": "media/0cbbcb8e90b1e348379aa65b727c93ff85489d9a9254428dbdf270a4ed9eb17e.m4a",
+      "duration_ms": 2251
+    }
+  },
   "readings/escuela-03-characters": {
     "00": {
       "path": "media/b2f3f2295142be99781547f65b162ac5f4b3963ca12c7e3dc93304d1d15d8f86.m4a",
@@ -971,6 +1171,218 @@
     "08": {
       "path": "media/6a6a685e2aa3090315b2057d372b0f0f255593a35fc23338418810e6bd401cbf.m4a",
       "duration_ms": 3139
+    }
+  },
+  "readings/hola-01-my-name": {
+    "00": {
+      "path": "media/ba1464bef69735d2b30dd5d34ae3d4ba6a341ea0984fbba5cdc29237e08e9aa0.m4a",
+      "duration_ms": 3907
+    },
+    "01": {
+      "path": "media/7cfc86a85cede36d1998543c83b9fbdb0d34687f94c1e8777331a1f09a311bcb.m4a",
+      "duration_ms": 3235
+    },
+    "02": {
+      "path": "media/5e1cda731054e4421a2b5b039965f0ea5cafb2c2a7db2d90c75767e8a4b4a4c5.m4a",
+      "duration_ms": 3307
+    },
+    "03": {
+      "path": "media/31669273d39da9fd6fa3016825b9b7274ad560ffeb483e2e9278876f8accc197.m4a",
+      "duration_ms": 3307
+    },
+    "04": {
+      "path": "media/57569e6b8f6a24f50b3d8979fe376f04289dbe28da259fba637967f0e8f7d2b7.m4a",
+      "duration_ms": 3643
+    },
+    "05": {
+      "path": "media/794b6eafe0da163253916a610e2457256fe050a90e66263f5ed846f73fd57d45.m4a",
+      "duration_ms": 3307
+    },
+    "06": {
+      "path": "media/64839311fe8bffe062b0ec15344ef251cdf3decbccb87d414ebf129b5f4341bd.m4a",
+      "duration_ms": 2827
+    },
+    "07": {
+      "path": "media/008debfc25bb8d756dd503d3474690feff5d552d07048d65130650d1e3212650.m4a",
+      "duration_ms": 4027
+    }
+  },
+  "readings/hola-02-dumplings": {
+    "00": {
+      "path": "media/2448b1bca002a6d8ebd7299f72b6b0ceea5114467e824b718b9a73650aa5091b.m4a",
+      "duration_ms": 4267
+    },
+    "01": {
+      "path": "media/d782449fa32f1d0ee0e53035c8f3693ab891e09e3d8d273e72b1b461898a0ba1.m4a",
+      "duration_ms": 3163
+    },
+    "02": {
+      "path": "media/80b6b8eafbac0fae1e38357065d87a81ebe637df3babab6e797149bb2480779e.m4a",
+      "duration_ms": 3979
+    },
+    "03": {
+      "path": "media/686094aac575df6469df6afa2ccf4ad1a5c890275e95265f22281c6dd1d082a1.m4a",
+      "duration_ms": 3067
+    },
+    "04": {
+      "path": "media/dd4777ea632157ad53ad2db242ede07f24e0ff0b23656267dc4cb7e96f756ea8.m4a",
+      "duration_ms": 3355
+    },
+    "05": {
+      "path": "media/ecb4a2f5100d774d6175f987f284dd02ec63d30cc1c7032f1705400ea0ef7c2a.m4a",
+      "duration_ms": 3307
+    },
+    "06": {
+      "path": "media/7c104f817faca968ccd97f88ccd2f13920896b2ad7f58649f155ae08289c3b63.m4a",
+      "duration_ms": 3739
+    },
+    "07": {
+      "path": "media/3a6f329feb35413d7cc2231d6912dd4cfd9dffe49cfd549a5d5011100a0fbd74.m4a",
+      "duration_ms": 5179
+    }
+  },
+  "readings/hola-03-restaurant": {
+    "00": {
+      "path": "media/4825a1a108638d791536303230a9248c3ec003e04d41df9e403c4c4f47da2026.m4a",
+      "duration_ms": 3859
+    },
+    "01": {
+      "path": "media/551ee16da2a07cabc0008e8d5aea18995e93514cd57611e67a81e4c57054446e.m4a",
+      "duration_ms": 3451
+    },
+    "02": {
+      "path": "media/2ce73f52eb6ce5b2cad47fde392d029861913accccda2e091045c0b6bd2b81d3.m4a",
+      "duration_ms": 3787
+    },
+    "03": {
+      "path": "media/b52fd67f90cacdde5c723698d006b25262a72b9930fb317cd921e6a357cff4fb.m4a",
+      "duration_ms": 2587
+    },
+    "04": {
+      "path": "media/e723410babd20eef2dfb3a4f7a972359543e8f5ad5ce12e83dbb17447a3898ef.m4a",
+      "duration_ms": 3787
+    },
+    "05": {
+      "path": "media/232f3c38ea48eb8be3fe5295122f8f7dcb9b9933dc65760c8bc34bed61f8cd3f.m4a",
+      "duration_ms": 2683
+    },
+    "06": {
+      "path": "media/c7d6faa499a4329156fab6239203f1461ed29a92e2d1da32550b092a7a3bce63.m4a",
+      "duration_ms": 3475
+    },
+    "07": {
+      "path": "media/be4b164d18f02ad9da8e4dbe27f7ae65482b6a2c0995ca19684718d57e9071fc.m4a",
+      "duration_ms": 2443
+    },
+    "08": {
+      "path": "media/24c79b4e5e9a324a53c47867868cab042c16b9eb450dcfa42f56419a054fab72.m4a",
+      "duration_ms": 3211
+    }
+  },
+  "readings/hola-04-rainy-day": {
+    "00": {
+      "path": "media/9d85770721e39f0c3cf051d00c2cbee45463f16d3d5bfce7303a2b400deef994.m4a",
+      "duration_ms": 4219
+    },
+    "01": {
+      "path": "media/69b9a2428fdda8af06002701309d9274b1bf4897c6b72faf0a0986be3d1c8e36.m4a",
+      "duration_ms": 3787
+    },
+    "02": {
+      "path": "media/0ea1ddb77e8d6d5dfe6e366500674ec0aff4ee0b936d135ba53ede5fc5fc2e54.m4a",
+      "duration_ms": 3235
+    },
+    "03": {
+      "path": "media/76d17ed8b6526153a4c8061dc3e76483c5f9ec85d46d06fd9032eaf8c6d06df5.m4a",
+      "duration_ms": 2851
+    },
+    "04": {
+      "path": "media/d2df69ba8b75753cfd05b39af6878cbbbf7dbc8a2ab58e2aaea5bed0235cc43f.m4a",
+      "duration_ms": 3739
+    },
+    "05": {
+      "path": "media/47562a6d9239c1a66d35e8f829ac79a0a2f2a6b14af093b672d52deec43e8a40.m4a",
+      "duration_ms": 2755
+    },
+    "06": {
+      "path": "media/c5f4e0d0aa64af53bee83d3ad120767e05d00f378d09432f512f33e835bf2afe.m4a",
+      "duration_ms": 3859
+    },
+    "07": {
+      "path": "media/1acda096f8f1b446cec43c11f9956cc6a52c7c6200143f827ec19b24cd3e7a4b.m4a",
+      "duration_ms": 3091
+    }
+  },
+  "readings/hola-05-sick": {
+    "00": {
+      "path": "media/6f773f92005d788ad3c97a5519cf832e9301e62e2ed56fc550044bca896443cd.m4a",
+      "duration_ms": 4531
+    },
+    "01": {
+      "path": "media/8934bc8c86231ba0ddf911c30a871e10d0cbe47521a6c3b5a57a2e1c817f1366.m4a",
+      "duration_ms": 2923
+    },
+    "02": {
+      "path": "media/43151ba10448fdc67a5c0e01058a0588782c4245ddbd0825dc208479e8a268bb.m4a",
+      "duration_ms": 3475
+    },
+    "03": {
+      "path": "media/998aad2e44bb02d7ea8979e4dcf3afe5b290c4ba1004d1fadc88ff15e090cde7.m4a",
+      "duration_ms": 3043
+    },
+    "04": {
+      "path": "media/d4cc4602a9ec5ef5f0acbeaa9d5430eae039ca0f25c0a284937f427b62031e1c.m4a",
+      "duration_ms": 2635
+    },
+    "05": {
+      "path": "media/9ccf6820c8d7f80988f2424799c758849fe086a718be5c57497820b495ece912.m4a",
+      "duration_ms": 4699
+    },
+    "06": {
+      "path": "media/e04128443f59393f2566b84921fe7f6bd2c91a9c6eb07d204092a1ae2a6d1251.m4a",
+      "duration_ms": 3403
+    },
+    "07": {
+      "path": "media/e15712204b9d36bd7d9f6939168515e13c0ddb9097e8c80179c63e8ee230402e.m4a",
+      "duration_ms": 3523
+    },
+    "08": {
+      "path": "media/d4c45ee9766d895b75fefaa8274ece3e0a013210ecad8101d98273ac654b7384.m4a",
+      "duration_ms": 4435
+    }
+  },
+  "readings/hola-06-fruit": {
+    "00": {
+      "path": "media/bc2d4c23609ed44f29f0ea29b5655375fac4e37acc7844c271b63b91467c9d7d.m4a",
+      "duration_ms": 3019
+    },
+    "01": {
+      "path": "media/bc8ebe496db50351dae4098fb1f134ea8c1a067863853cdadaccb6e3917e53e5.m4a",
+      "duration_ms": 2419
+    },
+    "02": {
+      "path": "media/d16fc873a1801f37e824e554cc7c74ccbb2623956e921c9e8cfebcfb39dbd328.m4a",
+      "duration_ms": 3331
+    },
+    "03": {
+      "path": "media/2a3cf5cf215a594b4ad0b39da44079973c4337200080f211ea6eba46c7dad609.m4a",
+      "duration_ms": 3307
+    },
+    "04": {
+      "path": "media/3d14246057bc504136a3d566c8289b24b5fa847ca538f1b8936522eb6f7df086.m4a",
+      "duration_ms": 4099
+    },
+    "05": {
+      "path": "media/1f1a23f46ee8b30ef11de2f58ca1658f04443a891cd23262631b4818923c5528.m4a",
+      "duration_ms": 3523
+    },
+    "06": {
+      "path": "media/98cf1d431245c42699a37df83e07bf4e26399b1cde1eb9523505a36689ac62b3.m4a",
+      "duration_ms": 2995
+    },
+    "07": {
+      "path": "media/19809346b445b43ed943115e7738378434356801e635d3b13c3797e8bd502e50.m4a",
+      "duration_ms": 3667
     }
   },
   "readings/home-01-morning": {
@@ -1505,6 +1917,254 @@
       "duration_ms": 3811
     }
   },
+  "readings/practicas-01-new-job": {
+    "00": {
+      "path": "media/be2f7c9d84f25c94d67c0fe59676a65a14bbf2e12c28127de99e7babbec3f90f.m4a",
+      "duration_ms": 6019
+    },
+    "01": {
+      "path": "media/4facae276b3ce046e32f64a313160e60ec545ad94841107abfb9db676217482e.m4a",
+      "duration_ms": 4267
+    },
+    "02": {
+      "path": "media/7e4a1999cda372b2198a30642d5a9164fee4ae43d71b870bad6c14486ab6c513.m4a",
+      "duration_ms": 3859
+    },
+    "03": {
+      "path": "media/a067fbe16f579274b0c47120a0121dea0ca73ac94b4f9057a770e0823ff75b4a.m4a",
+      "duration_ms": 4147
+    },
+    "04": {
+      "path": "media/c343b61ceb844e0bc843a4086dff95f3c18a16e5237dfdbc18240046312593a3.m4a",
+      "duration_ms": 4891
+    },
+    "05": {
+      "path": "media/d133a51cf827374924b65dbef3c4dd32b60bae1211ae3b9160f53e7ba1155c24.m4a",
+      "duration_ms": 4459
+    },
+    "06": {
+      "path": "media/7365c7a243e6aaa933fe95793edad342c8d5e9f47c742d9be8b66d39864bfa79.m4a",
+      "duration_ms": 5731
+    },
+    "07": {
+      "path": "media/4c1cf1abbdf6f6a3fd5325cb5a35a39c648d77aa83f4e95aa7cb9ff19c1dd9d0.m4a",
+      "duration_ms": 5035
+    },
+    "08": {
+      "path": "media/b4c82c44c2a9b9e03375204d210700a9273e23836f7274941f44fcf9a0418bda.m4a",
+      "duration_ms": 5851
+    },
+    "09": {
+      "path": "media/9bc6e2d79b306d2252ad26f72bfbc3038a0837aa7c83f703ae890be6b4d03603.m4a",
+      "duration_ms": 4267
+    }
+  },
+  "readings/practicas-02-late": {
+    "10": {
+      "path": "media/7af9c3e516e666fa73fd5cb8807ca8e49b8fdfcef14973f04fa435a952c8132d.m4a",
+      "duration_ms": 6403
+    },
+    "00": {
+      "path": "media/e9051633548ecd8d7a35d61c162663db4d19adb129a8af2c51469ef84afbb515.m4a",
+      "duration_ms": 3811
+    },
+    "01": {
+      "path": "media/ae433c86d80b47b2974fc05f336fa7c4a13e9adb09ea9e97bb9fce15477915c6.m4a",
+      "duration_ms": 4435
+    },
+    "02": {
+      "path": "media/a4a5688ddaf10ebaf11ea075209c51179c00b4f16d1139821b6e860209370868.m4a",
+      "duration_ms": 4939
+    },
+    "03": {
+      "path": "media/dea332f1db636f769636f6bd775052419eedbd42d2afd4ef7921d9be7ff51ebf.m4a",
+      "duration_ms": 4507
+    },
+    "04": {
+      "path": "media/eabc85e24748a76d87d9cea4392493d79c333702b409129abeccefcec2ff1453.m4a",
+      "duration_ms": 3571
+    },
+    "05": {
+      "path": "media/8e91ca84a23801ff001018fd64a08ee61828b3125aae62f3f0a046c5a3f46009.m4a",
+      "duration_ms": 4483
+    },
+    "06": {
+      "path": "media/49a8cb2bc50a1979712549f68dd66ff1c805c28d3a12896e588f853a2f864e9b.m4a",
+      "duration_ms": 4387
+    },
+    "07": {
+      "path": "media/2f5d984e49424751aa8db1366d9ad8c504aaaa62cfef8bc8bccc822f659ded63.m4a",
+      "duration_ms": 4891
+    },
+    "08": {
+      "path": "media/a42baa3420dd598af327d5703128cddca8d0e32024ae6a6cc17ba448c8bb1e0e.m4a",
+      "duration_ms": 3331
+    },
+    "09": {
+      "path": "media/9854e36e40e57a4a4f9ef6f42a365ea239b9161414cdb40f546833535c4adbc5.m4a",
+      "duration_ms": 3595
+    }
+  },
+  "readings/practicas-03-meeting": {
+    "00": {
+      "path": "media/99f13bd417f52d7bb8a85fd2f89eec613362e0aa6454a92bb5484bd8b9c0c5f9.m4a",
+      "duration_ms": 4747
+    },
+    "01": {
+      "path": "media/6cebbdb805383638d1bd9926ede75f9406bfab72c4fb9919b0301e58c62b672e.m4a",
+      "duration_ms": 4771
+    },
+    "02": {
+      "path": "media/5868c85949f75756ee89f60355105e36b09910571af5a4ad152af1d0cd7d334d.m4a",
+      "duration_ms": 2635
+    },
+    "03": {
+      "path": "media/b3dc92f2075f12bf196efdc9ee5871d6aa7f0166a494a632df354aab81a58df7.m4a",
+      "duration_ms": 6043
+    },
+    "04": {
+      "path": "media/d676bcf07e451c197204ba4fc6ff09dc8102a8ac4343a1a75ee93493150f6b90.m4a",
+      "duration_ms": 2179
+    },
+    "05": {
+      "path": "media/cd8415436244672d475c84db215c2eb9f0ca63de94d27be2db4daf32e1526d2c.m4a",
+      "duration_ms": 5467
+    },
+    "06": {
+      "path": "media/fdc6d82a40fcd2577ac630ca7cb266282ace90c2ae3e3d78cea8a7114d116015.m4a",
+      "duration_ms": 3835
+    },
+    "07": {
+      "path": "media/abcbbb24b2864b606730d66589e334739ba2bf58c563c9273e8c4a27889a6118.m4a",
+      "duration_ms": 3691
+    },
+    "08": {
+      "path": "media/af26d1ae108a71a49f00b096f6c1fe4977a8e54195f90128a6bc2aac66bc14cd.m4a",
+      "duration_ms": 3859
+    },
+    "09": {
+      "path": "media/57caad9d84f82b24e9df8d32b20fbad8010f0c20e3e04f860b5ddf14fec079d8.m4a",
+      "duration_ms": 5971
+    }
+  },
+  "readings/practicas-04-weekend": {
+    "00": {
+      "path": "media/1e3f596eee03ad510ace38e65aa57b8306ee063f880ce9530d398de567c9a48a.m4a",
+      "duration_ms": 4267
+    },
+    "01": {
+      "path": "media/c9002be0160271e5e8b66a045d11b3ba0388959c0e17e037925672a992f19a6e.m4a",
+      "duration_ms": 5251
+    },
+    "02": {
+      "path": "media/7103b86f96b2b12b51c189536f2ab3442fd36e28860e1a68f80bcac362ed2603.m4a",
+      "duration_ms": 4123
+    },
+    "03": {
+      "path": "media/4a20a5c0e987019cdc823b689da31dd83e18bd798e3980be62cc27d143e2c526.m4a",
+      "duration_ms": 4411
+    },
+    "04": {
+      "path": "media/ed89dbd521c3cb7455831b3b6f8bf17e680b9ebcb34079c2344e09bc7cde56d5.m4a",
+      "duration_ms": 5491
+    },
+    "05": {
+      "path": "media/d59aba367add3a6bac400bdaf8351186fd2e3b9a7d4108dcd71ab0a82a124486.m4a",
+      "duration_ms": 4291
+    },
+    "06": {
+      "path": "media/0735b1f88036d5ce3ca4b64580160d4c4ce7feb3681e33dd02f3cf30704aae9c.m4a",
+      "duration_ms": 3883
+    },
+    "07": {
+      "path": "media/724e6704c81b61127e201dcad8bfdc63b2812b98f8c1487d4764433dd9c92893.m4a",
+      "duration_ms": 6331
+    },
+    "08": {
+      "path": "media/90ce231aca52a997164423209ee088dd0f68230355f959650929f2b0cbc35d39.m4a",
+      "duration_ms": 4291
+    }
+  },
+  "readings/practicas-05-birthday": {
+    "00": {
+      "path": "media/959e2f09c623804c99328a4fa949dc76f1342458540c13d0ff7ce925f4bf38a0.m4a",
+      "duration_ms": 5947
+    },
+    "01": {
+      "path": "media/474d15d0f10a3f7db3ae741ed899a9563cf7b37206a77b9adfc60f6a6a4744b6.m4a",
+      "duration_ms": 4723
+    },
+    "02": {
+      "path": "media/688a0092028fe7282a40ea89d509b6a0b6ec010b1483443a9cc8ff724c658deb.m4a",
+      "duration_ms": 4603
+    },
+    "03": {
+      "path": "media/bfa9210a93a0c814a1b5f3f1282a3abdfebc7e35451751fa4464f10b4fa5b84c.m4a",
+      "duration_ms": 4939
+    },
+    "04": {
+      "path": "media/39dba660ba490ac1517e356866445a1e89c4df11b64a694861c250f6548ca7ab.m4a",
+      "duration_ms": 5011
+    },
+    "05": {
+      "path": "media/416d198d95f7a70c161a3a79dd036cdfc94e5ca3ad44a4d526c5a00bc914a9a4.m4a",
+      "duration_ms": 3787
+    },
+    "06": {
+      "path": "media/1401bd6b5c98fc79ab8a785f6917d86e5d61dad1039b205aaa065f30bd708597.m4a",
+      "duration_ms": 5467
+    },
+    "07": {
+      "path": "media/f75a23d4f46547159e4e942a356b645d61f8b9837965596e11bddea55f811d9b.m4a",
+      "duration_ms": 4963
+    },
+    "08": {
+      "path": "media/466fc96fabd3f8fb0c7afa07d3800ef84e6cfcb824474942ff41b5d352bea796.m4a",
+      "duration_ms": 3283
+    },
+    "09": {
+      "path": "media/5ba6974f280b47ee3f59379c3762b0807550b0724a5bb1f2a6934f696c68eda7.m4a",
+      "duration_ms": 3763
+    }
+  },
+  "readings/practicas-06-decision": {
+    "00": {
+      "path": "media/9c0276f631a266340cf31faaf77b5bd8144a736f63714dc8f7600e2d5ad7761f.m4a",
+      "duration_ms": 5059
+    },
+    "01": {
+      "path": "media/2772a67e7d86454b337526e2bba623582f813cb0ca1e275a10d03a6a45aad73d.m4a",
+      "duration_ms": 4195
+    },
+    "02": {
+      "path": "media/149e160cbbe3e26d554e9cdb1f3084b9e5a20f7960e858a2051cbb7c4c493484.m4a",
+      "duration_ms": 5011
+    },
+    "03": {
+      "path": "media/932aa5824dd0fc05eee8609df0b1a7a4ea39990efbaa726ea3273c94f4da93f6.m4a",
+      "duration_ms": 4339
+    },
+    "04": {
+      "path": "media/e03b28be035acb9cd0cec636564c93f94cdc5865076b64b01ce2d7151cce2441.m4a",
+      "duration_ms": 5611
+    },
+    "05": {
+      "path": "media/c505b98c6d584b403c85f031bb58c0d86f55000171f2b5669852557564f945ab.m4a",
+      "duration_ms": 6091
+    },
+    "06": {
+      "path": "media/90c1c158ad9446e1d30836f8197b337c4468b9f9d432ba34b4a3c1f329746be3.m4a",
+      "duration_ms": 6787
+    },
+    "07": {
+      "path": "media/30c1ecd97b2132dde8a814a75a51e52298121dc78ff2162435ca0bff769112b2.m4a",
+      "duration_ms": 2611
+    },
+    "08": {
+      "path": "media/b2bfbed57253e53a5d8aa8a57d11da43a85265d9472d670f895cff75d507e8df.m4a",
+      "duration_ms": 4675
+    }
+  },
   "readings/salud-02-hospital": {
     "00": {
       "path": "media/7ea8572d3dbbb5995dc274693f0b058ca93059e85f5085e8e617137d6a439232.m4a",
@@ -1769,6 +2429,246 @@
     "08": {
       "path": "media/bf07be462b534485e214ae501b877634ea20144c4d1b8ed153606ed93f15ca2e.m4a",
       "duration_ms": 4555
+    }
+  },
+  "readings/sur-01-plan": {
+    "00": {
+      "path": "media/ca7a146dd4542b925f617ec58bbd874952b915e747fab6b581dbee7686db2c02.m4a",
+      "duration_ms": 4915
+    },
+    "01": {
+      "path": "media/69e60aada53e2f423cd79188636880cc9a3a10eb31d02d4043fa377ee284f0bd.m4a",
+      "duration_ms": 5179
+    },
+    "02": {
+      "path": "media/0f9df725fe883f6621c7fa693161da6d8c743f324d52126082b98ded41addcbe.m4a",
+      "duration_ms": 4411
+    },
+    "03": {
+      "path": "media/ebcfe81a3c61aece296de7ad0c99adbbf577e0952ae325a9fa91d6a1523f656b.m4a",
+      "duration_ms": 4627
+    },
+    "04": {
+      "path": "media/21a2edc358f3adf4babef21177ba3d5e06935801790192f553fbed027596dad8.m4a",
+      "duration_ms": 5683
+    },
+    "05": {
+      "path": "media/dbeb512425b905806d77c906327927ff62fdfa6196fce7b491d7729f70c05c6b.m4a",
+      "duration_ms": 4651
+    },
+    "06": {
+      "path": "media/1a08f54d4ea3aa96720dfad34516d77032e5591168f9251ec5783fbc668bd391.m4a",
+      "duration_ms": 3307
+    },
+    "07": {
+      "path": "media/62777f4e1bd10f960a6ed9f5bdc86552eda0ec4f762a9f145851e4be493a46e6.m4a",
+      "duration_ms": 5587
+    }
+  },
+  "readings/sur-02-train": {
+    "00": {
+      "path": "media/3f4212c7829b2eba67083ddcd2a1edb5ff210b5eaa2f06a87374280ae0a421b2.m4a",
+      "duration_ms": 4795
+    },
+    "01": {
+      "path": "media/9a60e8b12abbf8b4e9f634347511766676cd2ae3c3d7f3274cc0aaf0c34ffb2a.m4a",
+      "duration_ms": 3931
+    },
+    "02": {
+      "path": "media/526bbe2ed0b61455f60430d80ba742dd07c3f56d5a720e81679adab5c5c8eb0c.m4a",
+      "duration_ms": 3523
+    },
+    "03": {
+      "path": "media/0894a95d4dead699dd6a537dd25cacd4c65f11fbdac817cc8b6701b3e235c2d5.m4a",
+      "duration_ms": 4291
+    },
+    "04": {
+      "path": "media/2aacb0a01d1c636c97781ea134e1ee29dbad617c2907ce227be492ddae398825.m4a",
+      "duration_ms": 3523
+    },
+    "05": {
+      "path": "media/cba41d9138cfbf631a8e7b3941bf111e5b856cd4ad4fe13d25132f1d7493acfb.m4a",
+      "duration_ms": 3187
+    },
+    "06": {
+      "path": "media/50ec4ee9119725a1d30c9e79b6d1bc2be6b10c046ef01476a9b365cf06b5434f.m4a",
+      "duration_ms": 4963
+    },
+    "07": {
+      "path": "media/e7f2550c56358c8ca58a9ad91a7ccd55387e6d243386b3eb2236f72d9c5b2e7f.m4a",
+      "duration_ms": 3547
+    },
+    "08": {
+      "path": "media/cd0d805f6b778048101c78c6dbd673c8d8a43fdacc967a558fc61836c829a198.m4a",
+      "duration_ms": 3739
+    },
+    "09": {
+      "path": "media/b6e42294b6df07403e70039d1b2407eee3fc940c775c2231a139ddb52129a57d.m4a",
+      "duration_ms": 3571
+    }
+  },
+  "readings/sur-03-hotel": {
+    "00": {
+      "path": "media/6912608389a1b628e4fa651110c7f1e386f2354fba9d854ba4d17b94ccee81eb.m4a",
+      "duration_ms": 4531
+    },
+    "01": {
+      "path": "media/2f618253850fe7d5060f756bb624a4b221b386352e304fe9b5f17c116299509d.m4a",
+      "duration_ms": 4051
+    },
+    "02": {
+      "path": "media/7f2684dd0f47d8e8956043c19dfb1b5b22b0a10598b09fed820632c109eef396.m4a",
+      "duration_ms": 4699
+    },
+    "03": {
+      "path": "media/5e9fa326bdca66bdb1a5eece74808848099ae42f3295a23ea4e6dcb3c1c7feab.m4a",
+      "duration_ms": 3067
+    },
+    "04": {
+      "path": "media/3162ae4457eaf79a1f847a1a667d6491bf3c03374654ce637927e31dca24a8b1.m4a",
+      "duration_ms": 3691
+    },
+    "05": {
+      "path": "media/9fef300efd7af423bf7273a5739947de2bf50a39291752d34a4b8eb4267f4e19.m4a",
+      "duration_ms": 4747
+    },
+    "06": {
+      "path": "media/5c0943c52c2c1d1817c3eaa3179b172db92478abb18757fdedb29a1c1c194908.m4a",
+      "duration_ms": 3931
+    },
+    "07": {
+      "path": "media/d456ae51c5f86a266bbc4d8512107ef81595fb6c87154f33e68591780008d994.m4a",
+      "duration_ms": 5131
+    },
+    "08": {
+      "path": "media/577d2e6f1d2753dca4409d083302914bb5512059aa6bd0b2afc516a424b656ca.m4a",
+      "duration_ms": 5035
+    },
+    "09": {
+      "path": "media/8996a1d33fa7c915f2ae06587c5dc7c6fc6ec0398f864cf4703fbea1fd9b9523.m4a",
+      "duration_ms": 4051
+    }
+  },
+  "readings/sur-04-mountain": {
+    "00": {
+      "path": "media/1155c0f5f2cbf47be3904480ac7116f8dc65dc5a8c99c883241003f6733fed8b.m4a",
+      "duration_ms": 5011
+    },
+    "01": {
+      "path": "media/caeb157282a4a099dce8cf5000473443ebae0638f2453af13d7752c60fbb4126.m4a",
+      "duration_ms": 4747
+    },
+    "02": {
+      "path": "media/6189e3ddf9ce549bd6696ca93cec9cd8e5059bb119fdc4fb96ffdbf32725bdb7.m4a",
+      "duration_ms": 4867
+    },
+    "03": {
+      "path": "media/9a4498caa4912de87002642e10a24765401aafa23f239de33133502b85fa57eb.m4a",
+      "duration_ms": 4243
+    },
+    "04": {
+      "path": "media/c669a0e88566bc2290785f8f94d01d4685f5a7a8f43ab0f1e60f28865eb33f0a.m4a",
+      "duration_ms": 3691
+    },
+    "05": {
+      "path": "media/796a0df01338cacd1073bcf3af1976732867cfb355364f8d3e5d2c61c768e9a4.m4a",
+      "duration_ms": 4747
+    },
+    "06": {
+      "path": "media/c9e52081a184aa6157737ebd509e72f567560b63f5494e41ee4c6acfb693311d.m4a",
+      "duration_ms": 3283
+    },
+    "07": {
+      "path": "media/6bf56c7081effa5bc06606d29d56637a57ec0a4873edde772f5df365dfe83778.m4a",
+      "duration_ms": 4843
+    },
+    "08": {
+      "path": "media/41b2822fbaa3a39d286ae196b4196fd1abe317da572f4cb8b27c26880cc05fcb.m4a",
+      "duration_ms": 3571
+    }
+  },
+  "readings/sur-05-lost-phone": {
+    "00": {
+      "path": "media/9b5871064fda08e7e410599ca928d52f3e54c099f3abf566f7b9176bdcb2a28e.m4a",
+      "duration_ms": 3763
+    },
+    "01": {
+      "path": "media/e89bcdc8821f382621fe1edc047fb8743d7d2c3e97a29d9a42ea0af8755ef5dc.m4a",
+      "duration_ms": 4483
+    },
+    "02": {
+      "path": "media/af9438b8502547403631bda019d3cf00ab7499750c0a428c60efb9efeaa8395d.m4a",
+      "duration_ms": 4675
+    },
+    "03": {
+      "path": "media/b04cf2a92f3c21106ecdb493bb9c0038c85a594d29530d09b2c0a32d9dedfdac.m4a",
+      "duration_ms": 4963
+    },
+    "04": {
+      "path": "media/e4abe4ff1d5f1ce8cc4ee39a5291a9e44825c83542c2ae1d5f86a3b209764ed2.m4a",
+      "duration_ms": 3835
+    },
+    "05": {
+      "path": "media/2e9def7665bc9bdb300bced0bbaa19c0befbca61826f72a8c5b6f8ea5789b72f.m4a",
+      "duration_ms": 3187
+    },
+    "06": {
+      "path": "media/7fd5031c4c41586843e055ecdb64357fcac7444d0f5bf2f48210c56d6d147ad3.m4a",
+      "duration_ms": 4771
+    },
+    "07": {
+      "path": "media/873d03958685a3813ba655421f57cbe51dacc103017a3c8c322974d3153a89c0.m4a",
+      "duration_ms": 5275
+    },
+    "08": {
+      "path": "media/6e0584fd0ec74b6b920e8f0c26a1ba7cef82062df48d4583c943499356d24f4b.m4a",
+      "duration_ms": 5227
+    },
+    "09": {
+      "path": "media/7483a3c566178b06b01633f31f0abb158e5f0c28a148b23823ae4b85feba47e6.m4a",
+      "duration_ms": 3211
+    }
+  },
+  "readings/sur-06-going-back": {
+    "00": {
+      "path": "media/4dd4045b8836df7e49ed264848fea3c1ea3b5d95b9caf05c6d3f8a45bd136324.m4a",
+      "duration_ms": 3763
+    },
+    "01": {
+      "path": "media/eef131d6295a6cc365a075eef06c67b32074b6479e9d38f42292cfe2fff5b91b.m4a",
+      "duration_ms": 4003
+    },
+    "02": {
+      "path": "media/afd5646397a85d26b7dd3a72b5aec5dc3d1dec6e9dd44dc5260a83ea0063caed.m4a",
+      "duration_ms": 4627
+    },
+    "03": {
+      "path": "media/e023d54300b1327aace3bc8838ed6afe6d11d1cb48fca9a48d759a273db52ec4.m4a",
+      "duration_ms": 4171
+    },
+    "04": {
+      "path": "media/b7e477209c914234d4a8250176846f0f9da9adffc7cf56e62b99ad919b6ab7b2.m4a",
+      "duration_ms": 3259
+    },
+    "05": {
+      "path": "media/d6bc3d11c8eb8e218a1b78773d8c5aa0e472549462ede1bc08b4a92d6f159cf5.m4a",
+      "duration_ms": 3787
+    },
+    "06": {
+      "path": "media/0d24f9b724fab19cef4e09ae361fc8ad3d330da7f843ade00a1f73a377a602b8.m4a",
+      "duration_ms": 5227
+    },
+    "07": {
+      "path": "media/9c37c78005d2a3d0df12af5b696c78e4e1e22d46c3d28919dcd3bfc87226b3c8.m4a",
+      "duration_ms": 4459
+    },
+    "08": {
+      "path": "media/585ae5cd26a81e0502e824645bf8e2993f0977a842ad3b5dc2aee512a6e1b4cf.m4a",
+      "duration_ms": 3307
+    },
+    "09": {
+      "path": "media/03268d2aea32a1b16dfcafac5cdabe6a5db92fa5ba5f4d4ed97a56346e219bb8.m4a",
+      "duration_ms": 3787
     }
   },
   "readings/tienda-04-broken-bag": {

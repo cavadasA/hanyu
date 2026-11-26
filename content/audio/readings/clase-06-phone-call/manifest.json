@@ -1,0 +1,65 @@
+{
+  "kind": "neural",
+  "owner": "readings/clase-06-phone-call",
+  "produced_by": "edge-tts:zh-CN-XiaoyiNeural+zh-CN-YunjianNeural",
+  "license": "provisional: edge-tts, no apto para publicar",
+  "provisional": true,
+  "clips": [
+    {
+      "key": "00",
+      "file": "00.m4a",
+      "duration_ms": 4387,
+      "voice": "zh-CN-YunjianNeural",
+      "source_hash": "18b596ce7bd09269e0851a7c14e68884ca347531d4c43cb3ba60048ef76e69cd"
+    },
+    {
+      "key": "01",
+      "file": "01.m4a",
+      "duration_ms": 4075,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "70541e9b80a645a69747be2f6644477fc74e948a11691fede7218ac260a1ed32"
+    },
+    {
+      "key": "02",
+      "file": "02.m4a",
+      "duration_ms": 3787,
+      "voice": "zh-CN-YunjianNeural",
+      "source_hash": "f7efd00955cb9b624e81ebdcf8d863866f3c495c0d32820e0b86a5b1109d9a85"
+    },
+    {
+      "key": "03",
+      "file": "03.m4a",
+      "duration_ms": 3763,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "1b27a0249cf733d9efeba63a5bd6c2bdbd328cf570fad09bd4f09398764b1a4e"
+    },
+    {
+      "key": "04",
+      "file": "04.m4a",
+      "duration_ms": 5323,
+      "voice": "zh-CN-YunjianNeural",
+      "source_hash": "6a8caa4f7072f5044d85742895e843fd17efa40f3a8baae330f7b55a6fd5f1fb"
+    },
+    {
+      "key": "05",
+      "file": "05.m4a",
+      "duration_ms": 4507,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "abd2f3b3d3760c451ff3b2b563b092dbdb020ab7c12c67eac68d1d0ff1786783"
+    },
+    {
+      "key": "06",
+      "file": "06.m4a",
+      "duration_ms": 3595,
+      "voice": "zh-CN-YunjianNeural",
+      "source_hash": "713f35e1221de9a5cfbf23f9f61a178d3cec7ff355bbe424c70f1fc5220e6a68"
+    },
+    {
+      "key": "07",
+      "file": "07.m4a",
+      "duration_ms": 2251,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "1129ffddf2be090226d27109ccd4bce0609a8f071716e05d3c51a1116485d3f1"
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "slug": "sur-02-train",
+  "title": "坐高铁",
+  "title_es": "En tren de alta velocidad",
+  "hsk_level": 3,
+  "format": "story",
+  "topic": "lugares",
+  "series": "sur",
+  "series_index": 2,
+  "target_words": [
+    "高铁",
+    "行李",
+    "检票",
+    "出发"
+  ],
+  "target_grammar": [
+    {
+      "code": "6.3.3",
+      "level": 3
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "十月一日早上，安娜和王明很早就到了火车站。",
+      "pinyin": "Shí yuè yī rì zǎoshang, Ānnà hé Wáng Míng hěn zǎo jiù dào le huǒchēzhàn.",
+      "es": "El uno de octubre por la mañana, Ana y Wang Ming llegan muy temprano a la estación."
+    },
+    {
+      "zh": "车站里人非常多，大家都带着很多行李。",
+      "pinyin": "Chēzhàn lǐ rén fēicháng duō, dàjiā dōu dài zhe hěn duō xíngli.",
+      "es": "En la estación hay muchísima gente y todos llevan mucho equipaje."
+    },
+    {
+      "zh": "安娜的箱子很大，王明帮她拿着。",
+      "pinyin": "Ānnà de xiāngzi hěn dà, Wáng Míng bāng tā ná zhe.",
+      "es": "La maleta de Ana es muy grande y Wang Ming se la lleva."
+    },
+    {
+      "zh": "八点半开始检票，安娜拿出了自己的护照。",
+      "pinyin": "Bā diǎn bàn kāishǐ jiǎnpiào, Ānnà ná chū le zìjǐ de hùzhào.",
+      "es": "A las ocho y media empiezan a revisar los billetes y Ana saca su pasaporte."
+    },
+    {
+      "zh": "高铁九点出发了，又快又安静。",
+      "pinyin": "Gāotiě jiǔ diǎn chūfā le, yòu kuài yòu ānjìng.",
+      "es": "El tren sale a las nueve; es rápido y silencioso."
+    },
+    {
+      "zh": "车上有空调，坐着很舒服。",
+      "pinyin": "Chē shàng yǒu kōngtiáo, zuò zhe hěn shūfu.",
+      "es": "Dentro hay aire acondicionado y se va muy cómodo."
+    },
+    {
+      "zh": "王明一边看手机，一边吃东西；安娜一直看着外面。",
+      "pinyin": "Wáng Míng yìbiān kàn shǒujī, yìbiān chī dōngxi; Ānnà yìzhí kàn zhe wàimiàn.",
+      "es": "Wang Ming mira el móvil mientras come algo; Ana no deja de mirar por la ventana."
+    },
+    {
+      "zh": "外面的山越来越高，河也越来越多。",
+      "pinyin": "Wàimiàn de shān yuè lái yuè gāo, hé yě yuè lái yuè duō.",
+      "es": "Fuera, las montañas son cada vez más altas y hay cada vez más ríos."
+    },
+    {
+      "zh": "她拍了很多照片，想以后发给家人看。",
+      "pinyin": "Tā pāi le hěn duō zhàopiàn, xiǎng yǐhòu fā gěi jiārén kàn.",
+      "es": "Hace muchas fotos para enseñárselas después a su familia."
+    },
+    {
+      "zh": "五个小时以后，他们终于到了南方。",
+      "pinyin": "Wǔ gè xiǎoshí yǐhòu, tāmen zhōngyú dào le nánfāng.",
+      "es": "Cinco horas después, por fin llegan al sur."
+    }
+  ],
+  "senses": [
+    {
+      "sentence": 0,
+      "hanzi": "站",
+      "occurrence": 0,
+      "hsk_level": 2,
+      "sense_index": 1
+    },
+    {
+      "sentence": 3,
+      "hanzi": "点",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    },
+    {
+      "sentence": 4,
+      "hanzi": "点",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "高铁几点出发？",
+      "options": [
+        "八点半",
+        "九点",
+        "十点"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 4
+    },
+    {
+      "prompt": "谁帮安娜拿箱子？",
+      "options": [
+        "王明",
+        "司机",
+        "没有人"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 2
+    },
+    {
+      "prompt": "在车上，安娜一直在做什么？",
+      "options": [
+        "睡觉",
+        "吃东西",
+        "看外面"
+      ],
+      "answer_index": 2,
+      "evidence_sentence": 6
+    },
+    {
+      "kind": "inferential",
+      "prompt": "安娜觉得坐高铁怎么样？",
+      "options": [
+        "她很喜欢",
+        "太累了",
+        "很不方便"
+      ],
+      "answer_index": 0,
+      "evidence_sentences": [
+        5,
+        6,
+        8
+      ],
+      "rationale_es": "Va cómoda, no se cansa de mirar el paisaje y hace muchas fotos para enseñarlas: le está gustando el viaje."
+    }
+  ]
+}

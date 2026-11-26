@@ -1,0 +1,134 @@
+{
+  "slug": "sur-06-going-back",
+  "title": "要回去了",
+  "title_es": "Hora de volver",
+  "hsk_level": 3,
+  "format": "dialogue",
+  "topic": "lugares",
+  "series": "sur",
+  "series_index": 6,
+  "target_words": [
+    "礼物",
+    "机场",
+    "护照",
+    "放心"
+  ],
+  "target_grammar": [
+    {
+      "code": "6.3.5",
+      "level": 3
+    },
+    {
+      "code": "6.2.1",
+      "level": 3
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "安娜：时间过得真快，明天我们就要回去了。",
+      "pinyin": "Ānnà: Shíjiān guò de zhēn kuài, míngtiān wǒmen jiù yào huíqù le.",
+      "es": "Ana: ¡Qué rápido pasa el tiempo! Mañana ya volvemos."
+    },
+    {
+      "zh": "王明：是啊，这几天我们去了很多地方。",
+      "pinyin": "Wáng Míng: Shì a, zhè jǐ tiān wǒmen qù le hěn duō dìfang.",
+      "es": "Wang Ming: Sí, estos días hemos ido a muchos sitios."
+    },
+    {
+      "zh": "安娜：我最喜欢爬山那天，虽然很累，但是很开心。",
+      "pinyin": "Ānnà: Wǒ zuì xǐhuan pá shān nà tiān, suīrán hěn lèi, dànshì hěn kāixīn.",
+      "es": "Ana: El día que más me gustó fue el de la montaña; aunque fue agotador, lo pasé genial."
+    },
+    {
+      "zh": "王明：我最喜欢河边那条街，那儿的东西特别好吃。",
+      "pinyin": "Wáng Míng: Wǒ zuì xǐhuan hébiān nà tiáo jiē, nàr de dōngxi tèbié hǎochī.",
+      "es": "Wang Ming: A mí lo que más me gustó fue la calle junto al río; allí la comida está buenísima."
+    },
+    {
+      "zh": "安娜：对了，我还没给同事们买礼物呢。",
+      "pinyin": "Ānnà: Duì le, wǒ hái méi gěi tóngshìmen mǎi lǐwù ne.",
+      "es": "Ana: Por cierto, todavía no he comprado regalos para mis compañeros."
+    },
+    {
+      "zh": "王明：机场里有很多商店，你可以在那儿买。",
+      "pinyin": "Wáng Míng: Jīchǎng lǐ yǒu hěn duō shāngdiàn, nǐ kěyǐ zài nàr mǎi.",
+      "es": "Wang Ming: En el aeropuerto hay muchas tiendas; puedes comprarlos allí."
+    },
+    {
+      "zh": "安娜：机场的东西太贵了。我们现在去附近的商店看看吧。",
+      "pinyin": "Ānnà: Jīchǎng de dōngxi tài guì le. Wǒmen xiànzài qù fùjìn de shāngdiàn kànkan ba.",
+      "es": "Ana: Las cosas del aeropuerto son demasiado caras. Vamos ahora a mirar en alguna tienda cercana."
+    },
+    {
+      "zh": "王明：好。你记得把护照放好，明天别忘了。",
+      "pinyin": "Wáng Míng: Hǎo. Nǐ jìde bǎ hùzhào fàng hǎo, míngtiān bié wàng le.",
+      "es": "Wang Ming: Vale. Acuérdate de guardar bien el pasaporte; que no se te olvide mañana."
+    },
+    {
+      "zh": "安娜：放心吧，我已经放在箱子里了。",
+      "pinyin": "Ānnà: Fàngxīn ba, wǒ yǐjīng fàng zài xiāngzi lǐ le.",
+      "es": "Ana: Tranquilo, ya lo he metido en la maleta."
+    },
+    {
+      "zh": "王明：下次放假，我们再一起出去旅游吧！",
+      "pinyin": "Wáng Míng: Xià cì fàngjià, wǒmen zài yìqǐ chūqù lǚyóu ba!",
+      "es": "Wang Ming: ¡En las próximas vacaciones volvemos a viajar juntos!"
+    }
+  ],
+  "senses": [
+    {
+      "sentence": 0,
+      "hanzi": "得",
+      "occurrence": 0,
+      "hsk_level": 2,
+      "sense_index": null
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "安娜最喜欢哪一天？",
+      "options": [
+        "爬山那天",
+        "坐高铁那天",
+        "丢手机那天"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 2
+    },
+    {
+      "prompt": "安娜要给谁买礼物？",
+      "options": [
+        "王明",
+        "同事们",
+        "家人"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 4
+    },
+    {
+      "prompt": "安娜把护照放在哪儿了？",
+      "options": [
+        "手机里",
+        "宾馆里",
+        "箱子里"
+      ],
+      "answer_index": 2,
+      "evidence_sentence": 8
+    },
+    {
+      "kind": "inferential",
+      "prompt": "明天他们怎么回去？",
+      "options": [
+        "坐高铁",
+        "坐飞机",
+        "坐船"
+      ],
+      "answer_index": 1,
+      "evidence_sentences": [
+        5,
+        7
+      ],
+      "rationale_es": "Wang Ming da por hecho que mañana estarán en el aeropuerto, donde podrá comprar regalos, y le recuerda el pasaporte: vuelven en avión."
+    }
+  ]
+}

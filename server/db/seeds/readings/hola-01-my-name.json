@@ -1,0 +1,115 @@
+{
+  "slug": "hola-01-my-name",
+  "title": "我叫安娜",
+  "title_es": "Me llamo Ana",
+  "hsk_level": 1,
+  "format": "short_text",
+  "topic": "vida diaria",
+  "series": "hola",
+  "series_index": 1,
+  "target_words": [
+    "认识",
+    "高兴",
+    "同学"
+  ],
+  "target_grammar": [
+    {
+      "code": "5.3.1",
+      "level": 1
+    },
+    {
+      "code": "2.3.2",
+      "level": 1
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "你好！我叫安娜，今年二十岁。",
+      "pinyin": "Nǐ hǎo! Wǒ jiào Ānnà, jīnnián èrshí suì.",
+      "es": "¡Hola! Me llamo Ana y tengo veinte años."
+    },
+    {
+      "zh": "我不是中国人，我是大学生。",
+      "pinyin": "Wǒ bú shì Zhōngguó rén, wǒ shì dàxuéshēng.",
+      "es": "No soy china; soy estudiante universitaria."
+    },
+    {
+      "zh": "我现在住在中国，学习汉语。",
+      "pinyin": "Wǒ xiànzài zhù zài Zhōngguó, xuéxí Hànyǔ.",
+      "es": "Ahora vivo en China y estudio chino."
+    },
+    {
+      "zh": "我有一个中国朋友，他叫王明。",
+      "pinyin": "Wǒ yǒu yí gè Zhōngguó péngyou, tā jiào Wáng Míng.",
+      "es": "Tengo un amigo chino que se llama Wang Ming."
+    },
+    {
+      "zh": "王明是我的同学，他也是大学生。",
+      "pinyin": "Wáng Míng shì wǒ de tóngxué, tā yě shì dàxuéshēng.",
+      "es": "Wang Ming es compañero mío; también es universitario."
+    },
+    {
+      "zh": "他很喜欢说话，也很喜欢吃。",
+      "pinyin": "Tā hěn xǐhuan shuōhuà, yě hěn xǐhuan chī.",
+      "es": "Le gusta mucho hablar y también le gusta mucho comer."
+    },
+    {
+      "zh": "认识他，我非常高兴。",
+      "pinyin": "Rènshi tā, wǒ fēicháng gāoxìng.",
+      "es": "Estoy muy contenta de haberlo conocido."
+    },
+    {
+      "zh": "明天是星期六，王明请我去他家吃饭。",
+      "pinyin": "Míngtiān shì xīngqīliù, Wáng Míng qǐng wǒ qù tā jiā chī fàn.",
+      "es": "Mañana es sábado y Wang Ming me ha invitado a comer a su casa."
+    }
+  ],
+  "senses": [],
+  "questions": [
+    {
+      "prompt": "安娜今年多大？",
+      "options": [
+        "十八岁",
+        "二十岁",
+        "二十一岁"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 0
+    },
+    {
+      "prompt": "王明是谁？",
+      "options": [
+        "安娜的同学",
+        "安娜的老师",
+        "安娜的哥哥"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 4
+    },
+    {
+      "prompt": "明天安娜要去哪儿？",
+      "options": [
+        "去学校",
+        "去饭店",
+        "去王明家"
+      ],
+      "answer_index": 2,
+      "evidence_sentence": 7
+    },
+    {
+      "kind": "inferential",
+      "prompt": "安娜觉得王明怎么样？",
+      "options": [
+        "不好",
+        "很好",
+        "不认识他"
+      ],
+      "answer_index": 1,
+      "evidence_sentences": [
+        5,
+        6
+      ],
+      "rationale_es": "Cuenta que Wang Ming es hablador y que se alegra mucho de conocerlo: le cae bien."
+    }
+  ]
+}

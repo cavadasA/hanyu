@@ -1,0 +1,120 @@
+{
+  "slug": "clase-03-questions",
+  "title": "问问题",
+  "title_es": "Preguntas a la profesora",
+  "hsk_level": 1,
+  "format": "dialogue",
+  "topic": "estudio",
+  "series": "clase",
+  "series_index": 3,
+  "target_words": [
+    "问题",
+    "可以",
+    "读"
+  ],
+  "target_grammar": [
+    {
+      "code": "2.2.1",
+      "level": 1
+    },
+    {
+      "code": "5.2.3",
+      "level": 1
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "安娜：李老师，我可以问您一个问题吗？",
+      "pinyin": "Ānnà: Lǐ lǎoshī, wǒ kěyǐ wèn nín yí gè wèntí ma?",
+      "es": "Ana: Profesora Li, ¿le puedo hacer una pregunta?"
+    },
+    {
+      "zh": "李老师：可以，你问吧。",
+      "pinyin": "Lǐ lǎoshī: Kěyǐ, nǐ wèn ba.",
+      "es": "Profesora Li: Claro, pregunta."
+    },
+    {
+      "zh": "安娜：这个字怎么读？",
+      "pinyin": "Ānnà: Zhège zì zěnme dú?",
+      "es": "Ana: ¿Cómo se lee este carácter?"
+    },
+    {
+      "zh": "李老师：这是“菜”字，饭店里的菜。",
+      "pinyin": "Lǐ lǎoshī: Zhè shì “cài” zì, fàndiàn lǐ de cài.",
+      "es": "Profesora Li: Es el carácter «菜», el de los platos del restaurante."
+    },
+    {
+      "zh": "大山：老师，菜和米饭都是吃的东西吗？",
+      "pinyin": "Dàshān: Lǎoshī, cài hé mǐfàn dōu shì chī de dōngxi ma?",
+      "es": "Dashan: Profesora, ¿los platos y el arroz son cosas de comer?"
+    },
+    {
+      "zh": "李老师：对。你们中午想吃什么菜？",
+      "pinyin": "Lǐ lǎoshī: Duì. Nǐmen zhōngwǔ xiǎng chī shénme cài?",
+      "es": "Profesora Li: Sí. ¿Qué queréis comer a mediodía?"
+    },
+    {
+      "zh": "安娜：我想吃鸡蛋和米饭。",
+      "pinyin": "Ānnà: Wǒ xiǎng chī jīdàn hé mǐfàn.",
+      "es": "Ana: Yo quiero huevo con arroz."
+    },
+    {
+      "zh": "大山：我想吃饺子！老师，您呢？",
+      "pinyin": "Dàshān: Wǒ xiǎng chī jiǎozi! Lǎoshī, nín ne?",
+      "es": "Dashan: ¡Yo, jiaozi! ¿Y usted, profesora?"
+    },
+    {
+      "zh": "李老师：我也喜欢饺子。下课后我们去吃饺子吧！",
+      "pinyin": "Lǐ lǎoshī: Wǒ yě xǐhuan jiǎozi. Xiàkè hòu wǒmen qù chī jiǎozi ba!",
+      "es": "Profesora Li: A mí también me gustan los jiaozi. ¡Después de clase vamos a comer jiaozi!"
+    }
+  ],
+  "senses": [],
+  "questions": [
+    {
+      "prompt": "安娜问老师什么？",
+      "options": [
+        "一个字怎么读",
+        "几点下课",
+        "饭店在哪儿"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 2
+    },
+    {
+      "prompt": "安娜中午想吃什么？",
+      "options": [
+        "饺子",
+        "面条儿",
+        "鸡蛋和米饭"
+      ],
+      "answer_index": 2,
+      "evidence_sentence": 6
+    },
+    {
+      "prompt": "李老师喜欢吃什么？",
+      "options": [
+        "米饭",
+        "饺子",
+        "鸡蛋"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 8
+    },
+    {
+      "kind": "inferential",
+      "prompt": "下课后谁去吃饺子？",
+      "options": [
+        "大山一个人",
+        "老师和两个学生",
+        "安娜一个人"
+      ],
+      "answer_index": 1,
+      "evidence_sentences": [
+        7,
+        8
+      ],
+      "rationale_es": "La profesora dice «vamos a comer jiaozi» a Ana y a Dashan después de clase: van los tres juntos."
+    }
+  ]
+}

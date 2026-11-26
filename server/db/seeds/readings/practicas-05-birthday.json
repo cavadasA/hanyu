@@ -1,0 +1,134 @@
+{
+  "slug": "practicas-05-birthday",
+  "title": "小林的生日",
+  "title_es": "El cumpleaños de Xiaolin",
+  "hsk_level": 3,
+  "format": "story",
+  "topic": "trabajo",
+  "series": "practicas",
+  "series_index": 5,
+  "target_words": [
+    "礼物",
+    "蛋糕",
+    "突然",
+    "一共"
+  ],
+  "target_grammar": [
+    {
+      "code": "5.3.1",
+      "level": 3
+    },
+    {
+      "code": "2.4.1",
+      "level": 3
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "下个星期三是小林的生日，同事们打算为他准备一个生日晚会。",
+      "pinyin": "Xià gè xīngqīsān shì Xiǎolín de shēngrì, tóngshìmen dǎsuàn wèi tā zhǔnbèi yí gè shēngrì wǎnhuì.",
+      "es": "El miércoles que viene es el cumpleaños de Xiaolin, y los compañeros piensan prepararle una fiesta."
+    },
+    {
+      "zh": "张经理也同意了，他说可以用公司的会议室。",
+      "pinyin": "Zhāng jīnglǐ yě tóngyì le, tā shuō kěyǐ yòng gōngsī de huìyìshì.",
+      "es": "El director Zhang está de acuerdo y dice que pueden usar la sala de reuniones."
+    },
+    {
+      "zh": "安娜去买蛋糕，她选了一个很漂亮的水果蛋糕。",
+      "pinyin": "Ānnà qù mǎi dàngāo, tā xuǎn le yí gè hěn piàoliang de shuǐguǒ dàngāo.",
+      "es": "Ana va a comprar la tarta y elige una tarta de fruta muy bonita."
+    },
+    {
+      "zh": "其他同事一起给小林买了一个礼物：一双运动鞋。",
+      "pinyin": "Qítā tóngshì yìqǐ gěi Xiǎolín mǎi le yí gè lǐwù: yì shuāng yùndòng xié.",
+      "es": "Los demás compañeros le compran juntos un regalo: unas zapatillas de deporte."
+    },
+    {
+      "zh": "蛋糕一百五十块，鞋五百块，一共六百五十块。",
+      "pinyin": "Dàngāo yìbǎiwǔshí kuài, xié wǔbǎi kuài, yígòng liùbǎiwǔshí kuài.",
+      "es": "La tarta cuesta ciento cincuenta yuanes y las zapatillas quinientos: seiscientos cincuenta en total."
+    },
+    {
+      "zh": "星期三下午，小林去银行办事。",
+      "pinyin": "Xīngqīsān xiàwǔ, Xiǎolín qù yínháng bànshì.",
+      "es": "El miércoles por la tarde, Xiaolin va al banco a hacer unas gestiones."
+    },
+    {
+      "zh": "大家马上在会议室里放好了蛋糕和礼物，然后关了灯。",
+      "pinyin": "Dàjiā mǎshàng zài huìyìshì lǐ fàng hǎo le dàngāo hé lǐwù, ránhòu guān le dēng.",
+      "es": "Todos colocan enseguida la tarta y el regalo en la sala de reuniones y luego apagan la luz."
+    },
+    {
+      "zh": "小林回来的时候，突然听见大家一起唱生日歌。",
+      "pinyin": "Xiǎolín huílái de shíhou, tūrán tīngjiàn dàjiā yìqǐ chàng shēngrì gē.",
+      "es": "Cuando Xiaolin vuelve, de repente oye a todos cantar el cumpleaños feliz."
+    },
+    {
+      "zh": "他非常开心，一直说谢谢。",
+      "pinyin": "Tā fēicháng kāixīn, yìzhí shuō xièxie.",
+      "es": "Se pone contentísimo y no para de dar las gracias."
+    },
+    {
+      "zh": "他说这是他过得最开心的一个生日。",
+      "pinyin": "Tā shuō zhè shì tā guò de zuì kāixīn de yí gè shēngrì.",
+      "es": "Dice que es el cumpleaños más feliz que ha pasado."
+    }
+  ],
+  "senses": [
+    {
+      "sentence": 9,
+      "hanzi": "得",
+      "occurrence": 0,
+      "hsk_level": 2,
+      "sense_index": null
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "小林的生日是星期几？",
+      "options": [
+        "星期一",
+        "星期三",
+        "星期五"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 0
+    },
+    {
+      "prompt": "安娜买了什么？",
+      "options": [
+        "水果蛋糕",
+        "运动鞋",
+        "花"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 2
+    },
+    {
+      "prompt": "蛋糕和礼物一共多少钱？",
+      "options": [
+        "五百块",
+        "一百五十块",
+        "六百五十块"
+      ],
+      "answer_index": 2,
+      "evidence_sentence": 4
+    },
+    {
+      "kind": "inferential",
+      "prompt": "小林知道大家要给他过生日吗？",
+      "options": [
+        "早就知道",
+        "事先不知道",
+        "是他自己准备的"
+      ],
+      "answer_index": 1,
+      "evidence_sentences": [
+        5,
+        7
+      ],
+      "rationale_es": "Mientras él está en el banco, los compañeros lo preparan todo a oscuras, y al volver le sorprende oírlos cantar: no sabía nada."
+    }
+  ]
+}

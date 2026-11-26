@@ -1,0 +1,72 @@
+{
+  "kind": "neural",
+  "owner": "readings/practicas-06-decision",
+  "produced_by": "edge-tts:zh-CN-XiaoyiNeural+zh-CN-YunjianNeural",
+  "license": "provisional: edge-tts, no apto para publicar",
+  "provisional": true,
+  "clips": [
+    {
+      "key": "00",
+      "file": "00.m4a",
+      "duration_ms": 5059,
+      "voice": "zh-CN-YunjianNeural",
+      "source_hash": "9c4b54cf40497a64a526fad2be0539aab8dbdcea757abc8baeaa118733a65804"
+    },
+    {
+      "key": "01",
+      "file": "01.m4a",
+      "duration_ms": 4195,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "d4bce39facd54022eba613b3345efd4f3733e08bb4de2b9176e9b172bd6c7748"
+    },
+    {
+      "key": "02",
+      "file": "02.m4a",
+      "duration_ms": 5011,
+      "voice": "zh-CN-YunjianNeural",
+      "source_hash": "64f21e16113427ffe09ae97dbc176db8dfdfafea8c3eb70b20e4b56f35d4136e"
+    },
+    {
+      "key": "03",
+      "file": "03.m4a",
+      "duration_ms": 4339,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "a1370860be3e6f1ab9f78aa24bf48e9499418b776625b3e1016e64d6d60c0055"
+    },
+    {
+      "key": "04",
+      "file": "04.m4a",
+      "duration_ms": 5611,
+      "voice": "zh-CN-YunjianNeural",
+      "source_hash": "9c05cfdbe59cf7493d93c257a2c48cffb6407a668f9599cc08d0099f88452efa"
+    },
+    {
+      "key": "05",
+      "file": "05.m4a",
+      "duration_ms": 6091,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "de37a24a3dcd8ea79e8d90e543a3bc9309feaeae92e4d7415682cea14c11a2df"
+    },
+    {
+      "key": "06",
+      "file": "06.m4a",
+      "duration_ms": 6787,
+      "voice": "zh-CN-YunjianNeural",
+      "source_hash": "3afe18812c6118b30fb81f4c56b351d3b0d5c58b20b4713c25c3e10e171582f1"
+    },
+    {
+      "key": "07",
+      "file": "07.m4a",
+      "duration_ms": 2611,
+      "voice": "zh-CN-XiaoyiNeural",
+      "source_hash": "ecbf756d1aaeb52410fd39dfc643bd480466021e4fc2be6f23b3536c037f779a"
+    },
+    {
+      "key": "08",
+      "file": "08.m4a",
+      "duration_ms": 4675,
+      "voice": "zh-CN-YunjianNeural",
+      "source_hash": "570132ca5f450e970fd141fc1147e0eb97f4ee704733aa3424f0fd5015b7b9de"
+    }
+  ]
+}

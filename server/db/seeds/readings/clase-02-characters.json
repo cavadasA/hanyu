@@ -1,0 +1,111 @@
+{
+  "slug": "clase-02-characters",
+  "title": "写汉字",
+  "title_es": "Escribir caracteres",
+  "hsk_level": 1,
+  "format": "story",
+  "topic": "estudio",
+  "series": "clase",
+  "series_index": 2,
+  "target_words": [
+    "汉字",
+    "写",
+    "分钟"
+  ],
+  "target_grammar": [
+    {
+      "code": "2.5.2",
+      "level": 1
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "今天的汉语课上，李老师写了十个汉字。",
+      "pinyin": "Jīntiān de Hànyǔ kè shàng, Lǐ lǎoshī xiě le shí gè Hànzì.",
+      "es": "En la clase de chino de hoy, la profesora Li escribe diez caracteres."
+    },
+    {
+      "zh": "她请大家也写一下。",
+      "pinyin": "Tā qǐng dàjiā yě xiě yíxià.",
+      "es": "Pide a todos que los escriban también."
+    },
+    {
+      "zh": "安娜写了半个小时，写好了五个。",
+      "pinyin": "Ānnà xiě le bàn gè xiǎoshí, xiě hǎo le wǔ gè.",
+      "es": "Ana pasa media hora escribiendo y consigue escribir bien cinco."
+    },
+    {
+      "zh": "大山写了十分钟，十个汉字都写好了。",
+      "pinyin": "Dàshān xiě le shí fēnzhōng, shí gè Hànzì dōu xiě hǎo le.",
+      "es": "Dashan tarda diez minutos y escribe bien los diez."
+    },
+    {
+      "zh": "安娜问大山怎么学汉字。",
+      "pinyin": "Ānnà wèn Dàshān zěnme xué Hànzì.",
+      "es": "Ana le pregunta a Dashan cómo aprende los caracteres."
+    },
+    {
+      "zh": "大山说他天天写，一天写半个小时。",
+      "pinyin": "Dàshān shuō tā tiāntiān xiě, yì tiān xiě bàn gè xiǎoshí.",
+      "es": "Dashan dice que escribe todos los días, media hora al día."
+    },
+    {
+      "zh": "他还说，写汉字的时候，他喜欢听歌。",
+      "pinyin": "Tā hái shuō, xiě Hànzì de shíhou, tā xǐhuan tīng gē.",
+      "es": "También dice que, cuando escribe caracteres, le gusta escuchar canciones."
+    },
+    {
+      "zh": "晚上回家后，安娜也写了半个小时汉字。",
+      "pinyin": "Wǎnshang huí jiā hòu, Ānnà yě xiě le bàn gè xiǎoshí Hànzì.",
+      "es": "Por la noche, al volver a casa, Ana también escribe caracteres media hora."
+    }
+  ],
+  "senses": [],
+  "questions": [
+    {
+      "prompt": "李老师写了几个汉字？",
+      "options": [
+        "五个",
+        "十个",
+        "二十个"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 0
+    },
+    {
+      "prompt": "安娜在课上写了几个汉字？",
+      "options": [
+        "五个",
+        "十个",
+        "一个"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 2
+    },
+    {
+      "prompt": "大山写汉字的时候喜欢做什么？",
+      "options": [
+        "喝茶",
+        "看电视",
+        "听歌"
+      ],
+      "answer_index": 2,
+      "evidence_sentence": 6
+    },
+    {
+      "kind": "inferential",
+      "prompt": "安娜想怎么学汉字？",
+      "options": [
+        "不学了",
+        "和大山一样，天天写",
+        "在课上写，回家不写"
+      ],
+      "answer_index": 1,
+      "evidence_sentences": [
+        5,
+        7
+      ],
+      "rationale_es": "Dashan escribe media hora cada día, y esa misma noche Ana se pone a escribir media hora en casa: sigue su método."
+    }
+  ]
+}

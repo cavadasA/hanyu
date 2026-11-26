@@ -1,0 +1,115 @@
+{
+  "slug": "hola-02-dumplings",
+  "title": "去王明家",
+  "title_es": "En casa de Wang Ming",
+  "hsk_level": 1,
+  "format": "story",
+  "topic": "vida diaria",
+  "series": "hola",
+  "series_index": 2,
+  "target_words": [
+    "饺子",
+    "做饭",
+    "好吃"
+  ],
+  "target_grammar": [
+    {
+      "code": "5.3.4",
+      "level": 1
+    },
+    {
+      "code": "6.1.3",
+      "level": 1
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "星期六上午，安娜坐出租车去王明家。",
+      "pinyin": "Xīngqīliù shàngwǔ, Ānnà zuò chūzūchē qù Wáng Míng jiā.",
+      "es": "El sábado por la mañana, Ana va en taxi a casa de Wang Ming."
+    },
+    {
+      "zh": "王明家不大，有三个房间。",
+      "pinyin": "Wáng Míng jiā bú dà, yǒu sān gè fángjiān.",
+      "es": "La casa de Wang Ming no es grande: tiene tres habitaciones."
+    },
+    {
+      "zh": "王明的妈妈正在做饭，她做了很多饺子。",
+      "pinyin": "Wáng Míng de māma zhèngzài zuò fàn, tā zuò le hěn duō jiǎozi.",
+      "es": "La madre de Wang Ming está cocinando; ha hecho muchos jiaozi."
+    },
+    {
+      "zh": "安娜很高兴，对她说谢谢。",
+      "pinyin": "Ānnà hěn gāoxìng, duì tā shuō xièxie.",
+      "es": "Ana está muy contenta y le da las gracias."
+    },
+    {
+      "zh": "王明的妈妈请安娜坐下喝茶。",
+      "pinyin": "Wáng Míng de māma qǐng Ānnà zuò xià hē chá.",
+      "es": "La madre de Wang Ming invita a Ana a sentarse a tomar té."
+    },
+    {
+      "zh": "中午，他们在桌子前坐下吃饭。",
+      "pinyin": "Zhōngwǔ, tāmen zài zhuōzi qián zuò xià chī fàn.",
+      "es": "Al mediodía se sientan a la mesa a comer."
+    },
+    {
+      "zh": "饺子非常好吃，安娜吃了二十个。",
+      "pinyin": "Jiǎozi fēicháng hǎochī, Ānnà chī le èrshí gè.",
+      "es": "Los jiaozi están buenísimos; Ana se come veinte."
+    },
+    {
+      "zh": "下午安娜回家的时候，王明的妈妈请她下个星期再来。",
+      "pinyin": "Xiàwǔ Ānnà huí jiā de shíhou, Wáng Míng de māma qǐng tā xià gè xīngqī zài lái.",
+      "es": "Por la tarde, cuando Ana se va, la madre de Wang Ming la invita a volver la semana que viene."
+    }
+  ],
+  "senses": [],
+  "questions": [
+    {
+      "prompt": "安娜怎么去王明家？",
+      "options": [
+        "坐出租车",
+        "坐火车",
+        "开车"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 0
+    },
+    {
+      "prompt": "王明家有几个房间？",
+      "options": [
+        "两个",
+        "四个",
+        "三个"
+      ],
+      "answer_index": 2,
+      "evidence_sentence": 1
+    },
+    {
+      "prompt": "安娜吃了多少个饺子？",
+      "options": [
+        "十个",
+        "二十个",
+        "三十个"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 6
+    },
+    {
+      "kind": "inferential",
+      "prompt": "王明的妈妈觉得安娜怎么样？",
+      "options": [
+        "很喜欢她",
+        "不想见她",
+        "不认识她"
+      ],
+      "answer_index": 0,
+      "evidence_sentences": [
+        6,
+        7
+      ],
+      "rationale_es": "Después de verla comer con tantas ganas, la invita a volver la semana siguiente: Ana le ha caído bien."
+    }
+  ]
+}

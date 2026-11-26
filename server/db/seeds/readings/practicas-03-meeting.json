@@ -1,0 +1,130 @@
+{
+  "slug": "practicas-03-meeting",
+  "title": "开会",
+  "title_es": "La reunión",
+  "hsk_level": 3,
+  "format": "dialogue",
+  "topic": "trabajo",
+  "series": "practicas",
+  "series_index": 3,
+  "target_words": [
+    "会议",
+    "决定",
+    "同意",
+    "解决"
+  ],
+  "target_grammar": [
+    {
+      "code": "6.1.1",
+      "level": 3
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "张经理：今天的会议很重要，我们要决定新年晚会的地点。",
+      "pinyin": "Zhāng jīnglǐ: Jīntiān de huìyì hěn zhòngyào, wǒmen yào juédìng xīnnián wǎnhuì de dìdiǎn.",
+      "es": "Director Zhang: La reunión de hoy es importante: tenemos que decidir dónde hacemos la fiesta de Año Nuevo."
+    },
+    {
+      "zh": "小林：我觉得公司附近的宾馆不错，又方便又干净。",
+      "pinyin": "Xiǎolín: Wǒ juéde gōngsī fùjìn de bīnguǎn búcuò, yòu fāngbiàn yòu gānjìng.",
+      "es": "Xiaolin: Creo que el hotel que hay cerca de la empresa está bien: es cómodo y limpio."
+    },
+    {
+      "zh": "张经理：安娜，你认为呢？",
+      "pinyin": "Zhāng jīnglǐ: Ānnà, nǐ rènwéi ne?",
+      "es": "Director Zhang: Ana, ¿tú qué opinas?"
+    },
+    {
+      "zh": "安娜：宾馆当然方便，可是去年的晚会也在那儿，大家可能想换个地方。",
+      "pinyin": "Ānnà: Bīnguǎn dāngrán fāngbiàn, kěshì qùnián de wǎnhuì yě zài nàr, dàjiā kěnéng xiǎng huàn gè dìfang.",
+      "es": "Ana: El hotel es cómodo, claro, pero la fiesta del año pasado también fue allí; puede que la gente quiera cambiar de sitio."
+    },
+    {
+      "zh": "小林：那你有什么好办法？",
+      "pinyin": "Xiǎolín: Nà nǐ yǒu shénme hǎo bànfǎ?",
+      "es": "Xiaolin: ¿Y tú qué propones?"
+    },
+    {
+      "zh": "安娜：公园旁边有一个有名的饭馆，菜很新鲜，还可以唱歌。",
+      "pinyin": "Ānnà: Gōngyuán pángbiān yǒu yí gè yǒumíng de fànguǎn, cài hěn xīnxiān, hái kěyǐ chàng gē.",
+      "es": "Ana: Junto al parque hay un restaurante famoso; la comida es muy fresca y además se puede cantar."
+    },
+    {
+      "zh": "张经理：听起来不错。那儿离公司远吗？",
+      "pinyin": "Zhāng jīnglǐ: Tīng qǐlái búcuò. Nàr lí gōngsī yuǎn ma?",
+      "es": "Director Zhang: Suena bien. ¿Está lejos de la empresa?"
+    },
+    {
+      "zh": "安娜：不远，坐公交车二十分钟就到了。",
+      "pinyin": "Ānnà: Bù yuǎn, zuò gōngjiāochē èrshí fēnzhōng jiù dào le.",
+      "es": "Ana: No, en autobús se llega en veinte minutos."
+    },
+    {
+      "zh": "小林：我同意，换个地方大家会更开心。",
+      "pinyin": "Xiǎolín: Wǒ tóngyì, huàn gè dìfang dàjiā huì gèng kāixīn.",
+      "es": "Xiaolin: Estoy de acuerdo; si cambiamos de sitio, todos estarán más contentos."
+    },
+    {
+      "zh": "张经理：好，这个问题解决了。安娜，你下午给饭馆打电话吧。",
+      "pinyin": "Zhāng jīnglǐ: Hǎo, zhège wèntí jiějué le. Ānnà, nǐ xiàwǔ gěi fànguǎn dǎ diànhuà ba.",
+      "es": "Director Zhang: Bien, problema resuelto. Ana, llama esta tarde al restaurante."
+    }
+  ],
+  "senses": [
+    {
+      "sentence": 8,
+      "hanzi": "会",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "这次会议要决定什么？",
+      "options": [
+        "晚会的地点",
+        "新同事的名字",
+        "去哪儿旅游"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 0
+    },
+    {
+      "prompt": "小林开始的时候想去哪儿？",
+      "options": [
+        "饭馆",
+        "公园",
+        "宾馆"
+      ],
+      "answer_index": 2,
+      "evidence_sentence": 1
+    },
+    {
+      "prompt": "坐公交车去饭馆要多长时间？",
+      "options": [
+        "十分钟",
+        "二十分钟",
+        "一个小时"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 7
+    },
+    {
+      "kind": "inferential",
+      "prompt": "新年晚会可能在哪儿？",
+      "options": [
+        "公司里",
+        "公园旁边的饭馆",
+        "去年的宾馆"
+      ],
+      "answer_index": 1,
+      "evidence_sentences": [
+        8,
+        9
+      ],
+      "rationale_es": "Xiaolin cambia de opinión y apoya a Ana, y el director da el problema por resuelto y le pide que llame al restaurante: la fiesta será allí."
+    }
+  ]
+}

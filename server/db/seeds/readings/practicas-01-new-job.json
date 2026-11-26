@@ -1,0 +1,126 @@
+{
+  "slug": "practicas-01-new-job",
+  "title": "我的新工作",
+  "title_es": "Mi nuevo trabajo",
+  "hsk_level": 3,
+  "format": "short_text",
+  "topic": "trabajo",
+  "series": "practicas",
+  "series_index": 1,
+  "target_words": [
+    "经理",
+    "办公室",
+    "同事",
+    "担心"
+  ],
+  "target_grammar": [
+    {
+      "code": "6.3.5",
+      "level": 3
+    },
+    {
+      "code": "6.3.4",
+      "level": 3
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "我叫安娜，在中国学习了三年汉语以后，我终于找到了一个工作。",
+      "pinyin": "Wǒ jiào Ānnà, zài Zhōngguó xuéxí le sān nián Hànyǔ yǐhòu, wǒ zhōngyú zhǎo dào le yí gè gōngzuò.",
+      "es": "Me llamo Ana; después de estudiar chino tres años en China, por fin he encontrado trabajo."
+    },
+    {
+      "zh": "公司不大，但是很有名，在城市的东边。",
+      "pinyin": "Gōngsī bú dà, dànshì hěn yǒumíng, zài chéngshì de dōngbian.",
+      "es": "La empresa no es grande, pero es muy conocida y está en el este de la ciudad."
+    },
+    {
+      "zh": "我的经理姓张，大家都叫他张经理。",
+      "pinyin": "Wǒ de jīnglǐ xìng Zhāng, dàjiā dōu jiào tā Zhāng jīnglǐ.",
+      "es": "Mi jefe se apellida Zhang y todos lo llaman director Zhang."
+    },
+    {
+      "zh": "他四十多岁，说话很慢，对人很热情。",
+      "pinyin": "Tā sìshí duō suì, shuōhuà hěn màn, duì rén hěn rèqíng.",
+      "es": "Tiene cuarenta y tantos años, habla despacio y es muy amable con la gente."
+    },
+    {
+      "zh": "我的办公室在十二层，坐电梯上去只要一分钟。",
+      "pinyin": "Wǒ de bàngōngshì zài shí'èr céng, zuò diàntī shàngqù zhǐyào yì fēnzhōng.",
+      "es": "Mi oficina está en la planta doce; en ascensor se sube en un minuto."
+    },
+    {
+      "zh": "办公室里有八个同事，小林就坐在我旁边。",
+      "pinyin": "Bàngōngshì lǐ yǒu bā gè tóngshì, Xiǎolín jiù zuò zài wǒ pángbiān.",
+      "es": "En la oficina hay ocho compañeros; Xiaolin se sienta justo a mi lado."
+    },
+    {
+      "zh": "小林比我大两岁，他不但工作认真，而且很喜欢帮助别人。",
+      "pinyin": "Xiǎolín bǐ wǒ dà liǎng suì, tā búdàn gōngzuò rènzhēn, érqiě hěn xǐhuan bāngzhù biérén.",
+      "es": "Xiaolin es dos años mayor que yo; no solo trabaja con mucho cuidado, sino que además le gusta mucho ayudar a los demás."
+    },
+    {
+      "zh": "第一天上班，我有一点儿担心，因为我的汉语还不太好。",
+      "pinyin": "Dì-yī tiān shàngbān, wǒ yǒu yìdiǎnr dānxīn, yīnwèi wǒ de Hànyǔ hái bú tài hǎo.",
+      "es": "El primer día de trabajo estoy un poco preocupada, porque mi chino todavía no es muy bueno."
+    },
+    {
+      "zh": "可是同事们都很热情，有问题的时候，他们总是马上回答我。",
+      "pinyin": "Kěshì tóngshìmen dōu hěn rèqíng, yǒu wèntí de shíhou, tāmen zǒngshì mǎshàng huídá wǒ.",
+      "es": "Pero los compañeros son muy amables: cuando tengo una duda, siempre me contestan enseguida."
+    },
+    {
+      "zh": "下班的时候，我觉得这个工作对我很合适。",
+      "pinyin": "Xiàbān de shíhou, wǒ juéde zhège gōngzuò duì wǒ hěn héshì.",
+      "es": "Al salir del trabajo pienso que este trabajo me va muy bien."
+    }
+  ],
+  "senses": [],
+  "questions": [
+    {
+      "prompt": "安娜的经理姓什么？",
+      "options": [
+        "姓林",
+        "姓张",
+        "姓王"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 2
+    },
+    {
+      "prompt": "安娜的办公室在几层？",
+      "options": [
+        "十二层",
+        "二层",
+        "十层"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 4
+    },
+    {
+      "prompt": "第一天上班，安娜为什么担心？",
+      "options": [
+        "她迟到了",
+        "经理不热情",
+        "她的汉语还不太好"
+      ],
+      "answer_index": 2,
+      "evidence_sentence": 7
+    },
+    {
+      "kind": "inferential",
+      "prompt": "安娜觉得同事们怎么样？",
+      "options": [
+        "不太热情",
+        "人很好，愿意帮她",
+        "工作不认真"
+      ],
+      "answer_index": 1,
+      "evidence_sentences": [
+        6,
+        8
+      ],
+      "rationale_es": "Xiaolin disfruta ayudando a los demás y los compañeros le contestan enseguida cuando tiene dudas: le parecen buena gente, dispuesta a echarle una mano."
+    }
+  ]
+}

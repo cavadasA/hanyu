@@ -1,0 +1,125 @@
+{
+  "slug": "clase-01-chinese-class",
+  "title": "汉语课",
+  "title_es": "La clase de chino",
+  "hsk_level": 1,
+  "format": "short_text",
+  "topic": "estudio",
+  "series": "clase",
+  "series_index": 1,
+  "target_words": [
+    "上课",
+    "学生",
+    "汉语"
+  ],
+  "target_grammar": [
+    {
+      "code": "7.2",
+      "level": 1
+    },
+    {
+      "code": "5.3.2",
+      "level": 1
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "星期一上午八点，安娜去学校上汉语课。",
+      "pinyin": "Xīngqīyī shàngwǔ bā diǎn, Ānnà qù xuéxiào shàng Hànyǔ kè.",
+      "es": "El lunes a las ocho de la mañana, Ana va a la escuela a su clase de chino."
+    },
+    {
+      "zh": "她的老师是李老师，李老师是中国人。",
+      "pinyin": "Tā de lǎoshī shì Lǐ lǎoshī, Lǐ lǎoshī shì Zhōngguó rén.",
+      "es": "Su profesora es la profesora Li, que es china."
+    },
+    {
+      "zh": "课上有十个学生，有男学生，也有女学生。",
+      "pinyin": "Kè shàng yǒu shí gè xuéshēng, yǒu nán xuéshēng, yě yǒu nǚ xuéshēng.",
+      "es": "En clase hay diez estudiantes, chicos y chicas."
+    },
+    {
+      "zh": "大山是安娜的新同学，他二十二岁。",
+      "pinyin": "Dàshān shì Ānnà de xīn tóngxué, tā èrshí'èr suì.",
+      "es": "Dashan es un compañero nuevo de Ana; tiene veintidós años."
+    },
+    {
+      "zh": "上课的时候，李老师都说中文。",
+      "pinyin": "Shàngkè de shíhou, Lǐ lǎoshī dōu shuō Zhōngwén.",
+      "es": "En clase, la profesora Li habla siempre en chino."
+    },
+    {
+      "zh": "有些汉字安娜不认识，大山会写给她看。",
+      "pinyin": "Yǒuxiē Hànzì Ānnà bú rènshi, Dàshān huì xiě gěi tā kàn.",
+      "es": "Hay caracteres que Ana no conoce, y Dashan sabe escribírselos."
+    },
+    {
+      "zh": "下课后，安娜和大山去学校里的饭店吃午饭。",
+      "pinyin": "Xiàkè hòu, Ānnà hé Dàshān qù xuéxiào lǐ de fàndiàn chī wǔfàn.",
+      "es": "Después de clase, Ana y Dashan van a comer al restaurante de la escuela."
+    }
+  ],
+  "senses": [
+    {
+      "sentence": 0,
+      "hanzi": "点",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    },
+    {
+      "sentence": 5,
+      "hanzi": "会",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "安娜几点上课？",
+      "options": [
+        "七点",
+        "八点",
+        "九点"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 0
+    },
+    {
+      "prompt": "课上有几个学生？",
+      "options": [
+        "十个",
+        "八个",
+        "二十个"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 2
+    },
+    {
+      "prompt": "下课后他们去哪儿？",
+      "options": [
+        "回家",
+        "去书店",
+        "去学校里的饭店"
+      ],
+      "answer_index": 2,
+      "evidence_sentence": 6
+    },
+    {
+      "kind": "inferential",
+      "prompt": "大山的汉语怎么样？",
+      "options": [
+        "很好",
+        "不好",
+        "他不学汉语"
+      ],
+      "answer_index": 0,
+      "evidence_sentences": [
+        4,
+        5
+      ],
+      "rationale_es": "En una clase donde solo se habla chino, Dashan sabe escribir los caracteres que Ana no conoce: su chino es bueno."
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "slug": "hola-05-sick",
+  "title": "安娜生病了",
+  "title_es": "Ana se pone enferma",
+  "hsk_level": 1,
+  "format": "story",
+  "topic": "vida diaria",
+  "series": "hola",
+  "series_index": 5,
+  "target_words": [
+    "生病",
+    "医院",
+    "医生",
+    "休息"
+  ],
+  "target_grammar": [
+    {
+      "code": "6.1.1",
+      "level": 1
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "星期一早上，安娜起床的时候觉得很不好。",
+      "pinyin": "Xīngqīyī zǎoshang, Ānnà qǐchuáng de shíhou juéde hěn bù hǎo.",
+      "es": "El lunes por la mañana, al levantarse, Ana se encuentra muy mal."
+    },
+    {
+      "zh": "她很热，也不想吃早饭。",
+      "pinyin": "Tā hěn rè, yě bù xiǎng chī zǎofàn.",
+      "es": "Tiene mucho calor y no quiere desayunar."
+    },
+    {
+      "zh": "她给王明打电话，说她生病了。",
+      "pinyin": "Tā gěi Wáng Míng dǎ diànhuà, shuō tā shēngbìng le.",
+      "es": "Llama a Wang Ming y le dice que está enferma."
+    },
+    {
+      "zh": "王明坐出租车来安娜家。",
+      "pinyin": "Wáng Míng zuò chūzūchē lái Ānnà jiā.",
+      "es": "Wang Ming viene en taxi a casa de Ana."
+    },
+    {
+      "zh": "他和安娜去医院看病。",
+      "pinyin": "Tā hé Ānnà qù yīyuàn kànbìng.",
+      "es": "Él y Ana van al hospital a ver al médico."
+    },
+    {
+      "zh": "医生说她没什么大问题，要多喝水，多休息。",
+      "pinyin": "Yīshēng shuō tā méi shénme dà wèntí, yào duō hē shuǐ, duō xiūxi.",
+      "es": "El médico dice que no es nada grave: tiene que beber mucha agua y descansar mucho."
+    },
+    {
+      "zh": "回家后，安娜睡了一个下午。",
+      "pinyin": "Huí jiā hòu, Ānnà shuì le yí gè xiàwǔ.",
+      "es": "Al volver a casa, Ana duerme toda la tarde."
+    },
+    {
+      "zh": "晚上，王明给她买了一些水果。",
+      "pinyin": "Wǎnshang, Wáng Míng gěi tā mǎi le yìxiē shuǐguǒ.",
+      "es": "Por la noche, Wang Ming le compra algo de fruta."
+    },
+    {
+      "zh": "第二天，安娜的病好了，她去学校上课了。",
+      "pinyin": "Dì-èr tiān, Ānnà de bìng hǎo le, tā qù xuéxiào shàngkè le.",
+      "es": "Al día siguiente, Ana ya está bien y vuelve a clase."
+    }
+  ],
+  "senses": [],
+  "questions": [
+    {
+      "prompt": "安娜怎么了？",
+      "options": [
+        "生病了",
+        "很忙",
+        "没钱了"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 2
+    },
+    {
+      "prompt": "医生说安娜要做什么？",
+      "options": [
+        "多吃饭",
+        "多喝水，多休息",
+        "去学校"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 5
+    },
+    {
+      "prompt": "晚上王明给安娜买了什么？",
+      "options": [
+        "面包",
+        "衣服",
+        "水果"
+      ],
+      "answer_index": 2,
+      "evidence_sentence": 7
+    },
+    {
+      "kind": "inferential",
+      "prompt": "王明对安娜怎么样？",
+      "options": [
+        "不好",
+        "很好",
+        "不认识她"
+      ],
+      "answer_index": 1,
+      "evidence_sentences": [
+        3,
+        4,
+        7
+      ],
+      "rationale_es": "Va a su casa en taxi, la acompaña al hospital y por la noche le compra fruta: la cuida mucho."
+    }
+  ]
+}

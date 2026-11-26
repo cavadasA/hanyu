@@ -1,0 +1,139 @@
+{
+  "slug": "practicas-04-weekend",
+  "title": "周末的生活",
+  "title_es": "Los fines de semana",
+  "hsk_level": 3,
+  "format": "short_text",
+  "topic": "trabajo",
+  "series": "practicas",
+  "series_index": 4,
+  "target_words": [
+    "周末",
+    "锻炼",
+    "习惯",
+    "生活"
+  ],
+  "target_grammar": [
+    {
+      "code": "2.5.4",
+      "level": 3
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "来中国工作以后，安娜的生活变化很大。",
+      "pinyin": "Lái Zhōngguó gōngzuò yǐhòu, Ānnà de shēnghuó biànhuà hěn dà.",
+      "es": "Desde que trabaja en China, la vida de Ana ha cambiado mucho."
+    },
+    {
+      "zh": "工作日她很忙，早上八点出门，晚上七点才回家。",
+      "pinyin": "Gōngzuòrì tā hěn máng, zǎoshang bā diǎn chūmén, wǎnshang qī diǎn cái huí jiā.",
+      "es": "Entre semana está muy ocupada: sale a las ocho de la mañana y no vuelve hasta las siete de la tarde."
+    },
+    {
+      "zh": "所以到了周末，她总是想好好休息一下。",
+      "pinyin": "Suǒyǐ dào le zhōumò, tā zǒngshì xiǎng hǎohǎo xiūxi yíxià.",
+      "es": "Por eso, cuando llega el fin de semana, siempre quiere descansar bien."
+    },
+    {
+      "zh": "星期六上午，她常常和小林去公园跑步。",
+      "pinyin": "Xīngqīliù shàngwǔ, tā chángcháng hé Xiǎolín qù gōngyuán pǎobù.",
+      "es": "Los sábados por la mañana suele ir a correr al parque con Xiaolin."
+    },
+    {
+      "zh": "小林说，每个周末锻炼一个小时，身体会越来越健康。",
+      "pinyin": "Xiǎolín shuō, měi gè zhōumò duànliàn yí gè xiǎoshí, shēntǐ huì yuè lái yuè jiànkāng.",
+      "es": "Xiaolin dice que, si haces una hora de ejercicio cada fin de semana, cada vez estarás más sano."
+    },
+    {
+      "zh": "开始的时候，安娜跑十分钟就觉得很累。",
+      "pinyin": "Kāishǐ de shíhou, Ānnà pǎo shí fēnzhōng jiù juéde hěn lèi.",
+      "es": "Al principio, Ana se cansaba mucho a los diez minutos de correr."
+    },
+    {
+      "zh": "现在她已经习惯了，能跑四十分钟。",
+      "pinyin": "Xiànzài tā yǐjīng xíguàn le, néng pǎo sìshí fēnzhōng.",
+      "es": "Ahora ya se ha acostumbrado y puede correr cuarenta minutos."
+    },
+    {
+      "zh": "星期天她一般在家打扫房间、洗衣服，或者去图书馆看书。",
+      "pinyin": "Xīngqītiān tā yìbān zài jiā dǎsǎo fángjiān, xǐ yīfu, huòzhě qù túshūguǎn kàn shū.",
+      "es": "Los domingos normalmente limpia la casa y lava la ropa, o va a la biblioteca a leer."
+    },
+    {
+      "zh": "她觉得这样的周末很简单，但是很舒服。",
+      "pinyin": "Tā juéde zhèyàng de zhōumò hěn jiǎndān, dànshì hěn shūfu.",
+      "es": "Le parece que unos fines de semana así son sencillos, pero muy agradables."
+    }
+  ],
+  "senses": [
+    {
+      "sentence": 1,
+      "hanzi": "点",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    },
+    {
+      "sentence": 1,
+      "hanzi": "点",
+      "occurrence": 1,
+      "hsk_level": 1,
+      "sense_index": 1
+    },
+    {
+      "sentence": 4,
+      "hanzi": "会",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "工作日安娜几点回家？",
+      "options": [
+        "八点",
+        "七点",
+        "九点"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 1
+    },
+    {
+      "prompt": "星期六上午安娜做什么？",
+      "options": [
+        "和小林去跑步",
+        "去图书馆",
+        "打扫房间"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 3
+    },
+    {
+      "prompt": "现在安娜能跑多长时间？",
+      "options": [
+        "十分钟",
+        "二十分钟",
+        "四十分钟"
+      ],
+      "answer_index": 2,
+      "evidence_sentence": 6
+    },
+    {
+      "kind": "inferential",
+      "prompt": "安娜的身体现在怎么样？",
+      "options": [
+        "比以前好",
+        "比以前差",
+        "和以前一样"
+      ],
+      "answer_index": 0,
+      "evidence_sentences": [
+        5,
+        6
+      ],
+      "rationale_es": "Al principio se cansaba a los diez minutos y ahora aguanta cuarenta: está en mejor forma que antes."
+    }
+  ]
+}

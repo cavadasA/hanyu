@@ -3,6 +3,54 @@
 Generado por `npm run synthesize-audio`. edge-tts no acepta `<phoneme>`, así que la voz
 elige la lectura de estos hanzi. Cada frase se escucha y se compara con su pinyin.
 
+## clase-02-characters
+
+- [ ] `00` 今天的汉语课上，李老师写了十个汉字。 — Jīntiān de Hànyǔ kè shàng, Lǐ lǎoshī xiě le shí gè Hànzì. — 了 = le 5
+- [ ] `02` 安娜写了半个小时，写好了五个。 — Ānnà xiě le bàn gè xiǎoshí, xiě hǎo le wǔ gè. — 了 = le 5, 了 = le 5
+- [ ] `03` 大山写了十分钟，十个汉字都写好了。 — Dàshān xiě le shí fēnzhōng, shí gè Hànzì dōu xiě hǎo le. — 了 = le 5, 了 = le 5
+- [ ] `06` 他还说，写汉字的时候，他喜欢听歌。 — Tā hái shuō, xiě Hànzì de shíhou, tā xǐhuan tīng gē. — 还 = hai 2
+- [ ] `07` 晚上回家后，安娜也写了半个小时汉字。 — Wǎnshang huí jiā hòu, Ānnà yě xiě le bàn gè xiǎoshí Hànzì. — 了 = le 5
+
+## clase-04-dashan-day
+
+- [ ] `06` 他十一点睡觉，没有时间看电视。 — Tā shíyī diǎn shuìjiào, méiyǒu shíjiān kàn diànshì. — 觉 = jiao 4
+
+## clase-05-bookstore
+
+- [ ] `05` 小学生的书很便宜，一本十块钱。 — Xiǎoxuéshēng de shū hěn piányi, yì běn shí kuài qián. — 便 = pian 2
+- [ ] `06` 大山买了四本，安娜也买了两本。 — Dàshān mǎi le sì běn, Ānnà yě mǎi le liǎng běn. — 了 = le 5, 了 = le 5
+- [ ] `07` 他们觉得今天买的书都很好。 — Tāmen juéde jīntiān mǎi de shū dōu hěn hǎo. — 觉 = jue 2, 得 = de 5
+
+## hola-02-dumplings
+
+- [ ] `02` 王明的妈妈正在做饭，她做了很多饺子。 — Wáng Míng de māma zhèngzài zuò fàn, tā zuò le hěn duō jiǎozi. — 了 = le 5
+- [ ] `06` 饺子非常好吃，安娜吃了二十个。 — Jiǎozi fēicháng hǎochī, Ānnà chī le èrshí gè. — 了 = le 5
+
+## hola-03-restaurant
+
+- [ ] `00` 王明：现在十二点了，安娜，你想吃什么？ — Wáng Míng: Xiànzài shí'èr diǎn le, Ānnà, nǐ xiǎng chī shénme? — 了 = le 5
+- [ ] `06` 王明：好。下午我们还要上课。 — Wáng Míng: Hǎo. Xiàwǔ wǒmen hái yào shàngkè. — 还 = hai 2
+
+## hola-04-rainy-day
+
+- [ ] `00` 今天是星期天，天气不好，下雨了。 — Jīntiān shì xīngqītiān, tiānqì bù hǎo, xià yǔ le. — 了 = le 5
+- [ ] `05` 王明问安娜吃饭了没有。 — Wáng Míng wèn Ānnà chī fàn le méiyǒu. — 了 = le 5
+- [ ] `06` 安娜说她还没吃饭，她不想吃面包。 — Ānnà shuō tā hái méi chī fàn, tā bù xiǎng chī miànbāo. — 还 = hai 2
+
+## hola-05-sick
+
+- [ ] `00` 星期一早上，安娜起床的时候觉得很不好。 — Xīngqīyī zǎoshang, Ānnà qǐchuáng de shíhou juéde hěn bù hǎo. — 觉 = jue 2, 得 = de 5
+- [ ] `02` 她给王明打电话，说她生病了。 — Tā gěi Wáng Míng dǎ diànhuà, shuō tā shēngbìng le. — 了 = le 5
+- [ ] `06` 回家后，安娜睡了一个下午。 — Huí jiā hòu, Ānnà shuì le yí gè xiàwǔ. — 了 = le 5
+- [ ] `07` 晚上，王明给她买了一些水果。 — Wǎnshang, Wáng Míng gěi tā mǎi le yìxiē shuǐguǒ. — 了 = le 5
+- [ ] `08` 第二天，安娜的病好了，她去学校上课了。 — Dì-èr tiān, Ānnà de bìng hǎo le, tā qù xuéxiào shàngkè le. — 了 = le 5, 了 = le 5
+
+## hola-06-fruit
+
+- [ ] `02` 安娜：太贵了！那边的苹果呢？ — Ānnà: Tài guì le! Nàbiān de píngguǒ ne? — 了 = le 5
+- [ ] `03` 王明：那边的苹果便宜，一个两块。 — Wáng Míng: Nàbiān de píngguǒ piányi, yí gè liǎng kuài. — 便 = pian 2
+- [ ] `07` 王明：好，买了东西我们回家做饭。 — Wáng Míng: Hǎo, mǎi le dōngxi wǒmen huí jiā zuò fàn. — 了 = le 5
+
 ## home-01-morning
 
 - [ ] `02` 妈妈已经在做早饭了，爸爸在看手机。 — Māma yǐjīng zài zuò zǎofàn le, bàba zài kàn shǒujī. — 了 = le 5
@@ -352,3 +400,110 @@ elige la lectura de estos hanzi. Cada frase se escucha y se compara con su pinyi
 - [ ] `04` 走的那天，他给家人买了茶和衣服。 — Zǒu de nà tiān, tā gěi jiārén mǎi le chá hé yīfu. — 了 = le 5
 - [ ] `06` 在机场，大山说他很喜欢中国，明年还想来。 — Zài jīchǎng, Dàshān shuō tā hěn xǐhuan Zhōngguó, míngnián hái xiǎng lái. — 还 = hai 2
 - [ ] `08` 大山进去后，小月一个人坐地铁回家了。 — Dàshān jìnqù hòu, Xiǎoyuè yī gè rén zuò dìtiě huí jiā le. — 地 = di 4, 了 = le 5
+
+## practicas-01-new-job
+
+- [ ] `00` 我叫安娜，在中国学习了三年汉语以后，我终于找到了一个工作。 — Wǒ jiào Ānnà, zài Zhōngguó xuéxí le sān nián Hànyǔ yǐhòu, wǒ zhōngyú zhǎo dào le yí gè gōngzuò. — 了 = le 5, 了 = le 5
+- [ ] `07` 第一天上班，我有一点儿担心，因为我的汉语还不太好。 — Dì-yī tiān shàngbān, wǒ yǒu yìdiǎnr dānxīn, yīnwèi wǒ de Hànyǔ hái bú tài hǎo. — 还 = hai 2
+- [ ] `09` 下班的时候，我觉得这个工作对我很合适。 — Xiàbān de shíhou, wǒ juéde zhège gōngzuò duì wǒ hěn héshì. — 觉 = jue 2, 得 = de 5
+
+## practicas-02-late
+
+- [ ] `00` 星期一早上，安娜七点半就出门了。 — Xīngqīyī zǎoshang, Ānnà qī diǎn bàn jiù chūmén le. — 了 = le 5
+- [ ] `01` 平时她坐地铁上班，四十分钟就能到公司。 — Píngshí tā zuò dìtiě shàngbān, sìshí fēnzhōng jiù néng dào gōngsī. — 地 = di 4
+- [ ] `02` 可是那天地铁出了问题，车站里有很多人。 — Kěshì nà tiān dìtiě chū le wèntí, chēzhàn lǐ yǒu hěn duō rén. — 地 = di 4, 了 = le 5
+- [ ] `03` 她等了二十分钟，车还没来，她越来越着急。 — Tā děng le èrshí fēnzhōng, chē hái méi lái, tā yuè lái yuè zháojí. — 了 = le 5, 还 = hai 2, 着 = zhao 2
+- [ ] `05` 她马上给小林打电话，告诉他地铁的事情。 — Tā mǎshàng gěi Xiǎolín dǎ diànhuà, gàosu tā dìtiě de shìqing. — 地 = di 4
+- [ ] `06` 小林让她别着急，他会先跟张经理说一下。 — Xiǎolín ràng tā bié zháojí, tā huì xiān gēn Zhāng jīnglǐ shuō yíxià. — 着 = zhao 2
+- [ ] `07` 后来安娜坐了一辆出租车，可是路上的车也很多。 — Hòulái Ānnà zuò le yí liàng chūzūchē, kěshì lùshang de chē yě hěn duō. — 了 = le 5
+- [ ] `08` 九点二十，她终于到了公司。 — Jiǔ diǎn èrshí, tā zhōngyú dào le gōngsī. — 了 = le 5
+- [ ] `09` 张经理看见她，笑着让她先坐下。 — Zhāng jīnglǐ kànjiàn tā, xiào zhe ràng tā xiān zuò xià. — 着 = zhe 5
+- [ ] `10` 开完会以后，张经理告诉大家，以后地铁出问题的时候，可以晚一点儿来。 — Kāi wán huì yǐhòu, Zhāng jīnglǐ gàosu dàjiā, yǐhòu dìtiě chū wèntí de shíhou, kěyǐ wǎn yìdiǎnr lái. — 地 = di 4
+
+## practicas-03-meeting
+
+- [ ] `00` 张经理：今天的会议很重要，我们要决定新年晚会的地点。 — Zhāng jīnglǐ: Jīntiān de huìyì hěn zhòngyào, wǒmen yào juédìng xīnnián wǎnhuì de dìdiǎn. — 地 = di 4
+- [ ] `01` 小林：我觉得公司附近的宾馆不错，又方便又干净。 — Xiǎolín: Wǒ juéde gōngsī fùjìn de bīnguǎn búcuò, yòu fāngbiàn yòu gānjìng. — 觉 = jue 2, 得 = de 5, 便 = bian 4
+- [ ] `03` 安娜：宾馆当然方便，可是去年的晚会也在那儿，大家可能想换个地方。 — Ānnà: Bīnguǎn dāngrán fāngbiàn, kěshì qùnián de wǎnhuì yě zài nàr, dàjiā kěnéng xiǎng huàn gè dìfang. — 便 = bian 4, 地 = di 4
+- [ ] `05` 安娜：公园旁边有一个有名的饭馆，菜很新鲜，还可以唱歌。 — Ānnà: Gōngyuán pángbiān yǒu yí gè yǒumíng de fànguǎn, cài hěn xīnxiān, hái kěyǐ chàng gē. — 还 = hai 2
+- [ ] `07` 安娜：不远，坐公交车二十分钟就到了。 — Ānnà: Bù yuǎn, zuò gōngjiāochē èrshí fēnzhōng jiù dào le. — 了 = le 5
+- [ ] `08` 小林：我同意，换个地方大家会更开心。 — Xiǎolín: Wǒ tóngyì, huàn gè dìfang dàjiā huì gèng kāixīn. — 地 = di 4
+- [ ] `09` 张经理：好，这个问题解决了。安娜，你下午给饭馆打电话吧。 — Zhāng jīnglǐ: Hǎo, zhège wèntí jiějué le. Ānnà, nǐ xiàwǔ gěi fànguǎn dǎ diànhuà ba. — 了 = le 5
+
+## practicas-04-weekend
+
+- [ ] `02` 所以到了周末，她总是想好好休息一下。 — Suǒyǐ dào le zhōumò, tā zǒngshì xiǎng hǎohǎo xiūxi yíxià. — 了 = le 5
+- [ ] `05` 开始的时候，安娜跑十分钟就觉得很累。 — Kāishǐ de shíhou, Ānnà pǎo shí fēnzhōng jiù juéde hěn lèi. — 觉 = jue 2, 得 = de 5
+- [ ] `06` 现在她已经习惯了，能跑四十分钟。 — Xiànzài tā yǐjīng xíguàn le, néng pǎo sìshí fēnzhōng. — 了 = le 5
+- [ ] `08` 她觉得这样的周末很简单，但是很舒服。 — Tā juéde zhèyàng de zhōumò hěn jiǎndān, dànshì hěn shūfu. — 觉 = jue 2, 得 = de 5
+
+## practicas-05-birthday
+
+- [ ] `01` 张经理也同意了，他说可以用公司的会议室。 — Zhāng jīnglǐ yě tóngyì le, tā shuō kěyǐ yòng gōngsī de huìyìshì. — 了 = le 5
+- [ ] `02` 安娜去买蛋糕，她选了一个很漂亮的水果蛋糕。 — Ānnà qù mǎi dàngāo, tā xuǎn le yí gè hěn piàoliang de shuǐguǒ dàngāo. — 了 = le 5
+- [ ] `03` 其他同事一起给小林买了一个礼物：一双运动鞋。 — Qítā tóngshì yìqǐ gěi Xiǎolín mǎi le yí gè lǐwù: yì shuāng yùndòng xié. — 了 = le 5
+- [ ] `05` 星期三下午，小林去银行办事。 — Xīngqīsān xiàwǔ, Xiǎolín qù yínháng bànshì. — 行 = hang 2
+- [ ] `06` 大家马上在会议室里放好了蛋糕和礼物，然后关了灯。 — Dàjiā mǎshàng zài huìyìshì lǐ fàng hǎo le dàngāo hé lǐwù, ránhòu guān le dēng. — 了 = le 5, 了 = le 5
+- [ ] `09` 他说这是他过得最开心的一个生日。 — Tā shuō zhè shì tā guò de zuì kāixīn de yí gè shēngrì. — 得 = de 5
+
+## practicas-06-decision
+
+- [ ] `00` 张经理：安娜，你来公司已经半年了，我对你的工作很满意。 — Zhāng jīnglǐ: Ānnà, nǐ lái gōngsī yǐjīng bàn nián le, wǒ duì nǐ de gōngzuò hěn mǎnyì. — 了 = le 5
+- [ ] `01` 安娜：谢谢张经理！同事们帮助了我很多。 — Ānnà: Xièxie Zhāng jīnglǐ! Tóngshìmen bāngzhù le wǒ hěn duō. — 了 = le 5
+- [ ] `02` 张经理：你的汉语水平提高得很快，现在开会都能听懂了吧？ — Zhāng jīnglǐ: Nǐ de Hànyǔ shuǐpíng tígāo de hěn kuài, xiànzài kāihuì dōu néng tīng dǒng le ba? — 得 = de 5, 了 = le 5
+- [ ] `03` 安娜：差不多都能听懂了，只是有的词还不明白。 — Ānnà: Chàbuduō dōu néng tīng dǒng le, zhǐshì yǒude cí hái bù míngbai. — 了 = le 5, 还 = hai 2
+- [ ] `08` 张经理：还有，你们的机票公司会买，你们不用担心。 — Zhāng jīnglǐ: Hái yǒu, nǐmen de jīpiào gōngsī huì mǎi, nǐmen búyòng dānxīn. — 还 = hai 2
+
+## sur-01-plan
+
+- [ ] `01` 王明是安娜在中国的第一个朋友，他现在在一家银行工作。 — Wáng Míng shì Ānnà zài Zhōngguó de dì-yī gè péngyou, tā xiànzài zài yì jiā yínháng gōngzuò. — 行 = hang 2
+- [ ] `03` 安娜买了一张地图，在上面找了很多有名的地方。 — Ānnà mǎi le yì zhāng dìtú, zài shàngmiàn zhǎo le hěn duō yǒumíng de dìfang. — 了 = le 5, 地 = di 4, 了 = le 5, 地 = di 4
+- [ ] `05` 安娜还想尝尝南方的菜，听说那儿的鱼特别新鲜。 — Ānnà hái xiǎng chángchang nánfāng de cài, tīngshuō nàr de yú tèbié xīnxiān. — 还 = hai 2
+- [ ] `07` 虽然有一点儿贵，但是他们都觉得这次旅游一定会很有意思。 — Suīrán yǒu yìdiǎnr guì, dànshì tāmen dōu juéde zhè cì lǚyóu yídìng huì hěn yǒu yìsi. — 觉 = jue 2, 得 = de 5
+
+## sur-02-train
+
+- [ ] `00` 十月一日早上，安娜和王明很早就到了火车站。 — Shí yuè yī rì zǎoshang, Ānnà hé Wáng Míng hěn zǎo jiù dào le huǒchēzhàn. — 了 = le 5
+- [ ] `01` 车站里人非常多，大家都带着很多行李。 — Chēzhàn lǐ rén fēicháng duō, dàjiā dōu dài zhe hěn duō xíngli. — 着 = zhe 5, 行 = xing 2
+- [ ] `02` 安娜的箱子很大，王明帮她拿着。 — Ānnà de xiāngzi hěn dà, Wáng Míng bāng tā ná zhe. — 着 = zhe 5
+- [ ] `03` 八点半开始检票，安娜拿出了自己的护照。 — Bā diǎn bàn kāishǐ jiǎnpiào, Ānnà ná chū le zìjǐ de hùzhào. — 了 = le 5
+- [ ] `04` 高铁九点出发了，又快又安静。 — Gāotiě jiǔ diǎn chūfā le, yòu kuài yòu ānjìng. — 了 = le 5
+- [ ] `05` 车上有空调，坐着很舒服。 — Chē shàng yǒu kōngtiáo, zuò zhe hěn shūfu. — 着 = zhe 5
+- [ ] `06` 王明一边看手机，一边吃东西；安娜一直看着外面。 — Wáng Míng yìbiān kàn shǒujī, yìbiān chī dōngxi; Ānnà yìzhí kàn zhe wàimiàn. — 着 = zhe 5
+- [ ] `08` 她拍了很多照片，想以后发给家人看。 — Tā pāi le hěn duō zhàopiàn, xiǎng yǐhòu fā gěi jiārén kàn. — 了 = le 5
+- [ ] `09` 五个小时以后，他们终于到了南方。 — Wǔ gè xiǎoshí yǐhòu, tāmen zhōngyú dào le nánfāng. — 了 = le 5
+
+## sur-03-hotel
+
+- [ ] `00` 王明：安娜，我们的宾馆就在河边，走路五分钟就到了。 — Wáng Míng: Ānnà, wǒmen de bīnguǎn jiù zài hébiān, zǒulù wǔ fēnzhōng jiù dào le. — 了 = le 5
+- [ ] `01` 安娜：太好了！房间是你在网上找的吗？ — Ānnà: Tài hǎo le! Fángjiān shì nǐ zài wǎngshang zhǎo de ma? — 了 = le 5
+- [ ] `05` 安娜：很干净，可是空调好像坏了，房间里很热。 — Ānnà: Hěn gānjìng, kěshì kōngtiáo hǎoxiàng huài le, fángjiān lǐ hěn rè. — 了 = le 5
+- [ ] `07` 安娜：好，我现在就去。你饿了吗？晚上想吃什么？ — Ānnà: Hǎo, wǒ xiànzài jiù qù. Nǐ è le ma? Wǎnshang xiǎng chī shénme? — 了 = le 5
+
+## sur-04-mountain
+
+- [ ] `02` 他们早上六点就出发了，因为王明想在山上看太阳出来。 — Tāmen zǎoshang liù diǎn jiù chūfā le, yīnwèi Wáng Míng xiǎng zài shān shàng kàn tàiyáng chūlái. — 了 = le 5
+- [ ] `03` 山路有一点儿难走，安娜爬了一个小时就累了。 — Shānlù yǒu yìdiǎnr nán zǒu, Ānnà pá le yí gè xiǎoshí jiù lèi le. — 了 = le 5, 了 = le 5
+- [ ] `05` 他们休息了一会儿，喝了一些水，然后又往上爬。 — Tāmen xiūxi le yíhuìr, hē le yìxiē shuǐ, ránhòu yòu wǎng shàng pá. — 了 = le 5, 了 = le 5
+- [ ] `06` 七点半，他们终于到了山上。 — Qī diǎn bàn, tāmen zhōngyú dào le shān shàng. — 了 = le 5
+- [ ] `07` 太阳已经出来了，下面的城市和河都看得很清楚。 — Tàiyáng yǐjīng chūlái le, xiàmiàn de chéngshì hé hé dōu kàn de hěn qīngchu. — 了 = le 5, 得 = de 5
+- [ ] `08` 安娜觉得很累，但是她特别开心。 — Ānnà juéde hěn lèi, dànshì tā tèbié kāixīn. — 觉 = jue 2, 得 = de 5
+
+## sur-05-lost-phone
+
+- [ ] `01` 下车以后，安娜突然发现她的手机不见了。 — Xià chē yǐhòu, Ānnà tūrán fāxiàn tā de shǒujī bújiàn le. — 了 = le 5
+- [ ] `02` 手机里有很多这次旅游的照片，她非常着急。 — Shǒujī lǐ yǒu hěn duō zhè cì lǚyóu de zhàopiàn, tā fēicháng zháojí. — 着 = zhao 2
+- [ ] `03` 王明让她别着急，他觉得手机可能丢在车上了。 — Wáng Míng ràng tā bié zháojí, tā juéde shǒujī kěnéng diū zài chē shàng le. — 着 = zhao 2, 觉 = jue 2, 得 = de 5, 了 = le 5
+- [ ] `05` 过了一会儿，一个男人接了电话。 — Guò le yíhuìr, yí gè nánrén jiē le diànhuà. — 了 = le 5, 了 = le 5
+- [ ] `06` 他说他是出租车司机，在车上发现了一个手机。 — Tā shuō tā shì chūzūchē sījī, zài chē shàng fāxiàn le yí gè shǒujī. — 了 = le 5
+- [ ] `07` 二十分钟以后，司机回到宾馆，把手机还给了安娜。 — Èrshí fēnzhōng yǐhòu, sījī huí dào bīnguǎn, bǎ shǒujī huán gěi le Ānnà. — 还 = huan 2, 了 = le 5
+- [ ] `09` 安娜觉得这里的人真热情。 — Ānnà juéde zhèlǐ de rén zhēn rèqíng. — 觉 = jue 2, 得 = de 5
+
+## sur-06-going-back
+
+- [ ] `00` 安娜：时间过得真快，明天我们就要回去了。 — Ānnà: Shíjiān guò de zhēn kuài, míngtiān wǒmen jiù yào huíqù le. — 得 = de 5, 了 = le 5
+- [ ] `01` 王明：是啊，这几天我们去了很多地方。 — Wáng Míng: Shì a, zhè jǐ tiān wǒmen qù le hěn duō dìfang. — 了 = le 5, 地 = di 4
+- [ ] `04` 安娜：对了，我还没给同事们买礼物呢。 — Ānnà: Duì le, wǒ hái méi gěi tóngshìmen mǎi lǐwù ne. — 了 = le 5, 还 = hai 2
+- [ ] `06` 安娜：机场的东西太贵了。我们现在去附近的商店看看吧。 — Ānnà: Jīchǎng de dōngxi tài guì le. Wǒmen xiànzài qù fùjìn de shāngdiàn kànkan ba. — 了 = le 5
+- [ ] `07` 王明：好。你记得把护照放好，明天别忘了。 — Wáng Míng: Hǎo. Nǐ jìde bǎ hùzhào fàng hǎo, míngtiān bié wàng le. — 得 = de 5, 了 = le 5
+- [ ] `08` 安娜：放心吧，我已经放在箱子里了。 — Ānnà: Fàngxīn ba, wǒ yǐjīng fàng zài xiāngzi lǐ le. — 了 = le 5

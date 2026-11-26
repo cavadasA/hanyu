@@ -1,0 +1,143 @@
+{
+  "slug": "practicas-06-decision",
+  "title": "张经理的决定",
+  "title_es": "La decisión del director Zhang",
+  "hsk_level": 3,
+  "format": "dialogue",
+  "topic": "trabajo",
+  "series": "practicas",
+  "series_index": 6,
+  "target_words": [
+    "满意",
+    "提高",
+    "机会",
+    "水平"
+  ],
+  "target_grammar": [
+    {
+      "code": "5.3.3",
+      "level": 3
+    },
+    {
+      "code": "2.2.1",
+      "level": 3
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "张经理：安娜，你来公司已经半年了，我对你的工作很满意。",
+      "pinyin": "Zhāng jīnglǐ: Ānnà, nǐ lái gōngsī yǐjīng bàn nián le, wǒ duì nǐ de gōngzuò hěn mǎnyì.",
+      "es": "Director Zhang: Ana, llevas ya medio año en la empresa y estoy muy satisfecho con tu trabajo."
+    },
+    {
+      "zh": "安娜：谢谢张经理！同事们帮助了我很多。",
+      "pinyin": "Ānnà: Xièxie Zhāng jīnglǐ! Tóngshìmen bāngzhù le wǒ hěn duō.",
+      "es": "Ana: ¡Gracias, director! Los compañeros me han ayudado mucho."
+    },
+    {
+      "zh": "张经理：你的汉语水平提高得很快，现在开会都能听懂了吧？",
+      "pinyin": "Zhāng jīnglǐ: Nǐ de Hànyǔ shuǐpíng tígāo de hěn kuài, xiànzài kāihuì dōu néng tīng dǒng le ba?",
+      "es": "Director Zhang: Tu chino ha mejorado muy rápido; ahora ya entiendes las reuniones, ¿no?"
+    },
+    {
+      "zh": "安娜：差不多都能听懂了，只是有的词还不明白。",
+      "pinyin": "Ānnà: Chàbuduō dōu néng tīng dǒng le, zhǐshì yǒude cí hái bù míngbai.",
+      "es": "Ana: Casi todo; solo hay algunas palabras que todavía no entiendo."
+    },
+    {
+      "zh": "张经理：下个月南方有一个很重要的会议，我想让你跟小林一起去。",
+      "pinyin": "Zhāng jīnglǐ: Xià gè yuè nánfāng yǒu yí gè hěn zhòngyào de huìyì, wǒ xiǎng ràng nǐ gēn Xiǎolín yìqǐ qù.",
+      "es": "Director Zhang: El mes que viene hay una reunión muy importante en el sur y quiero que vayas con Xiaolin."
+    },
+    {
+      "zh": "安娜：真的吗？这是一个很好的机会！可是我担心自己做不好。",
+      "pinyin": "Ānnà: Zhēn de ma? Zhè shì yí gè hěn hǎo de jīhuì! Kěshì wǒ dānxīn zìjǐ zuò bù hǎo.",
+      "es": "Ana: ¿De verdad? ¡Es una gran oportunidad! Pero me preocupa no hacerlo bien."
+    },
+    {
+      "zh": "张经理：别担心，小林会帮助你。你们这个星期先准备一下要讲的东西。",
+      "pinyin": "Zhāng jīnglǐ: Bié dānxīn, Xiǎolín huì bāngzhù nǐ. Nǐmen zhège xīngqī xiān zhǔnbèi yíxià yào jiǎng de dōngxi.",
+      "es": "Director Zhang: No te preocupes, Xiaolin te ayudará. Esta semana preparad primero lo que vais a presentar."
+    },
+    {
+      "zh": "安娜：好的，我一定努力！",
+      "pinyin": "Ānnà: Hǎo de, wǒ yídìng nǔlì!",
+      "es": "Ana: ¡De acuerdo, me esforzaré!"
+    },
+    {
+      "zh": "张经理：还有，你们的机票公司会买，你们不用担心。",
+      "pinyin": "Zhāng jīnglǐ: Hái yǒu, nǐmen de jīpiào gōngsī huì mǎi, nǐmen búyòng dānxīn.",
+      "es": "Director Zhang: Además, los billetes de avión los compra la empresa; no tenéis que preocuparos por eso."
+    }
+  ],
+  "senses": [
+    {
+      "sentence": 2,
+      "hanzi": "得",
+      "occurrence": 0,
+      "hsk_level": 2,
+      "sense_index": null
+    },
+    {
+      "sentence": 6,
+      "hanzi": "会",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    },
+    {
+      "sentence": 8,
+      "hanzi": "会",
+      "occurrence": 0,
+      "hsk_level": 1,
+      "sense_index": 1
+    }
+  ],
+  "questions": [
+    {
+      "prompt": "安娜来公司多长时间了？",
+      "options": [
+        "一个月",
+        "半年",
+        "一年"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 0
+    },
+    {
+      "prompt": "下个月安娜要去哪儿？",
+      "options": [
+        "南方",
+        "北方",
+        "外国"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 4
+    },
+    {
+      "prompt": "谁给他们买机票？",
+      "options": [
+        "安娜自己",
+        "小林",
+        "公司"
+      ],
+      "answer_index": 2,
+      "evidence_sentence": 8
+    },
+    {
+      "kind": "inferential",
+      "prompt": "张经理为什么让安娜去？",
+      "options": [
+        "因为小林不想去",
+        "因为他觉得安娜工作做得好",
+        "因为安娜想去旅游"
+      ],
+      "answer_index": 1,
+      "evidence_sentences": [
+        0,
+        2
+      ],
+      "rationale_es": "Antes de proponérselo le dice que está muy satisfecho con su trabajo y que su chino ha mejorado mucho: la elige porque trabaja bien."
+    }
+  ]
+}

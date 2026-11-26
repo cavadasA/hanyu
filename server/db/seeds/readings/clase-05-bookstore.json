@@ -1,0 +1,111 @@
+{
+  "slug": "clase-05-bookstore",
+  "title": "去书店",
+  "title_es": "En la librería",
+  "hsk_level": 1,
+  "format": "story",
+  "topic": "estudio",
+  "series": "clase",
+  "series_index": 5,
+  "target_words": [
+    "书店",
+    "本",
+    "便宜"
+  ],
+  "target_grammar": [
+    {
+      "code": "2.5.1",
+      "level": 1
+    }
+  ],
+  "sentences": [
+    {
+      "zh": "星期六下午，安娜和大山去书店买书。",
+      "pinyin": "Xīngqīliù xiàwǔ, Ānnà hé Dàshān qù shūdiàn mǎi shū.",
+      "es": "El sábado por la tarde, Ana y Dashan van a la librería a comprar libros."
+    },
+    {
+      "zh": "书店在学校外边，里边有很多书。",
+      "pinyin": "Shūdiàn zài xuéxiào wàibian, lǐbian yǒu hěn duō shū.",
+      "es": "La librería está fuera de la escuela y dentro hay muchos libros."
+    },
+    {
+      "zh": "安娜想买一本汉语书，大山想买一些小学生读的书。",
+      "pinyin": "Ānnà xiǎng mǎi yì běn Hànyǔ shū, Dàshān xiǎng mǎi yìxiē xiǎoxuéshēng dú de shū.",
+      "es": "Ana quiere comprar un libro de chino; Dashan quiere libros de los que leen los niños de primaria."
+    },
+    {
+      "zh": "大山说小学生的书字不多，很好读。",
+      "pinyin": "Dàshān shuō xiǎoxuéshēng de shū zì bù duō, hěn hǎo dú.",
+      "es": "Dashan dice que los libros de niños tienen pocos caracteres y se leen bien."
+    },
+    {
+      "zh": "汉语书八十块钱，有一点儿贵。",
+      "pinyin": "Hànyǔ shū bāshí kuài qián, yǒu yìdiǎnr guì.",
+      "es": "El libro de chino cuesta ochenta yuanes; es un poco caro."
+    },
+    {
+      "zh": "小学生的书很便宜，一本十块钱。",
+      "pinyin": "Xiǎoxuéshēng de shū hěn piányi, yì běn shí kuài qián.",
+      "es": "Los libros de niños son muy baratos: diez yuanes cada uno."
+    },
+    {
+      "zh": "大山买了四本，安娜也买了两本。",
+      "pinyin": "Dàshān mǎi le sì běn, Ānnà yě mǎi le liǎng běn.",
+      "es": "Dashan compra cuatro y Ana también compra dos."
+    },
+    {
+      "zh": "他们觉得今天买的书都很好。",
+      "pinyin": "Tāmen juéde jīntiān mǎi de shū dōu hěn hǎo.",
+      "es": "Les parece que todos los libros que han comprado hoy son buenos."
+    }
+  ],
+  "senses": [],
+  "questions": [
+    {
+      "prompt": "书店在哪儿？",
+      "options": [
+        "学校里",
+        "学校外边",
+        "医院里"
+      ],
+      "answer_index": 1,
+      "evidence_sentence": 1
+    },
+    {
+      "prompt": "汉语书多少钱？",
+      "options": [
+        "八十块",
+        "十块",
+        "十八块"
+      ],
+      "answer_index": 0,
+      "evidence_sentence": 4
+    },
+    {
+      "prompt": "大山买了几本书？",
+      "options": [
+        "两本",
+        "六本",
+        "四本"
+      ],
+      "answer_index": 2,
+      "evidence_sentence": 6
+    },
+    {
+      "kind": "inferential",
+      "prompt": "大山的书一共多少钱？",
+      "options": [
+        "四十块",
+        "十块",
+        "八十块"
+      ],
+      "answer_index": 0,
+      "evidence_sentences": [
+        5,
+        6
+      ],
+      "rationale_es": "Cada libro de niños cuesta diez yuanes y Dashan compra cuatro: cuarenta yuanes en total."
+    }
+  ]
+}

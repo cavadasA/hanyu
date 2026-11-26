@@ -106,5 +106,55 @@
       { "name": "李奶奶", "role_es": "vecina mayor del piso de arriba", "voice": "zh-CN-XiaoxiaoNeural" },
       { "name": "安安", "role_es": "amiga de Xiaoping", "voice": "zh-CN-XiaoyiNeural" }
     ]
+  },
+  {
+    "code": "hola",
+    "hsk_level": 1,
+    "title": "安娜在中国",
+    "topic": "vida diaria",
+    "planned_episodes": 6,
+    "narrator_voice": "zh-CN-XiaoyiNeural",
+    "characters": [
+      { "name": "安娜", "role_es": "estudiante extranjera; cuenta la historia", "voice": "zh-CN-XiaoyiNeural" },
+      { "name": "王明", "role_es": "amigo y compañero chino de Ana", "voice": "zh-CN-YunxiNeural" }
+    ]
+  },
+  {
+    "code": "clase",
+    "hsk_level": 1,
+    "title": "汉语课",
+    "topic": "estudio",
+    "planned_episodes": 6,
+    "narrator_voice": "zh-CN-XiaoxiaoNeural",
+    "characters": [
+      { "name": "安娜", "role_es": "estudiante de chino", "voice": "zh-CN-XiaoyiNeural" },
+      { "name": "李老师", "role_es": "profesora de chino", "voice": "zh-CN-XiaoxiaoNeural" },
+      { "name": "大山", "role_es": "compañero de clase de Ana", "voice": "zh-CN-YunjianNeural" }
+    ]
+  },
+  {
+    "code": "practicas",
+    "hsk_level": 3,
+    "title": "我的新工作",
+    "topic": "trabajo",
+    "planned_episodes": 6,
+    "narrator_voice": "zh-CN-XiaoyiNeural",
+    "characters": [
+      { "name": "安娜", "role_es": "empieza a trabajar en una empresa china", "voice": "zh-CN-XiaoyiNeural" },
+      { "name": "张经理", "role_es": "jefe de Ana", "voice": "zh-CN-YunjianNeural" },
+      { "name": "小林", "role_es": "compañero de trabajo de Ana", "voice": "zh-CN-YunxiNeural" }
+    ]
+  },
+  {
+    "code": "sur",
+    "hsk_level": 3,
+    "title": "去南方旅游",
+    "topic": "lugares",
+    "planned_episodes": 6,
+    "narrator_voice": "zh-CN-YunxiNeural",
+    "characters": [
+      { "name": "安娜", "role_es": "viaja por el sur de China", "voice": "zh-CN-XiaoyiNeural" },
+      { "name": "王明", "role_es": "amigo de Ana; viaja con ella", "voice": "zh-CN-YunxiNeural" }
+    ]
   }
 ]
