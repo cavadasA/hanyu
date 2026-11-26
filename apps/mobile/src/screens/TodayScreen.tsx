@@ -144,7 +144,13 @@ function planStepTask(
   const payload = step.payload ?? {};
   const count = typeof payload.count === 'number' ? payload.count : null;
   const completed = typeof payload.completed === 'number' ? payload.completed : null;
-  const target = typeof payload.target === 'number' ? payload.target : null;
+  const dailyLimit = typeof payload.target === 'number' ? payload.target : null;
+  // En repasos, target es el límite diario (200): «Repasadas 3 de 200» dejaba la
+  // barra casi vacía con 14 pendientes. Lo de hoy es lo hecho más lo pendiente,
+  // sin pasar del límite.
+  const target = step.kind === 'reviews' && dailyLimit !== null && completed !== null && count !== null
+    ? Math.min(dailyLimit, completed + count)
+    : dailyLimit;
   const grammarOnly = payload.grammar_only === true;
   const label = STEP_LABELS[step.kind];
   const primary = grammarOnly

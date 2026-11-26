@@ -188,6 +188,25 @@ describe('TodayScreen', () => {
 
     await renderToday();
 
+    // target es el límite diario (200), no lo que toca hoy: «12 de 200» dejaba la
+    // barra casi vacía aunque sólo quedaran 18. Lo de hoy es lo hecho más lo
+    // pendiente, sin pasar del límite.
+    expect(screen.getByText('Repasadas 12 de 30 hoy')).toBeTruthy();
+  });
+
+  it('con más pendientes que el límite diario, el total es el límite', async () => {
+    mockGetToday.mockResolvedValue({
+      ...payload,
+      steps: [{
+        kind: 'reviews',
+        status: 'ready',
+        payload: { count: 250, completed: 12, target: 200 },
+      }],
+    });
+    mockGetDashboard.mockResolvedValue(dashboard);
+
+    await renderToday();
+
     expect(screen.getByText('Repasadas 12 de 200 hoy')).toBeTruthy();
   });
 
