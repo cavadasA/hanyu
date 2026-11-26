@@ -96,6 +96,7 @@ interface TodayTask {
   sub: string;
   why: string[];
   unitTitle?: string;
+  unitTitleEs?: string;
   unitProgress?: string;
   width: `${number}%`;
   done: boolean;
@@ -159,6 +160,9 @@ function planStepTask(
     ? 'Práctica de gramática'
     : count === null ? label : countLabel(step.kind, count);
   const unitTitle = typeof payload.unit_title === 'string' ? payload.unit_title : undefined;
+  const unitTitleEs = typeof payload.unit_title_es === 'string' && payload.unit_title_es.trim()
+    ? payload.unit_title_es
+    : undefined;
   const unitProgress = typeof payload.unit_progress === 'string' ? payload.unit_progress : undefined;
   const why = step.why?.map(reasonToText) ?? [];
   const unitProgressMatch = unitProgress?.match(/^(\d+)\/(\d+)$/);
@@ -179,6 +183,7 @@ function planStepTask(
       : progressSub,
     why,
     unitTitle,
+    unitTitleEs,
     unitProgress,
     width: progressCompleted !== null && progressTarget !== null
       ? fraction(progressCompleted, progressTarget)
@@ -571,6 +576,9 @@ export default function TodayScreen() {
                           </Text>
                           {task.unitTitle ? (
                             <Text style={[styles.taskSub, { color: colors.text }]}>{task.unitTitle}</Text>
+                          ) : null}
+                          {task.unitTitleEs ? (
+                            <Text style={[styles.taskSub, { color: colors.text }]}>{task.unitTitleEs}</Text>
                           ) : null}
                           {task.unitProgress ? (
                             <Text style={[styles.taskSub, { color: colors.textMuted }]}>{task.unitProgress}</Text>

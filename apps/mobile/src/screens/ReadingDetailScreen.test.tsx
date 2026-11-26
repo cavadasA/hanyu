@@ -354,6 +354,15 @@ describe('ReadingDetailScreen', () => {
     await waitFor(() => expect(mockMarkRead).toHaveBeenCalledWith('reading-1', { pinyinShown: false }));
   });
 
+  it('enseña el título de la lectura en español bajo el chino', async () => {
+    mockGetReading.mockResolvedValue({ ...readingForAudio(), title: '奶奶来了', title_es: 'Viene la abuela' });
+
+    const view = await render(<ReadingDetailScreen />);
+
+    await waitFor(() => expect(view.getByText('奶奶来了')).toBeTruthy());
+    expect(view.getByText('Viene la abuela')).toBeTruthy();
+  });
+
   it('muestra el error al fallar el marcador', async () => {
     mockGetReading.mockResolvedValue(readingForAudio());
     mockGetReadingProgress.mockResolvedValue({

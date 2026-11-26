@@ -104,4 +104,18 @@ describe('ReadingsScreen', () => {
     expect(view.getByText('Cómoda')).toBeTruthy();
     expect(view.getByText('Fácil')).toBeTruthy();
   });
+
+  it('enseña el título de la lectura en español bajo el chino', async () => {
+    mockGetReadings.mockResolvedValue([
+      {
+        id: 'home-01-morning', slug: 'home-01-morning', title: '奶奶来了', title_es: 'Viene la abuela',
+        hsk_level: 1, format: 'short_text', topic: 'casa', series: null, series_index: null,
+        audio_kind: 'tts', audio_url: null,
+      },
+    ]);
+    const view = await render(<ReadingsScreen />);
+    await waitFor(() => expect(view.getByText('Viene la abuela')).toBeTruthy());
+    expect(view.getByText('奶奶来了')).toBeTruthy();
+    expect(view.getByRole('button', { name: '奶奶来了 · Viene la abuela' })).toBeTruthy();
+  });
 });

@@ -58,6 +58,9 @@ export function ExercisesScreen() {
         <Card>
           <Text style={[styles.unitLabel, { color: colors.textMuted }]}>Unidad activa</Text>
           <Text style={[styles.unitTitle, { color: colors.text }]}>{session.unit.unit_title}</Text>
+          {session.unit.unit_title_es ? (
+            <Text style={[styles.unitMeta, { color: colors.text }]}>{session.unit.unit_title_es}</Text>
+          ) : null}
           {session.unit.review_fallback ? (
             <Text style={[styles.unitMeta, { color: colors.textMuted }]}>
               {`Todavía no tiene ejercicios propios: repaso general de HSK ${session.unit.hsk_level}`}

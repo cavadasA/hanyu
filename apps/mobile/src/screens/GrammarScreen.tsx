@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import { toUserMessage, type GrammarPoint, type HskLevel } from '@hanyu/data';
+import { bilingualLabel } from '../lib/bilingual';
 import { getData } from '../lib/data';
 import { tokens } from '../theme/tokens';
 import { useTheme } from '../theme/ThemeProvider';
@@ -77,7 +78,7 @@ export function GrammarScreen() {
         <Pressable
           key={point.id}
           accessibilityRole="button"
-          accessibilityLabel={point.title}
+          accessibilityLabel={bilingualLabel(point.title, point.title_es)}
           onPress={() =>
             router.push({
               pathname: '/library/grammar/[id]',
@@ -87,7 +88,12 @@ export function GrammarScreen() {
         >
           <Card>
             <View style={styles.pointHeader}>
-              <Text style={[styles.cardTitle, { color: colors.text }]}>{point.title}</Text>
+              <View style={styles.titles}>
+                <Text style={[styles.cardTitle, { color: colors.text }]}>{point.title}</Text>
+                {point.title_es ? (
+                  <Text style={[styles.spanish, { color: colors.textMuted }]}>{point.title_es}</Text>
+                ) : null}
+              </View>
               <Badge label={`HSK ${point.hsk_level}`} />
             </View>
             {point.pattern ? (
@@ -128,8 +134,14 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     gap: tokens.spacing.md,
   },
-  cardTitle: {
+  titles: {
     flex: 1,
+    gap: 2,
+  },
+  spanish: {
+    fontSize: tokens.fontSize.md,
+  },
+  cardTitle: {
     fontSize: tokens.fontSize.lg,
     fontWeight: '700',
   },

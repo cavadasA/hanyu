@@ -3,6 +3,7 @@ import { openInTab } from '../navigation/openInTab';
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import { toUserMessage, type GrammarPoint, type GrammarReading, type HskLevel } from '@hanyu/data';
+import { bilingualLabel } from '../lib/bilingual';
 import { getData } from '../lib/data';
 import { tokens } from '../theme/tokens';
 import { useTheme } from '../theme/ThemeProvider';
@@ -91,6 +92,9 @@ export function GrammarDetailScreen() {
           <View>
             <Text style={[styles.eyebrow, { color: colors.textMuted }]}>Gramática</Text>
             <Text style={[styles.title, { color: colors.text }]}>{point.title}</Text>
+            {point.title_es ? (
+              <Text style={[styles.subtitle, { color: colors.textMuted }]}>{point.title_es}</Text>
+            ) : null}
           </View>
           <Badge label={`HSK ${point.hsk_level}`} />
           <Button
@@ -164,11 +168,14 @@ export function GrammarDetailScreen() {
                 <Pressable
                   key={reading.slug}
                   accessibilityRole="button"
-                  accessibilityLabel={reading.title}
+                  accessibilityLabel={bilingualLabel(reading.title, reading.title_es)}
                   onPress={() => openInTab(`/practice/readings/${reading.slug}`, router)}
                   style={styles.example}
                 >
                   <Text style={[styles.body, { color: colors.text }]}>{reading.title}</Text>
+                  {reading.title_es ? (
+                    <Text style={[styles.body, { color: colors.textMuted }]}>{reading.title_es}</Text>
+                  ) : null}
                   {reading.sentence ? (
                     <Text style={[styles.chinese, { color: colors.textMuted }]}>{reading.sentence}</Text>
                   ) : null}
@@ -197,6 +204,10 @@ const styles = StyleSheet.create({
     fontSize: tokens.fontSize.sm,
     fontWeight: '700',
     textTransform: 'uppercase',
+  },
+  subtitle: {
+    fontSize: tokens.fontSize.md,
+    marginTop: 2,
   },
   title: {
     fontSize: tokens.fontSize.xl,

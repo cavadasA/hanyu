@@ -1,6 +1,7 @@
 import { useRouter } from 'expo-router';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import { COMPREHENSIBLE_MAX, COMPREHENSIBLE_MIN, type HskLevel, type ReadingFormat } from '@hanyu/data';
+import { bilingualLabel } from '../lib/bilingual';
 import { useReadings } from '../readings/useReadings';
 import { tokens } from '../theme/tokens';
 import { useTheme } from '../theme/ThemeProvider';
@@ -94,11 +95,14 @@ export function ReadingsScreen() {
         <Pressable
           key={reading.id}
           accessibilityRole="button"
-          accessibilityLabel={reading.title}
+          accessibilityLabel={bilingualLabel(reading.title, reading.title_es)}
           onPress={() => router.push(`/practice/readings/${reading.id}`)}
         >
           <Card>
             <Text style={[styles.cardTitle, { color: colors.text }]}>{reading.title}</Text>
+            {reading.title_es ? (
+              <Text style={{ color: colors.text }}>{reading.title_es}</Text>
+            ) : null}
             <Text style={{ color: colors.textMuted }}>
               HSK {reading.hsk_level} · {formatLabel(reading.format)} · {reading.topic}
             </Text>

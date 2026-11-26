@@ -180,4 +180,29 @@ describe('Grammar screens', () => {
     await fireEvent.press(view.getByRole('button', { name: '星期天的早上' }));
     expect(mockPush).toHaveBeenLastCalledWith('/practice/readings/home-01-morning', { withAnchor: true });
   });
+
+  // P5: los títulos sólo en chino no decían nada a quien empieza.
+  it('enseña el título en español bajo el chino, en la lista y en la ficha', async () => {
+    mockGetGrammar.mockResolvedValue([
+      { id: 7, hsk_level: 1, title: '离合词', title_es: 'Verbos separables', pattern: null, explanation: null, examples: [] },
+    ]);
+    const list = await render(<GrammarScreen />);
+    await waitFor(() => expect(list.getByText('Verbos separables')).toBeTruthy());
+    expect(list.getByText('离合词')).toBeTruthy();
+    expect(list.getByRole('button', { name: '离合词 · Verbos separables' })).toBeTruthy();
+    list.unmount();
+
+    mockParams = { id: '7', level: '1' };
+    mockGetGrammarPoint.mockResolvedValue({
+      id: 7, hsk_level: 1, code: '1.1.1', title: '离合词', title_es: 'Verbos separables', pattern: null, explanation: null,
+      examples: [], common_errors: [], see_also: [],
+    });
+    mockGetGrammarReadings.mockResolvedValue([
+      { slug: 'home-01-morning', title: '奶奶来了', title_es: 'Viene la abuela', sentence: null },
+    ]);
+    const detail = await render(<GrammarDetailScreen />);
+    await waitFor(() => expect(detail.getByText('Verbos separables')).toBeTruthy());
+    expect(detail.getByText('Viene la abuela')).toBeTruthy();
+    expect(detail.getByRole('button', { name: '奶奶来了 · Viene la abuela' })).toBeTruthy();
+  });
 });

@@ -326,4 +326,21 @@ describe('TodayScreen', () => {
 
     expect(screen.getByText('Todavía no hay lecturas disponibles')).toBeTruthy();
   });
+
+  it('dice la unidad que se estudia también en español', async () => {
+    mockGetToday.mockResolvedValue({
+      ...payload,
+      steps: [{
+        kind: 'new_items',
+        status: 'ready',
+        payload: { count: 5, unit_title: '离合词', unit_title_es: 'Verbos separables', unit_progress: '1/4' },
+      }],
+    });
+    mockGetDashboard.mockResolvedValue(dashboard);
+
+    await renderToday();
+
+    expect(screen.getByText('离合词')).toBeTruthy();
+    expect(screen.getByText('Verbos separables')).toBeTruthy();
+  });
 });

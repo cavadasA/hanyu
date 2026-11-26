@@ -168,4 +168,15 @@ describe('ExercisesScreen', () => {
     expect(mockPush).toHaveBeenCalledWith('/exam/next');
     expect(screen.queryByText(/aún no se puede simular/)).toBeNull();
   });
+
+  it('enseña la unidad activa también en español', async () => {
+    mockBuildExerciseSession.mockResolvedValue({
+      unit_title: '离合词', unit_title_es: 'Verbos separables', exercises: [], length: 8,
+    });
+
+    await renderExercises();
+
+    expect(screen.getByText('离合词')).toBeTruthy();
+    expect(screen.getByText('Verbos separables')).toBeTruthy();
+  });
 });

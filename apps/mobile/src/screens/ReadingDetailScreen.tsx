@@ -180,6 +180,9 @@ export function ReadingDetailScreen() {
       <View>
         <Text style={[styles.eyebrow, { color: colors.textMuted }]}>Lectura</Text>
         <Text style={[styles.title, { color: colors.text }]}>{reading.title}</Text>
+        {reading.title_es ? (
+          <Text style={[styles.subtitle, { color: colors.textMuted }]}>{reading.title_es}</Text>
+        ) : null}
       </View>
 
       <GrammarNote points={reading.grammar_points ?? []} />
@@ -287,6 +290,10 @@ const styles = StyleSheet.create({
     fontSize: tokens.fontSize.sm,
     fontWeight: '700',
     textTransform: 'uppercase',
+  },
+  subtitle: {
+    fontSize: tokens.fontSize.md,
+    marginTop: 2,
   },
   title: {
     fontSize: tokens.fontSize.xl,

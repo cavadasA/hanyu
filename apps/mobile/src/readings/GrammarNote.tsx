@@ -4,7 +4,7 @@ import { tokens } from '../theme/tokens';
 import { useTheme } from '../theme/ThemeProvider';
 import { Card } from '../ui/Card';
 
-export function GrammarNote({ points }: { points: Pick<GrammarPoint, 'code' | 'title' | 'category'>[] }) {
+export function GrammarNote({ points }: { points: Pick<GrammarPoint, 'code' | 'title' | 'title_es' | 'category'>[] }) {
   const { colors } = useTheme();
 
   if (points.length === 0) {
@@ -17,6 +17,9 @@ export function GrammarNote({ points }: { points: Pick<GrammarPoint, 'code' | 't
       {points.map(point => (
         <View key={point.code} style={styles.point}>
           <Text style={[styles.title, { color: colors.text }]}>{point.title}</Text>
+          {point.title_es ? (
+            <Text style={[styles.meta, { color: colors.text }]}>{point.title_es}</Text>
+          ) : null}
           <Text style={[styles.meta, { color: colors.textMuted }]}>
             {point.code}{point.category ? ` · ${point.category}` : ''}
           </Text>
