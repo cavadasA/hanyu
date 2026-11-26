@@ -87,9 +87,9 @@ export default function SignUp() {
 
       <Text style={[styles.legal, { color: colors.textMuted }]}>
         Al crear la cuenta aceptas los{' '}
-        <Link href="/legal/terminos" style={{ color: colors.vermilion, fontWeight: '700' }}>Términos de uso</Link>
+        <Link href="/legal/terminos?from=sign-up" style={{ color: colors.vermilion, fontWeight: '700' }}>Términos de uso</Link>
         {' '}y la{' '}
-        <Link href="/legal/privacidad" style={{ color: colors.vermilion, fontWeight: '700' }}>Política de privacidad</Link>
+        <Link href="/legal/privacidad?from=sign-up" style={{ color: colors.vermilion, fontWeight: '700' }}>Política de privacidad</Link>
         .
       </Text>
 

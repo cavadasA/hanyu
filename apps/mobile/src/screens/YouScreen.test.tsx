@@ -289,9 +289,9 @@ describe('YouScreen', () => {
     await renderYou();
 
     await fireEvent.press(screen.getByText('Política de privacidad'));
-    expect(mockPush).toHaveBeenLastCalledWith('/legal/privacidad');
+    expect(mockPush).toHaveBeenLastCalledWith('/legal/privacidad?from=you');
     await fireEvent.press(screen.getByText('Términos de uso'));
-    expect(mockPush).toHaveBeenLastCalledWith('/legal/terminos');
+    expect(mockPush).toHaveBeenLastCalledWith('/legal/terminos?from=you');
   });
 
   it('shows hero stats from the dashboard', async () => {

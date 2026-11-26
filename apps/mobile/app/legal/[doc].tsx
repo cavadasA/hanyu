@@ -6,9 +6,13 @@ import { tokens } from '../../src/theme/tokens';
 import { useTheme } from '../../src/theme/ThemeProvider';
 import { Screen } from '../../src/ui/Screen';
 
+// La raíz de la app es un Slot, sin historial: «Volver» va a la pantalla de origen.
+const RETURN_TO = { you: '/you', 'sign-up': '/sign-up' } as const;
+
 // Fuera de (app) y de (auth): se lee con o sin sesión (desde Tú y desde el registro).
 export default function LegalRoute() {
-  const { doc } = useLocalSearchParams<{ doc: string }>();
+  const { doc, from } = useLocalSearchParams<{ doc: string; from?: string }>();
+  const back = RETURN_TO[from as keyof typeof RETURN_TO] ?? '/';
   const router = useRouter();
   const { colors } = useTheme();
 
@@ -18,7 +22,7 @@ export default function LegalRoute() {
     <Screen>
       <Pressable
         accessibilityRole="button"
-        onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}
+        onPress={() => router.replace(back)}
         style={styles.back}
       >
         <Text style={[styles.backText, { color: colors.vermilion }]}>Volver</Text>

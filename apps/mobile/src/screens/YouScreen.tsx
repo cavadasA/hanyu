@@ -409,8 +409,8 @@ export default function YouScreen() {
 
       <View style={styles.dangerZone}>
         <Text style={[styles.sectionTitle, { color: colors.vermilion }]}>LEGAL</Text>
-        <Button label="Política de privacidad" variant="outline" onPress={() => router.push('/legal/privacidad')} />
-        <Button label="Términos de uso" variant="outline" onPress={() => router.push('/legal/terminos')} />
+        <Button label="Política de privacidad" variant="outline" onPress={() => router.push('/legal/privacidad?from=you')} />
+        <Button label="Términos de uso" variant="outline" onPress={() => router.push('/legal/terminos?from=you')} />
       </View>
 
       <View style={styles.dangerZone}>
