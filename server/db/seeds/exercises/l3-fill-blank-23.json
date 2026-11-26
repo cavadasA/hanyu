@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-23",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.7.1",
+  "target_word_id": 693,
+  "prompt": {
+    "sentence": "周末我常常去爬山___游泳。",
+    "options": [
+      "或者",
+      "还是",
+      "但是",
+      "而且"
+    ],
+    "correct": "或者"
+  },
+  "explanation": "«或者» une opciones en una afirmación: subo a la montaña o voy a nadar. En una pregunta se usaría «还是»."
+}

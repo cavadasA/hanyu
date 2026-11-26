@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-25",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "3.2.2",
+  "target_word_id": 738,
+  "prompt": {
+    "sentence": "孩子们一边玩一边笑，___今天很开心。",
+    "options": [
+      "看来",
+      "看见",
+      "看完",
+      "好看"
+    ],
+    "correct": "看来"
+  },
+  "explanation": "«看来» saca una conclusión de lo que se ve: los niños juegan y se ríen, así que parece que hoy están contentos."
+}

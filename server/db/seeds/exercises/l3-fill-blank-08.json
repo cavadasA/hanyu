@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-08",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.2.2",
+  "target_word_id": 707,
+  "prompt": {
+    "sentence": "我跟他只见过一___面。",
+    "options": [
+      "次",
+      "个",
+      "张",
+      "双"
+    ],
+    "correct": "次"
+  },
+  "explanation": "«见面» es un verbo separable: lo que cuenta las veces se mete en medio, «见过一次面», solo nos hemos visto una vez."
+}

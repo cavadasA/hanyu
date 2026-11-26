@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-11",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.3.3",
+  "target_word_id": 535,
+  "prompt": {
+    "sentence": "这家店只卖衣服，不卖___东西。",
+    "options": [
+      "别的",
+      "别人",
+      "其实",
+      "这样"
+    ],
+    "correct": "别的"
+  },
+  "explanation": "«别的» va delante de un nombre y significa «otro»: «别的东西», otras cosas que no son ropa."
+}

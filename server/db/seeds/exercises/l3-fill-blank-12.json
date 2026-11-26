@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-12",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.4.1",
+  "target_word_id": 852,
+  "prompt": {
+    "sentence": "我买了一___新鞋。",
+    "options": [
+      "双",
+      "张",
+      "辆",
+      "节"
+    ],
+    "correct": "双"
+  },
+  "explanation": "«双» cuenta cosas que van en pares, como los zapatos o los palillos: «一双鞋»."
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-24",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.8.1",
+  "target_word_id": 596,
+  "prompt": {
+    "sentence": "明天下雨___，我们就不去了。",
+    "options": [
+      "的话",
+      "吧",
+      "吗",
+      "呢"
+    ],
+    "correct": "的话"
+  },
+  "explanation": "«的话» cierra una condición, a menudo con «如果» delante: si mañana llueve, no vamos."
+}

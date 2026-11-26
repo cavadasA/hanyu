@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-20",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.6.2",
+  "target_word_id": 891,
+  "prompt": {
+    "sentence": "你先___前走，到了路口再往右。",
+    "options": [
+      "向",
+      "被",
+      "把",
+      "为"
+    ],
+    "correct": "向"
+  },
+  "explanation": "«向» + dirección indica hacia dónde se va: «向前走», sigue recto hacia delante."
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-21",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.6.3",
+  "target_word_id": 885,
+  "prompt": {
+    "sentence": "___身体健康，我每天都去锻炼。",
+    "options": [
+      "为了",
+      "所以",
+      "如果",
+      "虽然"
+    ],
+    "correct": "为了"
+  },
+  "explanation": "«为了» presenta el objetivo de una acción: para estar sano, voy a hacer ejercicio todos los días."
+}

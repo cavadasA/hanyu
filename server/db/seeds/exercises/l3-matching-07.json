@@ -1,0 +1,28 @@
+{
+  "slug": "l3-matching-07",
+  "type": "matching",
+  "hsk_level": 3,
+  "unit_code": "2.1.1",
+  "target_word_id": 528,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "东",
+        "right": "este"
+      },
+      {
+        "left": "南",
+        "right": "sur"
+      },
+      {
+        "left": "西",
+        "right": "oeste"
+      },
+      {
+        "left": "北",
+        "right": "norte"
+      }
+    ]
+  },
+  "explanation": "Son los cuatro puntos cardinales; en chino se enumeran en el orden «东南西北», este, sur, oeste y norte."
+}

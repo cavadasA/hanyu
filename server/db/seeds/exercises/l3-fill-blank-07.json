@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-07",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.2.1",
+  "target_word_id": 643,
+  "prompt": {
+    "sentence": "明天就要考试了，你___好好复习。",
+    "options": [
+      "应该",
+      "可能",
+      "已经",
+      "刚"
+    ],
+    "correct": "应该"
+  },
+  "explanation": "«应该» expresa lo que conviene hacer: mañana hay examen, así que deberías repasar bien."
+}

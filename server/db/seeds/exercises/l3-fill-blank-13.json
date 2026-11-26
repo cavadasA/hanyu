@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-13",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.4.2",
+  "target_word_id": 531,
+  "prompt": {
+    "sentence": "这个句子请你再说一___。",
+    "options": [
+      "遍",
+      "双",
+      "张",
+      "辆"
+    ],
+    "correct": "遍"
+  },
+  "explanation": "«遍» cuenta las veces que se hace algo de principio a fin: «再说一遍», dilo otra vez entero."
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-17",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.5.7",
+  "target_word_id": 994,
+  "prompt": {
+    "sentence": "等了一个小时，公交车___来了。",
+    "options": [
+      "终于",
+      "当然",
+      "其实",
+      "马上"
+    ],
+    "correct": "终于"
+  },
+  "explanation": "«终于» señala que algo llega después de mucho esperar: tras una hora, por fin vino el autobús."
+}

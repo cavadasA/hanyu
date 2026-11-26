@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-15",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.5.4",
+  "target_word_id": 1002,
+  "prompt": {
+    "sentence": "他上课___迟到，老师很生气。",
+    "options": [
+      "总",
+      "才",
+      "刚",
+      "先"
+    ],
+    "correct": "总"
+  },
+  "explanation": "«总» indica que algo pasa siempre o casi siempre: siempre llega tarde a clase y por eso el profesor se enfada."
+}

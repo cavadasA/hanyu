@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-10",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.3.2",
+  "target_word_id": 536,
+  "prompt": {
+    "sentence": "这件事别告诉___，只有我们两个人知道。",
+    "options": [
+      "别人",
+      "别的",
+      "咱们",
+      "大家"
+    ],
+    "correct": "别人"
+  },
+  "explanation": "«别人» son las demás personas; «别的» necesita un nombre detrás y «咱们» nos incluiría a nosotros mismos."
+}

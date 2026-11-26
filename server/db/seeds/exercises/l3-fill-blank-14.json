@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-14",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.5.2",
+  "target_word_id": 934,
+  "prompt": {
+    "sentence": "这些水果___多少钱？",
+    "options": [
+      "一共",
+      "一定",
+      "一直",
+      "一样"
+    ],
+    "correct": "一共"
+  },
+  "explanation": "«一共» suma el total: «一共多少钱？» pregunta cuánto es todo junto."
+}

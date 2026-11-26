@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-18",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.5.8",
+  "target_word_id": 553,
+  "prompt": {
+    "sentence": "你___来接我，我自己坐出租车去。",
+    "options": [
+      "不用",
+      "不行",
+      "没有",
+      "别的"
+    ],
+    "correct": "不用"
+  },
+  "explanation": "«不用» dice que algo no hace falta: no hace falta que vengas a recogerme, iré en taxi."
+}

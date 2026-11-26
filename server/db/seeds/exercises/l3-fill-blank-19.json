@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-19",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.6.1",
+  "target_word_id": 664,
+  "prompt": {
+    "sentence": "这是一本___中国历史的书。",
+    "options": [
+      "关于",
+      "为了",
+      "向",
+      "被"
+    ],
+    "correct": "关于"
+  },
+  "explanation": "«关于» presenta el tema de algo: «关于中国历史的书» es un libro sobre la historia de China."
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-22",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.6.4",
+  "target_word_id": 526,
+  "prompt": {
+    "sentence": "我的报纸___风刮走了。",
+    "options": [
+      "被",
+      "把",
+      "向",
+      "为"
+    ],
+    "correct": "被"
+  },
+  "explanation": "En una frase pasiva, «被» presenta quién hace la acción: «被风刮走了», se lo llevó el viento."
+}
