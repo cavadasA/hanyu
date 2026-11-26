@@ -88,8 +88,21 @@ function buildWordsRows() {
   return rows;
 }
 
+/**
+ * Título en español de un punto de gramática o una unidad (P5). El sílabo los
+ * titula sólo en chino; sin traducción, la build falla.
+ */
+export function spanishTitle(titles, zh, where) {
+  const es = titles[zh];
+  if (typeof es !== 'string' || es.trim() === '') {
+    throw new Error(`Falta el título en español de «${zh}» (${where}) en grammar-titles-es.json`);
+  }
+  return es;
+}
+
 function buildGrammarRows() {
   const points = readJson('grammar-points.json');
+  const titles = readJson('grammar-titles-es.json');
 
   return points.map((point) => [
     sqlInteger(point.hsk_level),
@@ -98,6 +111,7 @@ function buildGrammarRows() {
     sqlString(point.category),
     sqlString(point.detail),
     sqlString(point.title),
+    sqlString(spanishTitle(titles, point.title, `${point.hsk_level}:${point.code}`)),
     sqlString(point.pattern ?? null),
     sqlString(point.explanation ?? null),
     sqlJson(point.examples || []),
@@ -129,10 +143,12 @@ function loadCorpus() {
 }
 
 function buildUnitRows() {
+  const titles = readJson('grammar-titles-es.json');
   return readJson('units.json').map((unit, index) => [
     sqlString(unit.code),
     sqlInteger(unit.hsk_level),
     sqlString(unit.title),
+    sqlString(spanishTitle(titles, unit.title, `${unit.hsk_level}:${unit.code}`)),
     sqlString(unit.group),
     sqlString(unit.category),
     unit.patterns.length > 0
@@ -165,9 +181,9 @@ function buildUnitSql() {
   const memberships = buildUnitWordMemberships();
   const unitInsert = buildInsert(
     'unit',
-    ['code', 'hsk_level', 'title', '"group"', 'category', 'patterns', 'order_idx'],
+    ['code', 'hsk_level', 'title', 'title_es', '"group"', 'category', 'patterns', 'order_idx'],
     unitRows,
-    'on conflict (hsk_level, code) do update set title = excluded.title, patterns = excluded.patterns, order_idx = excluded.order_idx',
+    'on conflict (hsk_level, code) do update set title = excluded.title, title_es = excluded.title_es, patterns = excluded.patterns, order_idx = excluded.order_idx',
   );
 
   const wordInsert = memberships.length === 0
@@ -260,11 +276,15 @@ function buildReadingRows() {
     if (senses.issues.length > 0) {
       throw new Error(`${reading.slug}: ${senses.issues.map(issue => `${issue.kind} (frase ${issue.sentence_index}): ${issue.detail}`).join(', ')}`);
     }
+    if (typeof reading.title_es !== 'string' || reading.title_es.trim() === '') {
+      throw new Error(`${reading.slug}: falta title_es`);
+    }
     return [
     sqlString(reading.slug),
     sqlInteger(reading.hsk_level),
     sqlString(reading.format),
     sqlString(reading.title),
+    sqlString(reading.title_es),
     sqlString(reading.topic),
     sqlString(reading.series ?? null),
     sqlInteger(reading.series_index ?? null),
@@ -425,9 +445,9 @@ export function buildSeedSql() {
     ),
     buildInsert(
       'grammar_points',
-      ['hsk_level', 'code', '"group"', 'category', 'detail', 'title', 'pattern', 'explanation', 'examples', 'items', 'order_idx', 'markers', 'common_errors', 'see_also'],
+      ['hsk_level', 'code', '"group"', 'category', 'detail', 'title', 'title_es', 'pattern', 'explanation', 'examples', 'items', 'order_idx', 'markers', 'common_errors', 'see_also'],
       grammarRows,
-      'on conflict (hsk_level, code) do update set "group" = excluded."group", category = excluded.category, detail = excluded.detail, title = excluded.title, pattern = excluded.pattern, explanation = excluded.explanation, examples = excluded.examples, items = excluded.items, order_idx = excluded.order_idx, markers = excluded.markers, common_errors = excluded.common_errors, see_also = excluded.see_also',
+      'on conflict (hsk_level, code) do update set "group" = excluded."group", category = excluded.category, detail = excluded.detail, title = excluded.title, title_es = excluded.title_es, pattern = excluded.pattern, explanation = excluded.explanation, examples = excluded.examples, items = excluded.items, order_idx = excluded.order_idx, markers = excluded.markers, common_errors = excluded.common_errors, see_also = excluded.see_also',
     ),
     buildInsert(
       'grammar_prerequisite',
@@ -450,9 +470,9 @@ export function buildSeedSql() {
     ),
     buildInsert(
       'reading',
-      ['slug', 'hsk_level', 'format', 'title', 'topic', 'series', 'series_index', 'sentences', 'questions', 'target_words', 'target_grammar', 'audio_kind', 'sentence_audio'],
+      ['slug', 'hsk_level', 'format', 'title', 'title_es', 'topic', 'series', 'series_index', 'sentences', 'questions', 'target_words', 'target_grammar', 'audio_kind', 'sentence_audio'],
       readingRows,
-      'on conflict (slug) do update set hsk_level = excluded.hsk_level, format = excluded.format, title = excluded.title, topic = excluded.topic, series = excluded.series, series_index = excluded.series_index, sentences = excluded.sentences, questions = excluded.questions, target_words = excluded.target_words, target_grammar = excluded.target_grammar, audio_kind = excluded.audio_kind, sentence_audio = excluded.sentence_audio',
+      'on conflict (slug) do update set hsk_level = excluded.hsk_level, format = excluded.format, title = excluded.title, title_es = excluded.title_es, topic = excluded.topic, series = excluded.series, series_index = excluded.series_index, sentences = excluded.sentences, questions = excluded.questions, target_words = excluded.target_words, target_grammar = excluded.target_grammar, audio_kind = excluded.audio_kind, sentence_audio = excluded.sentence_audio',
     ),
     buildInsert(
       'content_item',

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildSeedSql } from './build-supabase-seed.js';
+import { buildSeedSql, spanishTitle } from './build-supabase-seed.js';
 
 describe('buildSeedSql', () => {
   const { sql, counts } = buildSeedSql();
@@ -71,7 +71,7 @@ describe('buildSeedSql', () => {
 
   it('emite la jerarquía y los ítems de gramática oficial', () => {
     expect(sql).toContain(
-      'insert into public.grammar_points (hsk_level, code, "group", category, detail, title, pattern, explanation, examples, items, order_idx, markers, common_errors, see_also)',
+      'insert into public.grammar_points (hsk_level, code, "group", category, detail, title, title_es, pattern, explanation, examples, items, order_idx, markers, common_errors, see_also)',
     );
     expect(sql).toContain('markers = excluded.markers, common_errors = excluded.common_errors, see_also = excluded.see_also');
     expect(sql).toContain("'2.2.1'");
@@ -94,6 +94,22 @@ describe('buildSeedSql', () => {
     expect(columns).toContain('audio_kind, sentence_audio');
     expect(sql).toContain('sentence_audio = excluded.sentence_audio');
     expect(sql).not.toContain('audio_url');
+  });
+
+  // P5: título en español de gramática, unidades y lecturas.
+  it('siembra title_es en gramática, unidades y lecturas', () => {
+    for (const table of ['grammar_points', 'unit', 'reading']) {
+      const columns = sql.split(`insert into public.${table} (`)[1].split(')')[0];
+      expect(columns).toContain('title_es');
+    }
+    expect(sql).toContain("'Palabras de lugar'");
+    expect(sql).toContain("'Viene la abuela'");
+    expect(sql).toContain('title_es = excluded.title_es');
+  });
+
+  it('falla si un título no tiene traducción', () => {
+    expect(() => spanishTitle({ 方位名词: 'Palabras de lugar' }, '时间副词', '2:2.7.3')).toThrow(/时间副词/);
+    expect(spanishTitle({ 方位名词: 'Palabras de lugar' }, '方位名词', '1:2.1.1')).toBe('Palabras de lugar');
   });
 
   it('siembra las unidades y sus palabras', () => {

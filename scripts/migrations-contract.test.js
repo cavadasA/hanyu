@@ -500,4 +500,15 @@ describe('contratos de migraciones', () => {
     expectSqlToContain(migration, 'alter table public.user_settings add column if not exists onboarding_completed_at timestamptz');
     expectSqlToContain(migration, 'update public.user_settings set onboarding_completed_at = coalesce(onboarding_completed_at, created_at)');
   });
+  // P5: títulos en español en las bases ya creadas, con las mismas
+  // traducciones que el seed.
+  it('añade title_es a gramática, unidades y lecturas y los rellena', () => {
+    const migration = readMigration('2026112617_spanish_titles.sql');
+
+    for (const table of ['grammar_points', 'unit', 'reading']) {
+      expectSqlToContain(migration, `alter table public.${table} add column if not exists title_es text`);
+    }
+    expectSqlToContain(migration, "('方位名词', 'Palabras de lugar')");
+    expectSqlToContain(migration, "('home-01-morning', 'Viene la abuela')");
+  });
 });
