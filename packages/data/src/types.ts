@@ -386,6 +386,10 @@ export interface UserSettings {
   request_retention: number;
   card_order: CardOrder;
   exam_date: string | null;
+  /** Para qué estudia: aprender o preparar un examen (Plan 15). */
+  goal: 'learn' | 'exam';
+  /** Nivel del examen que prepara; null si goal = 'learn'. */
+  exam_level: number | null;
   /** null mientras no se haya completado el onboarding. */
   onboarding_completed_at: string | null;
   api_key: string;

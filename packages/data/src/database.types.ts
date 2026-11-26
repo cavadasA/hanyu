@@ -1004,6 +1004,8 @@ export type Database = {
           created_at: string
           current_level: number
           exam_date: string | null
+          exam_level: number | null
+          goal: string
           onboarding_completed_at: string | null
           new_cards_per_day: number
           review_limit_per_day: number
@@ -1019,6 +1021,8 @@ export type Database = {
           created_at?: string
           current_level?: number
           exam_date?: string | null
+          exam_level?: number | null
+          goal?: string
           onboarding_completed_at?: string | null
           new_cards_per_day?: number
           review_limit_per_day?: number
@@ -1034,6 +1038,8 @@ export type Database = {
           created_at?: string
           current_level?: number
           exam_date?: string | null
+          exam_level?: number | null
+          goal?: string
           onboarding_completed_at?: string | null
           new_cards_per_day?: number
           review_limit_per_day?: number

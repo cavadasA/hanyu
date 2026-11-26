@@ -59,3 +59,52 @@ describe('settings repository · onboarding', () => {
     }
   });
 });
+
+describe('settings repository · objetivo', () => {
+  it('sin goal en la fila da learn y exam_level null', async () => {
+    const { client } = clientReturning(row);
+    const settings = await getSettings(client);
+    expect(settings.goal).toBe('learn');
+    expect(settings.exam_level).toBeNull();
+  });
+
+  it('normaliza goal inválido a learn y exam_level fuera de rango', async () => {
+    const odd = clientReturning({ ...row, goal: 'aprobar', exam_level: 9 });
+    const settings = await getSettings(odd.client);
+    expect(settings.goal).toBe('learn');
+    expect(settings.exam_level).toBeNull();
+
+    const exam = clientReturning({ ...row, goal: 'exam', exam_level: 3 });
+    const examSettings = await getSettings(exam.client);
+    expect(examSettings.goal).toBe('exam');
+    expect(examSettings.exam_level).toBe(3);
+  });
+
+  it('guarda goal exam con exam_level 3 y el nivel actual', async () => {
+    const { client, chain } = clientReturning(row);
+
+    await updateSettings({ goal: 'exam', exam_level: 3, current_level: 1 }, client);
+
+    const payload = chain.upsert.mock.calls[0][0];
+    expect(payload.goal).toBe('exam');
+    expect(payload.exam_level).toBe(3);
+    expect(payload.current_level).toBe(1);
+  });
+
+  it('con goal learn anula exam_level al guardar', async () => {
+    const { client, chain } = clientReturning({ ...row, goal: 'exam', exam_level: 2 });
+
+    await updateSettings({ goal: 'learn', exam_level: 3 }, client);
+
+    const payload = chain.upsert.mock.calls[0][0];
+    expect(payload.goal).toBe('learn');
+    expect(payload.exam_level).toBeNull();
+  });
+
+  it('pide goal y exam_level al leer', async () => {
+    const { client, chain } = clientReturning(row);
+    await getSettings(client);
+    expect(chain.select.mock.calls[0][0]).toContain('goal');
+    expect(chain.select.mock.calls[0][0]).toContain('exam_level');
+  });
+});

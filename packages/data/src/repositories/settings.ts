@@ -5,21 +5,36 @@ import { createRepositoryError, getRequiredUserId } from './shared';
 const DEFAULT_SETTINGS = {
   theme: 'light',
   support_language: 'es',
-  current_level: 2,
+  current_level: 1,
   new_cards_per_day: 10,
   review_limit_per_day: 200,
   session_size: 20,
   request_retention: 0.9,
   card_order: 'due',
   exam_date: null,
+  goal: 'learn',
+  exam_level: null,
 };
 
 const SETTINGS_COLUMNS =
-  'user_id, theme, support_language, current_level, new_cards_per_day, review_limit_per_day, session_size, request_retention, card_order, exam_date, onboarding_completed_at, created_at, updated_at';
+  'user_id, theme, support_language, current_level, new_cards_per_day, review_limit_per_day, session_size, request_retention, card_order, exam_date, goal, exam_level, onboarding_completed_at, created_at, updated_at';
 
 const ALLOWED_THEMES = new Set(['light', 'dark', 'system']);
 const ALLOWED_CARD_ORDER = new Set(['due', 'frequency']);
 const ALLOWED_SUPPORT_LANGUAGES = new Set(['es', 'en']);
+
+export type StudyGoal = 'learn' | 'exam';
+
+function normalizeGoal(value: unknown): StudyGoal {
+  return value === 'exam' ? 'exam' : 'learn';
+}
+
+/** Nivel del examen: 1–6 como current_level, y sólo con objetivo de examen. */
+function normalizeExamLevel(value: unknown, goal: StudyGoal): number | null {
+  if (goal !== 'exam' || value === null || value === undefined || value === '') return null;
+  const numeric = Number(value);
+  return Number.isInteger(numeric) && numeric >= 1 && numeric <= 6 ? numeric : null;
+}
 
 function normalizeCardOrder(value: any) {
   if (value === 'hsk_order') {
@@ -48,6 +63,8 @@ function normalizeSettings(row: any) {
     request_retention: clampDecimal(row?.request_retention, 0.7, 0.97, DEFAULT_SETTINGS.request_retention),
     card_order: normalizeCardOrder(row?.card_order),
     exam_date: normalizeExamDate(row?.exam_date),
+    goal: normalizeGoal(row?.goal),
+    exam_level: normalizeExamLevel(row?.exam_level, normalizeGoal(row?.goal)),
     onboarding_completed_at: typeof row?.onboarding_completed_at === 'string' ? row.onboarding_completed_at : null,
     api_key: '',
     created_at: row?.created_at,
@@ -167,6 +184,14 @@ function sanitizeUpdates(data: Record<string, unknown>) {
     updates.exam_date = sanitizeExamDate(data.exam_date);
   }
 
+  if (data.goal !== undefined) {
+    updates.goal = normalizeGoal(data.goal);
+  }
+
+  if (data.exam_level !== undefined) {
+    updates.exam_level = data.exam_level;
+  }
+
   if (data.onboarding_completed !== undefined) {
     updates.onboarding_completed_at = data.onboarding_completed === true ? new Date().toISOString() : null;
   }
@@ -216,11 +241,14 @@ export async function updateSettings(input: Record<string, unknown>, client: Han
   const userId = await getRequiredUserId(client);
   const existing = (await readSettingsRow(userId, client)) || (await ensureSettingsRow(userId, client));
   const updates = sanitizeUpdates(input || {});
-  const payload = {
+  const payload: Record<string, unknown> = {
     user_id: userId,
     ...(existing as object),
     ...updates,
   };
+  // El nivel del examen sólo existe con objetivo de examen (check de la base).
+  payload.goal = normalizeGoal(payload.goal);
+  payload.exam_level = normalizeExamLevel(payload.exam_level, payload.goal as StudyGoal);
 
   const { data, error } = await client
     .from('user_settings')
