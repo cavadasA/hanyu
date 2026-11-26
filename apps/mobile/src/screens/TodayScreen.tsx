@@ -120,8 +120,15 @@ const STEP_LABELS: Record<PlanStep['kind'], string> = {
   new_items: 'Palabras nuevas',
   reading: 'Lectura',
   exercises: 'Ejercicios',
-  exam: 'Práctica de examen',
+  exam: 'Simulacro HSK 2',
 };
+
+/** «Tu examen: 15 de mayo de 2027», o una invitación si aún no hay fecha. */
+function examSub(examDate: unknown): string {
+  const match = typeof examDate === 'string' ? /^(\d{4})-(\d{2})-(\d{2})/.exec(examDate) : null;
+  if (!match) return 'Cuando quieras: te dice dónde estás';
+  return `Tu examen: ${Number(match[3])} de ${MONTHS[Number(match[2]) - 1]} de ${match[1]}`;
+}
 
 /** «18 repasos», «3 en reaprendizaje», «10 palabras nuevas». */
 function countLabel(kind: PlanStep['kind'], count: number): string {
@@ -137,7 +144,7 @@ const START_LABELS: Record<PlanStep['kind'], string> = {
   new_items: 'Empezar a aprender',
   reading: 'Empezar lectura',
   exercises: 'Empezar ejercicios',
-  exam: 'Empezar examen',
+  exam: 'Hacer un simulacro',
 };
 
 function planStepTask(
@@ -180,7 +187,9 @@ function planStepTask(
     primary,
     sub: step.status === 'unavailable'
       ? unavailableToText(step.reason, step.kind)
-      : progressSub,
+      : step.kind === 'exam'
+        ? examSub(payload.exam_date)
+        : progressSub,
     why,
     unitTitle,
     unitTitleEs,
@@ -419,6 +428,9 @@ export default function TodayScreen() {
           }, router);
         } else if (step.kind === 'exercises') {
           openInTab('/practice/exercises', router);
+        } else if (step.kind === 'exam') {
+          // El simulacro vive fuera de las pestañas (P4): ruta raíz /exam.
+          router.push('/exam/next');
         } else if (step.kind === 'reading') {
           openReading(typeof payload.id === 'string' ? payload.id : undefined, payload.assisted === true);
         } else {
@@ -428,7 +440,8 @@ export default function TodayScreen() {
       }))
     : legacyTasks;
 
-  const nextPendingKey = tasks.find((task) => task.status === 'ready' && !task.done)?.key;
+  // El simulacro es opcional y dura casi una hora: nunca se destaca como lo siguiente.
+  const nextPendingKey = tasks.find((task) => task.status === 'ready' && !task.done && task.key !== 'exam')?.key;
 
   return (
     <Screen

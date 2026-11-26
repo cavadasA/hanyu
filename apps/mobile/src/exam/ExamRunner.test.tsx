@@ -101,6 +101,13 @@ describe('ExamRunner', () => {
     expect(screen.getByText(/60 %/)).toBeTruthy();
   });
 
+  // P4: la pantalla previa prepara para casi una hora seguida.
+  it('antes de empezar pide auriculares y un sitio tranquilo', async () => {
+    await render(<ExamRunner formCode={null} />);
+    await waitFor(() => expect(screen.getByLabelText('Empezar')).toBeTruthy());
+    expect(screen.getByText('Ponte auriculares y busca un sitio tranquilo: son unos 55 minutos seguidos.')).toBeTruthy();
+  });
+
   it('en L1, al llegar el reloj al at_ms de la pregunta 3 se activa sin ningún toque', async () => {
     await start();
     expect(screen.getByText('Ahora: instrucciones')).toBeTruthy();

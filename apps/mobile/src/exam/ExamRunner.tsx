@@ -257,6 +257,9 @@ export function ExamRunner({ formCode }: { formCode: string | null }) {
           <Text style={{ color: colors.textMuted }}>
             听力 unos 17 min (sin pausas), 3 min de hoja de respuestas, 阅读 25 min y 书写 10 min. Sin pinyin al tocar ni traducción.
           </Text>
+          <Text style={{ color: colors.text }}>
+            Ponte auriculares y busca un sitio tranquilo: son unos 55 minutos seguidos.
+          </Text>
           {form.repeated ? (
             <Text style={{ color: colors.textMuted }}>Ya hiciste esta forma: el resultado no contará como estimación de nivel.</Text>
           ) : null}

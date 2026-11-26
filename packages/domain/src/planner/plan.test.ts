@@ -40,11 +40,17 @@ describe('buildDailyPlan', () => {
     expect(reading?.payload?.id).toBe('r1');
   });
 
-  it('no propone la práctica de examen sin fecha objetivo', () => {
+  // P4: el simulacro se ofrece en Hoy sin exigir antes una fecha de examen.
+  it('ofrece el simulacro aunque no haya fecha de examen', () => {
     const exam = buildDailyPlan(base).steps.find((step) => step.kind === 'exam');
 
-    expect(exam?.status).toBe('unavailable');
-    expect(exam?.reason).toBe('no_exam_date');
+    expect(exam).toMatchObject({ status: 'ready', payload: { exam_date: null } });
+  });
+
+  it('con fecha de examen, el paso la lleva', () => {
+    const exam = buildDailyPlan({ ...base, exam_date: '2027-05-15' }).steps.find((step) => step.kind === 'exam');
+
+    expect(exam).toMatchObject({ status: 'ready', payload: { exam_date: '2027-05-15' } });
   });
 
   it('omite las palabras nuevas cuando el cupo diario está agotado', () => {

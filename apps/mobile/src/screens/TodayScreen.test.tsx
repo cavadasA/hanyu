@@ -380,4 +380,33 @@ describe('TodayScreen', () => {
     expect(screen.getByText('离合词')).toBeTruthy();
     expect(screen.getByText('Verbos separables')).toBeTruthy();
   });
+
+  // P4: «Empezar examen» abría Repasos en modo Repasar; ahora el paso es el
+  // simulacro, sin exigir fecha, y no se destaca como lo siguiente por hacer.
+  it('el paso de examen abre el simulacro, con o sin fecha, sin destacarse', async () => {
+    mockGetToday.mockResolvedValue({
+      ...payload,
+      steps: [{ kind: 'exam', status: 'ready', payload: { exam_date: null } }],
+    });
+    mockGetDashboard.mockResolvedValue(dashboard);
+
+    await renderToday();
+
+    expect(screen.getByText('Simulacro HSK 2')).toBeTruthy();
+    expect(screen.getByText('Cuando quieras: te dice dónde estás')).toBeTruthy();
+    await fireEvent.press(screen.getByText('Hacer un simulacro'));
+    expect(mockPush).toHaveBeenLastCalledWith('/exam/next');
+  });
+
+  it('con fecha de examen, el paso la dice', async () => {
+    mockGetToday.mockResolvedValue({
+      ...payload,
+      steps: [{ kind: 'exam', status: 'ready', payload: { exam_date: '2027-05-15' } }],
+    });
+    mockGetDashboard.mockResolvedValue(dashboard);
+
+    await renderToday();
+
+    expect(screen.getByText('Tu examen: 15 de mayo de 2027')).toBeTruthy();
+  });
 });

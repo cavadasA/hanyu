@@ -232,11 +232,9 @@ export function buildDailyPlan(input: DailyPlanInput): { steps: PlanStep[] } {
           },
   );
 
-  steps.push(
-    input.exam_date
-      ? { kind: 'exam', status: 'ready', payload: { exam_date: input.exam_date } }
-      : { kind: 'exam', status: 'unavailable', reason: 'no_exam_date' },
-  );
+  // El simulacro se ofrece siempre (P4 de la auditoría UX): antes exigía
+  // escribir una fecha de examen en Tú. La fecha, si la hay, va en el paso.
+  steps.push({ kind: 'exam', status: 'ready', payload: { exam_date: input.exam_date } });
 
   return { steps };
 }
