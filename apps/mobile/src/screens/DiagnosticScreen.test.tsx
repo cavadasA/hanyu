@@ -4,6 +4,7 @@ import DiagnosticScreen from './DiagnosticScreen';
 const mockGetWords = jest.fn();
 const mockSubmitDiagnostic = jest.fn();
 const mockCreateStudyPlan = jest.fn();
+const mockGetSettings = jest.fn();
 
 jest.mock('../lib/data', () => ({
   getData: () => ({
@@ -12,6 +13,7 @@ jest.mock('../lib/data', () => ({
       submitDiagnostic: (results: unknown) => mockSubmitDiagnostic(results),
       createStudyPlan: (levels: number[]) => mockCreateStudyPlan(levels),
     },
+    settings: { getSettings: () => mockGetSettings() },
   }),
 }));
 
@@ -26,6 +28,7 @@ async function renderDiagnostic() {
 describe('DiagnosticScreen', () => {
   beforeEach(() => {
     mockGetWords.mockReset();
+    mockGetSettings.mockReset().mockResolvedValue({ current_level: 3 });
     mockSubmitDiagnostic.mockReset().mockResolvedValue({ suspended: 1, queued: 1 });
     mockCreateStudyPlan.mockReset().mockResolvedValue({ deck_id: 'd1', scope_size: 504 });
     mockGetWords.mockImplementation(({ level }: { level: number }) =>
@@ -41,10 +44,17 @@ describe('DiagnosticScreen', () => {
     );
   });
 
-  it('crea el plan de estudio antes de preguntar nada', async () => {
+  it('crea el plan del nivel actual antes de preguntar nada', async () => {
     await renderDiagnostic();
 
-    expect(mockCreateStudyPlan).toHaveBeenCalledWith([1, 2]);
+    expect(mockCreateStudyPlan).toHaveBeenCalledWith([3]);
+  });
+
+  it('sin ajustes legibles, crea el plan de HSK 1', async () => {
+    mockGetSettings.mockRejectedValue(new Error('sin red'));
+    await renderDiagnostic();
+
+    expect(mockCreateStudyPlan).toHaveBeenCalledWith([1]);
   });
 
   it('manda lo reconocido y lo no reconocido con su marca', async () => {

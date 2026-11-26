@@ -8,7 +8,8 @@ import { Button } from '../ui/Button';
 import { Card } from '../ui/Card';
 import { ErrorBanner } from '../ui/ErrorBanner';
 
-export const TARGET_LEVELS: HskLevel[] = [1, 2];
+/** Niveles de las palabras del diagnóstico. El que abarca HSK 1–3 es del Plan 16. */
+export const DIAGNOSTIC_LEVELS: HskLevel[] = [1, 2];
 const SAMPLE_SIZE = 12;
 
 export type DiagnosticAnswer = { word_id: number; known: boolean };
@@ -18,7 +19,7 @@ export type DiagnosticAnswer = { word_id: number; known: boolean };
  * enseña como nuevo. Siempre se puede saltar: obligar a un cuestionario antes
  * del primer valor es una de las anti-referencias de PRODUCT.md.
  */
-export function DiagnosticStep({ onDone }: { onDone(results: DiagnosticAnswer[]): void }) {
+export function DiagnosticStep({ onDone }: { onDone(results: DiagnosticAnswer[], words: Word[]): void }) {
   const { colors } = useTheme();
   const [words, setWords] = useState<Word[] | null>(null);
   const [index, setIndex] = useState(0);
@@ -28,10 +29,10 @@ export function DiagnosticStep({ onDone }: { onDone(results: DiagnosticAnswer[])
   const load = useCallback(async () => {
     setError('');
     try {
-      const baseSize = Math.floor(SAMPLE_SIZE / TARGET_LEVELS.length);
-      const remainder = SAMPLE_SIZE % TARGET_LEVELS.length;
+      const baseSize = Math.floor(SAMPLE_SIZE / DIAGNOSTIC_LEVELS.length);
+      const remainder = SAMPLE_SIZE % DIAGNOSTIC_LEVELS.length;
       const pages = await Promise.all(
-        TARGET_LEVELS.map((level, levelIndex) =>
+        DIAGNOSTIC_LEVELS.map((level, levelIndex) =>
           getData().words.getWords({
             level,
             page_size: baseSize + (levelIndex < remainder ? 1 : 0),
@@ -56,7 +57,7 @@ export function DiagnosticStep({ onDone }: { onDone(results: DiagnosticAnswer[])
     setAnswers(next);
 
     if (index + 1 >= (words?.length ?? 0)) {
-      onDone(next);
+      onDone(next, words ?? []);
       return;
     }
 
@@ -67,7 +68,7 @@ export function DiagnosticStep({ onDone }: { onDone(results: DiagnosticAnswer[])
     return (
       <View style={styles.container}>
         <ErrorBanner message={error} onRetry={load} />
-        <Button label="Saltar" variant="outline" onPress={() => onDone([])} />
+        <Button label="Saltar" variant="outline" onPress={() => onDone([], [])} />
       </View>
     );
   }
@@ -93,7 +94,7 @@ export function DiagnosticStep({ onDone }: { onDone(results: DiagnosticAnswer[])
         <Button label="Ya la sé" onPress={() => answer(true)} />
       </View>
 
-      <Button label="Saltar" variant="outline" onPress={() => onDone(answers)} />
+      <Button label="Saltar" variant="outline" onPress={() => onDone(answers, words)} />
     </View>
   );
 }

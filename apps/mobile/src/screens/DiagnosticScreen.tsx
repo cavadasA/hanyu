@@ -3,7 +3,7 @@ import { ActivityIndicator } from 'react-native';
 import { useRouter } from 'expo-router';
 import { toUserMessage } from '@hanyu/data';
 import { getData } from '../lib/data';
-import { DiagnosticStep, TARGET_LEVELS, type DiagnosticAnswer } from '../onboarding/DiagnosticStep';
+import { DiagnosticStep, type DiagnosticAnswer } from '../onboarding/DiagnosticStep';
 import { ErrorBanner } from '../ui/ErrorBanner';
 import { Screen } from '../ui/Screen';
 
@@ -16,8 +16,12 @@ export default function DiagnosticScreen() {
     setError('');
     try {
       // El plan se crea antes de preguntar nada: si el usuario se salta el
-      // diagnóstico, la app ya tiene con qué trabajar.
-      await getData().flashcards.createStudyPlan(TARGET_LEVELS);
+      // diagnóstico, la app ya tiene con qué trabajar. Es el del nivel actual
+      // (Plan 15); sin ajustes legibles, HSK 1.
+      const level = await getData().settings.getSettings()
+        .then((settings) => Number(settings.current_level) || 1)
+        .catch(() => 1);
+      await getData().flashcards.createStudyPlan([level]);
       setReady(true);
     } catch (caught) {
       setError(toUserMessage(caught));
