@@ -11,9 +11,10 @@ const mockSaveReadingProgress = jest.fn();
 const mockSpeakSentences = jest.fn();
 const mockStop = jest.fn();
 let mockReadingId = 'reading-1';
+let mockPinyinParam: string | undefined;
 
 jest.mock('expo-router', () => ({
-  useLocalSearchParams: () => ({ id: mockReadingId }),
+  useLocalSearchParams: () => ({ id: mockReadingId, pinyin: mockPinyinParam }),
 }));
 
 jest.mock('../lib/data', () => ({
@@ -51,6 +52,7 @@ describe('ReadingDetailScreen', () => {
     mockSpeakSentences.mockReset();
     mockStop.mockReset();
     mockReadingId = 'reading-1';
+    mockPinyinParam = undefined;
   });
 
   it('loads a reading, toggles pinyin, and submits answers once', async () => {
@@ -361,6 +363,18 @@ describe('ReadingDetailScreen', () => {
 
     await waitFor(() => expect(view.getByText('奶奶来了')).toBeTruthy());
     expect(view.getByText('Viene la abuela')).toBeTruthy();
+  });
+
+  // P7: la lectura con ayuda que propone Hoy se abre con el pinyin visible.
+  it('con pinyin=1 arranca con el pinyin visible, y se puede ocultar', async () => {
+    mockPinyinParam = '1';
+    mockGetReading.mockResolvedValue(readingForAudio());
+
+    const view = await render(<ReadingDetailScreen />);
+
+    await waitFor(() => expect(view.getByRole('button', { name: 'Ocultar pinyin' })).toBeTruthy());
+    await fireEvent.press(view.getByRole('button', { name: 'Ocultar pinyin' }));
+    expect(view.getByRole('button', { name: 'Mostrar pinyin' })).toBeTruthy();
   });
 
   it('muestra el error al fallar el marcador', async () => {

@@ -17,7 +17,7 @@ import { ErrorBanner } from '../ui/ErrorBanner';
 import { Screen } from '../ui/Screen';
 
 export function ReadingDetailScreen() {
-  const params = useLocalSearchParams<{ id?: string | string[] }>();
+  const params = useLocalSearchParams<{ id?: string | string[]; pinyin?: string | string[] }>();
   const id = Array.isArray(params.id) ? params.id[0] : params.id;
   const { colors } = useTheme();
   const readingsApi = useRef(getData().readings);
@@ -26,7 +26,8 @@ export function ReadingDetailScreen() {
   const [reading, setReading] = useState<ReadingDetail | null>(null);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [result, setResult] = useState<ReadingResult | null>(null);
-  const [showPinyin, setShowPinyin] = useState(false);
+  // pinyin=1: la lectura con ayuda que propone Hoy (P7) se abre con el pinyin visible.
+  const [showPinyin, setShowPinyin] = useState(() => [params.pinyin].flat()[0] === '1');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);

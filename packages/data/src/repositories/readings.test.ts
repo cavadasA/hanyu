@@ -505,6 +505,27 @@ describe('getReadingPlannerInput', () => {
     expect(input.known_word_ids).toEqual([1]);
   });
 
+  // P7: las palabras en repaso que aún no llegan a «conocidas» cuentan para
+  // elegir la lectura con ayuda.
+  it('separa las palabras en estudio de las conocidas', async () => {
+    const client = plannerClient({
+      readings: catalog,
+      tokensByReading: {
+        r1: [
+          { id: 't0', text: '我', type: 'word', word: { id: 1, hanzi: '我', in_srs: true } },
+          { id: 't1', text: '书', type: 'word', word: { id: 3, hanzi: '书', in_srs: true } },
+          { id: 't2', text: '看', type: 'word', word: { id: 4, hanzi: '看', in_srs: false } },
+        ],
+      },
+      states: [{ target_id: 1, stability: 31 }, { target_id: 3, stability: 4 }],
+    });
+
+    const input = await getReadingPlannerInput(2, 'u1', client as never);
+
+    expect(input.known_word_ids).toEqual([1]);
+    expect(input.learning_word_ids).toEqual([3]);
+  });
+
   it('saca las lecturas vistas hace poco del evento que markRead escribe', async () => {
     const client = plannerClient({
       readings: catalog,

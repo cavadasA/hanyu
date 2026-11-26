@@ -366,6 +366,23 @@ describe('getToday', () => {
     expect((today.reading.next as any)?.slug).toBe('r2');
   });
 
+  // P7: sin lectura ideal, la más asequible de las que quedan, con ayuda.
+  it('sin lectura ideal propone, con ayuda, la que más palabras en estudio tiene y no está leída', async () => {
+    const inSrs = (ids: number[]) => tokensFor(ids).map(token => ({ ...token, word: { ...token.word, in_srs: true } }));
+    const client = clientFor({
+      readings: [...CATALOG, { ...CATALOG[1], slug: 'r3', title: 'Otra' }],
+      tokensByReading: { r1: inSrs([50, 51]), r2: tokensFor([60, 61]), r3: inSrs([50, 61]) },
+      states: [{ target_id: 50, stability: 2 }, { target_id: 51, stability: 2 }],
+      progress: [{ reading_slug: 'r1', finished_at: '2026-09-04T10:00:00Z' }],
+    });
+
+    const today = await getToday(client);
+    const reading = today.steps.find(step => step.kind === 'reading');
+
+    expect(reading).toMatchObject({ status: 'ready', payload: { id: 'r3', assisted: true } });
+    expect((today.reading.next as any)?.slug).toBe('r3');
+  });
+
   it('la tarjeta de hoy muestra la lectura que el plan eligió', async () => {
     const client = clientFor({
       readings: CATALOG,

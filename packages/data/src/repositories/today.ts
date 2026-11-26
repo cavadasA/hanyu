@@ -139,6 +139,7 @@ export async function getToday(client: HanyuClient) {
       queue.map(row => Number(row.word_id)).filter(id => Number.isFinite(id)),
     )],
     known_word_ids: readingInput.known_word_ids,
+    learning_word_ids: readingInput.learning_word_ids,
     recent_content_ids: readingInput.recent_content_ids,
     covered_topics: readingInput.covered_topics,
   };
@@ -173,6 +174,7 @@ export async function getToday(client: HanyuClient) {
     // Hay catálogo pero no se ha podido puntuar: el paso lo dice en vez de
     // afirmar que no hay lecturas.
     readings_unavailable: readingInput.rows.length > 0 && readingInput.rankable.length === 0,
+    finished_reading_ids: readingInput.finished_slugs,
     // El banco de ejercicios todavía no se rankea, pero la unidad activa tiene su
     // sesión de ejercicios en Practice: el paso lleva allí con la meta del día.
     exercises: [],

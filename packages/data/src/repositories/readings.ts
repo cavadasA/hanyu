@@ -382,6 +382,8 @@ export interface ReadingPlannerInput {
   /** Lo que `rankContent` puntúa. Vacío si no se pudo tokenizar. */
   rankable: Array<{ id: string; topic: string | null; word_ids: number[] }>;
   known_word_ids: number[];
+  /** En el SRS pero sin llegar a «conocidas»: el planificador las usa para la lectura con ayuda. */
+  learning_word_ids: number[];
   recent_content_ids: string[];
   covered_topics: string[];
   finished_slugs: string[];
@@ -391,6 +393,7 @@ const EMPTY_PLANNER_INPUT: ReadingPlannerInput = {
   rows: [],
   rankable: [],
   known_word_ids: [],
+  learning_word_ids: [],
   recent_content_ids: [],
   covered_topics: [],
   finished_slugs: [],
@@ -481,6 +484,7 @@ export async function getReadingPlannerInput(
   ]);
 
   const known = new Set<number>();
+  const learning = new Set<number>();
   const rankable: ReadingPlannerInput['rankable'] = [];
 
   for (const summary of summaries) {
@@ -489,6 +493,9 @@ export async function getReadingPlannerInput(
 
     for (const id of knownFromTokens(tokens)) {
       known.add(id);
+    }
+    for (const token of tokens) {
+      if (token.status === 'learning' && token.word) learning.add(token.word.id);
     }
 
     // Por forma distinta y no por aparición: `rankContent` divide sobre la
@@ -519,6 +526,7 @@ export async function getReadingPlannerInput(
     rows,
     rankable,
     known_word_ids: [...known],
+    learning_word_ids: [...learning],
     recent_content_ids: recent,
     covered_topics: coveredTopics,
     finished_slugs: finishedSlugs,

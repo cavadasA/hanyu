@@ -385,10 +385,23 @@ export default function TodayScreen() {
           done: isDone(today.reading.completed, today.reading.target),
           status: 'ready',
           cta: 'Empezar lectura',
-          go: () => openInTab('/practice/readings', router),
+          go: () => openReading(today.reading.next?.slug),
         },
       ]
     : [];
+
+  // «Empezar lectura» abre la lectura que propone el plan (H22), con el pinyin
+  // visible si es una lectura con ayuda (P7). Sin lectura concreta, la lista.
+  function openReading(slug: string | undefined, assisted = false) {
+    if (!slug) {
+      openInTab('/practice/readings', router);
+      return;
+    }
+    openInTab({
+      pathname: '/practice/readings/[id]',
+      params: assisted ? { id: slug, pinyin: '1' } : { id: slug },
+    }, router);
+  }
 
   const planSteps = Array.isArray((today as (TodayPayload & { steps?: unknown }) | null)?.steps)
     ? (today as TodayPayload).steps
@@ -407,7 +420,7 @@ export default function TodayScreen() {
         } else if (step.kind === 'exercises') {
           openInTab('/practice/exercises', router);
         } else if (step.kind === 'reading') {
-          openInTab('/practice/readings', router);
+          openReading(typeof payload.id === 'string' ? payload.id : undefined, payload.assisted === true);
         } else {
           // Reviews abre en el modo del paso: «Start learning» abría en modo Review.
           router.push(studyModeHref(step.kind === 'new_items' ? 'learn' : 'review'));

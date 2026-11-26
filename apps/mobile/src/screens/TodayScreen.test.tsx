@@ -157,7 +157,44 @@ describe('TodayScreen', () => {
     expect(mockPush).toHaveBeenLastCalledWith('/practice/exercises', { withAnchor: true });
 
     await fireEvent.press(screen.getByText('Empezar lectura'));
-    expect(mockPush).toHaveBeenLastCalledWith('/practice/readings', { withAnchor: true });
+    expect(mockPush).toHaveBeenLastCalledWith(
+      { pathname: '/practice/readings/[id]', params: { id: 'r1' } },
+      { withAnchor: true },
+    );
+  });
+
+  // H22: «Empezar lectura» abría la lista y no la lectura que proponía el plan.
+  it('«Empezar lectura» abre la lectura propuesta, con pinyin si es con ayuda', async () => {
+    mockGetToday.mockResolvedValue({
+      ...payload,
+      steps: [{ kind: 'reading', status: 'ready', payload: { id: 'casa-03', assisted: true }, why: [{ kind: 'with_help', ratio: 0.4 }] }],
+    });
+    mockGetDashboard.mockResolvedValue(dashboard);
+
+    await renderToday();
+
+    expect(screen.getByText('Con el pinyin activado para ayudarte: conoces el 40 % de las palabras')).toBeTruthy();
+    await fireEvent.press(screen.getByText('Empezar lectura'));
+    expect(mockPush).toHaveBeenLastCalledWith(
+      { pathname: '/practice/readings/[id]', params: { id: 'casa-03', pinyin: '1' } },
+      { withAnchor: true },
+    );
+  });
+
+  it('una lectura ideal se abre sin forzar el pinyin', async () => {
+    mockGetToday.mockResolvedValue({
+      ...payload,
+      steps: [{ kind: 'reading', status: 'ready', payload: { id: 'casa-03' } }],
+    });
+    mockGetDashboard.mockResolvedValue(dashboard);
+
+    await renderToday();
+    await fireEvent.press(screen.getByText('Empezar lectura'));
+
+    expect(mockPush).toHaveBeenLastCalledWith(
+      { pathname: '/practice/readings/[id]', params: { id: 'casa-03' } },
+      { withAnchor: true },
+    );
   });
 
   it('shows active session banner when a review is in progress', async () => {
