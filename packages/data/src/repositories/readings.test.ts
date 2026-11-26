@@ -507,6 +507,18 @@ describe('getReadingPlannerInput', () => {
 
   // P7: las palabras en repaso que aún no llegan a «conocidas» cuentan para
   // elegir la lectura con ayuda.
+  // Un alumno de HSK 2 que empieza lee mejor las de HSK 1: el plan mira su
+  // nivel y el anterior.
+  it('pide las lecturas del nivel actual y del anterior', async () => {
+    const two = plannerClient({ readings: catalog, tokensByReading: { r1: [], r2: [] } });
+    await getReadingPlannerInput(2, 'u1', two as never);
+    expect(two.chains.reading.in).toHaveBeenCalledWith('hsk_level', [1, 2]);
+
+    const one = plannerClient({ readings: catalog, tokensByReading: { r1: [], r2: [] } });
+    await getReadingPlannerInput(1, 'u1', one as never);
+    expect(one.chains.reading.in).toHaveBeenCalledWith('hsk_level', [1]);
+  });
+
   it('separa las palabras en estudio de las conocidas', async () => {
     const client = plannerClient({
       readings: catalog,

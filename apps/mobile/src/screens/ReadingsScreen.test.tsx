@@ -52,8 +52,6 @@ describe('ReadingsScreen', () => {
       topic: 'compras',
     }));
     expect(view.queryByRole('button', { name: 'Generate reading' })).toBeNull();
-    expect(view.queryByRole('button', { name: 'HSK 1' })).toBeNull();
-    expect(view.queryByRole('button', { name: 'HSK 3' })).toBeNull();
   });
 
   it('muestra cobertura y estado de progreso sin ocultar lecturas difíciles', async () => {
@@ -117,5 +115,18 @@ describe('ReadingsScreen', () => {
     await waitFor(() => expect(view.getByText('Viene la abuela')).toBeTruthy());
     expect(view.getByText('奶奶来了')).toBeTruthy();
     expect(view.getByRole('button', { name: '奶奶来了 · Viene la abuela' })).toBeTruthy();
+  });
+
+  // Hay lecturas de HSK 1 (para empezar) y de HSK 3, no sólo de HSK 2.
+  it('ofrece lecturas de HSK 1, 2 y 3', async () => {
+    mockGetReadings.mockResolvedValue([]);
+    const view = await render(<ReadingsScreen />);
+
+    await waitFor(() => expect(mockGetReadings).toHaveBeenCalled());
+    for (const level of ['HSK 1', 'HSK 2', 'HSK 3']) {
+      expect(view.getByRole('button', { name: level })).toBeTruthy();
+    }
+    await fireEvent.press(view.getByRole('button', { name: 'HSK 1' }));
+    await waitFor(() => expect(mockGetReadings).toHaveBeenLastCalledWith(expect.objectContaining({ level: 1 })));
   });
 });

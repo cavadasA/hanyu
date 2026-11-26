@@ -11,7 +11,7 @@ import { EmptyState } from '../ui/EmptyState';
 import { ErrorBanner } from '../ui/ErrorBanner';
 import { Screen } from '../ui/Screen';
 
-const LEVELS: HskLevel[] = [2];
+const LEVELS: HskLevel[] = [1, 2, 3];
 const TOPICS: Array<{ value?: string; label: string }> = [
   { label: 'Todos los temas' },
   { value: 'compras', label: 'compras' },

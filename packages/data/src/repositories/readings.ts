@@ -458,10 +458,14 @@ export async function getReadingPlannerInput(
   userId: string,
   client: HanyuClient,
 ): Promise<ReadingPlannerInput> {
+  // El nivel actual y el anterior: a quien empieza HSK 2, las de HSK 1 le son
+  // las asequibles. El catálogo va por nivel, así que a igualdad gana la más fácil.
+  const levels = level > 1 ? [level - 1, level] : [level];
   const query: any = client
     .from('reading')
     .select(READING_SELECT)
-    .eq('hsk_level', level)
+    .in('hsk_level', levels)
+    .order('hsk_level', { ascending: true })
     .order('series', { ascending: true, nullsFirst: false })
     .order('series_index', { ascending: true, nullsFirst: false })
     .order('slug');
