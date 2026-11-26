@@ -19,7 +19,7 @@ type Goal = 'learn' | 'exam';
 
 const STARTS: { key: Start; label: string; hint: string }[] = [
   { key: 'zero', label: 'Empiezo de cero', hint: 'Empezarás por HSK 1, desde la primera palabra.' },
-  { key: 'some', label: 'Ya sé algo', hint: 'Un diagnóstico de un minuto te ubica y quita lo que ya sabes.' },
+  { key: 'some', label: 'Ya sé algo', hint: 'Un diagnóstico de un minuto te ubica entre HSK 1 y HSK 3 y quita lo que ya sabes.' },
   { key: 'pick', label: 'Elijo mi nivel', hint: 'Si ya sabes en qué nivel HSK estás.' },
 ];
 

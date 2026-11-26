@@ -1,3 +1,4 @@
+import { placeFromDiagnostic as placeLevels } from '@hanyu/domain';
 import type { DiagnosticAnswer } from './DiagnosticStep';
 
 /**
@@ -7,18 +8,18 @@ import type { DiagnosticAnswer } from './DiagnosticStep';
 export const OFFERED_LEVELS = [1, 2, 3] as const;
 export type OfferedLevel = (typeof OFFERED_LEVELS)[number];
 
-/** Palabras de HSK 1 reconocidas, de las 6 del diagnóstico, para empezar en HSK 2. */
-const KNOWN_HSK1_TO_SKIP = 5;
-
 /**
- * Ubicación con el diagnóstico de siempre (12 palabras de HSK 1 y 2): quien
- * reconoce casi todo HSK 1 empieza en HSK 2; el resto, en HSK 1. El diagnóstico
- * que abarca HSK 1–3 es del Plan 16.
+ * Ubicación con el diagnóstico multinivel (Plan 16): las reglas son las del
+ * dominio (`placeFromDiagnostic` de @hanyu/domain); aquí se pone a cada
+ * respuesta el nivel de su palabra. Las palabras sin nivel conocido no cuentan.
  */
 export function placeFromDiagnostic(
   answers: DiagnosticAnswer[],
   levelOf: (wordId: number) => number | undefined,
-): 1 | 2 {
-  const knownHsk1 = answers.filter((entry) => entry.known && levelOf(entry.word_id) === 1).length;
-  return knownHsk1 >= KNOWN_HSK1_TO_SKIP ? 2 : 1;
+): OfferedLevel {
+  const withLevel = answers.flatMap((entry) => {
+    const level = levelOf(entry.word_id);
+    return level === undefined ? [] : [{ level, known: entry.known }];
+  });
+  return placeLevels(withLevel, OFFERED_LEVELS) as OfferedLevel;
 }

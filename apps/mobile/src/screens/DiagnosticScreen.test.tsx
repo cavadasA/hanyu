@@ -31,15 +31,16 @@ describe('DiagnosticScreen', () => {
     mockGetSettings.mockReset().mockResolvedValue({ current_level: 3 });
     mockSubmitDiagnostic.mockReset().mockResolvedValue({ suspended: 1, queued: 1 });
     mockCreateStudyPlan.mockReset().mockResolvedValue({ deck_id: 'd1', scope_size: 504 });
-    mockGetWords.mockImplementation(({ level }: { level: number }) =>
+    mockGetWords.mockImplementation(({ level, page = 1 }: { level: number; page?: number }) =>
       Promise.resolve({
         items: [{
-          id: level === 1 ? 1 : 2,
-          hanzi: level === 1 ? '字一' : '字二',
+          id: level * 1000 + page,
+          hanzi: `字${level}-${page}`,
           pinyin: 'zì',
           meaning_es: 'carácter',
           hsk_level: level,
         }],
+        total: 300,
       }),
     );
   });
@@ -62,10 +63,11 @@ describe('DiagnosticScreen', () => {
 
     await fireEvent.press(screen.getByText('Ya la sé'));
     await fireEvent.press(screen.getByText('No la sé'));
+    await fireEvent.press(screen.getByText('Saltar'));
 
     expect(mockSubmitDiagnostic).toHaveBeenCalledWith([
-      { word_id: 1, known: true },
-      { word_id: 2, known: false },
+      { word_id: 1026, known: true },
+      { word_id: 1076, known: false },
     ]);
   });
 
@@ -77,22 +79,13 @@ describe('DiagnosticScreen', () => {
     expect(mockSubmitDiagnostic).toHaveBeenCalledWith([]);
   });
 
-  it('reparte la muestra entre los dos niveles objetivo', async () => {
-    mockGetWords.mockImplementation(({ level, page_size }: { level: number; page_size: number }) =>
-      Promise.resolve({
-        items: Array.from({ length: page_size }, (_, index) => ({
-          id: level * 100 + index,
-          hanzi: `字${level}-${index}`,
-          pinyin: 'zì',
-          meaning_es: 'carácter',
-          hsk_level: level,
-        })),
-      }),
-    );
-
+  it('empieza por seis palabras de HSK 1 repartidas por frecuencia (Plan 16)', async () => {
     await renderDiagnostic();
 
-    expect(mockGetWords).toHaveBeenNthCalledWith(1, { level: 1, page_size: 6 });
-    expect(mockGetWords).toHaveBeenNthCalledWith(2, { level: 2, page_size: 6 });
+    expect(mockGetWords).toHaveBeenCalledWith({ level: 1, page: 1, page_size: 1 });
+    for (const page of [26, 76, 126, 176, 226, 276]) {
+      expect(mockGetWords).toHaveBeenCalledWith({ level: 1, page, page_size: 1 });
+    }
+    expect(mockGetWords).not.toHaveBeenCalledWith(expect.objectContaining({ level: 2 }));
   });
 });

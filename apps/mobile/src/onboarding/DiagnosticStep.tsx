@@ -1,88 +1,117 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { toUserMessage, type HskLevel, type Word } from '@hanyu/data';
+import {
+  DIAGNOSTIC_WORDS_PER_LEVEL,
+  diagnosticPositions,
+  nextDiagnosticLevel,
+  type DiagnosticLevelAnswer,
+} from '@hanyu/domain';
 import { getData } from '../lib/data';
 import { tokens } from '../theme/tokens';
 import { useTheme } from '../theme/ThemeProvider';
 import { Button } from '../ui/Button';
 import { Card } from '../ui/Card';
 import { ErrorBanner } from '../ui/ErrorBanner';
+import { OFFERED_LEVELS } from './placement';
 
-/** Niveles de las palabras del diagnóstico. El que abarca HSK 1–3 es del Plan 16. */
-export const DIAGNOSTIC_LEVELS: HskLevel[] = [1, 2];
-const SAMPLE_SIZE = 12;
+/** Niveles del diagnóstico (Plan 16): los que la app ofrece, de HSK 1 a 3. */
+export const DIAGNOSTIC_LEVELS: readonly number[] = OFFERED_LEVELS;
 
 export type DiagnosticAnswer = { word_id: number; known: boolean };
 
 /**
- * Doce palabras de HSK 1 y 2: «Ya la sé» o «No la sé». Lo reconocido no se
- * enseña como nuevo. Siempre se puede saltar: obligar a un cuestionario antes
- * del primer valor es una de las anti-referencias de PRODUCT.md.
+ * Seis palabras de la lista de frecuencia del nivel, repartidas por toda ella:
+ * sólo las más frecuentes las reconoce casi cualquiera.
+ */
+async function sampleLevel(level: number): Promise<Word[]> {
+  const words = getData().words;
+  const first = await words.getWords({ level: level as HskLevel, page: 1, page_size: 1 });
+  const positions = diagnosticPositions(Number(first.total) || 0, DIAGNOSTIC_WORDS_PER_LEVEL);
+  const pages = await Promise.all(
+    positions.map((position) => words.getWords({ level: level as HskLevel, page: position + 1, page_size: 1 })),
+  );
+  return pages.flatMap((page) => page.items ?? []).slice(0, DIAGNOSTIC_WORDS_PER_LEVEL);
+}
+
+/**
+ * Diagnóstico adaptativo de HSK 1 a 3 (Plan 16): seis palabras por nivel,
+ * «Ya la sé» o «No la sé». Quien supera un nivel pasa al siguiente; quien no,
+ * termina ahí. Lo reconocido no se enseña como nuevo. Siempre se puede saltar:
+ * obligar a un cuestionario antes del primer valor es una de las
+ * anti-referencias de PRODUCT.md.
  */
 export function DiagnosticStep({ onDone }: { onDone(results: DiagnosticAnswer[], words: Word[]): void }) {
   const { colors } = useTheme();
-  const [words, setWords] = useState<Word[] | null>(null);
+  const [level, setLevel] = useState<number>(DIAGNOSTIC_LEVELS[0]);
+  const [queue, setQueue] = useState<Word[] | null>(null);
+  const [seen, setSeen] = useState<Word[]>([]);
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<DiagnosticAnswer[]>([]);
+  const [levelAnswers, setLevelAnswers] = useState<DiagnosticLevelAnswer[]>([]);
   const [error, setError] = useState('');
 
-  const load = useCallback(async () => {
+  const load = useCallback(async (target: number) => {
     setError('');
+    setQueue(null);
     try {
-      const baseSize = Math.floor(SAMPLE_SIZE / DIAGNOSTIC_LEVELS.length);
-      const remainder = SAMPLE_SIZE % DIAGNOSTIC_LEVELS.length;
-      const pages = await Promise.all(
-        DIAGNOSTIC_LEVELS.map((level, levelIndex) =>
-          getData().words.getWords({
-            level,
-            page_size: baseSize + (levelIndex < remainder ? 1 : 0),
-          }),
-        ),
-      );
-      setWords(pages.flatMap(page => page.items ?? []).slice(0, SAMPLE_SIZE));
+      const sample = await sampleLevel(target);
+      setLevel(target);
+      setIndex(0);
+      setQueue(sample);
+      setSeen((previous) => [...previous, ...sample]);
     } catch (caught) {
       setError(toUserMessage(caught));
     }
   }, []);
 
   useEffect(() => {
-    void load();
+    void load(DIAGNOSTIC_LEVELS[0]);
   }, [load]);
 
   function answer(known: boolean) {
-    const current = words?.[index];
-    if (!current) return;
+    const current = queue?.[index];
+    if (!queue || !current) return;
 
-    const next = [...answers, { word_id: current.id, known }];
-    setAnswers(next);
+    const nextAnswers = [...answers, { word_id: current.id, known }];
+    const nextLevelAnswers = [...levelAnswers, { level, known }];
+    setAnswers(nextAnswers);
+    setLevelAnswers(nextLevelAnswers);
 
-    if (index + 1 >= (words?.length ?? 0)) {
-      onDone(next, words ?? []);
+    if (index + 1 < queue.length) {
+      setIndex(index + 1);
       return;
     }
 
-    setIndex(index + 1);
+    // Se acabaron las palabras de este nivel: el siguiente, o terminar. Si un
+    // nivel trae menos de seis palabras, también se termina.
+    const next = nextDiagnosticLevel(nextLevelAnswers, DIAGNOSTIC_LEVELS);
+    if (next === null || next === level) {
+      onDone(nextAnswers, seen);
+      return;
+    }
+    void load(next);
   }
 
   if (error) {
     return (
       <View style={styles.container}>
-        <ErrorBanner message={error} onRetry={load} />
-        <Button label="Saltar" variant="outline" onPress={() => onDone([], [])} />
+        <ErrorBanner message={error} onRetry={() => void load(level)} />
+        <Button label="Saltar" variant="outline" onPress={() => onDone(answers, seen)} />
       </View>
     );
   }
 
-  if (!words) {
+  if (!queue) {
     return <ActivityIndicator />;
   }
 
-  const current = words[index];
+  const current = queue[index];
 
   return (
     <View style={styles.container}>
       <Text style={[styles.intro, { color: colors.textMuted }]}>
-        {`¿Reconoces esta palabra? ${index + 1} de ${words.length}`}
+        {`¿Reconoces esta palabra? HSK ${level} · ${index + 1} de ${queue.length}`}
       </Text>
 
       <Card>
@@ -94,7 +123,7 @@ export function DiagnosticStep({ onDone }: { onDone(results: DiagnosticAnswer[],
         <Button label="Ya la sé" onPress={() => answer(true)} />
       </View>
 
-      <Button label="Saltar" variant="outline" onPress={() => onDone(answers, words)} />
+      <Button label="Saltar" variant="outline" onPress={() => onDone(answers, seen)} />
     </View>
   );
 }

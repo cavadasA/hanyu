@@ -45,8 +45,12 @@ describe('OnboardingFlow', () => {
     mockCreateStudyPlan.mockResolvedValue({ deck_id: 'd1', scope_size: 300 });
     mockUpdateSettings.mockResolvedValue({});
     mockSubmitDiagnostic.mockResolvedValue({ suspended: 1, queued: 0 });
-    mockGetWords.mockImplementation(({ level }: { level: number }) =>
-      Promise.resolve({ items: [{ id: level, hanzi: level === 1 ? '你' : '面', pinyin: '', hsk_level: level }] }),
+    // Una palabra por página, como pide el diagnóstico (Plan 16): id = nivel·1000 + página.
+    mockGetWords.mockImplementation(({ level, page = 1 }: { level: number; page?: number }) =>
+      Promise.resolve({
+        items: [{ id: level * 1000 + page, hanzi: `字${level}-${page}`, pinyin: '', hsk_level: level }],
+        total: 300,
+      }),
     );
   });
 
@@ -163,20 +167,47 @@ describe('OnboardingFlow', () => {
     await press('Ya sé algo');
     await press('Continuar');
 
-    await press('Ya la sé');
-    await press('No la sé');
+    for (const label of ['Ya la sé', 'No la sé', 'Ya la sé', 'Ya la sé', 'No la sé', 'Ya la sé']) {
+      await press(label);
+    }
+
+    // 4 de 6 de HSK 1: el diagnóstico acaba sin enseñar HSK 2.
+    expect(screen.getByText('Paso 3 de 4')).toBeTruthy();
+    expect(mockGetWords).not.toHaveBeenCalledWith(expect.objectContaining({ level: 2 }));
+    await press('Para aprender');
+    await press('Crear mi plan');
+
+    expect(mockSubmitDiagnostic).toHaveBeenCalledWith([
+      { word_id: 1026, known: true },
+      { word_id: 1076, known: false },
+      { word_id: 1126, known: true },
+      { word_id: 1176, known: true },
+      { word_id: 1226, known: false },
+      { word_id: 1276, known: true },
+    ]);
+    expect(mockCreateStudyPlan).toHaveBeenCalledWith([1]);
+    expect(mockUpdateSettings).toHaveBeenCalledWith(expect.objectContaining({ current_level: 1 }));
+  });
+
+  it('ya sé algo y lo reconoce todo: 18 palabras de HSK 1 a 3 y empieza en HSK 3', async () => {
+    await renderFlow();
+    await press('Continuar');
+    await press('Ya sé algo');
+    await press('Continuar');
+
+    expect(screen.getByText('¿Reconoces esta palabra? HSK 1 · 1 de 6')).toBeTruthy();
+    for (let answered = 0; answered < 18; answered += 1) {
+      await press('Ya la sé');
+    }
 
     expect(screen.getByText('Paso 3 de 4')).toBeTruthy();
     await press('Para aprender');
     await press('Crear mi plan');
 
-    expect(mockSubmitDiagnostic).toHaveBeenCalledWith([
-      { word_id: 1, known: true },
-      { word_id: 2, known: false },
-    ]);
-    // Una palabra de HSK 1 reconocida no basta para saltar a HSK 2.
-    expect(mockCreateStudyPlan).toHaveBeenCalledWith([1]);
-    expect(mockUpdateSettings).toHaveBeenCalledWith(expect.objectContaining({ current_level: 1 }));
+    expect(mockSubmitDiagnostic.mock.calls[0][0]).toHaveLength(18);
+    expect(mockCreateStudyPlan).toHaveBeenCalledWith([3]);
+    expect(mockUpdateSettings).toHaveBeenCalledWith(expect.objectContaining({ current_level: 3 }));
+    expect(screen.getByText(/Empiezas en HSK 3/)).toBeTruthy();
   });
 
   it('«Atrás» vuelve al paso anterior conservando lo elegido', async () => {
