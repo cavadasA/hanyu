@@ -132,7 +132,7 @@ export function examPace(input: ExamPaceInput): ExamPace | null {
   };
 }
 
-export interface ExamReadiness {
+export interface LevelExamReadiness {
   exam_level: number;
   settled_words: number;
   total_words: number;
@@ -147,7 +147,7 @@ export interface ExamReadiness {
  * de HSK 3 da por sabidas las palabras de HSK 1 y 2. Sin los recuentos de
  * algún nivel, null: no se inventa una cifra.
  */
-export function examReadiness(masteries: LevelMastery[], examLevel: number): ExamReadiness | null {
+export function levelExamReadiness(masteries: LevelMastery[], examLevel: number): LevelExamReadiness | null {
   const totals = { settled_words: 0, total_words: 0, seen_grammar: 0, total_grammar: 0 };
   for (let level = 1; level <= examLevel; level += 1) {
     const mastery = masteries.find((entry) => entry.level === level);

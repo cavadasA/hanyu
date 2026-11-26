@@ -7,7 +7,7 @@ import {
   LEVEL_UP_WORD_RATIO,
   diagnosticPositions,
   examPace,
-  examReadiness,
+  levelExamReadiness,
   levelUpStatus,
   nextDiagnosticLevel,
   nextLevelToPromote,
@@ -164,9 +164,9 @@ describe('examPace', () => {
   });
 });
 
-describe('examReadiness', () => {
+describe('levelExamReadiness', () => {
   it('suma los niveles hasta el del examen', () => {
-    const readiness = examReadiness([
+    const readiness = levelExamReadiness([
       mastery(1, { settled_words: 200, seen_grammar: 40 }),
       mastery(2, { settled_words: 50, seen_grammar: 10 }),
       mastery(3),
@@ -182,7 +182,7 @@ describe('examReadiness', () => {
   });
 
   it('sin los datos de un nivel no inventa la preparación', () => {
-    expect(examReadiness([mastery(1), mastery(3)], 3)).toBeNull();
+    expect(levelExamReadiness([mastery(1), mastery(3)], 3)).toBeNull();
   });
 });
 
