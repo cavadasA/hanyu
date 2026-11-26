@@ -165,7 +165,7 @@ describe('ExercisesScreen', () => {
     mockBuildExerciseSession.mockResolvedValue({ unit_title: '离合词', exercises: [], length: 8 });
     await renderExercises();
     await fireEvent.press(screen.getByText('Simulacro completo'));
-    expect(mockPush).toHaveBeenCalledWith('/practice/exam/next');
+    expect(mockPush).toHaveBeenCalledWith('/exam/next');
     expect(screen.queryByText(/aún no se puede simular/)).toBeNull();
   });
 });

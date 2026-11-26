@@ -1,8 +1,8 @@
-import { useLocalSearchParams } from 'expo-router';
-import { ExamRunner } from '../../../../src/exam/ExamRunner';
+import { Redirect, useLocalSearchParams } from 'expo-router';
 
-/** `/practice/exam/next`: la primera forma que el alumno no ha hecho; `/practice/exam/B`: esa forma. */
-export default function ExamRoute() {
+// El simulacro vive en /exam/[form], fuera de las pestañas (P4). Esta ruta
+// queda para que no se rompan los enlaces ni los deep links antiguos.
+export default function OldExamRoute() {
   const { form } = useLocalSearchParams<{ form?: string }>();
-  return <ExamRunner formCode={!form || form === 'next' ? null : form} />;
+  return <Redirect href={`/exam/${form || 'next'}`} />;
 }
