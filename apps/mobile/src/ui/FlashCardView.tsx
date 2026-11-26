@@ -53,8 +53,10 @@ type Variant = 'primary' | 'secondary' | 'outline';
 const RATINGS: { label: string; grade: Grade; variant: Variant }[] = [
   { label: 'Otra vez', grade: 'again', variant: 'outline' },
   { label: 'Difícil', grade: 'hard', variant: 'secondary' },
-  { label: 'Bien', grade: 'good', variant: 'secondary' },
-  { label: 'Fácil', grade: 'easy', variant: 'primary' },
+  // «Bien» es la respuesta normal al acertar, y es la que se destaca (P6 de la
+  // auditoría UX): destacar «Fácil» empujaba a espaciar de más lo recién aprendido.
+  { label: 'Bien', grade: 'good', variant: 'primary' },
+  { label: 'Fácil', grade: 'easy', variant: 'secondary' },
 ];
 
 const SWIPE_THRESHOLD = 88;

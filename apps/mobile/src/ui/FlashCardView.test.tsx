@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
+import { StyleSheet } from 'react-native';
 import { emptyState } from '@hanyu/domain';
 import type { DueCard } from '@hanyu/data';
 import { FlashCardView } from './FlashCardView';
@@ -144,5 +145,16 @@ describe('FlashCardView', () => {
 
     expect(screen.queryByRole('button', { name: 'Ver una pista' })).toBeNull();
     expect(screen.getByPlaceholderText('Escribe la respuesta')).toBeTruthy();
+  });
+
+  // P6: el botón destacado era «Fácil», y empujaba a sobrevalorar lo que se sabe.
+  it('destaca «Bien», la respuesta normal, y no «Fácil»', async () => {
+    await render(<FlashCardView card={baseCard} mode="recognition" revealed onRate={jest.fn()} />);
+
+    const background = (name: string) =>
+      StyleSheet.flatten(screen.getByRole('button', { name }).props.style).backgroundColor;
+    expect(background('Bien')).toBe('#c93624');
+    expect(background('Fácil')).not.toBe('#c93624');
+    expect(background('Otra vez')).not.toBe('#c93624');
   });
 });
