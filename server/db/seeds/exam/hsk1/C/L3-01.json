@@ -1,0 +1,104 @@
+{
+  "slug": "c-l3-01",
+  "part": "L3",
+  "images": [
+    "plane",
+    "clock-12",
+    "umbrella",
+    "cook",
+    "milk",
+    "tv"
+  ],
+  "example": {
+    "stimulus": [
+      {
+        "zh": "你明天怎么去？",
+        "pinyin": "Nǐ míngtiān zěnme qù?",
+        "speaker": "M"
+      },
+      {
+        "zh": "我坐飞机去。",
+        "pinyin": "Wǒ zuò fēijī qù.",
+        "speaker": "F"
+      }
+    ],
+    "answer": 0
+  },
+  "items": [
+    {
+      "audio": [
+        {
+          "zh": "谁做晚饭？",
+          "pinyin": "Shuí zuò wǎnfàn?",
+          "speaker": "F"
+        },
+        {
+          "zh": "我来做吧。",
+          "pinyin": "Wǒ lái zuò ba.",
+          "speaker": "M"
+        }
+      ],
+      "answer": 3
+    },
+    {
+      "audio": [
+        {
+          "zh": "你在看什么？",
+          "pinyin": "Nǐ zài kàn shénme?",
+          "speaker": "M"
+        },
+        {
+          "zh": "看电视呢。",
+          "pinyin": "Kàn diànshì ne.",
+          "speaker": "F"
+        }
+      ],
+      "answer": 5
+    },
+    {
+      "audio": [
+        {
+          "zh": "现在几点了？",
+          "pinyin": "Xiànzài jǐ diǎn le?",
+          "speaker": "F"
+        },
+        {
+          "zh": "十二点了，我们吃午饭吧。",
+          "pinyin": "Shí èr diǎn le, wǒmen chī wǔfàn ba.",
+          "speaker": "M"
+        }
+      ],
+      "answer": 1
+    },
+    {
+      "audio": [
+        {
+          "zh": "你要喝牛奶吗？",
+          "pinyin": "Nǐ yào hē niúnǎi ma?",
+          "speaker": "M"
+        },
+        {
+          "zh": "好的，谢谢。",
+          "pinyin": "Hǎo de, xièxie.",
+          "speaker": "F"
+        }
+      ],
+      "answer": 4
+    },
+    {
+      "audio": [
+        {
+          "zh": "外边下雨了吗？",
+          "pinyin": "Wàibian xiàyǔ le ma?",
+          "speaker": "F"
+        },
+        {
+          "zh": "下了，你坐出租车去吧。",
+          "pinyin": "Xià le, nǐ zuò chūzūchē qù ba.",
+          "speaker": "M"
+        }
+      ],
+      "answer": 2
+    }
+  ]
+}

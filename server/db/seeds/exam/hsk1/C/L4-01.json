@@ -1,0 +1,180 @@
+{
+  "slug": "c-l4-01",
+  "part": "L4",
+  "example": {
+    "audio": [
+      {
+        "zh": "我家有四口人：爸爸、妈妈、哥哥和我。",
+        "pinyin": "Wǒ jiā yǒu sì kǒu rén: bàba, māma, gēge hé wǒ.",
+        "speaker": "F"
+      }
+    ],
+    "question": {
+      "zh": "她家有几口人？",
+      "pinyin": "Tā jiā yǒu jǐ kǒu rén?",
+      "speaker": "M"
+    },
+    "options": [
+      {
+        "zh": "四口",
+        "pinyin": "Sì kǒu"
+      },
+      {
+        "zh": "三口",
+        "pinyin": "Sān kǒu"
+      },
+      {
+        "zh": "五口",
+        "pinyin": "Wǔ kǒu"
+      }
+    ],
+    "answer": 0
+  },
+  "items": [
+    {
+      "audio": [
+        {
+          "zh": "我朋友是中学生，他学习非常好。",
+          "pinyin": "Wǒ péngyou shì zhōngxuéshēng, tā xuéxí fēicháng hǎo.",
+          "speaker": "M"
+        }
+      ],
+      "question": {
+        "zh": "他朋友是：",
+        "pinyin": "Tā péngyou shì:",
+        "speaker": "F"
+      },
+      "options": [
+        {
+          "zh": "老师",
+          "pinyin": "Lǎoshī"
+        },
+        {
+          "zh": "中学生",
+          "pinyin": "Zhōngxuéshēng"
+        },
+        {
+          "zh": "医生",
+          "pinyin": "Yīshēng"
+        }
+      ],
+      "answer": 1
+    },
+    {
+      "audio": [
+        {
+          "zh": "我昨天病了，今天没去上班。",
+          "pinyin": "Wǒ zuótiān bìng le, jīntiān méi qù shàngbān.",
+          "speaker": "F"
+        }
+      ],
+      "question": {
+        "zh": "她今天：",
+        "pinyin": "Tā jīntiān:",
+        "speaker": "M"
+      },
+      "options": [
+        {
+          "zh": "去上班了",
+          "pinyin": "Qù shàngbān le"
+        },
+        {
+          "zh": "去学校了",
+          "pinyin": "Qù xuéxiào le"
+        },
+        {
+          "zh": "没去上班",
+          "pinyin": "Méi qù shàngbān"
+        }
+      ],
+      "answer": 2
+    },
+    {
+      "audio": [
+        {
+          "zh": "下午两点，我们在电影院前边见吧。",
+          "pinyin": "Xiàwǔ liǎng diǎn, wǒmen zài diànyǐngyuàn qián biān jiàn ba.",
+          "speaker": "M"
+        }
+      ],
+      "question": {
+        "zh": "他们在哪里见？",
+        "pinyin": "Tāmen zài nǎlǐ jiàn?",
+        "speaker": "F"
+      },
+      "options": [
+        {
+          "zh": "电影院前边",
+          "pinyin": "Diànyǐngyuàn qián biān"
+        },
+        {
+          "zh": "学校里",
+          "pinyin": "Xuéxiào lǐ"
+        },
+        {
+          "zh": "饭店后边",
+          "pinyin": "Fàndiàn hòu biān"
+        }
+      ],
+      "answer": 0
+    },
+    {
+      "audio": [
+        {
+          "zh": "这个杯子是我的，那个是我妹妹的。",
+          "pinyin": "Zhège bēizi shì wǒ de, nàge shì wǒ mèimei de.",
+          "speaker": "F"
+        }
+      ],
+      "question": {
+        "zh": "这个杯子是谁的？",
+        "pinyin": "Zhège bēizi shì shuí de?",
+        "speaker": "M"
+      },
+      "options": [
+        {
+          "zh": "她的",
+          "pinyin": "Tā de"
+        },
+        {
+          "zh": "她妹妹的",
+          "pinyin": "Tā mèimei de"
+        },
+        {
+          "zh": "她妈妈的",
+          "pinyin": "Tā māma de"
+        }
+      ],
+      "answer": 0
+    },
+    {
+      "audio": [
+        {
+          "zh": "我今天很忙，没有时间吃午饭。",
+          "pinyin": "Wǒ jīntiān hěn máng, méiyǒu shíjiān chī wǔfàn.",
+          "speaker": "M"
+        }
+      ],
+      "question": {
+        "zh": "他今天怎么样？",
+        "pinyin": "Tā jīntiān zěnmeyàng?",
+        "speaker": "F"
+      },
+      "options": [
+        {
+          "zh": "不忙",
+          "pinyin": "Bù máng"
+        },
+        {
+          "zh": "很高兴",
+          "pinyin": "Hěn gāoxìng"
+        },
+        {
+          "zh": "很忙",
+          "pinyin": "Hěn máng"
+        }
+      ],
+      "answer": 2
+    }
+  ]
+}

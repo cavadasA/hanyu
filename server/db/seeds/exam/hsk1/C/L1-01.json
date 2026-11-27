@@ -1,0 +1,96 @@
+{
+  "slug": "c-l1-01",
+  "part": "L1",
+  "example": {
+    "audio": [
+      {
+        "zh": "我想吃米饭。",
+        "pinyin": "Wǒ xiǎng chī mǐfàn.",
+        "speaker": "F"
+      }
+    ],
+    "images": [
+      "rice",
+      "egg",
+      "apple"
+    ],
+    "answer": 0
+  },
+  "items": [
+    {
+      "audio": [
+        {
+          "zh": "我在写汉字。",
+          "pinyin": "Wǒ zài xiě Hànzì.",
+          "speaker": "M"
+        }
+      ],
+      "images": [
+        "read",
+        "sing",
+        "write"
+      ],
+      "answer": 2
+    },
+    {
+      "audio": [
+        {
+          "zh": "他们在唱歌。",
+          "pinyin": "Tāmen zài chàng gē.",
+          "speaker": "F"
+        }
+      ],
+      "images": [
+        "dance",
+        "sing",
+        "run"
+      ],
+      "answer": 1
+    },
+    {
+      "audio": [
+        {
+          "zh": "我七点起床。",
+          "pinyin": "Wǒ qī diǎn qǐchuáng.",
+          "speaker": "M"
+        }
+      ],
+      "images": [
+        "clock-7",
+        "clock-9",
+        "clock-12"
+      ],
+      "answer": 0
+    },
+    {
+      "audio": [
+        {
+          "zh": "我喜欢我的小狗。",
+          "pinyin": "Wǒ xǐhuan wǒ de xiǎo gǒu.",
+          "speaker": "F"
+        }
+      ],
+      "images": [
+        "cat",
+        "fish",
+        "dog"
+      ],
+      "answer": 2
+    },
+    {
+      "audio": [
+        {
+          "zh": "我想去商店买东西。",
+          "pinyin": "Wǒ xiǎng qù shāngdiàn mǎi dōngxi.",
+          "speaker": "M"
+        }
+      ],
+      "images": [
+        "shop",
+        "hospital",
+        "house"
+      ],
+      "answer": 0
+    }
+  ]
+}

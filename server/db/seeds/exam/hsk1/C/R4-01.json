@@ -1,0 +1,131 @@
+{
+  "slug": "c-r4-01",
+  "part": "R4",
+  "items": [
+    {
+      "passage": {
+        "zh": "我在超市买了一些水果和牛奶。",
+        "pinyin": "Wǒ zài chāoshì mǎi le yìxiē shuǐguǒ hé niúnǎi."
+      },
+      "question": {
+        "zh": "★ 他在超市买了：",
+        "pinyin": "Tā zài chāoshì mǎi le:"
+      },
+      "options": [
+        {
+          "zh": "水果",
+          "pinyin": "Shuǐguǒ"
+        },
+        {
+          "zh": "衣服",
+          "pinyin": "Yīfu"
+        },
+        {
+          "zh": "书",
+          "pinyin": "Shū"
+        }
+      ],
+      "answer": 0
+    },
+    {
+      "passage": {
+        "zh": "今天下午我没有课，我要在家看书。",
+        "pinyin": "Jīntiān xiàwǔ wǒ méiyǒu kè, wǒ yào zài jiā kàn shū."
+      },
+      "question": {
+        "zh": "★ 他今天下午：",
+        "pinyin": "Tā jīntiān xiàwǔ:"
+      },
+      "options": [
+        {
+          "zh": "上课",
+          "pinyin": "Shàngkè"
+        },
+        {
+          "zh": "在家",
+          "pinyin": "Zài jiā"
+        },
+        {
+          "zh": "去书店",
+          "pinyin": "Qù shūdiàn"
+        }
+      ],
+      "answer": 1
+    },
+    {
+      "passage": {
+        "zh": "我先生是医生，他工作很忙。",
+        "pinyin": "Wǒ xiānsheng shì yīshēng, tā gōngzuò hěn máng."
+      },
+      "question": {
+        "zh": "★ 她先生：",
+        "pinyin": "Tā xiānsheng:"
+      },
+      "options": [
+        {
+          "zh": "不忙",
+          "pinyin": "Bù máng"
+        },
+        {
+          "zh": "是老师",
+          "pinyin": "Shì lǎoshī"
+        },
+        {
+          "zh": "是医生",
+          "pinyin": "Shì yīshēng"
+        }
+      ],
+      "answer": 2
+    },
+    {
+      "passage": {
+        "zh": "我的中国朋友叫我去她家吃饭。",
+        "pinyin": "Wǒ de Zhōngguó péngyou jiào wǒ qù tā jiā chī fàn."
+      },
+      "question": {
+        "zh": "★ 他要去哪儿？",
+        "pinyin": "Tā yào qù nǎér?"
+      },
+      "options": [
+        {
+          "zh": "饭店",
+          "pinyin": "Fàndiàn"
+        },
+        {
+          "zh": "朋友家",
+          "pinyin": "Péngyou jiā"
+        },
+        {
+          "zh": "学校",
+          "pinyin": "Xuéxiào"
+        }
+      ],
+      "answer": 1
+    },
+    {
+      "passage": {
+        "zh": "外边太冷了，你多穿一点儿衣服。",
+        "pinyin": "Wàibian tài lěng le, nǐ duō chuān yìdiǎnér yīfu."
+      },
+      "question": {
+        "zh": "★ 外边：",
+        "pinyin": "Wàibian:"
+      },
+      "options": [
+        {
+          "zh": "很冷",
+          "pinyin": "Hěn lěng"
+        },
+        {
+          "zh": "很热",
+          "pinyin": "Hěn rè"
+        },
+        {
+          "zh": "下雨了",
+          "pinyin": "Xiàyǔ le"
+        }
+      ],
+      "answer": 0
+    }
+  ]
+}

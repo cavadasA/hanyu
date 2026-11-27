@@ -1,0 +1,74 @@
+{
+  "slug": "c-r2-01",
+  "part": "R2",
+  "bank": [
+    {
+      "zh": "去书店。",
+      "pinyin": "Qù shūdiàn."
+    },
+    {
+      "zh": "我也是。",
+      "pinyin": "Wǒ yě shì."
+    },
+    {
+      "zh": "不贵，很便宜。",
+      "pinyin": "Bú guì, hěn piányi."
+    },
+    {
+      "zh": "是我的。",
+      "pinyin": "Shì wǒ de."
+    },
+    {
+      "zh": "他在学校。",
+      "pinyin": "Tā zài xuéxiào."
+    },
+    {
+      "zh": "好的，明天见！",
+      "pinyin": "Hǎo de, míngtiān jiàn!"
+    }
+  ],
+  "example": {
+    "text": {
+      "zh": "我们明天上午见吧。",
+      "pinyin": "Wǒmen míngtiān shàngwǔ jiàn ba."
+    },
+    "answer": 5
+  },
+  "items": [
+    {
+      "text": {
+        "zh": "这个手机贵吗？",
+        "pinyin": "Zhège shǒujī guì ma?"
+      },
+      "answer": 2
+    },
+    {
+      "text": {
+        "zh": "你下午去哪里？",
+        "pinyin": "Nǐ xiàwǔ qù nǎlǐ?"
+      },
+      "answer": 0
+    },
+    {
+      "text": {
+        "zh": "这本书是谁的？",
+        "pinyin": "Zhè běn shū shì shuí de?"
+      },
+      "answer": 3
+    },
+    {
+      "text": {
+        "zh": "我很喜欢这个电影。",
+        "pinyin": "Wǒ hěn xǐhuan zhège diànyǐng."
+      },
+      "answer": 1
+    },
+    {
+      "text": {
+        "zh": "你哥哥呢？",
+        "pinyin": "Nǐ gēge ne?"
+      },
+      "answer": 4
+    }
+  ]
+}

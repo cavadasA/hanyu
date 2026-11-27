@@ -1,0 +1,150 @@
+{
+  "slug": "c-l2-01",
+  "part": "L2",
+  "example": {
+    "audio": [
+      {
+        "zh": "你在做什么？",
+        "pinyin": "Nǐ zài zuò shénme?",
+        "speaker": "M"
+      }
+    ],
+    "options": [
+      {
+        "zh": "我在看书。",
+        "pinyin": "Wǒ zài kàn shū."
+      },
+      {
+        "zh": "是我的。",
+        "pinyin": "Shì wǒ de."
+      },
+      {
+        "zh": "很贵。",
+        "pinyin": "Hěn guì."
+      }
+    ],
+    "answer": 0
+  },
+  "items": [
+    {
+      "audio": [
+        {
+          "zh": "你喜欢什么水果？",
+          "pinyin": "Nǐ xǐhuan shénme shuǐguǒ?",
+          "speaker": "F"
+        }
+      ],
+      "options": [
+        {
+          "zh": "苹果。",
+          "pinyin": "Píngguǒ."
+        },
+        {
+          "zh": "三个。",
+          "pinyin": "Sān gè."
+        },
+        {
+          "zh": "很好。",
+          "pinyin": "Hěn hǎo."
+        }
+      ],
+      "answer": 0
+    },
+    {
+      "audio": [
+        {
+          "zh": "你家在哪儿？",
+          "pinyin": "Nǐ jiā zài nǎér?",
+          "speaker": "M"
+        }
+      ],
+      "options": [
+        {
+          "zh": "我家有三口人。",
+          "pinyin": "Wǒ jiā yǒu sān kǒu rén."
+        },
+        {
+          "zh": "在学校后边。",
+          "pinyin": "Zài xuéxiào hòu biān."
+        },
+        {
+          "zh": "我很喜欢。",
+          "pinyin": "Wǒ hěn xǐhuan."
+        }
+      ],
+      "answer": 1
+    },
+    {
+      "audio": [
+        {
+          "zh": "你什么时候去中国？",
+          "pinyin": "Nǐ shénme shíhou qù Zhōngguó?",
+          "speaker": "F"
+        }
+      ],
+      "options": [
+        {
+          "zh": "坐飞机。",
+          "pinyin": "Zuò fēijī."
+        },
+        {
+          "zh": "我们去吧。",
+          "pinyin": "Wǒmen qù ba."
+        },
+        {
+          "zh": "明年。",
+          "pinyin": "Míngnián."
+        }
+      ],
+      "answer": 2
+    },
+    {
+      "audio": [
+        {
+          "zh": "这个电影好看吗？",
+          "pinyin": "Zhège diànyǐng hǎokàn ma?",
+          "speaker": "M"
+        }
+      ],
+      "options": [
+        {
+          "zh": "不是。",
+          "pinyin": "Bú shì."
+        },
+        {
+          "zh": "非常好看。",
+          "pinyin": "Fēicháng hǎokàn."
+        },
+        {
+          "zh": "是她。",
+          "pinyin": "Shì tā."
+        }
+      ],
+      "answer": 1
+    },
+    {
+      "audio": [
+        {
+          "zh": "你喝水吗？",
+          "pinyin": "Nǐ hē shuǐ ma?",
+          "speaker": "F"
+        }
+      ],
+      "options": [
+        {
+          "zh": "好的，谢谢。",
+          "pinyin": "Hǎo de, xièxie."
+        },
+        {
+          "zh": "八块钱。",
+          "pinyin": "Bā kuài qián."
+        },
+        {
+          "zh": "他不在。",
+          "pinyin": "Tā bú zài."
+        }
+      ],
+      "answer": 0
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "slug": "c-r3-01",
+  "part": "R3",
+  "bank": [
+    {
+      "zh": "回",
+      "pinyin": "Huí"
+    },
+    {
+      "zh": "太",
+      "pinyin": "Tài"
+    },
+    {
+      "zh": "和",
+      "pinyin": "Hé"
+    },
+    {
+      "zh": "上",
+      "pinyin": "Shàng"
+    },
+    {
+      "zh": "吗",
+      "pinyin": "Ma"
+    },
+    {
+      "zh": "开",
+      "pinyin": "Kāi"
+    }
+  ],
+  "example": {
+    "text": {
+      "zh": "你是中国人（ ）？",
+      "pinyin": "Nǐ shì Zhōngguó rén?"
+    },
+    "answer": 4
+  },
+  "items": [
+    {
+      "text": {
+        "zh": "我爸爸（ ）我都喜欢喝茶。",
+        "pinyin": "Wǒ bàba wǒ dōu xǐhuan hē chá."
+      },
+      "answer": 2
+    },
+    {
+      "text": {
+        "zh": "这个房间（ ）小了。",
+        "pinyin": "Zhège fángjiān xiǎo le."
+      },
+      "answer": 1
+    },
+    {
+      "text": {
+        "zh": "我晚上七点（ ）家。",
+        "pinyin": "Wǒ wǎnshang qī diǎn jiā."
+      },
+      "answer": 0
+    },
+    {
+      "text": {
+        "zh": "我上午八点（ ）课。",
+        "pinyin": "Wǒ shàngwǔ bā diǎn kè."
+      },
+      "answer": 3
+    },
+    {
+      "text": {
+        "zh": "A：你会（ ）车吗？B：会，我开了十年了。",
+        "pinyin": "A: Nǐ huì chē ma?B: huì, wǒ kāi le shí nián le."
+      },
+      "answer": 5
+    }
+  ]
+}

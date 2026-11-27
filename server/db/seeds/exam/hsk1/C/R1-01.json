@@ -1,0 +1,56 @@
+{
+  "slug": "c-r1-01",
+  "part": "R1",
+  "images": [
+    "egg",
+    "clock-8",
+    "hospital",
+    "house",
+    "read",
+    "chair"
+  ],
+  "example": {
+    "stimulus": {
+      "zh": "这是我们的家。",
+      "pinyin": "Zhè shì wǒmen de jiā."
+    },
+    "answer": 3
+  },
+  "items": [
+    {
+      "text": {
+        "zh": "我早饭吃了两个鸡蛋。",
+        "pinyin": "Wǒ zǎofàn chī le liǎng gè jīdàn."
+      },
+      "answer": 0
+    },
+    {
+      "text": {
+        "zh": "女儿在读书。",
+        "pinyin": "Nǚ'ér zài dúshū."
+      },
+      "answer": 4
+    },
+    {
+      "text": {
+        "zh": "医生说我没事。",
+        "pinyin": "Yīshēng shuō wǒ méishì."
+      },
+      "answer": 2
+    },
+    {
+      "text": {
+        "zh": "请坐，这个椅子很新。",
+        "pinyin": "Qǐng zuò, zhège yǐzi hěn xīn."
+      },
+      "answer": 5
+    },
+    {
+      "text": {
+        "zh": "我们八点上课。",
+        "pinyin": "Wǒmen bā diǎn shàngkè."
+      },
+      "answer": 1
+    }
+  ]
+}
