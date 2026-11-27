@@ -1,0 +1,78 @@
+{
+  "slug": "c-l1-02",
+  "part": "L1",
+  "images": [
+    "dog",
+    "computer",
+    "bed",
+    "train",
+    "sun"
+  ],
+  "items": [
+    {
+      "audio": [
+        {
+          "zh": "周末天气怎么样？",
+          "speaker": "F"
+        },
+        {
+          "zh": "是晴天，太阳很好，我们去公园吧。",
+          "speaker": "M"
+        }
+      ],
+      "answer": 4
+    },
+    {
+      "audio": [
+        {
+          "zh": "你每天都带你的狗出去吗？",
+          "speaker": "M"
+        },
+        {
+          "zh": "对，它很喜欢在外面跑。",
+          "speaker": "F"
+        }
+      ],
+      "answer": 0
+    },
+    {
+      "audio": [
+        {
+          "zh": "这张床真舒服。",
+          "speaker": "F"
+        },
+        {
+          "zh": "是啊，我想买一张一样的。",
+          "speaker": "M"
+        }
+      ],
+      "answer": 2
+    },
+    {
+      "audio": [
+        {
+          "zh": "我们坐高铁去吧，只要两个小时。",
+          "speaker": "M"
+        },
+        {
+          "zh": "好，我来买票。",
+          "speaker": "F"
+        }
+      ],
+      "answer": 3
+    },
+    {
+      "audio": [
+        {
+          "zh": "你的电脑能上网吗？",
+          "speaker": "F"
+        },
+        {
+          "zh": "可以，你用吧。",
+          "speaker": "M"
+        }
+      ],
+      "answer": 1
+    }
+  ]
+}

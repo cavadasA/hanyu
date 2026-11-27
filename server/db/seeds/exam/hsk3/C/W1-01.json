@@ -1,0 +1,41 @@
+{
+  "slug": "c-w1-01",
+  "part": "W1",
+  "items": [
+    {
+      "sentence": {
+        "zh": "出国的时候一定要带好（ ）照。"
+      },
+      "blank_pinyin": "hù",
+      "answer": "护"
+    },
+    {
+      "sentence": {
+        "zh": "明天（ ）们一起去吧。"
+      },
+      "blank_pinyin": "zán",
+      "answer": "咱"
+    },
+    {
+      "sentence": {
+        "zh": "你（ ）该早一点儿睡觉。"
+      },
+      "blank_pinyin": "yīng",
+      "answer": "应"
+    },
+    {
+      "sentence": {
+        "zh": "他说话的（ ）音很好听。"
+      },
+      "blank_pinyin": "shēng",
+      "answer": "声"
+    },
+    {
+      "sentence": {
+        "zh": "这件事很（ ）要，你别忘了。"
+      },
+      "blank_pinyin": "zhòng",
+      "answer": "重"
+    }
+  ]
+}

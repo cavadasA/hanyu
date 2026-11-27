@@ -1,0 +1,92 @@
+{
+  "slug": "c-l1-01",
+  "part": "L1",
+  "images": [
+    "cat",
+    "money",
+    "tea",
+    "write",
+    "snow",
+    "shop"
+  ],
+  "example": {
+    "stimulus": [
+      {
+        "zh": "你看，外面下雪了！",
+        "speaker": "F"
+      },
+      {
+        "zh": "真漂亮，我们出去看看吧。",
+        "speaker": "M"
+      }
+    ],
+    "answer": 4
+  },
+  "items": [
+    {
+      "audio": [
+        {
+          "zh": "你家的猫真可爱，它几岁了？",
+          "speaker": "M"
+        },
+        {
+          "zh": "两岁了，它特别喜欢睡觉。",
+          "speaker": "F"
+        }
+      ],
+      "answer": 0
+    },
+    {
+      "audio": [
+        {
+          "zh": "你带钱了吗？我忘带了。",
+          "speaker": "F"
+        },
+        {
+          "zh": "带了，我请你吧。",
+          "speaker": "M"
+        }
+      ],
+      "answer": 1
+    },
+    {
+      "audio": [
+        {
+          "zh": "你喝的是什么茶？",
+          "speaker": "M"
+        },
+        {
+          "zh": "绿茶，你也来一点儿吧？",
+          "speaker": "F"
+        }
+      ],
+      "answer": 2
+    },
+    {
+      "audio": [
+        {
+          "zh": "你在写什么？",
+          "speaker": "F"
+        },
+        {
+          "zh": "我在给我的中国朋友写信。",
+          "speaker": "M"
+        }
+      ],
+      "answer": 3
+    },
+    {
+      "audio": [
+        {
+          "zh": "你买了这么多东西！",
+          "speaker": "M"
+        },
+        {
+          "zh": "是啊，今天商场的东西特别便宜。",
+          "speaker": "F"
+        }
+      ],
+      "answer": 5
+    }
+  ]
+}
