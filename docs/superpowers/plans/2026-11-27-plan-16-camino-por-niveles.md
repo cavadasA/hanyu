@@ -232,9 +232,29 @@ Capturas en `docs/plan-16-camino-por-niveles/`:
 
 ### Pendiente o visto de paso
 
-- Tú no deja cambiar el objetivo ni el nivel del examen; sólo el nivel actual y la fecha.
 - El ritmo de examen no se probó en el simulador; lo cubren tests de dominio, datos y app.
 - Al subir con el 80 %, las palabras del nivel anterior que nunca se introdujeron ya no salen como nuevas. Las introducidas siguen en repaso.
 - Visto en el simulador, ajeno a este plan: la lectura «con ayuda» puede proponer una lectura que se conoce al 100 % si cuenta como familiares las palabras de hoy (`closestWithHelp`).
 - `LEVEL_NEARLY_COMPLETE_RATIO` (prueba de nivel al 90 % de unidades) y el umbral de subida (80 % de palabras) son independientes: puede subirse antes de que Hoy ofrezca la prueba de nivel.
+
+## Anexo: «Tu objetivo» en Tú (27-nov-2026, a petición de la sesión principal)
+
+Commits `55bde1e` (la sección en Tú) y `78ae056` (test de que Hoy recarga al volver de Tú).
+
+La sección «Tu objetivo» de Tú tiene:
+- **Nivel actual** (1–3): pide confirmación y explica qué pasa con los mazos.
+  - Al subir: «Si no tienes el mazo de HSK N, se añade; tus otros mazos siguen activos y sus repasos continúan».
+  - Al bajar: «No se borra nada…». Avisa también de que Hoy te volverá a subir si ya tienes asentado ese nivel.
+- **Objetivo:** aprender o examen HSK.
+  - Al pasar a examen, el nivel del examen empieza siendo el actual.
+  - Al volver a aprender con fecha, pide confirmación y quita el nivel y la fecha del examen.
+- **Nivel del examen y fecha:** sólo con objetivo examen. «Quitar la fecha» deja el examen sin fecha.
+- Tú recarga los ajustes al recibir el foco, y Hoy ya recargaba el plan al volver (`useFocusEffect`). Ahora hay un test que lo fija.
+
+Simulador, con la cuenta «diagnostico» en HSK 3:
+- `10`/`11`: Hoy sin simulacro y Tú en «Aprender».
+- `12`/`13`: «Examen HSK», HSK 3 y fecha 2026-12-19. En la base, `goal=exam`, `exam_level=3` y `exam_date=2026-12-19`.
+- `14`: Hoy enseña «Simulacro · Tu examen de HSK 3: 19 de diciembre de 2026».
+- `15`/`16`: «Aprender» pide «¿Dejar de preparar el examen?». Tras «Dejar el examen», en la base `goal=learn` y sin nivel ni fecha de examen.
+- `17`: Hoy otra vez sin simulacro.
 
