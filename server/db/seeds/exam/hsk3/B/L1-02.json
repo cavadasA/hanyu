@@ -1,0 +1,78 @@
+{
+  "slug": "b-l1-02",
+  "part": "L1",
+  "images": [
+    "phone",
+    "tv",
+    "sleep",
+    "cook",
+    "plane"
+  ],
+  "items": [
+    {
+      "audio": [
+        {
+          "zh": "你怎么还不起床？",
+          "speaker": "F"
+        },
+        {
+          "zh": "我昨天睡得太晚了，让我再睡一会儿。",
+          "speaker": "M"
+        }
+      ],
+      "answer": 2
+    },
+    {
+      "audio": [
+        {
+          "zh": "你在做什么菜？看起来真不错！",
+          "speaker": "M"
+        },
+        {
+          "zh": "我在做鱼，马上就好。",
+          "speaker": "F"
+        }
+      ],
+      "answer": 3
+    },
+    {
+      "audio": [
+        {
+          "zh": "你的飞机几点起飞？",
+          "speaker": "F"
+        },
+        {
+          "zh": "下午三点，我一点前要到机场。",
+          "speaker": "M"
+        }
+      ],
+      "answer": 4
+    },
+    {
+      "audio": [
+        {
+          "zh": "这个节目很有意思，你也来看看吧。",
+          "speaker": "M"
+        },
+        {
+          "zh": "好，我马上来。",
+          "speaker": "F"
+        }
+      ],
+      "answer": 1
+    },
+    {
+      "audio": [
+        {
+          "zh": "我给你打了三次电话，你怎么都没接？",
+          "speaker": "F"
+        },
+        {
+          "zh": "对不起，我的手机没电了。",
+          "speaker": "M"
+        }
+      ],
+      "answer": 0
+    }
+  ]
+}

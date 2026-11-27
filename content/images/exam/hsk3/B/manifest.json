@@ -1,0 +1,82 @@
+{
+  "owner": "exam/hsk3/B",
+  "images": [
+    {
+      "key": "ball",
+      "file": "ball.webp",
+      "depicts_es": "un balón de fútbol",
+      "source": "svg-propio",
+      "license": "Dibujo propio del proyecto Hanyu, sin material de terceros"
+    },
+    {
+      "key": "coffee",
+      "file": "coffee.webp",
+      "depicts_es": "una taza de café caliente con asa",
+      "source": "svg-propio",
+      "license": "Dibujo propio del proyecto Hanyu, sin material de terceros"
+    },
+    {
+      "key": "cook",
+      "file": "cook.webp",
+      "depicts_es": "una persona cocinando con una sartén",
+      "source": "svg-propio",
+      "license": "Dibujo propio del proyecto Hanyu, sin material de terceros"
+    },
+    {
+      "key": "gift",
+      "file": "gift.webp",
+      "depicts_es": "un regalo con lazo",
+      "source": "svg-propio",
+      "license": "Dibujo propio del proyecto Hanyu, sin material de terceros"
+    },
+    {
+      "key": "hospital",
+      "file": "hospital.webp",
+      "depicts_es": "un hospital con una cruz roja",
+      "source": "svg-propio",
+      "license": "Dibujo propio del proyecto Hanyu, sin material de terceros"
+    },
+    {
+      "key": "phone",
+      "file": "phone.webp",
+      "depicts_es": "un teléfono móvil",
+      "source": "svg-propio",
+      "license": "Dibujo propio del proyecto Hanyu, sin material de terceros"
+    },
+    {
+      "key": "plane",
+      "file": "plane.webp",
+      "depicts_es": "un avión volando",
+      "source": "svg-propio",
+      "license": "Dibujo propio del proyecto Hanyu, sin material de terceros"
+    },
+    {
+      "key": "run",
+      "file": "run.webp",
+      "depicts_es": "una persona corriendo",
+      "source": "svg-propio",
+      "license": "Dibujo propio del proyecto Hanyu, sin material de terceros"
+    },
+    {
+      "key": "sleep",
+      "file": "sleep.webp",
+      "depicts_es": "una persona durmiendo en la cama",
+      "source": "svg-propio",
+      "license": "Dibujo propio del proyecto Hanyu, sin material de terceros"
+    },
+    {
+      "key": "train",
+      "file": "train.webp",
+      "depicts_es": "un tren sobre las vías",
+      "source": "svg-propio",
+      "license": "Dibujo propio del proyecto Hanyu, sin material de terceros"
+    },
+    {
+      "key": "tv",
+      "file": "tv.webp",
+      "depicts_es": "un televisor",
+      "source": "svg-propio",
+      "license": "Dibujo propio del proyecto Hanyu, sin material de terceros"
+    }
+  ]
+}

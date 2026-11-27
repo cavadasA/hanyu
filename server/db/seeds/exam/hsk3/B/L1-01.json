@@ -1,0 +1,92 @@
+{
+  "slug": "b-l1-01",
+  "part": "L1",
+  "images": [
+    "train",
+    "gift",
+    "coffee",
+    "ball",
+    "hospital",
+    "run"
+  ],
+  "example": {
+    "stimulus": [
+      {
+        "zh": "你每天早上都喝咖啡吗？",
+        "speaker": "F"
+      },
+      {
+        "zh": "对，喝了咖啡我才能开始工作。",
+        "speaker": "M"
+      }
+    ],
+    "answer": 2
+  },
+  "items": [
+    {
+      "audio": [
+        {
+          "zh": "你每天都跑步吗？",
+          "speaker": "M"
+        },
+        {
+          "zh": "是的，我已经坚持了一年了。",
+          "speaker": "F"
+        }
+      ],
+      "answer": 5
+    },
+    {
+      "audio": [
+        {
+          "zh": "你怎么去医院了？",
+          "speaker": "F"
+        },
+        {
+          "zh": "我奶奶病了，我去看她。",
+          "speaker": "M"
+        }
+      ],
+      "answer": 4
+    },
+    {
+      "audio": [
+        {
+          "zh": "火车几点出发？",
+          "speaker": "M"
+        },
+        {
+          "zh": "还有二十分钟，我们快走吧。",
+          "speaker": "F"
+        }
+      ],
+      "answer": 0
+    },
+    {
+      "audio": [
+        {
+          "zh": "你喜欢踢足球吗？",
+          "speaker": "F"
+        },
+        {
+          "zh": "很喜欢，我每个周末都和朋友踢。",
+          "speaker": "M"
+        }
+      ],
+      "answer": 3
+    },
+    {
+      "audio": [
+        {
+          "zh": "这是送给你的新年礼物。",
+          "speaker": "M"
+        },
+        {
+          "zh": "太谢谢你了！我能现在打开吗？",
+          "speaker": "F"
+        }
+      ],
+      "answer": 1
+    }
+  ]
+}

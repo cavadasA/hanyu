@@ -1,0 +1,41 @@
+{
+  "slug": "b-w1-01",
+  "part": "W1",
+  "items": [
+    {
+      "sentence": {
+        "zh": "我一（ ）住在这个城市。"
+      },
+      "blank_pinyin": "zhí",
+      "answer": "直"
+    },
+    {
+      "sentence": {
+        "zh": "请（ ）你的护照给我看一下。"
+      },
+      "blank_pinyin": "bǎ",
+      "answer": "把"
+    },
+    {
+      "sentence": {
+        "zh": "我的手机（ ）了，你看见了吗？"
+      },
+      "blank_pinyin": "diū",
+      "answer": "丢"
+    },
+    {
+      "sentence": {
+        "zh": "妈妈做的（ ）子非常好吃。"
+      },
+      "blank_pinyin": "jiǎo",
+      "answer": "饺"
+    },
+    {
+      "sentence": {
+        "zh": "这里的（ ）天很冷。"
+      },
+      "blank_pinyin": "dōng",
+      "answer": "冬"
+    }
+  ]
+}
