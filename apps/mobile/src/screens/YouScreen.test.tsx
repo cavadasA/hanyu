@@ -34,7 +34,16 @@ jest.mock('../lib/data', () => ({
 }));
 
 const mockPush = jest.fn();
-jest.mock('expo-router', () => ({ useRouter: () => ({ push: mockPush }) }));
+jest.mock('expo-router', () => {
+  const React = jest.requireActual('react');
+  return {
+    useRouter: () => ({ push: mockPush }),
+    // Tú recarga los ajustes al recibir el foco: Hoy puede haber subido el nivel.
+    useFocusEffect: (callback: () => void | (() => void)) => {
+      React.useEffect(callback, [callback]);
+    },
+  };
+});
 
 jest.mock('../offline/OfflineReviewProvider', () => ({
   useOfflineReview: () => ({ updateReviewSettings: mockUpdateReviewSettings }),
@@ -129,13 +138,116 @@ describe('YouScreen', () => {
     expect(screen.queryByRole('button', { name: '4' })).toBeNull();
   });
 
-  it('cambiar el nivel guarda el nivel con su mazo', async () => {
-    mockGetSettings.mockResolvedValue(settings);
-    mockSetCurrentLevel.mockResolvedValue(undefined);
-    await renderYou();
-    await fireEvent.press(screen.getByRole('button', { name: '3' }));
-    expect(mockSetCurrentLevel).toHaveBeenCalledWith(3);
-    expect(mockUpdateSettings).not.toHaveBeenCalledWith(expect.objectContaining({ current_level: 3 }));
+  describe('Tu objetivo', () => {
+    type AlertButton = { text?: string; onPress?: () => void };
+    let alerts: { title: string; message?: string; buttons: AlertButton[] }[];
+
+    beforeEach(() => {
+      alerts = [];
+      mockSetCurrentLevel.mockReset();
+      jest.spyOn(Alert, 'alert').mockImplementation((title, message, buttons) => {
+        alerts.push({ title, message, buttons: (buttons ?? []) as AlertButton[] });
+      });
+    });
+
+    afterEach(() => {
+      jest.restoreAllMocks();
+    });
+
+    async function pressAlert(label: string) {
+      const button = alerts[alerts.length - 1].buttons.find((entry) => entry.text === label);
+      await act(async () => {
+        button?.onPress?.();
+      });
+    }
+
+    it('para aprender no enseña ni el nivel ni la fecha del examen', async () => {
+      mockGetSettings.mockResolvedValue({ ...settings, goal: 'learn', exam_level: null });
+      await renderYou();
+      expect(screen.getByText('TU OBJETIVO')).toBeTruthy();
+      expect(screen.getByRole('button', { name: 'Aprender' })).toBeTruthy();
+      expect(screen.queryByText('Nivel del examen')).toBeNull();
+      expect(screen.queryByLabelText('Fecha del examen')).toBeNull();
+    });
+
+    it('subir de nivel pide confirmación, explica los mazos y lo guarda con su mazo', async () => {
+      mockGetSettings.mockResolvedValue(settings);
+      mockSetCurrentLevel.mockResolvedValue(undefined);
+      await renderYou();
+      await fireEvent.press(screen.getByRole('button', { name: '3' }));
+
+      expect(mockSetCurrentLevel).not.toHaveBeenCalled();
+      expect(alerts[0].title).toBe('¿Pasar a HSK 3?');
+      expect(alerts[0].message).toContain('Si no tienes el mazo de HSK 3, se añade');
+      expect(alerts[0].message).toContain('tus otros mazos siguen activos');
+
+      await pressAlert('Cambiar a HSK 3');
+      expect(mockSetCurrentLevel).toHaveBeenCalledWith(3);
+      expect(mockUpdateSettings).not.toHaveBeenCalledWith(expect.objectContaining({ current_level: 3 }));
+    });
+
+    it('bajar de nivel avisa de que no se borra nada, y «Cancelar» no cambia nada', async () => {
+      mockGetSettings.mockResolvedValue(settings);
+      await renderYou();
+      await fireEvent.press(screen.getByRole('button', { name: '1' }));
+
+      expect(alerts[0].title).toBe('¿Volver a HSK 1?');
+      expect(alerts[0].message).toContain('No se borra nada');
+      await pressAlert('Cancelar');
+      expect(mockSetCurrentLevel).not.toHaveBeenCalled();
+    });
+
+    it('pasar a examen guarda el objetivo con el nivel actual y enseña nivel y fecha', async () => {
+      mockGetSettings.mockResolvedValue({ ...settings, goal: 'learn', exam_level: null });
+      mockUpdateSettings.mockResolvedValue({ ...settings, goal: 'exam', exam_level: 2 });
+      await renderYou();
+      await fireEvent.press(screen.getByRole('button', { name: 'Examen HSK' }));
+
+      expect(mockUpdateSettings).toHaveBeenCalledWith({ goal: 'exam', exam_level: 2 });
+      expect(screen.getByText('Nivel del examen')).toBeTruthy();
+      expect(screen.getByLabelText('Fecha del examen')).toBeTruthy();
+    });
+
+    it('con examen, elegir el nivel del examen lo guarda', async () => {
+      mockGetSettings.mockResolvedValue({ ...settings, goal: 'exam', exam_level: 2 });
+      mockUpdateSettings.mockResolvedValue({ ...settings, goal: 'exam', exam_level: 3 });
+      await renderYou();
+      await fireEvent.press(screen.getByRole('button', { name: 'HSK 3' }));
+      expect(mockUpdateSettings).toHaveBeenCalledWith({ exam_level: 3 });
+    });
+
+    it('«Quitar la fecha» deja el examen sin fecha', async () => {
+      mockGetSettings.mockResolvedValue({ ...settings, goal: 'exam', exam_level: 3, exam_date: '2026-12-19' });
+      mockUpdateSettings.mockResolvedValue({ ...settings, goal: 'exam', exam_level: 3, exam_date: null });
+      await renderYou();
+      await fireEvent.press(screen.getByText('Quitar la fecha'));
+      expect(mockUpdateSettings).toHaveBeenCalledWith({ exam_date: null });
+      expect(screen.queryByText('Quitar la fecha')).toBeNull();
+    });
+
+    it('volver a aprender con fecha pide confirmación y quita el nivel y la fecha del examen', async () => {
+      mockGetSettings.mockResolvedValue({ ...settings, goal: 'exam', exam_level: 3, exam_date: '2026-12-19' });
+      mockUpdateSettings.mockResolvedValue({ ...settings, goal: 'learn', exam_level: null, exam_date: null });
+      await renderYou();
+      await fireEvent.press(screen.getByRole('button', { name: 'Aprender' }));
+
+      expect(mockUpdateSettings).not.toHaveBeenCalled();
+      expect(alerts[0].title).toBe('¿Dejar de preparar el examen?');
+      expect(alerts[0].message).toContain('19 de diciembre de 2026');
+      await pressAlert('Dejar el examen');
+
+      expect(mockUpdateSettings).toHaveBeenCalledWith({ goal: 'learn', exam_level: null, exam_date: null });
+      expect(screen.queryByLabelText('Fecha del examen')).toBeNull();
+    });
+
+    it('volver a aprender sin fecha no pregunta', async () => {
+      mockGetSettings.mockResolvedValue({ ...settings, goal: 'exam', exam_level: 2, exam_date: null });
+      mockUpdateSettings.mockResolvedValue({ ...settings, goal: 'learn', exam_level: null, exam_date: null });
+      await renderYou();
+      await fireEvent.press(screen.getByRole('button', { name: 'Aprender' }));
+      expect(alerts).toHaveLength(0);
+      expect(mockUpdateSettings).toHaveBeenCalledWith({ goal: 'learn', exam_level: null, exam_date: null });
+    });
   });
 
   it('persists a theme change and applies it immediately', async () => {
@@ -181,7 +293,7 @@ describe('YouScreen', () => {
   });
 
   it('permite guardar la fecha del examen desde el perfil', async () => {
-    mockGetSettings.mockResolvedValue(settings);
+    mockGetSettings.mockResolvedValue({ ...settings, goal: 'exam', exam_level: 2 });
     mockUpdateSettings.mockResolvedValue({ ...settings, exam_date: '2026-10-15' });
 
     await renderYou();
@@ -192,7 +304,7 @@ describe('YouScreen', () => {
   });
 
   it('avisa antes de guardar una fecha de examen inválida', async () => {
-    mockGetSettings.mockResolvedValue(settings);
+    mockGetSettings.mockResolvedValue({ ...settings, goal: 'exam', exam_level: 2 });
 
     await renderYou();
     await fireEvent.changeText(screen.getByLabelText('Fecha del examen'), '2026-13-45');

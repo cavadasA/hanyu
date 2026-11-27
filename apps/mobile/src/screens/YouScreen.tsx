@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { ActivityIndicator, Alert, StyleSheet, Text, TextInput, View } from 'react-native';
 import {
   toUserMessage,
@@ -8,7 +8,7 @@ import {
   type ThemePreference,
   type UserSettings,
 } from '@hanyu/data';
-import { useRouter } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
 import { getData } from '../lib/data';
 import { useOfflineReview } from '../offline/OfflineReviewProvider';
 import { useSession } from '../session/SessionProvider';
@@ -25,6 +25,30 @@ const THEMES: readonly ThemePreference[] = ['light', 'dark', 'system'];
 const ORDERS: readonly CardOrder[] = ['due', 'frequency'];
 // Plan 16: sólo los niveles con contenido (OFFERED_LEVELS).
 const LEVELS = OFFERED_LEVELS.map(String) as readonly string[];
+const EXAM_LEVEL_LABELS: Record<string, string> = Object.fromEntries(LEVELS.map((level) => [level, `HSK ${level}`]));
+const GOALS = ['learn', 'exam'] as const;
+const GOAL_LABELS = { learn: 'Aprender', exam: 'Examen HSK' } as const;
+const MONTHS = [
+  'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
+  'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre',
+];
+
+/** «19 de diciembre de 2026». */
+function longDate(value: string): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(value);
+  return match ? `${Number(match[3])} de ${MONTHS[Number(match[2]) - 1]} de ${match[1]}` : value;
+}
+
+/** Qué pasa con los mazos al cambiar de nivel a mano (Plan 16). */
+function levelChangeMessage(from: number, to: number): string {
+  if (to > from) {
+    return `Las palabras nuevas, la gramática y las lecturas saldrán de HSK ${to}. `
+      + `Si no tienes el mazo de HSK ${to}, se añade; tus otros mazos siguen activos y sus repasos continúan.`;
+  }
+  return `Las palabras nuevas, la gramática y las lecturas volverán a salir de HSK ${to}. `
+    + 'No se borra nada: tus mazos siguen activos y sus repasos continúan. '
+    + `Si ya tienes asentado lo que pide HSK ${to}, Hoy te volverá a subir.`;
+}
 const SUPPORT_LANGUAGES = ['es', 'en'] as const;
 const THEME_LABELS: Record<ThemePreference, string> = { light: 'Claro', dark: 'Oscuro', system: 'Sistema' };
 const ORDER_LABELS: Record<CardOrder, string> = { due: 'Por vencimiento', frequency: 'Por frecuencia' };
@@ -132,9 +156,50 @@ export default function YouScreen() {
     setLoading(false);
   }, []);
 
-  useEffect(() => {
-    void load();
-  }, [load]);
+  // Al volver a Tú, los ajustes pueden haber cambiado: Hoy sube de nivel solo.
+  useFocusEffect(
+    useCallback(() => {
+      void load();
+    }, [load]),
+  );
+
+  function confirmLevel(level: number) {
+    if (!settings || saving || level === settings.current_level) return;
+    Alert.alert(
+      level > settings.current_level ? `¿Pasar a HSK ${level}?` : `¿Volver a HSK ${level}?`,
+      levelChangeMessage(settings.current_level, level),
+      [
+        { text: 'Cancelar', style: 'cancel' },
+        { text: `Cambiar a HSK ${level}`, onPress: () => void changeLevel(level) },
+      ],
+    );
+  }
+
+  function changeGoal(goal: 'learn' | 'exam') {
+    if (!settings || saving || goal === settings.goal) return;
+    if (goal === 'exam') {
+      void save({ goal: 'exam', exam_level: settings.exam_level ?? settings.current_level });
+      return;
+    }
+    const leave = () => {
+      setDraftExamDate('');
+      setExamDateError('');
+      void save({ goal: 'learn', exam_level: null, exam_date: null });
+    };
+    if (!settings.exam_date) {
+      leave();
+      return;
+    }
+    Alert.alert(
+      '¿Dejar de preparar el examen?',
+      `Se quitará la fecha de tu examen de HSK ${settings.exam_level ?? settings.current_level} `
+        + `(${longDate(settings.exam_date)}) y Hoy dejará de proponerte el simulacro.`,
+      [
+        { text: 'Cancelar', style: 'cancel' },
+        { text: 'Dejar el examen', style: 'destructive', onPress: leave },
+      ],
+    );
+  }
 
   /** Cambio de nivel a mano (Plan 16): el nivel y el mazo de ese nivel. */
   async function changeLevel(level: number) {
@@ -267,15 +332,92 @@ export default function YouScreen() {
         >
           {/* Section 1: Study Targets */}
           <View style={styles.panelSection}>
-            <Text style={[styles.sectionTitle, { color: colors.vermilion }]}>OBJETIVOS DE ESTUDIO</Text>
+            <Text style={[styles.sectionTitle, { color: colors.vermilion }]}>TU OBJETIVO</Text>
             <OptionRow
               label="Nivel actual"
               value={String(settings.current_level)}
               options={LEVELS}
-              onChange={(level) => changeLevel(Number(level))}
+              onChange={(level) => confirmLevel(Number(level))}
               disabled={saving}
             />
             <View style={[styles.divider, { backgroundColor: colors.border }]} />
+            <OptionRow
+              label="Objetivo"
+              value={settings.goal === 'exam' ? 'exam' : 'learn'}
+              options={GOALS}
+              labels={GOAL_LABELS}
+              onChange={(goal) => changeGoal(goal)}
+              disabled={saving}
+            />
+            {settings.goal === 'exam' ? (
+              <>
+                <View style={[styles.divider, { backgroundColor: colors.border }]} />
+                <OptionRow
+                  label="Nivel del examen"
+                  value={String(settings.exam_level ?? settings.current_level)}
+                  options={LEVELS}
+                  labels={EXAM_LEVEL_LABELS}
+                  onChange={(level) => save({ exam_level: Number(level) })}
+                  disabled={saving}
+                />
+                <View style={[styles.divider, { backgroundColor: colors.border }]} />
+              <View style={styles.examDateRow}>
+                <View style={styles.examDateCopy}>
+                  <Text style={[styles.rowLabel, { color: colors.text }]}>Fecha del examen</Text>
+                  <Text style={[styles.rowHint, { color: colors.textMuted }]}>AAAA-MM-DD</Text>
+                </View>
+                <TextInput
+                  accessibilityLabel="Fecha del examen"
+                  value={draftExamDate}
+                  onChangeText={(value) => {
+                    setDraftExamDate(value);
+                    setExamDateError('');
+                  }}
+                  placeholder="AAAA-MM-DD"
+                  placeholderTextColor={colors.textMuted}
+                  editable={!saving}
+                  autoCapitalize="none"
+                  keyboardType="numbers-and-punctuation"
+                  style={[styles.examDateInput, { color: colors.text, borderColor: colors.border }]}
+                />
+                {examDateError ? (
+                  <Text style={[styles.examDateError, { color: colors.vermilion }]}>{examDateError}</Text>
+                ) : null}
+                <Button
+                  label="Guardar la fecha del examen"
+                  variant="outline"
+                  onPress={() => {
+                    const value = draftExamDate.trim();
+                    if (value && !isValidExamDate(value)) {
+                      setExamDateError('Usa una fecha real con formato AAAA-MM-DD');
+                      return;
+                    }
+                    void save({ exam_date: value || null });
+                  }}
+                  disabled={saving}
+                />
+                {settings.exam_date ? (
+                  <Button
+                    label="Quitar la fecha"
+                    variant="outline"
+                    onPress={() => {
+                      setDraftExamDate('');
+                      setExamDateError('');
+                      void save({ exam_date: null });
+                    }}
+                    disabled={saving}
+                  />
+                ) : null}
+              </View>
+              </>
+            ) : null}
+          </View>
+
+          <View style={[styles.sectionDivider, { backgroundColor: colors.border }]} />
+
+          {/* Estudio diario */}
+          <View style={styles.panelSection}>
+            <Text style={[styles.sectionTitle, { color: colors.vermilion }]}>ESTUDIO DIARIO</Text>
             <OptionRow
               label="Idioma de las glosas"
               value={settings.support_language}
@@ -314,43 +456,6 @@ export default function YouScreen() {
               onChange={(session_size) => save({ session_size })}
               disabled={saving}
             />
-            <View style={[styles.divider, { backgroundColor: colors.border }]} />
-            <View style={styles.examDateRow}>
-              <View style={styles.examDateCopy}>
-                <Text style={[styles.rowLabel, { color: colors.text }]}>Fecha del examen</Text>
-                <Text style={[styles.rowHint, { color: colors.textMuted }]}>AAAA-MM-DD</Text>
-              </View>
-              <TextInput
-                accessibilityLabel="Fecha del examen"
-                value={draftExamDate}
-                onChangeText={(value) => {
-                  setDraftExamDate(value);
-                  setExamDateError('');
-                }}
-                placeholder="AAAA-MM-DD"
-                placeholderTextColor={colors.textMuted}
-                editable={!saving}
-                autoCapitalize="none"
-                keyboardType="numbers-and-punctuation"
-                style={[styles.examDateInput, { color: colors.text, borderColor: colors.border }]}
-              />
-              {examDateError ? (
-                <Text style={[styles.examDateError, { color: colors.vermilion }]}>{examDateError}</Text>
-              ) : null}
-              <Button
-                label="Guardar la fecha del examen"
-                variant="outline"
-                onPress={() => {
-                  const value = draftExamDate.trim();
-                  if (value && !isValidExamDate(value)) {
-                    setExamDateError('Usa una fecha real con formato AAAA-MM-DD');
-                    return;
-                  }
-                  void save({ exam_date: value || null });
-                }}
-                disabled={saving}
-              />
-            </View>
           </View>
 
           <View style={[styles.sectionDivider, { backgroundColor: colors.border }]} />
