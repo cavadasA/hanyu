@@ -8,6 +8,8 @@ const mockGetToday = jest.fn();
 const mockAcknowledgeLevelUp = jest.fn();
 const mockGetDashboard = jest.fn();
 const mockPush = jest.fn();
+// El último callback de foco, para simular que se vuelve a Hoy desde otra pestaña.
+const mockFocus: { current: null | (() => void | (() => void)) } = { current: null };
 
 jest.mock('../lib/data', () => ({
   getData: () => ({
@@ -26,6 +28,7 @@ jest.mock('expo-router', () => {
 
   return {
     useFocusEffect: (callback: () => void | (() => void)) => {
+      mockFocus.current = callback;
       React.useEffect(callback, [callback]);
     },
     useRouter: () => ({ push: mockPush }),
@@ -506,5 +509,22 @@ describe('TodayScreen', () => {
     expect(screen.getByText(
       'Ritmo de examen: 30 al día, el máximo. Aun así no da tiempo a ver todo HSK 3 antes del 19 de diciembre de 2026.',
     )).toBeTruthy();
+  });
+
+  it('al volver a Hoy desde Tú recarga el plan con el objetivo nuevo', async () => {
+    mockGetToday.mockResolvedValue({ ...payload, steps: [] });
+    mockGetDashboard.mockResolvedValue(dashboard);
+    await renderToday();
+    expect(screen.queryByText(/Tu examen de HSK/)).toBeNull();
+
+    mockGetToday.mockResolvedValue({
+      ...payload,
+      steps: [{ kind: 'exam', status: 'ready', payload: { exam_date: '2026-12-19', level: 3, purpose: 'exam' } }],
+    });
+    await act(async () => {
+      mockFocus.current?.();
+    });
+
+    expect(screen.getByText('Tu examen de HSK 3: 19 de diciembre de 2026')).toBeTruthy();
   });
 });
