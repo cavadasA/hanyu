@@ -87,8 +87,8 @@ Novedades frente al HSK 2:
 - `loadExamStructure(level, dir = examDir)` en `scripts/lib/exam.js`. Sin `structure.json` en una carpeta de nivel, lanza.
 
 - [x] **Step 1:** transcribir HSK 1 y HSK 3 en `docs/hsk/`, con fuentes y tiempos medidos (silencedetect −35 dB y whisper en el tramo compartido).
-- [ ] **Step 2 (test):** `scripts/exam-structure-contract.test.js` por nivel: suma de preguntas (40/60/70), `options − example_uses ≥ questions`, cada `kind` es uno conocido, ninguna parte ✓/✗, los minutos de la portada.
-- [ ] **Step 3:** mover y escribir los tres `structure.json`; `loadExamStructure(level)`. Commit `docs(exam): estructura 3.0 de HSK 1 y HSK 3, y estructura por nivel`.
+- [x] **Step 2 (test):** `scripts/exam-structure-contract.test.js` por nivel: suma de preguntas (40/60/70), `options − example_uses ≥ questions`, cada `kind` es uno conocido, ninguna parte ✓/✗, los minutos de la portada.
+- [x] **Step 3:** mover y escribir los tres `structure.json`; `loadExamStructure(level)`. Commit `docs(exam): estructura 3.0 de HSK 1 y HSK 3, y estructura por nivel`.
 
 ### Task 2: Tipos de parte y validadores
 
@@ -117,8 +117,8 @@ export function examSentenceIssues(sentence: string, word: string): Array<'word_
 - `sentence`: la `answer` (frase de referencia) pasa `examSentenceIssues` y el vocabulario del nivel.
 - Regla de 造句, la misma en dominio y en SQL: contiene la palabra; al menos `len(palabra) + 3` caracteres chinos; acaba en 。！？; solo caracteres chinos y puntuación china.
 
-- [ ] **Step 1: failing tests:** grupo con `kind` distinto del de la estructura → `kind_mismatch`; HSK 3 con pinyin → `pinyin_not_printed`; HSK 1 sin pinyin → `missing_pinyin`; `handwrite` HSK 3 sin `blank_pinyin` → `missing_pinyin`; `passage_choice` con texto de grupo y texto propio → `shared_stimulus_invalid`; `examSentenceIssues('我饱了', '饱')` → `too_short`, `('我很饱。', '饿')` → `word_missing`; `sentence` con referencia inválida → `sentence_invalid`; la forma A del HSK 2 sigue sin issues.
-- [ ] **Step 2–4:** FAIL → implementar → PASS. Commit `feat(exam): tipos de parte comunes a los tres niveles`.
+- [x] **Step 1: failing tests:** grupo con `kind` distinto del de la estructura → `kind_mismatch`; HSK 3 con pinyin → `pinyin_not_printed`; HSK 1 sin pinyin → `missing_pinyin`; `handwrite` HSK 3 sin `blank_pinyin` → `missing_pinyin`; `passage_choice` con texto de grupo y texto propio → `shared_stimulus_invalid`; `examSentenceIssues('我饱了', '饱')` → `too_short`, `('我很饱。', '饿')` → `word_missing`; `sentence` con referencia inválida → `sentence_invalid`; la forma A del HSK 2 sigue sin issues.
+- [x] **Step 2–4:** FAIL → implementar → PASS. Commit `feat(exam): tipos de parte comunes a los tres niveles`.
 
 ### Task 3: Línea de tiempo y audio por nivel
 
@@ -129,8 +129,8 @@ export function examSentenceIssues(sentence: string, word: string): Array<'word_
 - Tope de duración: `max_audio_ms` de la estructura.
 - `instructions.json` de cada nivel: `parts.<code>.{instruction,start,group_starts?,shared?}`.
 
-- [ ] **Step 1: failing tests:** HSK 1 con 4 partes produce claves `L4-*`; `group_start` añade `L1-start-2` antes del ítem 6; el bloque compartido suena 2 veces y la pregunta 10 tiene su entrada; HSK 2 da la misma línea de tiempo que antes (comparada con `exam-forms.json`).
-- [ ] **Step 2–4:** FAIL → implementar → PASS. Commit `feat(exam): línea de tiempo y clips de 听力 por nivel`.
+- [x] **Step 1: failing tests:** HSK 1 con 4 partes produce claves `L4-*`; `group_start` añade `L1-start-2` antes del ítem 6; el bloque compartido suena 2 veces y la pregunta 10 tiene su entrada; HSK 2 da la misma línea de tiempo que antes (comparada con `exam-forms.json`).
+- [x] **Step 2–4:** FAIL → implementar → PASS. Commit `feat(exam): línea de tiempo y clips de 听力 por nivel`.
 
 ### Task 4: Build, seed, migración y datos
 
@@ -143,8 +143,8 @@ export function examSentenceIssues(sentence: string, word: string): Array<'word_
   - `get_exam_form` devuelve `structure` (minutos por sección, hoja de respuestas) de `exam_structure`.
 - `packages/data`: `ServedExamForm.structure`; `listExamAttempts(level)` sin cambios.
 
-- [ ] **Step 1: failing tests:** seed con 3 filas de `exam_structure`; contrato SQL (`scripts/*migration*.test.js`) con la regla de 造句 y el check de `part_code`; `getExamForm` mapea `structure`.
-- [ ] **Step 2–4:** implementar → PASS; `supabase db reset` local y prueba de `get_exam_form(1|2|3)`. Commit `feat(exam): simulacro por nivel en servidor`.
+- [x] **Step 1: failing tests:** seed con 3 filas de `exam_structure`; contrato SQL (`scripts/*migration*.test.js`) con la regla de 造句 y el check de `part_code`; `getExamForm` mapea `structure`.
+- [x] **Step 2–4:** implementar → PASS; `supabase db reset` local y prueba de `get_exam_form(1|2|3)`. Commit `feat(exam): simulacro por nivel en servidor`.
 
 ### Task 5: App — el examen de cualquier nivel
 
@@ -153,8 +153,8 @@ export function examSentenceIssues(sentence: string, word: string): Array<'word_
 - `ExamResult`: títulos de parte por código y sección; nota sobre 造句 si la forma la tiene.
 - Progreso guardado con nivel (ya lo lleva) y reanudar abre `/exam/<forma>?level=N`.
 
-- [ ] **Step 1: failing tests:** HSK 1 sin 书写 entrega tras 阅读; HSK 3 hoja de respuestas de 5 min; `SentenceWrite` envía el texto; `TextChoice` con texto compartido lo pinta una vez; los tests del HSK 2 siguen pasando.
-- [ ] **Step 2–4:** FAIL → implementar → PASS. Commit `feat(exam): el simulacro de cualquier nivel en el móvil`.
+- [x] **Step 1: failing tests:** HSK 1 sin 书写 entrega tras 阅读; HSK 3 hoja de respuestas de 5 min; `SentenceWrite` envía el texto; `TextChoice` con texto compartido lo pinta una vez; los tests del HSK 2 siguen pasando.
+- [x] **Step 2–4:** FAIL → implementar → PASS. Commit `feat(exam): el simulacro de cualquier nivel en el móvil`.
 
 ### Task 6: Elegir nivel y Progreso por nivel
 
@@ -162,8 +162,8 @@ export function examSentenceIssues(sentence: string, word: string): Array<'word_
 - La tarjeta del simulacro (Práctica) deja elegir HSK 1–3, con el nivel por defecto marcado.
 - `ExamReadinessCard` muestra una línea por nivel con intentos; Progreso pide los intentos de los tres niveles.
 
-- [ ] **Step 1: failing tests:** nivel por defecto según ajustes; la tarjeta de Progreso con intentos de HSK 1 y 3 enseña ambos.
-- [ ] **Step 2–4:** FAIL → implementar → PASS. Commit `feat(exam): elegir el nivel del simulacro y resultados por nivel`.
+- [x] **Step 1: failing tests:** nivel por defecto según ajustes; la tarjeta de Progreso con intentos de HSK 1 y 3 enseña ambos.
+- [x] **Step 2–4:** FAIL → implementar → PASS. Commit `feat(exam): elegir el nivel del simulacro y resultados por nivel`.
 
 ### Task 7: Contenido HSK 1 (formas A, B, C)
 
@@ -177,6 +177,56 @@ Igual, 70 preguntas por forma, sin pinyin, con 造句. Commit por forma.
 
 - `npm test` exit 0 (salvo fallos ajenos documentados), `npm run coverage:levels` con 3/3 formas por nivel.
 - Simulador iOS (iPhone 18 Pro) contra el Supabase local: un simulacro de HSK 1 y otro de HSK 3, 听力 a ritmo real, 阅读 y 书写 cerrados con los botones de terminar antes, resultado, y Progreso con ambos. Capturas.
+
+---
+
+## Resultado (27-nov-2026)
+
+Commits, en orden: 3df13de (estructura y transcripciones), b9e1d63 (tipos de parte y
+validadores), 2388a56 (línea de tiempo), 5352261 (servidor: migración 2026112710, pgTAP,
+seed), fd7f577 (trazos HSK 1–3), e4b7678 (app por nivel), 659cf7a (elegir nivel y
+Progreso por nivel), 71b569e (audio sin pinyin), 793b941 · 06ec9ee · 3c9f4a4 (HSK 1 A, B,
+C), a499190 · dc3459e · 63aed4d (HSK 3 A, B, C), 8517f98 (build de las 9 formas).
+
+| Nivel | Formas | Preguntas por forma | 听力 (audio edge-tts) | Imágenes por forma |
+|---|---|---|---|---|
+| HSK 1 | A, B, C | 40 | 10:50–10:51 | 24–25 |
+| HSK 2 | A, B, C | 60 (sin cambios) | 13:26–13:29 | 35 |
+| HSK 3 | A, B, C | 70 | 17:49–17:59 | 11 |
+
+- `npm test`: exit 0 (5 pasos verdes; pgTAP se omite sin `SUPABASE_TEST_DATABASE_URL`). La
+  prueba pgTAP `exam_forms.sql` se pasó aparte contra la base local por Docker: 22/22.
+- `npm run coverage:levels`: simulacro 3/3 en HSK 1, 2 y 3.
+- `build-exam`: 9 formas, 0 issues, ninguna pregunta repetida entre formas ni entre niveles.
+  El validador cazó durante la escritura una palabra de HSK 2 en HSK 1 (回来), un «点儿»
+  suelto y caracteres sueltos fuera de vocabulario (香, 重, 黑, 色, 同); se reescribieron.
+- El HSK 2 sale idéntico salvo el `kind` de cada grupo (comprobado contra el
+  `exam-forms.json` anterior).
+- Imágenes: todas del catálogo SVG propio (`content/images/exam/svg/`); no hizo falta
+  ningún dibujo nuevo ni codex.
+- Datos de Make Me a Hanzi ampliados de HSK 1–2 a HSK 1–3 (655 caracteres) para escribir
+  a mano en 书写 1 del HSK 3; los 372 que ya había no cambian.
+- Base local: migración aplicada con `psql` y formas cargadas por upsert, sin `db reset`
+  (la base la comparten otras sesiones). Medios subidos con `sync-media`.
+
+### Verificación en el simulador (iPhone 18 Pro, Supabase local)
+
+Capturas en `docs/plan-18-simulacro-por-nivel/`.
+- **HSK 1, forma A** (`hanyu://exam/next?level=1`): pantalla previa con el selector HSK 1·2·3 y
+  los minutos del nivel (12 + 3 + 20, «unos 35 minutos»); 听力 entero a ritmo real (10:50),
+  con las 4 partes y respuestas impresas con pinyin; hoja de respuestas de 3 min cerrada con
+  «Pasar a 阅读»; al final de 阅读 el botón es «Entregar» (no hay 书写). Resultado: las 5
+  respuestas marcadas cuentan (听力 2/20, 阅读 3/20) en las 8 partes del HSK 1.
+- **HSK 3, forma A** (`?level=3`): 听力 entero (17:56) sin pinyin; durante el texto
+  compartido 29–30 la pantalla marca «pregunta 29» por reloj; hoja de respuestas de 5 min;
+  阅读 con el texto 59–60 pintado una vez sobre sus dos preguntas y «Terminar 阅读»; 书写 1 con
+  el pinyin sobre el hueco y 山 escrito a mano y reconocido; 造句 con su ejemplo resuelto.
+  Resultado: 听力 3/30, 阅读 2/30, 书写 2/10; la frase con 照片 cuenta, «我刚才看见他了» (sin
+  «。») no, y cada 造句 enseña la frase de referencia.
+- **Progreso**: «Simulacro HSK 1: último 13 %» y «Simulacro HSK 3: último 10 %», cada uno con
+  su parte más floja.
+- El simulador no deja escribir chino desde el Mac: las frases de 造句 se pegaron con
+  `simctl pbcopy` (en UTF-8) y el menú «Paste» del campo.
 
 ---
 

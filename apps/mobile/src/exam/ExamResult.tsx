@@ -51,7 +51,7 @@ export function ExamResult({ attempt, onClose }: { attempt: ExamAttempt; onClose
         <View style={styles.review}>
           <Text style={[styles.line, { color: colors.text }]}>造句: tus frases</Text>
           <Text style={[styles.note, { color: colors.textMuted }]}>
-            En el examen real las corrige un examinador. Aquí cuenta como bien una frase que usa la palabra, tiene al menos tres caracteres más que ella, acaba en 。, ！ o ？ y está escrita en chino. La de referencia es una entre muchas posibles.
+            En el examen real las corrige un examinador. Aquí cuenta como bien una frase que usa la palabra, tiene al menos tres caracteres más que ella, termina con punto, exclamación o interrogación chinos («。», «！», «？») y está escrita en chino. La de referencia es una entre muchas posibles.
           </Text>
           {attempt.sentence_review.map(entry => (
             <View key={`${entry.slug}:${entry.index}`} style={styles.sentence}>
