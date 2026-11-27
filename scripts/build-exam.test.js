@@ -101,11 +101,12 @@ describe('buildExam', () => {
     expect(issues).toEqual([]);
   });
 
-  it('hay 3 formas (A, B y C) de 60 preguntas cada una: 180, ninguna repetida', async () => {
+  it('hay 3 formas (A, B y C) por nivel, con las preguntas de su muestra (40, 60 y 70), ninguna repetida', async () => {
     const { forms, issues } = await buildExam();
-    expect(forms.map(form => form.code)).toEqual(['A', 'B', 'C']);
+    const QUESTIONS = { 1: 40, 2: 60, 3: 70 };
+    expect(forms.map(form => `${form.hsk_level}${form.code}`)).toEqual(['1A', '1B', '1C', '2A', '2B', '2C', '3A', '3B', '3C']);
     for (const form of forms) {
-      expect(form.content.groups.reduce((count, group) => count + group.items.length, 0)).toBe(60);
+      expect(form.content.groups.reduce((count, group) => count + group.items.length, 0)).toBe(QUESTIONS[form.hsk_level]);
     }
     expect(issues.filter(issue => issue.kind === 'question_repeated')).toEqual([]);
   });
@@ -113,8 +114,12 @@ describe('buildExam', () => {
   it('cada forma del repositorio declara hsk_level, el de su carpeta, y no level', async () => {
     const { forms } = await buildExam();
     expect(forms.map(form => [form.code, form.hsk_level, 'level' in form])).toEqual([
+      ['A', 1, false], ['B', 1, false], ['C', 1, false],
       ['A', 2, false], ['B', 2, false], ['C', 2, false],
+      ['A', 3, false], ['B', 3, false], ['C', 3, false],
     ]);
+    // Cada grupo lleva el tipo de su parte, que la RPC usa para corregir.
+    for (const form of forms) for (const group of form.content.groups) expect(group.kind, group.slug).toBeTruthy();
   });
 });
 

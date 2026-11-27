@@ -1,4 +1,418 @@
 {
+  "exam/hsk1/A": {
+    "opening": {
+      "path": "media/c8167d13fd44146a1009beee515a12fef3bedef0be081c7ee43976bc6414040c.m4a",
+      "duration_ms": 4939
+    },
+    "L1-instruction": {
+      "path": "media/c47722256b09f583603e186573372940f25b2327c02cb48b0d16e647b135124a.m4a",
+      "duration_ms": 7891
+    },
+    "L1-example": {
+      "path": "media/00dde95152c1753101b1787253e1fdd159366d15cf8abc06c7b49451eb74f3c9.m4a",
+      "duration_ms": 1915
+    },
+    "L1-start": {
+      "path": "media/636fcc1b5b9dbcd938383bbc88fd31b13f5d502ca193a2602f59bf148d8741f3.m4a",
+      "duration_ms": 1963
+    },
+    "L1-q01": {
+      "path": "media/52180011dc13584fa96417e3578fc956a48fbbc1a3e99158b69c619c7038bf1a.m4a",
+      "duration_ms": 2371
+    },
+    "L1-q02": {
+      "path": "media/44b809555c22883aac6c125bbf0d52ec66158515d44dd4f7eb74ddad14744d48.m4a",
+      "duration_ms": 1915
+    },
+    "L1-q03": {
+      "path": "media/0287c3364371180eb828e14f15f41cec081f544721edd8fb9ef7930268a1556a.m4a",
+      "duration_ms": 2851
+    },
+    "L1-q04": {
+      "path": "media/c104656174039b0322765b22f82ca73996a9b46b98e41ad9954b95c5609bb6d8.m4a",
+      "duration_ms": 1915
+    },
+    "L1-q05": {
+      "path": "media/56be9decd558f7f54add1dcd75bebf5216c59473e464851d42277e42fe00b04d.m4a",
+      "duration_ms": 2227
+    },
+    "L2-instruction": {
+      "path": "media/6046bd353c9c5e58180da1dd441bc16b2127e74d21409ec11a8cb30e4419fdb5.m4a",
+      "duration_ms": 7939
+    },
+    "L2-example": {
+      "path": "media/77e7f993fe2baddc30964983dcc0a70798ca686362d32d615c1d50e0d65e2c71.m4a",
+      "duration_ms": 1915
+    },
+    "L2-start": {
+      "path": "media/f01cf47819783961e3bc5ab01238d7fb529157dcd93f49a685ab6aa73054c522.m4a",
+      "duration_ms": 1987
+    },
+    "L2-q01": {
+      "path": "media/afea06e905089e74fe1873116f1b94cc92c9854cf37d8e34141a835a97af6f1e.m4a",
+      "duration_ms": 2083
+    },
+    "L2-q02": {
+      "path": "media/f3d9865536b7b693f6b9cab907d86c80d85e15c14b82f971b958982115bcac90.m4a",
+      "duration_ms": 1963
+    },
+    "L2-q03": {
+      "path": "media/d07662312f902894d064575f5c4eda4f3a5ea479fbc9c91ffff3928b69c4b7d6.m4a",
+      "duration_ms": 2395
+    },
+    "L2-q04": {
+      "path": "media/01ca28690e732c7a82c393ac6a6dfc8ecab2e609037d22851ac215ecde2e47eb.m4a",
+      "duration_ms": 1963
+    },
+    "L2-q05": {
+      "path": "media/281d5fe11f7d14126240db984cb22369dc70a301ed6a7bb0aa30684e9d00256e.m4a",
+      "duration_ms": 2707
+    },
+    "L3-instruction": {
+      "path": "media/3c9328eec8906c1caaaf1582346680a952880289d57e2dc8a47ee08581e46332.m4a",
+      "duration_ms": 8059
+    },
+    "L3-example": {
+      "path": "media/740ff689fe1a384f5c6020245c21c0fed4b4f58c998ce63e2ac55704e9569ea4.m4a",
+      "duration_ms": 4691
+    },
+    "L3-start": {
+      "path": "media/e51debef0fe9825dd9f62ea4f2f54533445b6135f5ff10cf768b33dc03cd27dc.m4a",
+      "duration_ms": 2155
+    },
+    "L3-q01": {
+      "path": "media/5db5755b2f28ff8799cdb3c17b73a4033dde02b7c92859cb34f997f6617526ce.m4a",
+      "duration_ms": 5243
+    },
+    "L3-q02": {
+      "path": "media/7c7d55d92790e7acdff9286bea9cadbe174384d7730336ea772c6b3e040c7c0c.m4a",
+      "duration_ms": 4595
+    },
+    "L3-q03": {
+      "path": "media/5c56afebeed38b68986d8795e2b8fb9b1ee5f2e4e53c7b2b206d2e9cc747f1fc.m4a",
+      "duration_ms": 4619
+    },
+    "L3-q04": {
+      "path": "media/c303f7638e75560d1974c64ac4278e5e7492db2ddeea8f677de90ed6ad08ae00.m4a",
+      "duration_ms": 4763
+    },
+    "L3-q05": {
+      "path": "media/4396920213ec13dfe8002c037473cc3d3b6e4c022cb42acabf25a836cda3a1bc.m4a",
+      "duration_ms": 4619
+    },
+    "L4-instruction": {
+      "path": "media/03bce461172f8e60ede0dd38e8939ab306cd05e0b5636773fde6a093c49d760e.m4a",
+      "duration_ms": 8563
+    },
+    "L4-example": {
+      "path": "media/768ed00f3cc8a1891b4e2f6d5abef9b549b4624c76f51338c61998b22f223eba.m4a",
+      "duration_ms": 7691
+    },
+    "L4-start": {
+      "path": "media/869d0d74c164c8e243ee6da3933fa438818e4a3efb7ab84d9f9063a867461df3.m4a",
+      "duration_ms": 2179
+    },
+    "L4-q01": {
+      "path": "media/cfdf628abae4142cf301d227c14b7bbe29bc495980d873f80e9d821a2c40c140.m4a",
+      "duration_ms": 7595
+    },
+    "L4-q02": {
+      "path": "media/9346b8e053811833476aa56f1e9b7697d5b69e503c53ed84fb19478c631ff29d.m4a",
+      "duration_ms": 7355
+    },
+    "L4-q03": {
+      "path": "media/c580fd4c1fe5644efa1f9233bb6dfe58d59729f5926bc91bb83bc332474d7a6d.m4a",
+      "duration_ms": 7235
+    },
+    "L4-q04": {
+      "path": "media/d0deb3dcbb2fef1c50bb579dc21e0922b8f6f9cf8ca6ba1e5eea1570ebb6aa1a.m4a",
+      "duration_ms": 7307
+    },
+    "L4-q05": {
+      "path": "media/084e402560884be17a4fe5897029c3d99450b0c1b6035f90912ba39954c86445.m4a",
+      "duration_ms": 7211
+    },
+    "closing": {
+      "path": "media/33f79ccbb8eb0f15a4f7dd2a539c25b92919258cb2e6bda5349090b6faf883c7.m4a",
+      "duration_ms": 2227
+    }
+  },
+  "exam/hsk1/B": {
+    "opening": {
+      "path": "media/1d52e8289e983f4dbca639370eacb0d467920d7c068547155326ef62e43066d4.m4a",
+      "duration_ms": 4939
+    },
+    "L1-instruction": {
+      "path": "media/b9b062abd1c059f19a5b82a6e78438f947d998aab910d6fc5c2f7cedba0c64d2.m4a",
+      "duration_ms": 7891
+    },
+    "L1-example": {
+      "path": "media/bc4190c7ae2cc01425608335f512a8ee557557fb337f826d1d7c90adc7227567.m4a",
+      "duration_ms": 2035
+    },
+    "L1-start": {
+      "path": "media/aa7301523396548577d9dcc0de467d81d460fd9c2210ab336a41645e326d3308.m4a",
+      "duration_ms": 1963
+    },
+    "L1-q01": {
+      "path": "media/05d6f9577ba03ce59fea38eaf3a16356fec74b970b91ba687781c23bcd1aa7cf.m4a",
+      "duration_ms": 2347
+    },
+    "L1-q02": {
+      "path": "media/d212c3be6d61c7971663a68e2c8d4c455bb23f435495a900e2c326167addb58d.m4a",
+      "duration_ms": 2011
+    },
+    "L1-q03": {
+      "path": "media/e942ef2250219c978fcb4f2b3407af82540caff182f4ff957961ed9ba4d0db5c.m4a",
+      "duration_ms": 2899
+    },
+    "L1-q04": {
+      "path": "media/41ea2747e17cc7719bd7317b8add9a5beeb975311a169fbf6ad88b0b3c6bfed9.m4a",
+      "duration_ms": 2131
+    },
+    "L1-q05": {
+      "path": "media/c5bf98997759599f1a995b6df00d6ba9ccfd8a007329a8ace5a44bcafa8cad95.m4a",
+      "duration_ms": 2179
+    },
+    "L2-instruction": {
+      "path": "media/265566b1e4a1ebbec566bed6685294b3d6ad2d4aeac137dbe4792a581e6bd0cc.m4a",
+      "duration_ms": 7939
+    },
+    "L2-example": {
+      "path": "media/8836857c3e3e9ff758b0ac16ab0bc3cd3955be2280a027fc19ce2a7740d5428e.m4a",
+      "duration_ms": 1915
+    },
+    "L2-start": {
+      "path": "media/4f81fbe7f6d0dfe345beb1aa4a939ee972e1a5d5c728f4f23f2d7b298a8d43f8.m4a",
+      "duration_ms": 1987
+    },
+    "L2-q01": {
+      "path": "media/300326afc81a1959b2a6a61b5a12eb6144025245a19c76ccad89f7ebe511cc01.m4a",
+      "duration_ms": 1915
+    },
+    "L2-q02": {
+      "path": "media/2c40aed59339e5ccc5295382af0a932fc18d12f44449855354ceec6128cd54ba.m4a",
+      "duration_ms": 2203
+    },
+    "L2-q03": {
+      "path": "media/c1dac5d0690d1c7727d743fc1b1bae9f34866e124866f6446a20a058e57afddd.m4a",
+      "duration_ms": 1915
+    },
+    "L2-q04": {
+      "path": "media/29f9626765f4a5c37dc9c610281fc731418ac6bc2995d53bae854c5a75cf07d0.m4a",
+      "duration_ms": 2203
+    },
+    "L2-q05": {
+      "path": "media/9a47ad3095b0f4ba51515cdb233c23c656700132d1c89092f680a95b5c8d6ac0.m4a",
+      "duration_ms": 1915
+    },
+    "L3-instruction": {
+      "path": "media/8c254d8ede7132a4f1f8ac3a11e7c585d39d61936c9e67cfd61aed825aa5e78f.m4a",
+      "duration_ms": 8059
+    },
+    "L3-example": {
+      "path": "media/de7905ce3b4bdaae6d3157bb432c0d7620eb0bca0a8aa5f2f591c8a17ad63c9c.m4a",
+      "duration_ms": 4619
+    },
+    "L3-start": {
+      "path": "media/69ff0ac398836c07b2f830342464bcab0735d02c3838bfd420bb169d6b2f7734.m4a",
+      "duration_ms": 2155
+    },
+    "L3-q01": {
+      "path": "media/83f7341e7a92e081c78caf3e0905e220a06072adebca5a7b130de76bc77dae26.m4a",
+      "duration_ms": 4283
+    },
+    "L3-q02": {
+      "path": "media/9d83e425b1f3c7a3a7c2caf7504fd92d428b4b47d36d5eaf0dc1bcde7d73bdc2.m4a",
+      "duration_ms": 5003
+    },
+    "L3-q03": {
+      "path": "media/7234cfc1bde56771c9711ea6ee036fd7d65d8f7b87aba9e0e2d59d7d640549aa.m4a",
+      "duration_ms": 4187
+    },
+    "L3-q04": {
+      "path": "media/e6f46527540f8957d575cab53f320c0ac16c93e5c20b3f1e2680e1edbf823930.m4a",
+      "duration_ms": 4667
+    },
+    "L3-q05": {
+      "path": "media/41d9c769a11a8c8b4d004dd96a152c98b33074ae73ac062375cfd034acabadc7.m4a",
+      "duration_ms": 4187
+    },
+    "L4-instruction": {
+      "path": "media/99fb8110449904cc76cefa4a64a5be0ce700378d434a2984ec322546b50321b6.m4a",
+      "duration_ms": 8563
+    },
+    "L4-example": {
+      "path": "media/11d1c62c5b50a9d9c96728d6dfff98e89d7e91564c50dfdabb67f022f2c195ee.m4a",
+      "duration_ms": 7307
+    },
+    "L4-start": {
+      "path": "media/6177984c2d4a0ef5076e6d5da22c40272c7264c6d26e18321e4b7b495c6749fc.m4a",
+      "duration_ms": 2179
+    },
+    "L4-q01": {
+      "path": "media/509d33d0a0472e61c1a32610ea7461bdcb5643af735773bb0de1e15fed554d2b.m4a",
+      "duration_ms": 8747
+    },
+    "L4-q02": {
+      "path": "media/2b28960f9dbacbc4d26cc180e75212ecbe0abf4e19f44ddec09f936d953d8f37.m4a",
+      "duration_ms": 6947
+    },
+    "L4-q03": {
+      "path": "media/67fc53d2ba1d95404e2431b4c7343a1f34e256adf1c4584bec21245707726f93.m4a",
+      "duration_ms": 8555
+    },
+    "L4-q04": {
+      "path": "media/95d88dca0de5a2e4ac0ec86f18ce78857e9be6f7508e7163e94a19f57f58e710.m4a",
+      "duration_ms": 7619
+    },
+    "L4-q05": {
+      "path": "media/8bd2cc94610632d8a6b38f3c78eba4079de11064599236ac250f119856b5e372.m4a",
+      "duration_ms": 7595
+    },
+    "closing": {
+      "path": "media/41c62a689992d2b4c664ced8ec64b3a4172844715eed1f2472e442ff26ace5dc.m4a",
+      "duration_ms": 2227
+    }
+  },
+  "exam/hsk1/C": {
+    "opening": {
+      "path": "media/a38ceaed8ef3a3ffe60f34490a722d97950788a3ea5753d6111fc13b4b5ce502.m4a",
+      "duration_ms": 4939
+    },
+    "L1-instruction": {
+      "path": "media/94908d5be727133ca510bdd52e08e940632841932fba5332fd7f58e30b4e39f2.m4a",
+      "duration_ms": 7891
+    },
+    "L1-example": {
+      "path": "media/547934c7774b0c240ca35c4666c1f98f27cd65186fe2133cc6f35390903c14da.m4a",
+      "duration_ms": 1915
+    },
+    "L1-start": {
+      "path": "media/17ec86fc329341f13e5ce3b45b2721ed80538e6faa3fa8d0120c9ffe3d668420.m4a",
+      "duration_ms": 1963
+    },
+    "L1-q01": {
+      "path": "media/e2dc868f75c4faa26f15552060da81180d3a60e5bb856ba5f950d9119481b46a.m4a",
+      "duration_ms": 2035
+    },
+    "L1-q02": {
+      "path": "media/dc0cceb5d3436e722ab3a7baed8da4b1e1f0bc32773fb866106d213712defdef.m4a",
+      "duration_ms": 1915
+    },
+    "L1-q03": {
+      "path": "media/e2c8535ab3d4cb2f19ba680300e0aa76ea02ab8eadcf607e53fa8319a00922eb.m4a",
+      "duration_ms": 2227
+    },
+    "L1-q04": {
+      "path": "media/63c54c5842f474a7f35724a43cb8a6bd4060b8d30cd0c2b8e77efdfb5a3a707e.m4a",
+      "duration_ms": 1987
+    },
+    "L1-q05": {
+      "path": "media/6855826f2e3d3e2f6bdb6fb4370430f06be2232816c606e4a368aa469d9afa63.m4a",
+      "duration_ms": 2371
+    },
+    "L2-instruction": {
+      "path": "media/c6374e5e8b92683a4acd552f1e9ca5379a5cc63f06d37795e0deba0a68ac4e13.m4a",
+      "duration_ms": 7939
+    },
+    "L2-example": {
+      "path": "media/fb6fb459bf34a26fc481b546de1a1ca66881dbefa9dc2ee39a092a61ccfb7b15.m4a",
+      "duration_ms": 2011
+    },
+    "L2-start": {
+      "path": "media/5a76d4d281c6a9e40d14b24976eee03c930f2d6799edfde723a9736584e4183f.m4a",
+      "duration_ms": 1987
+    },
+    "L2-q01": {
+      "path": "media/2d9edc1da09d553ae550957c218ec7e22938070fbf1ce3bbfc7b756186a5f4f4.m4a",
+      "duration_ms": 2035
+    },
+    "L2-q02": {
+      "path": "media/fc1f95c589e2912a02e7924f06896d73f38eb8a1eccec110625da57332989402.m4a",
+      "duration_ms": 1987
+    },
+    "L2-q03": {
+      "path": "media/674a3b2a2c40f0e93e08784628241b1d6cc9a5ac7e9c821e9c27eebb633f3b48.m4a",
+      "duration_ms": 2131
+    },
+    "L2-q04": {
+      "path": "media/44479a5a0221c383f60f3d07cf6b0e6e5d3f1c18d5ad7cf5ff80dfce315d6d4b.m4a",
+      "duration_ms": 2419
+    },
+    "L2-q05": {
+      "path": "media/5655c15449acf82a8f2092fac4d50d06c6d1ceeee46b1800b67c8667aa9a98b4.m4a",
+      "duration_ms": 1915
+    },
+    "L3-instruction": {
+      "path": "media/956f93a699ddd84ec5517e20c47eb1a361dd705b453553134dc2d908d16e6ef1.m4a",
+      "duration_ms": 8059
+    },
+    "L3-example": {
+      "path": "media/0cf793edb33feaf6b16688fa21cf62d5ea4f2c33b0fd0ae4c126e62bf7d4f95f.m4a",
+      "duration_ms": 4379
+    },
+    "L3-start": {
+      "path": "media/30f5a1b6175676945a1130aec7c219e6600b4813953080905fb3500f14f593fd.m4a",
+      "duration_ms": 2155
+    },
+    "L3-q01": {
+      "path": "media/e9056eaddd29f41a4e609b175827175518c2e017ac2fcabebf1533f36ba9216c.m4a",
+      "duration_ms": 4187
+    },
+    "L3-q02": {
+      "path": "media/1035567d926a5a14d06edc6affb473a3e6f4cbcefec8843084696842b8927ea5.m4a",
+      "duration_ms": 4259
+    },
+    "L3-q03": {
+      "path": "media/1b802a186e719138cbd3bf9d034e8bb64b8af5777c3f34ecb37cbd7298fe61e2.m4a",
+      "duration_ms": 5291
+    },
+    "L3-q04": {
+      "path": "media/f01c580651a4a20e5c4c16dfaec714c907f7062e3ba6f37c1a889d9998d6a33a.m4a",
+      "duration_ms": 4619
+    },
+    "L3-q05": {
+      "path": "media/7a3ea89eecacacf00060f7e3b7233dba929d27685bd2f0f03958d2e0664d34fe.m4a",
+      "duration_ms": 5291
+    },
+    "L4-instruction": {
+      "path": "media/8ab4abe9c6d8e5e18cefeffbf3a2edd3ff0e6dec6f2d666e4f1aea6aeb064276.m4a",
+      "duration_ms": 8563
+    },
+    "L4-example": {
+      "path": "media/a8c626fd07d66fa40c94d6ad242eead9b4039db97614fc9244a1429b9609e4d7.m4a",
+      "duration_ms": 8723
+    },
+    "L4-start": {
+      "path": "media/7d76c76c9474b9ee72510b05bc4d4444680f984c991be35ea21fda820d506bc7.m4a",
+      "duration_ms": 2179
+    },
+    "L4-q01": {
+      "path": "media/6b2a45828f7cce62d38e6ff0aa6fa0da3d60a79c4f09102119ff2be2f2fa1ef9.m4a",
+      "duration_ms": 7571
+    },
+    "L4-q02": {
+      "path": "media/553c824d174c1e184d0e8b86ed7d8fd6e712a9f8c91666b13d5e371381e46dd3.m4a",
+      "duration_ms": 7163
+    },
+    "L4-q03": {
+      "path": "media/2828f169be4ee14c937cea265f1781a1e804609d156887a7b7881dca9398c020.m4a",
+      "duration_ms": 7955
+    },
+    "L4-q04": {
+      "path": "media/c583e9127888f8d762c226141eb12caa9cd362aaf2f0a92b223b47b41d6e4812.m4a",
+      "duration_ms": 7931
+    },
+    "L4-q05": {
+      "path": "media/7a727a68e63168f9adbacc13b0a4fc1300c2f4477bad96055141eb2a41b76fb8.m4a",
+      "duration_ms": 7331
+    },
+    "closing": {
+      "path": "media/fef883c3c4db99c4897f28952c405c1fec21ba1ddb491e7cdebd90a90e40782d.m4a",
+      "duration_ms": 2227
+    }
+  },
   "exam/hsk2/A": {
     "opening": {
       "path": "media/39606be4c8d750a9711673bbe10bce6b291ca1897f630a0dcfe0ac2cee2e20e1.m4a",
@@ -434,6 +848,540 @@
     },
     "closing": {
       "path": "media/bf2e58bb6ad0cdf534783289f85f7955ced1673cbed3c2bcd05f256a91df57be.m4a",
+      "duration_ms": 2227
+    }
+  },
+  "exam/hsk3/A": {
+    "opening": {
+      "path": "media/dd873112ff883c3d46af503094c3682926d810b1ece89ce1ef480a45ef0d61fd.m4a",
+      "duration_ms": 6547
+    },
+    "L1-instruction": {
+      "path": "media/e4f48f65f93c3075ae8dcf06bb1240c597fb8a02d6372264e316004dac54922f.m4a",
+      "duration_ms": 7963
+    },
+    "L1-example": {
+      "path": "media/1feb2fa1bb3640a16a5ed3e0c76c1e9e94e849f0ab00cc682f09ffa35d973c27.m4a",
+      "duration_ms": 5747
+    },
+    "L1-start": {
+      "path": "media/7b689178d58594ce251387bed907015b05fb1eded7827ac009501c29329934c5.m4a",
+      "duration_ms": 2347
+    },
+    "L1-q01": {
+      "path": "media/4f9416ae2a5ee77b822b19036a92d2f24d042795a6abc41e84db33bc741295c9.m4a",
+      "duration_ms": 6587
+    },
+    "L1-q02": {
+      "path": "media/2f42e93472efa3442a8693e7c6c824fe5cf5c9161a6ac27eb44224eff53377d2.m4a",
+      "duration_ms": 5843
+    },
+    "L1-q03": {
+      "path": "media/3fa8e7d4b9b9b6ca90288dae02e72a65afb3e02f48974342cdf09033f493779e.m4a",
+      "duration_ms": 5171
+    },
+    "L1-q04": {
+      "path": "media/09ee0c43f5c711d2ecf201fce7af50e4f5dc8bd0f49b247bf9df7d719a1ac9b1.m4a",
+      "duration_ms": 5891
+    },
+    "L1-q05": {
+      "path": "media/49010ceea91dd937d1c916000c7197195c04f6282632e2c99846ec7f2c491d4b.m4a",
+      "duration_ms": 5123
+    },
+    "L1-start-2": {
+      "path": "media/68bbd780ac263ca5009617725b1f91bf42979c9f0252b4888d100bb119c87a78.m4a",
+      "duration_ms": 2419
+    },
+    "L1-q06": {
+      "path": "media/170a257903402453d1e16e7ff78470c274757204a4126a3510b3e1c026400318.m4a",
+      "duration_ms": 7331
+    },
+    "L1-q07": {
+      "path": "media/89d96e545e2a37650203d041f0f7b2506f8c0f24163e01ff7598b8f36ac66993.m4a",
+      "duration_ms": 5915
+    },
+    "L1-q08": {
+      "path": "media/bde0657619f4c2189525ebb6bda9456644f079f199c8e7b8adb6623d6b46b8f8.m4a",
+      "duration_ms": 6275
+    },
+    "L1-q09": {
+      "path": "media/690ca75a09e1d9291acaac306bed930ed117b0affe3b2bff5b6810a77234c565.m4a",
+      "duration_ms": 5459
+    },
+    "L1-q10": {
+      "path": "media/29b8f8cca6c723f1bcd4afa3ae38e3dfb29807829f8c5c01bece9aa21729ab1c.m4a",
+      "duration_ms": 5579
+    },
+    "L2-instruction": {
+      "path": "media/ee55ea00115b4fa381c847ced5c8e153b5d066b0d43b1b102221160fde3dda4c.m4a",
+      "duration_ms": 8515
+    },
+    "L2-example": {
+      "path": "media/e053d8deaf2c47d278c7551b37ac9a7fb5b47660676adc4aaaad1dd49ac12895.m4a",
+      "duration_ms": 9723
+    },
+    "L2-start": {
+      "path": "media/4345da093d50cb6d3a8cb32c51c8c7741241cdeef99c86614e6f686735b5f199.m4a",
+      "duration_ms": 2155
+    },
+    "L2-q01": {
+      "path": "media/ab66d1dd6947cce1578d6d36d3715c6c7360d8a9c4a0b1ed9b2c8c898b82a94d.m4a",
+      "duration_ms": 11379
+    },
+    "L2-q02": {
+      "path": "media/dc247d433217eafcb1adb73ae82cfe550c75ff129b5f494a02290d2be83971c0.m4a",
+      "duration_ms": 10371
+    },
+    "L2-q03": {
+      "path": "media/e06b2b9d80042f08fb0f933f8b8fd95f8a34c3dffd03431ad6a0765a2a085c57.m4a",
+      "duration_ms": 10587
+    },
+    "L2-q04": {
+      "path": "media/ff2700b387af9a7e095b4fdaebbb333c4b7fdb55052ffbe0a7ce9b6dba5d0beb.m4a",
+      "duration_ms": 12003
+    },
+    "L2-q05": {
+      "path": "media/8a7302cf05369d7f59a1c8733c01755eea19bcd8313135ba49976b96ef6210a5.m4a",
+      "duration_ms": 9747
+    },
+    "L2-q06": {
+      "path": "media/27df209d6d8b390622335e868c0fbed9f9e8192e0883e06dbbe121551f779ec2.m4a",
+      "duration_ms": 9651
+    },
+    "L2-q07": {
+      "path": "media/7d6b60cfa32ffedbf55c72e1f12c79784ded094d65b17e9316bce005daaeab17.m4a",
+      "duration_ms": 11187
+    },
+    "L2-q08": {
+      "path": "media/808c2e2e24ed693538ab896ea8b94fd1bf449a8b150d2183108b38a4422815fb.m4a",
+      "duration_ms": 11019
+    },
+    "L2-q09": {
+      "path": "media/6df6858b6b77645c87e3216662132a00528586b8cdf78560c31ce3449df31426.m4a",
+      "duration_ms": 11043
+    },
+    "L2-q10": {
+      "path": "media/bc41f5459a3fdf9c950a74bfd3f67d8928f9c1c13e2b3fc496b3d819adb74182.m4a",
+      "duration_ms": 9459
+    },
+    "L3-instruction": {
+      "path": "media/5e0a134fd72f1d98ab77b9c266742f6c9a69976765ed72b7e0e92ef34daa2f89.m4a",
+      "duration_ms": 8587
+    },
+    "L3-example": {
+      "path": "media/c9e9ecba6f3399a55649189df600c00bd3485c2e77813499b1597efcd1dbc87c.m4a",
+      "duration_ms": 9679
+    },
+    "L3-start": {
+      "path": "media/5d4fc3d59d69d7752c9d891fd9e013dce7d7d0b23804ed0315469407c7d50817.m4a",
+      "duration_ms": 2275
+    },
+    "L3-q01": {
+      "path": "media/c0d8e5a9449c64aa473d26804f9ddaf6f963fb1772fee4aecdc487e4f7e528dc.m4a",
+      "duration_ms": 10903
+    },
+    "L3-q02": {
+      "path": "media/574d6e2585aa52681b5d62c4f496725a93e52b8751f5d64a9cb6c114b10a177c.m4a",
+      "duration_ms": 9487
+    },
+    "L3-q03": {
+      "path": "media/44e4962b62ab258857658f775e8b5c727242cb2226a2e6cdee684c16f2888bd5.m4a",
+      "duration_ms": 10951
+    },
+    "L3-q04": {
+      "path": "media/8a254bf41e48c5ec69017fa0b6e79c06f44205d8f4cac3d08e4de7f82aac46cd.m4a",
+      "duration_ms": 9223
+    },
+    "L3-q05": {
+      "path": "media/7582dca963ca3b776a213f9c756177d3f773d61efb758f273ad1e81bb04c9fd5.m4a",
+      "duration_ms": 10759
+    },
+    "L3-q06": {
+      "path": "media/556216b8391c3e7ad93648705a5495e8dab963103e619056736a3036f14b18cd.m4a",
+      "duration_ms": 11095
+    },
+    "L3-q07": {
+      "path": "media/452aec888550f72425c096a8acf45ca627277bb5ca711cd788e3d9fd231eedc9.m4a",
+      "duration_ms": 9943
+    },
+    "L3-q08": {
+      "path": "media/ef7c508130dce33b32b0bba7aca51e5fa8bfb6b746478052de8e6cf4f4d0770a.m4a",
+      "duration_ms": 10231
+    },
+    "L3-shared-1": {
+      "path": "media/42739a7a641c8d1e5d3b1d76fc13802d2b377550e771273afa2644b0da24f18f.m4a",
+      "duration_ms": 3475
+    },
+    "L3-s1": {
+      "path": "media/180bc5f0a20583051ce07e1abe0be1602257627a04959755b899ae177934c63d.m4a",
+      "duration_ms": 11251
+    },
+    "L3-q09": {
+      "path": "media/683a52e275f2f729dbcc9f36487237565e9d77e71d5da3cd5422718f636a30b6.m4a",
+      "duration_ms": 1915
+    },
+    "L3-q10": {
+      "path": "media/122af716338835eacde5edb3d83a154c622c528660bd83fd926b2c5b015525d3.m4a",
+      "duration_ms": 2395
+    },
+    "closing": {
+      "path": "media/ba06cb69262a4a9b5925b4c05718090bb5599b0136321823b69598330da81595.m4a",
+      "duration_ms": 2227
+    }
+  },
+  "exam/hsk3/B": {
+    "opening": {
+      "path": "media/326f37f1eb61e5792c33c7afd5e7b44f17addca055576ecacffa548dadbd85bf.m4a",
+      "duration_ms": 6547
+    },
+    "L1-instruction": {
+      "path": "media/3dccfacb4575e066882ca3520b9002b9d098f0d1f7c055d7d7e3d8694ed22fe3.m4a",
+      "duration_ms": 7963
+    },
+    "L1-example": {
+      "path": "media/1f06860174b186a2f251edba980cdb682a65997b3799adcb87616b6f2e50e4e9.m4a",
+      "duration_ms": 6419
+    },
+    "L1-start": {
+      "path": "media/f6b704d81081d2d2ecb9b7ad0d043cad853426a75cbf87c02ff23d4e8a889abf.m4a",
+      "duration_ms": 2347
+    },
+    "L1-q01": {
+      "path": "media/32ba5e69b8b80df884933bbd95001ed998ec53e2df260b0ed7f3ee1d3b71a362.m4a",
+      "duration_ms": 5723
+    },
+    "L1-q02": {
+      "path": "media/a3f4d7fdfdbabb317bb580fb94ae53cbe4e162a45968493c9c0e2a503c1f40c0.m4a",
+      "duration_ms": 5123
+    },
+    "L1-q03": {
+      "path": "media/b7e84509b5271a92800b705d69854119e869020274153da3c54d8947b474862b.m4a",
+      "duration_ms": 5555
+    },
+    "L1-q04": {
+      "path": "media/159dc36843bff81feb38e8dadd7fd616b769c5922e58d4b6818201b8e0776d42.m4a",
+      "duration_ms": 6107
+    },
+    "L1-q05": {
+      "path": "media/13f0399cc5301dfc049c0563fb1ff2e80c4a05ead0556005380c9b4a3b0f4802.m4a",
+      "duration_ms": 7067
+    },
+    "L1-start-2": {
+      "path": "media/075766eed7859eb1992201514e724960234dbe8dc175ede38fc88b8cfad93ae8.m4a",
+      "duration_ms": 2419
+    },
+    "L1-q06": {
+      "path": "media/77e091db6a159972f54bef1c600b0ce4d043fb239badae877ccdce923264fe21.m4a",
+      "duration_ms": 5963
+    },
+    "L1-q07": {
+      "path": "media/25e277f43599b9a780dda69f30ecd2559a1cb49950d9695270f20ddaabb46267.m4a",
+      "duration_ms": 6635
+    },
+    "L1-q08": {
+      "path": "media/e37bc6a1732cd956e61683a66f3fc1a997daf3bc0bec6ea9485f123bc9a333a5.m4a",
+      "duration_ms": 6155
+    },
+    "L1-q09": {
+      "path": "media/ef739ef2a33125e3cf11f2f4fcc30e523e99a68ceea0c20e5d8d8dceee429411.m4a",
+      "duration_ms": 6227
+    },
+    "L1-q10": {
+      "path": "media/ef55b22533d3e2cbfa34346fcfb55a4862d2c9603a2d8244e58e7a62f13b0fe5.m4a",
+      "duration_ms": 6971
+    },
+    "L2-instruction": {
+      "path": "media/48e8d1a512f5e0e81f626787e03a12400b2c93ed0ff49b0a88859f68ce20bf77.m4a",
+      "duration_ms": 8515
+    },
+    "L2-example": {
+      "path": "media/9b07af03fc839d731ae302288c2938fecfdec0bc0e7767063be652512af5319f.m4a",
+      "duration_ms": 10635
+    },
+    "L2-start": {
+      "path": "media/0e6f379af29dd15a1df0e63912e4238b25df3f48ef33df26461273e42fe36c87.m4a",
+      "duration_ms": 2155
+    },
+    "L2-q01": {
+      "path": "media/bcb0e65b6f9f110c538abd7334c0b5a96815241fde4511e34651b0f09ec52a6f.m4a",
+      "duration_ms": 10923
+    },
+    "L2-q02": {
+      "path": "media/58f61b4b6f5bcbd69886b7d516e5fc07afdc0a6bf6e5cc39763b3466842f3bba.m4a",
+      "duration_ms": 10803
+    },
+    "L2-q03": {
+      "path": "media/4f1b2f9e5fcf04cbc8d3b2a18ce5c824c3f8457e0440ae176decc7c8f5d8c3a7.m4a",
+      "duration_ms": 12027
+    },
+    "L2-q04": {
+      "path": "media/d55ac5ae76c51f377424d84ee579bd2b4a09fc63f7a151c68b69071cc973db3f.m4a",
+      "duration_ms": 9963
+    },
+    "L2-q05": {
+      "path": "media/d4d8981a3fedc832d877c72813446d5ecfe8f5a9998e3ac6b8a2d084095ec933.m4a",
+      "duration_ms": 11019
+    },
+    "L2-q06": {
+      "path": "media/167d29581ccadb1184c8a94e38dffa7e2c25ae2dc097fcf9bbe80eb0595cc795.m4a",
+      "duration_ms": 9795
+    },
+    "L2-q07": {
+      "path": "media/4b39e714b5a8cd02992122e42964d2f1a78946fb86add3a1090107e25ad1576f.m4a",
+      "duration_ms": 9531
+    },
+    "L2-q08": {
+      "path": "media/a9fc2042b05f38e423b91d33bb29b384655e5c4fbae9e6477ee92754096ad155.m4a",
+      "duration_ms": 9435
+    },
+    "L2-q09": {
+      "path": "media/8f774e860d6fa0913472a9eb60012e09d310ce6bd216570ddebf8cecb9e8aa0f.m4a",
+      "duration_ms": 11163
+    },
+    "L2-q10": {
+      "path": "media/192ede456f9eea2d0d83d4ded371ac309b8093e1b15bf5ad586e018830c89425.m4a",
+      "duration_ms": 10611
+    },
+    "L3-instruction": {
+      "path": "media/09c7d6d0be6ebbd17fc91ec60bac88768e595a2d81d6838e1ed7efec00021d3e.m4a",
+      "duration_ms": 8587
+    },
+    "L3-example": {
+      "path": "media/288bce380bc6cc1a907051dfe0af7a5ec7f4ac8f16a5f159e64f10f8a02a0913.m4a",
+      "duration_ms": 9751
+    },
+    "L3-start": {
+      "path": "media/09b55e345e8c3074ea723b98d72eeb485d5385de06b07abc53ea3216f3c26bb2.m4a",
+      "duration_ms": 2275
+    },
+    "L3-q01": {
+      "path": "media/1434df74daa7418fd3d53a073cf2ed7f14e294e93d959c514d28806b3fb5e67e.m4a",
+      "duration_ms": 10303
+    },
+    "L3-q02": {
+      "path": "media/fc7bca74a765f63479623e41a555a7451adec4ada03fab50bdb2785f2b0538de.m4a",
+      "duration_ms": 10063
+    },
+    "L3-q03": {
+      "path": "media/e864a1cc09752eac04b2c78f181cc766fa8b7416b83628078db9fa83f6b67c56.m4a",
+      "duration_ms": 12079
+    },
+    "L3-q04": {
+      "path": "media/8ab8f91dec474b7e7ef1bd06bb05936af68c47dec545ad9c624a98d9020cee68.m4a",
+      "duration_ms": 9991
+    },
+    "L3-q05": {
+      "path": "media/5f72d81ad4abfae86d26433ccc668a047f2c0379c4c9ca462ebf90fb6d670e23.m4a",
+      "duration_ms": 9799
+    },
+    "L3-q06": {
+      "path": "media/4bc4e9d9aca03ee41dc427ace6538d8e40fcf1f921c6488c2fb54c6553609778.m4a",
+      "duration_ms": 8983
+    },
+    "L3-q07": {
+      "path": "media/e1bb226f7381fae2467856e928ec37592cfcfbcf0ab41155a8223d2ce702f709.m4a",
+      "duration_ms": 9271
+    },
+    "L3-q08": {
+      "path": "media/ce33438541cdd19198a566c72d52679481a06573f6b0222242c6a1a57b48eeca.m4a",
+      "duration_ms": 8623
+    },
+    "L3-shared-1": {
+      "path": "media/4b75584b136eaf3b5c952e8c864387923192bdac2445c4807a943b2556bc419e.m4a",
+      "duration_ms": 3475
+    },
+    "L3-s1": {
+      "path": "media/9b95920d369a088f943c45422b823e1ea6b5ff3b858ad557ea2e15d45defa2d1.m4a",
+      "duration_ms": 12667
+    },
+    "L3-q09": {
+      "path": "media/d8918590276ebcd8bbbe82b987f8b42c4b1cd0e438a855acce570d0dd4f50876.m4a",
+      "duration_ms": 2491
+    },
+    "L3-q10": {
+      "path": "media/ae4766f0f5307c851bd465ac80cd66ccb8bd604b2e316c70cf9e4fecbe0d1014.m4a",
+      "duration_ms": 2443
+    },
+    "closing": {
+      "path": "media/8635e98554e3bd04cf793d2ba4e4897ddfa8bc1bf1e4ba63da552d8e36c8108f.m4a",
+      "duration_ms": 2227
+    }
+  },
+  "exam/hsk3/C": {
+    "opening": {
+      "path": "media/4d071d6f0af2dd22389f18e8eb6b1a9ab877d6e53fb5ea32a5ed92e261e0bc87.m4a",
+      "duration_ms": 6547
+    },
+    "L1-instruction": {
+      "path": "media/2be9680f29d7bf3b7f063d52aac45f397cf50533e9214cd00e9b3ded301e73e3.m4a",
+      "duration_ms": 7963
+    },
+    "L1-example": {
+      "path": "media/83a6360fd422337c88c19c611904bf6d05e965bd7e77b201bbb8dde390613ca8.m4a",
+      "duration_ms": 5819
+    },
+    "L1-start": {
+      "path": "media/46d2cb904f88c77447e1bae4b79442a01dfd914950fb5ecbb3216f139160bc96.m4a",
+      "duration_ms": 2347
+    },
+    "L1-q01": {
+      "path": "media/88fb5ad89da80d005319208afd77917767115f67692bb5e73d107f934f5400ae.m4a",
+      "duration_ms": 6707
+    },
+    "L1-q02": {
+      "path": "media/ca6ccb47a4697be7fad68c2ccef494a69ad1cd6a0dc173e38f3dce45bab02fc7.m4a",
+      "duration_ms": 5915
+    },
+    "L1-q03": {
+      "path": "media/7653f58bb25704b682c1e51e54656cfdd11f0794bb38abd9adefe5df9718ce5d.m4a",
+      "duration_ms": 4859
+    },
+    "L1-q04": {
+      "path": "media/d5155ee348278476438aecd295197a8ece5ea24bf1f2786562159f85eb8d2800.m4a",
+      "duration_ms": 5099
+    },
+    "L1-q05": {
+      "path": "media/96735d5d0596a239f4510e2d88c90ac9154c8a4e85fb8867253d233496b4a15a.m4a",
+      "duration_ms": 6011
+    },
+    "L1-start-2": {
+      "path": "media/74960d38609dc33b9ef7bcef3b7886e6ef2fdfa1c14f6ba773809f0840a5253d.m4a",
+      "duration_ms": 2419
+    },
+    "L1-q06": {
+      "path": "media/e27879e9d7ffe9208e8a6051efb20c69fbd6e47114f7313810189bcbcf2001de.m4a",
+      "duration_ms": 6491
+    },
+    "L1-q07": {
+      "path": "media/3bd7c104aeab3619ee3eaa33ce679d5073bed464b83d2e8b9202fd6585047c35.m4a",
+      "duration_ms": 5987
+    },
+    "L1-q08": {
+      "path": "media/b8c987a3fe7c24f54811521cb06a326eae64571ed66625cc1b485b33b4900a86.m4a",
+      "duration_ms": 5387
+    },
+    "L1-q09": {
+      "path": "media/039f21e7b52b6ca9f80c94decf79b07878ccccf29c15ca370a43f77c3068ef78.m4a",
+      "duration_ms": 5819
+    },
+    "L1-q10": {
+      "path": "media/656abbd4d37dfd8b2621c5dd05ea8828e99df0441292c7b599b0d2850654cebb.m4a",
+      "duration_ms": 4907
+    },
+    "L2-instruction": {
+      "path": "media/67e52327e70aac3c4e5309bae51c08e0d8684a61ea227008d0df6f5936ba1b6a.m4a",
+      "duration_ms": 8515
+    },
+    "L2-example": {
+      "path": "media/a6d98252e6e3f2df96788e69979fc57f00f0200c5b9178b990289e6dbb1f9f4b.m4a",
+      "duration_ms": 11499
+    },
+    "L2-start": {
+      "path": "media/3b06d0ce99664cd3dc4f30e6078054a92ec4052b89492602483619b093a86b9d.m4a",
+      "duration_ms": 2155
+    },
+    "L2-q01": {
+      "path": "media/fe39765915e37be207d99beff95a8ec77152bc030982ce81375f10afaf6776f5.m4a",
+      "duration_ms": 10803
+    },
+    "L2-q02": {
+      "path": "media/5268e746002bca19f776ad6f997f3baacbdecc7e31db1b40daf96d5b8fc27bdc.m4a",
+      "duration_ms": 11019
+    },
+    "L2-q03": {
+      "path": "media/039a3e6db6f0b7610df00e0e18e064c644b94d49517d0f18a632df2e2a0ab0a9.m4a",
+      "duration_ms": 10659
+    },
+    "L2-q04": {
+      "path": "media/184983b442be39b1095a3c5e9331f541d98a29a4ae735c59c138d67ba79ccf2d.m4a",
+      "duration_ms": 10131
+    },
+    "L2-q05": {
+      "path": "media/40b7d390f41b7f7b1404a510a0e2be72176bc71622d7d40d5a0407515e3fa403.m4a",
+      "duration_ms": 10875
+    },
+    "L2-q06": {
+      "path": "media/544bbb94174f3c18345ce71429cb18d5347f46b19167cd89f737f48a3d01eb56.m4a",
+      "duration_ms": 9987
+    },
+    "L2-q07": {
+      "path": "media/4d55ae64cc365738fd42119795d6e7ad936b56a10a23e70ce6f86865d7c4ee35.m4a",
+      "duration_ms": 9483
+    },
+    "L2-q08": {
+      "path": "media/4ae8d64ccb86a2e3cf2bf343a12fe48357497b9ca27f4b3ae8fafba7d5dc1f44.m4a",
+      "duration_ms": 10683
+    },
+    "L2-q09": {
+      "path": "media/e6cd3ca77398227e177cd251962eb1c9d7d73760e5591a9c539d315e2d63248a.m4a",
+      "duration_ms": 12483
+    },
+    "L2-q10": {
+      "path": "media/9607e88a90550f0344c4f2cbeeaadef8a6ca6d88e3ee5c7ab4059667849013a4.m4a",
+      "duration_ms": 8931
+    },
+    "L3-instruction": {
+      "path": "media/a4914bc2210e379bd5b7f171f0b09e1f19eb22bb51e19eae743bfa00632d29ad.m4a",
+      "duration_ms": 8587
+    },
+    "L3-example": {
+      "path": "media/2e1e2c47ee97f7a27f482fa33df25d64f8d945e15892751310a0903d29801b1e.m4a",
+      "duration_ms": 10207
+    },
+    "L3-start": {
+      "path": "media/afafcd4fca56f792f6a6adcb692b9efeeaf565892cebc3088b611f64af575859.m4a",
+      "duration_ms": 2275
+    },
+    "L3-q01": {
+      "path": "media/982324bb2543ed92767bc2a4b6986b6da2f4fafe693f18bf5c80287007b63fcc.m4a",
+      "duration_ms": 9607
+    },
+    "L3-q02": {
+      "path": "media/a8167717e1fd35c86bfd76b4d8032862e3ddf5f3e06b8f1f7abf887240863583.m4a",
+      "duration_ms": 10975
+    },
+    "L3-q03": {
+      "path": "media/8f5f0a9a4510a9a0b0275e1f46339669fe90730549719dc66d310e1fc6e27650.m4a",
+      "duration_ms": 10207
+    },
+    "L3-q04": {
+      "path": "media/31845d61c98e75e7098209d2c858e58dfb35745ccb1a9c9c29fdba54ff6846cb.m4a",
+      "duration_ms": 10183
+    },
+    "L3-q05": {
+      "path": "media/0bc5ec2b4797cb5b4f01cba9ba3d0c1518fecaabe704176afd97e3c95723cc12.m4a",
+      "duration_ms": 9007
+    },
+    "L3-q06": {
+      "path": "media/4519536afea0b3a9c98435db5594aef92e80c13d953e49d08d0d434aec9d7e70.m4a",
+      "duration_ms": 9991
+    },
+    "L3-q07": {
+      "path": "media/63aeffab2fcbd1ba342c17f22cb139082457588919483d61d953ea5cab6a88a2.m4a",
+      "duration_ms": 9223
+    },
+    "L3-q08": {
+      "path": "media/164ee00343672114ee29568bce7ca113d7d3b38ca57450033bfb68878dd80e27.m4a",
+      "duration_ms": 9895
+    },
+    "L3-shared-1": {
+      "path": "media/dadfdacbc34d08d9753f1778aae41b8ee18625127b0e1e1b59f62a933e831615.m4a",
+      "duration_ms": 3475
+    },
+    "L3-s1": {
+      "path": "media/e2e01a187949f959c84e6c95a00369d6cdabc2dd9b6548e2132b1bb3bfff2e7b.m4a",
+      "duration_ms": 11899
+    },
+    "L3-q09": {
+      "path": "media/ff227f89f8835b08db9214221b1eea6618be097b8ff03b59902a73b7f03931f6.m4a",
+      "duration_ms": 2707
+    },
+    "L3-q10": {
+      "path": "media/dee3a0670af9d00fc4a557b9086349090f860ac3e7a0296a3530143cdd4c51e1.m4a",
+      "duration_ms": 2275
+    },
+    "closing": {
+      "path": "media/cdff76490850a462c17a44f8338fbb24417af52dbfda6fc81bc31d615295d609.m4a",
       "duration_ms": 2227
     }
   },
