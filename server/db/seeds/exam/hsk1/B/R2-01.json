@@ -1,0 +1,74 @@
+{
+  "slug": "b-r2-01",
+  "part": "R2",
+  "bank": [
+    {
+      "zh": "是的，他是老师。",
+      "pinyin": "Shì de, tā shì lǎoshī."
+    },
+    {
+      "zh": "在桌子上。",
+      "pinyin": "Zài zhuōzi shàng."
+    },
+    {
+      "zh": "我不认识他。",
+      "pinyin": "Wǒ bú rènshi tā."
+    },
+    {
+      "zh": "昨天。",
+      "pinyin": "Zuótiān."
+    },
+    {
+      "zh": "很好吃！",
+      "pinyin": "Hěn hǎochī!"
+    },
+    {
+      "zh": "三点了。",
+      "pinyin": "Sān diǎn le."
+    }
+  ],
+  "example": {
+    "text": {
+      "zh": "现在几点了？",
+      "pinyin": "Xiànzài jǐ diǎn le?"
+    },
+    "answer": 5
+  },
+  "items": [
+    {
+      "text": {
+        "zh": "你的手机呢？",
+        "pinyin": "Nǐ de shǒujī ne?"
+      },
+      "answer": 1
+    },
+    {
+      "text": {
+        "zh": "那个学生是谁？",
+        "pinyin": "Nàge xuéshēng shì shuí?"
+      },
+      "answer": 2
+    },
+    {
+      "text": {
+        "zh": "你爸爸是老师吗？",
+        "pinyin": "Nǐ bàba shì lǎoshī ma?"
+      },
+      "answer": 0
+    },
+    {
+      "text": {
+        "zh": "这个面包怎么样？",
+        "pinyin": "Zhège miànbāo zěnmeyàng?"
+      },
+      "answer": 4
+    },
+    {
+      "text": {
+        "zh": "你什么时候来的？",
+        "pinyin": "Nǐ shénme shíhou lái de?"
+      },
+      "answer": 3
+    }
+  ]
+}

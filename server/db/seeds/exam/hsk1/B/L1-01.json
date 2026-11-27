@@ -1,0 +1,96 @@
+{
+  "slug": "b-l1-01",
+  "part": "L1",
+  "example": {
+    "audio": [
+      {
+        "zh": "我在打电话。",
+        "pinyin": "Wǒ zài dǎdiànhuà.",
+        "speaker": "M"
+      }
+    ],
+    "images": [
+      "call",
+      "write",
+      "read"
+    ],
+    "answer": 0
+  },
+  "items": [
+    {
+      "audio": [
+        {
+          "zh": "我们下午去医院看病。",
+          "pinyin": "Wǒmen xiàwǔ qù yīyuàn kànbìng.",
+          "speaker": "F"
+        }
+      ],
+      "images": [
+        "hospital",
+        "shop",
+        "house"
+      ],
+      "answer": 0
+    },
+    {
+      "audio": [
+        {
+          "zh": "今天很热。",
+          "pinyin": "Jīntiān hěn rè.",
+          "speaker": "M"
+        }
+      ],
+      "images": [
+        "snow",
+        "rain",
+        "sun"
+      ],
+      "answer": 2
+    },
+    {
+      "audio": [
+        {
+          "zh": "你看，桌子上有一个苹果。",
+          "pinyin": "Nǐ kàn, zhuōzi shàng yǒu yí gè píngguǒ.",
+          "speaker": "F"
+        }
+      ],
+      "images": [
+        "egg",
+        "apple",
+        "rice"
+      ],
+      "answer": 1
+    },
+    {
+      "audio": [
+        {
+          "zh": "我儿子在睡觉。",
+          "pinyin": "Wǒ érzi zài shuìjiào.",
+          "speaker": "M"
+        }
+      ],
+      "images": [
+        "run",
+        "sleep",
+        "swim"
+      ],
+      "answer": 1
+    },
+    {
+      "audio": [
+        {
+          "zh": "我想买一个新手机。",
+          "pinyin": "Wǒ xiǎng mǎi yí gè xīn shǒujī.",
+          "speaker": "F"
+        }
+      ],
+      "images": [
+        "computer",
+        "tv",
+        "phone"
+      ],
+      "answer": 2
+    }
+  ]
+}

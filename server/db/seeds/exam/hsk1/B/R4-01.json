@@ -1,0 +1,131 @@
+{
+  "slug": "b-r4-01",
+  "part": "R4",
+  "items": [
+    {
+      "passage": {
+        "zh": "昨天我和朋友去看电影了，电影很好看。",
+        "pinyin": "Zuótiān wǒ hé péngyou qù kàn diànyǐng le, diànyǐng hěn hǎokàn."
+      },
+      "question": {
+        "zh": "★ 他昨天：",
+        "pinyin": "Tā zuótiān:"
+      },
+      "options": [
+        {
+          "zh": "去医院了",
+          "pinyin": "Qù yīyuàn le"
+        },
+        {
+          "zh": "在家睡觉",
+          "pinyin": "Zài jiā shuìjiào"
+        },
+        {
+          "zh": "看电影了",
+          "pinyin": "Kàn diànyǐng le"
+        }
+      ],
+      "answer": 2
+    },
+    {
+      "passage": {
+        "zh": "我弟弟喜欢喝牛奶，不喜欢喝茶。",
+        "pinyin": "Wǒ dìdi xǐhuan hē niúnǎi, bù xǐhuan hē chá."
+      },
+      "question": {
+        "zh": "★ 弟弟喜欢喝：",
+        "pinyin": "Dìdi xǐhuan hē:"
+      },
+      "options": [
+        {
+          "zh": "牛奶",
+          "pinyin": "Niúnǎi"
+        },
+        {
+          "zh": "茶",
+          "pinyin": "Chá"
+        },
+        {
+          "zh": "水",
+          "pinyin": "Shuǐ"
+        }
+      ],
+      "answer": 0
+    },
+    {
+      "passage": {
+        "zh": "现在是十二点，我们去吃午饭吧。",
+        "pinyin": "Xiànzài shì shí èr diǎn, wǒmen qù chī wǔfàn ba."
+      },
+      "question": {
+        "zh": "★ 他们要去做什么？",
+        "pinyin": "Tāmen yào qù zuò shénme?"
+      },
+      "options": [
+        {
+          "zh": "喝茶",
+          "pinyin": "Hē chá"
+        },
+        {
+          "zh": "吃午饭",
+          "pinyin": "Chī wǔfàn"
+        },
+        {
+          "zh": "看书",
+          "pinyin": "Kàn shū"
+        }
+      ],
+      "answer": 1
+    },
+    {
+      "passage": {
+        "zh": "这些衣服都是我妈妈买的。",
+        "pinyin": "Zhèxiē yīfu dōu shì wǒ māma mǎi de."
+      },
+      "question": {
+        "zh": "★ 这些衣服是谁买的？",
+        "pinyin": "Zhèxiē yīfu shì shuí mǎi de?"
+      },
+      "options": [
+        {
+          "zh": "他",
+          "pinyin": "Tā"
+        },
+        {
+          "zh": "他爸爸",
+          "pinyin": "Tā bàba"
+        },
+        {
+          "zh": "他妈妈",
+          "pinyin": "Tā māma"
+        }
+      ],
+      "answer": 2
+    },
+    {
+      "passage": {
+        "zh": "我在中国工作了三年，我会说汉语。",
+        "pinyin": "Wǒ zài Zhōngguó gōngzuò le sān nián, wǒ huì shuō Hànyǔ."
+      },
+      "question": {
+        "zh": "★ 他：",
+        "pinyin": "Tā:"
+      },
+      "options": [
+        {
+          "zh": "会说汉语",
+          "pinyin": "Huì shuō Hànyǔ"
+        },
+        {
+          "zh": "是中国人",
+          "pinyin": "Shì Zhōngguó rén"
+        },
+        {
+          "zh": "在学校工作",
+          "pinyin": "Zài xuéxiào gōngzuò"
+        }
+      ],
+      "answer": 0
+    }
+  ]
+}

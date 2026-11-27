@@ -1,0 +1,56 @@
+{
+  "slug": "b-r1-01",
+  "part": "R1",
+  "images": [
+    "phone",
+    "rice",
+    "rain",
+    "cat",
+    "computer",
+    "sing"
+  ],
+  "example": {
+    "stimulus": {
+      "zh": "我和妹妹都很喜欢唱歌。",
+      "pinyin": "Wǒ hé mèimei dōu hěn xǐhuan chàng gē."
+    },
+    "answer": 5
+  },
+  "items": [
+    {
+      "text": {
+        "zh": "外边下雨了，我们在家吧。",
+        "pinyin": "Wàibian xiàyǔ le, wǒmen zài jiā ba."
+      },
+      "answer": 2
+    },
+    {
+      "text": {
+        "zh": "我的手机在桌子上。",
+        "pinyin": "Wǒ de shǒujī zài zhuōzi shàng."
+      },
+      "answer": 0
+    },
+    {
+      "text": {
+        "zh": "这是我的新电脑。",
+        "pinyin": "Zhè shì wǒ de xīn diànnǎo."
+      },
+      "answer": 4
+    },
+    {
+      "text": {
+        "zh": "中午我想吃米饭。",
+        "pinyin": "Zhōngwǔ wǒ xiǎng chī mǐfàn."
+      },
+      "answer": 1
+    },
+    {
+      "text": {
+        "zh": "我喜欢猫，不喜欢狗。",
+        "pinyin": "Wǒ xǐhuan māo, bù xǐhuan gǒu."
+      },
+      "answer": 3
+    }
+  ]
+}

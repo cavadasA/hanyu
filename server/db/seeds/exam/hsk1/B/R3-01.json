@@ -1,0 +1,74 @@
+{
+  "slug": "b-r3-01",
+  "part": "R3",
+  "bank": [
+    {
+      "zh": "认识",
+      "pinyin": "Rènshi"
+    },
+    {
+      "zh": "岁",
+      "pinyin": "Suì"
+    },
+    {
+      "zh": "都",
+      "pinyin": "Dōu"
+    },
+    {
+      "zh": "一下",
+      "pinyin": "Yíxià"
+    },
+    {
+      "zh": "能",
+      "pinyin": "Néng"
+    },
+    {
+      "zh": "里",
+      "pinyin": "Lǐ"
+    }
+  ],
+  "example": {
+    "text": {
+      "zh": "我（ ）他，他是我同学。",
+      "pinyin": "Wǒ tā, tā shì wǒ tóngxué."
+    },
+    "answer": 0
+  },
+  "items": [
+    {
+      "text": {
+        "zh": "我们（ ）是学生。",
+        "pinyin": "Wǒmen shì xuéshēng."
+      },
+      "answer": 2
+    },
+    {
+      "text": {
+        "zh": "你看（ ），这是什么？",
+        "pinyin": "Nǐ kàn, zhè shì shénme?"
+      },
+      "answer": 3
+    },
+    {
+      "text": {
+        "zh": "我妹妹今年八（ ）。",
+        "pinyin": "Wǒ mèimei jīnnián bā."
+      },
+      "answer": 1
+    },
+    {
+      "text": {
+        "zh": "我下午有事，不（ ）来了。",
+        "pinyin": "Wǒ xiàwǔ yǒu shì, bù lái le."
+      },
+      "answer": 4
+    },
+    {
+      "text": {
+        "zh": "A：你的书呢？B：在房间（ ）。",
+        "pinyin": "A: Nǐ de shū ne?B: zài fángjiān."
+      },
+      "answer": 5
+    }
+  ]
+}

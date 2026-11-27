@@ -1,0 +1,104 @@
+{
+  "slug": "b-l3-01",
+  "part": "L3",
+  "images": [
+    "taxi",
+    "cook",
+    "tea",
+    "book",
+    "sleep",
+    "money"
+  ],
+  "example": {
+    "stimulus": [
+      {
+        "zh": "你几点睡觉？",
+        "pinyin": "Nǐ jǐ diǎn shuìjiào?",
+        "speaker": "F"
+      },
+      {
+        "zh": "我晚上十点睡。",
+        "pinyin": "Wǒ wǎnshang shí diǎn shuì.",
+        "speaker": "M"
+      }
+    ],
+    "answer": 4
+  },
+  "items": [
+    {
+      "audio": [
+        {
+          "zh": "你在做什么？",
+          "pinyin": "Nǐ zài zuò shénme?",
+          "speaker": "M"
+        },
+        {
+          "zh": "我在做晚饭。",
+          "pinyin": "Wǒ zài zuò wǎnfàn.",
+          "speaker": "F"
+        }
+      ],
+      "answer": 1
+    },
+    {
+      "audio": [
+        {
+          "zh": "这本书是你的吗？",
+          "pinyin": "Zhè běn shū shì nǐ de ma?",
+          "speaker": "F"
+        },
+        {
+          "zh": "不是，是我同学的。",
+          "pinyin": "Bú shì, shì wǒ tóngxué de.",
+          "speaker": "M"
+        }
+      ],
+      "answer": 3
+    },
+    {
+      "audio": [
+        {
+          "zh": "我们怎么去？",
+          "pinyin": "Wǒmen zěnme qù?",
+          "speaker": "M"
+        },
+        {
+          "zh": "坐出租车吧。",
+          "pinyin": "Zuò chūzūchē ba.",
+          "speaker": "F"
+        }
+      ],
+      "answer": 0
+    },
+    {
+      "audio": [
+        {
+          "zh": "我没有钱了。",
+          "pinyin": "Wǒ méiyǒu qián le.",
+          "speaker": "F"
+        },
+        {
+          "zh": "我这里有，给你。",
+          "pinyin": "Wǒ zhèlǐ yǒu, gěi nǐ.",
+          "speaker": "M"
+        }
+      ],
+      "answer": 5
+    },
+    {
+      "audio": [
+        {
+          "zh": "你要喝什么？",
+          "pinyin": "Nǐ yào hē shénme?",
+          "speaker": "M"
+        },
+        {
+          "zh": "我想喝茶。",
+          "pinyin": "Wǒ xiǎng hē chá.",
+          "speaker": "F"
+        }
+      ],
+      "answer": 2
+    }
+  ]
+}
