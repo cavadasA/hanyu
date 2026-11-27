@@ -1,0 +1,56 @@
+{
+  "slug": "a-r1-01",
+  "part": "R1",
+  "images": [
+    "tv",
+    "train",
+    "write",
+    "dog",
+    "money",
+    "shirt"
+  ],
+  "example": {
+    "stimulus": {
+      "zh": "我和朋友在家看电视。",
+      "pinyin": "Wǒ hé péngyou zài jiā kàn diànshì."
+    },
+    "answer": 0
+  },
+  "items": [
+    {
+      "text": {
+        "zh": "这是我家的小狗。",
+        "pinyin": "Zhè shì wǒ jiā de xiǎo gǒu."
+      },
+      "answer": 3
+    },
+    {
+      "text": {
+        "zh": "我们坐火车去，要五个小时。",
+        "pinyin": "Wǒmen zuò huǒchē qù, yào wǔ gè xiǎoshí."
+      },
+      "answer": 1
+    },
+    {
+      "text": {
+        "zh": "这件衣服很漂亮，也不贵。",
+        "pinyin": "Zhè jiàn yīfu hěn piàoliang, yě bú guì."
+      },
+      "answer": 5
+    },
+    {
+      "text": {
+        "zh": "老师在写字，我们在听。",
+        "pinyin": "Lǎoshī zài xiě zì, wǒmen zài tīng."
+      },
+      "answer": 2
+    },
+    {
+      "text": {
+        "zh": "这些钱是给你的。",
+        "pinyin": "Zhèxiē qián shì gěi nǐ de."
+      },
+      "answer": 4
+    }
+  ]
+}

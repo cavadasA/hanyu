@@ -1,0 +1,180 @@
+{
+  "owner": "exam/hsk1/A",
+  "images": [
+    {
+      "key": "apple",
+      "file": "apple.webp",
+      "depicts_es": "una manzana roja",
+      "source": "svg-propio",
+      "license": "Dibujo propio del proyecto Hanyu, sin material de terceros"
+    },
+    {
+      "key": "book",
+      "file": "book.webp",
+      "depicts_es": "un libro abierto",
+      "source": "svg-propio",
+      "license": "Dibujo propio del proyecto Hanyu, sin material de terceros"
+    },
+    {
+      "key": "call",
+      "file": "call.webp",
+      "depicts_es": "una persona hablando por teléfono",
+      "source": "svg-propio",
+      "license": "Dibujo propio del proyecto Hanyu, sin material de terceros"
+    },
+    {
+      "key": "cat",
+      "file": "cat.webp",
+      "depicts_es": "un gato",
+      "source": "svg-propio",
+      "license": "Dibujo propio del proyecto Hanyu, sin material de terceros"
+    },
+    {
+      "key": "computer",
+      "file": "computer.webp",
+      "depicts_es": "un ordenador portátil",
+      "source": "svg-propio",
+      "license": "Dibujo propio del proyecto Hanyu, sin material de terceros"
+    },
+    {
+      "key": "cook",
+      "file": "cook.webp",
+      "depicts_es": "una persona cocinando con una sartén",
+      "source": "svg-propio",
+      "license": "Dibujo propio del proyecto Hanyu, sin material de terceros"
+    },
+    {
+      "key": "dog",
+      "file": "dog.webp",
+      "depicts_es": "un perro",
+      "source": "svg-propio",
+      "license": "Dibujo propio del proyecto Hanyu, sin material de terceros"
+    },
+    {
+      "key": "fish",
+      "file": "fish.webp",
+      "depicts_es": "un pez",
+      "source": "svg-propio",
+      "license": "Dibujo propio del proyecto Hanyu, sin material de terceros"
+    },
+    {
+      "key": "hospital",
+      "file": "hospital.webp",
+      "depicts_es": "un hospital con una cruz roja",
+      "source": "svg-propio",
+      "license": "Dibujo propio del proyecto Hanyu, sin material de terceros"
+    },
+    {
+      "key": "milk",
+      "file": "milk.webp",
+      "depicts_es": "una botella de leche y un vaso de leche",
+      "source": "svg-propio",
+      "license": "Dibujo propio del proyecto Hanyu, sin material de terceros"
+    },
+    {
+      "key": "money",
+      "file": "money.webp",
+      "depicts_es": "billetes y monedas",
+      "source": "svg-propio",
+      "license": "Dibujo propio del proyecto Hanyu, sin material de terceros"
+    },
+    {
+      "key": "phone",
+      "file": "phone.webp",
+      "depicts_es": "un teléfono móvil",
+      "source": "svg-propio",
+      "license": "Dibujo propio del proyecto Hanyu, sin material de terceros"
+    },
+    {
+      "key": "plane",
+      "file": "plane.webp",
+      "depicts_es": "un avión volando",
+      "source": "svg-propio",
+      "license": "Dibujo propio del proyecto Hanyu, sin material de terceros"
+    },
+    {
+      "key": "rain",
+      "file": "rain.webp",
+      "depicts_es": "una nube con lluvia",
+      "source": "svg-propio",
+      "license": "Dibujo propio del proyecto Hanyu, sin material de terceros"
+    },
+    {
+      "key": "rice",
+      "file": "rice.webp",
+      "depicts_es": "un cuenco de arroz con palillos",
+      "source": "svg-propio",
+      "license": "Dibujo propio del proyecto Hanyu, sin material de terceros"
+    },
+    {
+      "key": "shirt",
+      "file": "shirt.webp",
+      "depicts_es": "una camisa",
+      "source": "svg-propio",
+      "license": "Dibujo propio del proyecto Hanyu, sin material de terceros"
+    },
+    {
+      "key": "shop",
+      "file": "shop.webp",
+      "depicts_es": "una tienda con toldo",
+      "source": "svg-propio",
+      "license": "Dibujo propio del proyecto Hanyu, sin material de terceros"
+    },
+    {
+      "key": "sleep",
+      "file": "sleep.webp",
+      "depicts_es": "una persona durmiendo en la cama",
+      "source": "svg-propio",
+      "license": "Dibujo propio del proyecto Hanyu, sin material de terceros"
+    },
+    {
+      "key": "snow",
+      "file": "snow.webp",
+      "depicts_es": "copos de nieve",
+      "source": "svg-propio",
+      "license": "Dibujo propio del proyecto Hanyu, sin material de terceros"
+    },
+    {
+      "key": "sun",
+      "file": "sun.webp",
+      "depicts_es": "un sol brillante",
+      "source": "svg-propio",
+      "license": "Dibujo propio del proyecto Hanyu, sin material de terceros"
+    },
+    {
+      "key": "taxi",
+      "file": "taxi.webp",
+      "depicts_es": "un taxi amarillo",
+      "source": "svg-propio",
+      "license": "Dibujo propio del proyecto Hanyu, sin material de terceros"
+    },
+    {
+      "key": "tea",
+      "file": "tea.webp",
+      "depicts_es": "una tetera china sirviendo té en una taza pequeña",
+      "source": "svg-propio",
+      "license": "Dibujo propio del proyecto Hanyu, sin material de terceros"
+    },
+    {
+      "key": "train",
+      "file": "train.webp",
+      "depicts_es": "un tren sobre las vías",
+      "source": "svg-propio",
+      "license": "Dibujo propio del proyecto Hanyu, sin material de terceros"
+    },
+    {
+      "key": "tv",
+      "file": "tv.webp",
+      "depicts_es": "un televisor",
+      "source": "svg-propio",
+      "license": "Dibujo propio del proyecto Hanyu, sin material de terceros"
+    },
+    {
+      "key": "write",
+      "file": "write.webp",
+      "depicts_es": "un niño escribiendo en un cuaderno",
+      "source": "svg-propio",
+      "license": "Dibujo propio del proyecto Hanyu, sin material de terceros"
+    }
+  ]
+}

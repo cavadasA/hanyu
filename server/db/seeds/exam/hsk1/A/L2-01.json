@@ -1,0 +1,150 @@
+{
+  "slug": "a-l2-01",
+  "part": "L2",
+  "example": {
+    "audio": [
+      {
+        "zh": "你是哪国人？",
+        "pinyin": "Nǐ shì nǎ guó rén?",
+        "speaker": "F"
+      }
+    ],
+    "options": [
+      {
+        "zh": "我是中国人。",
+        "pinyin": "Wǒ shì Zhōngguó rén."
+      },
+      {
+        "zh": "我很好。",
+        "pinyin": "Wǒ hěn hǎo."
+      },
+      {
+        "zh": "他在家。",
+        "pinyin": "Tā zài jiā."
+      }
+    ],
+    "answer": 0
+  },
+  "items": [
+    {
+      "audio": [
+        {
+          "zh": "你今年多大了？",
+          "pinyin": "Nǐ jīnnián duō dà le?",
+          "speaker": "M"
+        }
+      ],
+      "options": [
+        {
+          "zh": "三本书。",
+          "pinyin": "Sān běn shū."
+        },
+        {
+          "zh": "在学校。",
+          "pinyin": "Zài xuéxiào."
+        },
+        {
+          "zh": "二十岁。",
+          "pinyin": "Èr shí suì."
+        }
+      ],
+      "answer": 2
+    },
+    {
+      "audio": [
+        {
+          "zh": "明天天气怎么样？",
+          "pinyin": "Míngtiān tiānqì zěnmeyàng?",
+          "speaker": "F"
+        }
+      ],
+      "options": [
+        {
+          "zh": "很冷。",
+          "pinyin": "Hěn lěng."
+        },
+        {
+          "zh": "我很忙。",
+          "pinyin": "Wǒ hěn máng."
+        },
+        {
+          "zh": "不客气。",
+          "pinyin": "Búkèqì."
+        }
+      ],
+      "answer": 0
+    },
+    {
+      "audio": [
+        {
+          "zh": "这个苹果多少钱？",
+          "pinyin": "Zhège píngguǒ duōshao qián?",
+          "speaker": "M"
+        }
+      ],
+      "options": [
+        {
+          "zh": "在桌子上。",
+          "pinyin": "Zài zhuōzi shàng."
+        },
+        {
+          "zh": "五块钱。",
+          "pinyin": "Wǔ kuài qián."
+        },
+        {
+          "zh": "下午三点。",
+          "pinyin": "Xiàwǔ sān diǎn."
+        }
+      ],
+      "answer": 1
+    },
+    {
+      "audio": [
+        {
+          "zh": "你什么时候回家？",
+          "pinyin": "Nǐ shénme shíhou huí jiā?",
+          "speaker": "F"
+        }
+      ],
+      "options": [
+        {
+          "zh": "晚上七点。",
+          "pinyin": "Wǎnshang qī diǎn."
+        },
+        {
+          "zh": "我爸爸。",
+          "pinyin": "Wǒ bàba."
+        },
+        {
+          "zh": "很好吃。",
+          "pinyin": "Hěn hǎochī."
+        }
+      ],
+      "answer": 0
+    },
+    {
+      "audio": [
+        {
+          "zh": "对不起，我来晚了。",
+          "pinyin": "Duìbùqǐ, wǒ lái wǎn le.",
+          "speaker": "M"
+        }
+      ],
+      "options": [
+        {
+          "zh": "八月。",
+          "pinyin": "Bā yuè."
+        },
+        {
+          "zh": "我也是。",
+          "pinyin": "Wǒ yě shì."
+        },
+        {
+          "zh": "没关系。",
+          "pinyin": "Méiguānxi."
+        }
+      ],
+      "answer": 2
+    }
+  ]
+}

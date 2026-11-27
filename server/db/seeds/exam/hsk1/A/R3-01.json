@@ -1,0 +1,74 @@
+{
+  "slug": "a-r3-01",
+  "part": "R3",
+  "bank": [
+    {
+      "zh": "天气",
+      "pinyin": "Tiānqì"
+    },
+    {
+      "zh": "些",
+      "pinyin": "Xiē"
+    },
+    {
+      "zh": "前边",
+      "pinyin": "Qián biān"
+    },
+    {
+      "zh": "想",
+      "pinyin": "Xiǎng"
+    },
+    {
+      "zh": "会",
+      "pinyin": "Huì"
+    },
+    {
+      "zh": "叫",
+      "pinyin": "Jiào"
+    }
+  ],
+  "example": {
+    "text": {
+      "zh": "我（ ）去中国学习汉语。",
+      "pinyin": "Wǒ qù Zhōngguó xuéxí Hànyǔ."
+    },
+    "answer": 3
+  },
+  "items": [
+    {
+      "text": {
+        "zh": "今天（ ）很好，不冷也不热。",
+        "pinyin": "Jīntiān hěn hǎo, bù lěng yě bú rè."
+      },
+      "answer": 0
+    },
+    {
+      "text": {
+        "zh": "我（ ）说一点儿汉语。",
+        "pinyin": "Wǒ shuō yìdiǎnér Hànyǔ."
+      },
+      "answer": 4
+    },
+    {
+      "text": {
+        "zh": "学校（ ）有一个饭店。",
+        "pinyin": "Xuéxiào yǒu yí gè fàndiàn."
+      },
+      "answer": 2
+    },
+    {
+      "text": {
+        "zh": "桌子上有一（ ）水果。",
+        "pinyin": "Zhuōzi shàng yǒu yì shuǐguǒ."
+      },
+      "answer": 1
+    },
+    {
+      "text": {
+        "zh": "A：那个小朋友（ ）什么？B：我也不知道。",
+        "pinyin": "A: Nàge xiǎopéngyǒu shénme?B: wǒ yě bù zhīdào."
+      },
+      "answer": 5
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "slug": "a-r4-01",
+  "part": "R4",
+  "items": [
+    {
+      "passage": {
+        "zh": "我今天早上七点起床，八点去学校。",
+        "pinyin": "Wǒ jīntiān zǎoshang qī diǎn qǐchuáng, bā diǎn qù xuéxiào."
+      },
+      "question": {
+        "zh": "★ 他几点去学校？",
+        "pinyin": "Tā jǐ diǎn qù xuéxiào?"
+      },
+      "options": [
+        {
+          "zh": "七点",
+          "pinyin": "Qī diǎn"
+        },
+        {
+          "zh": "八点",
+          "pinyin": "Bā diǎn"
+        },
+        {
+          "zh": "九点",
+          "pinyin": "Jiǔ diǎn"
+        }
+      ],
+      "answer": 1
+    },
+    {
+      "passage": {
+        "zh": "我有一个哥哥，他在中国工作。他今年三十岁。",
+        "pinyin": "Wǒ yǒu yí gè gēge, tā zài Zhōngguó gōngzuò. Tā jīnnián sān shí suì."
+      },
+      "question": {
+        "zh": "★ 他哥哥：",
+        "pinyin": "Tā gēge:"
+      },
+      "options": [
+        {
+          "zh": "是学生",
+          "pinyin": "Shì xuéshēng"
+        },
+        {
+          "zh": "二十岁",
+          "pinyin": "Èr shí suì"
+        },
+        {
+          "zh": "在中国",
+          "pinyin": "Zài Zhōngguó"
+        }
+      ],
+      "answer": 2
+    },
+    {
+      "passage": {
+        "zh": "下雨了，我们坐出租车回家吧。",
+        "pinyin": "Xiàyǔ le, wǒmen zuò chūzūchē huí jiā ba."
+      },
+      "question": {
+        "zh": "★ 他们怎么回家？",
+        "pinyin": "Tāmen zěnme huí jiā?"
+      },
+      "options": [
+        {
+          "zh": "坐出租车",
+          "pinyin": "Zuò chūzūchē"
+        },
+        {
+          "zh": "坐飞机",
+          "pinyin": "Zuò fēijī"
+        },
+        {
+          "zh": "坐火车",
+          "pinyin": "Zuò huǒchē"
+        }
+      ],
+      "answer": 0
+    },
+    {
+      "passage": {
+        "zh": "这个饭店的菜很好吃，也很便宜。",
+        "pinyin": "Zhège fàndiàn de cài hěn hǎochī, yě hěn piányi."
+      },
+      "question": {
+        "zh": "★ 这个饭店的菜：",
+        "pinyin": "Zhège fàndiàn de cài:"
+      },
+      "options": [
+        {
+          "zh": "很贵",
+          "pinyin": "Hěn guì"
+        },
+        {
+          "zh": "很便宜",
+          "pinyin": "Hěn piányi"
+        },
+        {
+          "zh": "不好吃",
+          "pinyin": "Bù hǎochī"
+        }
+      ],
+      "answer": 1
+    },
+    {
+      "passage": {
+        "zh": "我下午不在家，你给我打电话吧。",
+        "pinyin": "Wǒ xiàwǔ bú zài jiā, nǐ gěi wǒ dǎdiànhuà ba."
+      },
+      "question": {
+        "zh": "★ 他下午：",
+        "pinyin": "Tā xiàwǔ:"
+      },
+      "options": [
+        {
+          "zh": "在家",
+          "pinyin": "Zài jiā"
+        },
+        {
+          "zh": "睡觉",
+          "pinyin": "Shuìjiào"
+        },
+        {
+          "zh": "不在家",
+          "pinyin": "Bú zài jiā"
+        }
+      ],
+      "answer": 2
+    }
+  ]
+}

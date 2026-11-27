@@ -1,0 +1,52 @@
+{
+  "opening": {
+    "zh": "你好！汉语水平考试一级，听力考试现在开始。",
+    "pinyin": "Nǐhǎo! Hànyǔ shuǐpíng kǎoshì yī jí, tīng lì kǎoshì xiànzài kāishǐ."
+  },
+  "closing": {
+    "zh": "听力考试到这里结束。",
+    "pinyin": "Tīng lì kǎoshì dào zhèlǐ jiéshù."
+  },
+  "parts": {
+    "L1": {
+      "instruction": {
+        "zh": "第一部分，一共五个题。请听句子，选出对应的图片。每个题听两次。例如：",
+        "pinyin": "Dì yī bù fēn, yígòng wǔ gè tí. Qǐng tīng jùzi, xuǎn chū duì yìng de tú piàn. Měi gè tí tīng liǎng cì. Lì rú:"
+      },
+      "start": {
+        "zh": "现在开始第一题。",
+        "pinyin": "Xiànzài kāishǐ dì yī tí."
+      }
+    },
+    "L2": {
+      "instruction": {
+        "zh": "第二部分，一共五个题。请听问题，选出正确的回答。每个题听两次。例如：",
+        "pinyin": "Dì èr bù fēn, yígòng wǔ gè tí. Qǐng tīng wèntí, xuǎn chū zhèng què de huídá. Měi gè tí tīng liǎng cì. Lì rú:"
+      },
+      "start": {
+        "zh": "现在开始第六题。",
+        "pinyin": "Xiànzài kāishǐ dì liù tí."
+      }
+    },
+    "L3": {
+      "instruction": {
+        "zh": "第三部分，一共五个题。请听对话，选出对应的图片。每个题听两次。例如：",
+        "pinyin": "Dì sān bù fēn, yígòng wǔ gè tí. Qǐng tīng duìhuà, xuǎn chū duì yìng de tú piàn. Měi gè tí tīng liǎng cì. Lì rú:"
+      },
+      "start": {
+        "zh": "现在开始第十一题。",
+        "pinyin": "Xiànzài kāishǐ dì shí yī tí."
+      }
+    },
+    "L4": {
+      "instruction": {
+        "zh": "第四部分，一共五个题。请听句子和问题，选出正确答案。每个题听两次。例如：",
+        "pinyin": "Dì sì bù fēn, yígòng wǔ gè tí. Qǐng tīng jùzi hé wèntí, xuǎn chū zhèng què dá àn. Měi gè tí tīng liǎng cì. Lì rú:"
+      },
+      "start": {
+        "zh": "现在开始第十六题。",
+        "pinyin": "Xiànzài kāishǐ dì shí liù tí."
+      }
+    }
+  }
+}

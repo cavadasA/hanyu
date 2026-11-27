@@ -1,0 +1,96 @@
+{
+  "slug": "a-l1-01",
+  "part": "L1",
+  "example": {
+    "audio": [
+      {
+        "zh": "我喜欢看书。",
+        "pinyin": "Wǒ xǐhuan kàn shū.",
+        "speaker": "F"
+      }
+    ],
+    "images": [
+      "book",
+      "tv",
+      "phone"
+    ],
+    "answer": 0
+  },
+  "items": [
+    {
+      "audio": [
+        {
+          "zh": "我们坐出租车去吧。",
+          "pinyin": "Wǒmen zuò chūzūchē qù ba.",
+          "speaker": "M"
+        }
+      ],
+      "images": [
+        "train",
+        "taxi",
+        "plane"
+      ],
+      "answer": 1
+    },
+    {
+      "audio": [
+        {
+          "zh": "妈妈在做饭。",
+          "pinyin": "Māma zài zuòfàn.",
+          "speaker": "F"
+        }
+      ],
+      "images": [
+        "sleep",
+        "write",
+        "cook"
+      ],
+      "answer": 2
+    },
+    {
+      "audio": [
+        {
+          "zh": "下雨了，我们不去了。",
+          "pinyin": "Xiàyǔ le, wǒmen bú qù le.",
+          "speaker": "M"
+        }
+      ],
+      "images": [
+        "rain",
+        "sun",
+        "snow"
+      ],
+      "answer": 0
+    },
+    {
+      "audio": [
+        {
+          "zh": "这是我的猫。",
+          "pinyin": "Zhè shì wǒ de māo.",
+          "speaker": "F"
+        }
+      ],
+      "images": [
+        "dog",
+        "fish",
+        "cat"
+      ],
+      "answer": 2
+    },
+    {
+      "audio": [
+        {
+          "zh": "我想喝一点儿茶。",
+          "pinyin": "Wǒ xiǎng hē yìdiǎnér chá.",
+          "speaker": "M"
+        }
+      ],
+      "images": [
+        "milk",
+        "tea",
+        "rice"
+      ],
+      "answer": 1
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "slug": "a-r2-01",
+  "part": "R2",
+  "bank": [
+    {
+      "zh": "在医院。",
+      "pinyin": "Zài yīyuàn."
+    },
+    {
+      "zh": "我坐出租车来的。",
+      "pinyin": "Wǒ zuò chūzūchē lái de."
+    },
+    {
+      "zh": "明天下午。",
+      "pinyin": "Míngtiān xiàwǔ."
+    },
+    {
+      "zh": "我不喝，谢谢！",
+      "pinyin": "Wǒ bù hē, xièxie!"
+    },
+    {
+      "zh": "是我妹妹。",
+      "pinyin": "Shì wǒ mèimei."
+    },
+    {
+      "zh": "二十块。",
+      "pinyin": "Èr shí kuài."
+    }
+  ],
+  "example": {
+    "text": {
+      "zh": "这本书多少钱？",
+      "pinyin": "Zhè běn shū duōshao qián?"
+    },
+    "answer": 5
+  },
+  "items": [
+    {
+      "text": {
+        "zh": "你喝茶吗？",
+        "pinyin": "Nǐ hē chá ma?"
+      },
+      "answer": 3
+    },
+    {
+      "text": {
+        "zh": "你怎么来的？",
+        "pinyin": "Nǐ zěnme lái de?"
+      },
+      "answer": 1
+    },
+    {
+      "text": {
+        "zh": "她是谁？",
+        "pinyin": "Tā shì shuí?"
+      },
+      "answer": 4
+    },
+    {
+      "text": {
+        "zh": "你妈妈在哪儿工作？",
+        "pinyin": "Nǐ māma zài nǎér gōngzuò?"
+      },
+      "answer": 0
+    },
+    {
+      "text": {
+        "zh": "我们什么时候见？",
+        "pinyin": "Wǒmen shénme shíhou jiàn?"
+      },
+      "answer": 2
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "slug": "a-l3-01",
+  "part": "L3",
+  "images": [
+    "call",
+    "hospital",
+    "shop",
+    "sleep",
+    "apple",
+    "computer"
+  ],
+  "example": {
+    "stimulus": [
+      {
+        "zh": "你怎么还在睡觉？",
+        "pinyin": "Nǐ zěnme hái zài shuìjiào?",
+        "speaker": "F"
+      },
+      {
+        "zh": "我今天不上班。",
+        "pinyin": "Wǒ jīntiān bú shàngbān.",
+        "speaker": "M"
+      }
+    ],
+    "answer": 3
+  },
+  "items": [
+    {
+      "audio": [
+        {
+          "zh": "喂，你在哪儿呢？",
+          "pinyin": "Wèi, nǐ zài nǎér ne?",
+          "speaker": "M"
+        },
+        {
+          "zh": "我在家，你几点来？",
+          "pinyin": "Wǒ zài jiā, nǐ jǐ diǎn lái?",
+          "speaker": "F"
+        }
+      ],
+      "answer": 0
+    },
+    {
+      "audio": [
+        {
+          "zh": "你去商店买什么？",
+          "pinyin": "Nǐ qù shāngdiàn mǎi shénme?",
+          "speaker": "F"
+        },
+        {
+          "zh": "我想买一些东西。",
+          "pinyin": "Wǒ xiǎng mǎi yìxiē dōngxi.",
+          "speaker": "M"
+        }
+      ],
+      "answer": 2
+    },
+    {
+      "audio": [
+        {
+          "zh": "你在电脑上做什么？",
+          "pinyin": "Nǐ zài diànnǎo shàng zuò shénme?",
+          "speaker": "M"
+        },
+        {
+          "zh": "我在看电影。",
+          "pinyin": "Wǒ zài kàn diànyǐng.",
+          "speaker": "F"
+        }
+      ],
+      "answer": 5
+    },
+    {
+      "audio": [
+        {
+          "zh": "你爸爸怎么了？",
+          "pinyin": "Nǐ bàba zěnme le?",
+          "speaker": "F"
+        },
+        {
+          "zh": "他病了，在医院。",
+          "pinyin": "Tā bìng le, zài yīyuàn.",
+          "speaker": "M"
+        }
+      ],
+      "answer": 1
+    },
+    {
+      "audio": [
+        {
+          "zh": "这些苹果很好吃。",
+          "pinyin": "Zhèxiē píngguǒ hěn hǎochī.",
+          "speaker": "M"
+        },
+        {
+          "zh": "你多吃一点儿。",
+          "pinyin": "Nǐ duō chī yìdiǎnér.",
+          "speaker": "F"
+        }
+      ],
+      "answer": 4
+    }
+  ]
+}

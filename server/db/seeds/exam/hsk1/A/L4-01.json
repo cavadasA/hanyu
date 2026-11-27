@@ -1,0 +1,180 @@
+{
+  "slug": "a-l4-01",
+  "part": "L4",
+  "example": {
+    "audio": [
+      {
+        "zh": "我下午去书店，想买一本中文书。",
+        "pinyin": "Wǒ xiàwǔ qù shūdiàn, xiǎng mǎi yì běn Zhōngwén shū.",
+        "speaker": "F"
+      }
+    ],
+    "question": {
+      "zh": "她下午去哪里？",
+      "pinyin": "Tā xiàwǔ qù nǎlǐ?",
+      "speaker": "M"
+    },
+    "options": [
+      {
+        "zh": "书店",
+        "pinyin": "Shūdiàn"
+      },
+      {
+        "zh": "医院",
+        "pinyin": "Yīyuàn"
+      },
+      {
+        "zh": "学校",
+        "pinyin": "Xuéxiào"
+      }
+    ],
+    "answer": 0
+  },
+  "items": [
+    {
+      "audio": [
+        {
+          "zh": "我姐姐是医生，她在医院工作。",
+          "pinyin": "Wǒ jiějie shì yīshēng, tā zài yīyuàn gōngzuò.",
+          "speaker": "M"
+        }
+      ],
+      "question": {
+        "zh": "他姐姐做什么工作？",
+        "pinyin": "Tā jiějie zuò shénme gōngzuò?",
+        "speaker": "F"
+      },
+      "options": [
+        {
+          "zh": "老师",
+          "pinyin": "Lǎoshī"
+        },
+        {
+          "zh": "医生",
+          "pinyin": "Yīshēng"
+        },
+        {
+          "zh": "学生",
+          "pinyin": "Xuéshēng"
+        }
+      ],
+      "answer": 1
+    },
+    {
+      "audio": [
+        {
+          "zh": "今天太冷了，我在家休息。",
+          "pinyin": "Jīntiān tài lěng le, wǒ zài jiā xiūxi.",
+          "speaker": "F"
+        }
+      ],
+      "question": {
+        "zh": "今天天气怎么样？",
+        "pinyin": "Jīntiān tiānqì zěnmeyàng?",
+        "speaker": "M"
+      },
+      "options": [
+        {
+          "zh": "很冷",
+          "pinyin": "Hěn lěng"
+        },
+        {
+          "zh": "很热",
+          "pinyin": "Hěn rè"
+        },
+        {
+          "zh": "下雨了",
+          "pinyin": "Xiàyǔ le"
+        }
+      ],
+      "answer": 0
+    },
+    {
+      "audio": [
+        {
+          "zh": "我儿子七岁了，他上小学了。",
+          "pinyin": "Wǒ érzi qī suì le, tā shàng xiǎoxué le.",
+          "speaker": "M"
+        }
+      ],
+      "question": {
+        "zh": "他儿子多大了？",
+        "pinyin": "Tā érzi duō dà le?",
+        "speaker": "F"
+      },
+      "options": [
+        {
+          "zh": "五岁",
+          "pinyin": "Wǔ suì"
+        },
+        {
+          "zh": "六岁",
+          "pinyin": "Liù suì"
+        },
+        {
+          "zh": "七岁",
+          "pinyin": "Qī suì"
+        }
+      ],
+      "answer": 2
+    },
+    {
+      "audio": [
+        {
+          "zh": "我明天早上八点去学校。",
+          "pinyin": "Wǒ míngtiān zǎoshang bā diǎn qù xuéxiào.",
+          "speaker": "F"
+        }
+      ],
+      "question": {
+        "zh": "她明天几点去学校？",
+        "pinyin": "Tā míngtiān jǐ diǎn qù xuéxiào?",
+        "speaker": "M"
+      },
+      "options": [
+        {
+          "zh": "六点",
+          "pinyin": "Liù diǎn"
+        },
+        {
+          "zh": "七点",
+          "pinyin": "Qī diǎn"
+        },
+        {
+          "zh": "八点",
+          "pinyin": "Bā diǎn"
+        }
+      ],
+      "answer": 2
+    },
+    {
+      "audio": [
+        {
+          "zh": "我想喝水，这里有水吗？",
+          "pinyin": "Wǒ xiǎng hē shuǐ, zhèlǐ yǒu shuǐ ma?",
+          "speaker": "M"
+        }
+      ],
+      "question": {
+        "zh": "他想做什么？",
+        "pinyin": "Tā xiǎng zuò shénme?",
+        "speaker": "F"
+      },
+      "options": [
+        {
+          "zh": "喝水",
+          "pinyin": "Hē shuǐ"
+        },
+        {
+          "zh": "吃饭",
+          "pinyin": "Chī fàn"
+        },
+        {
+          "zh": "睡觉",
+          "pinyin": "Shuìjiào"
+        }
+      ],
+      "answer": 0
+    }
+  ]
+}
