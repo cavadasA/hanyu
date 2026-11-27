@@ -1,0 +1,41 @@
+{
+  "slug": "a-w1-01",
+  "part": "W1",
+  "items": [
+    {
+      "sentence": {
+        "zh": "我们明天去爬（ ），你去吗？"
+      },
+      "blank_pinyin": "shān",
+      "answer": "山"
+    },
+    {
+      "sentence": {
+        "zh": "这个房间很干（ ），住着很舒服。"
+      },
+      "blank_pinyin": "jìng",
+      "answer": "净"
+    },
+    {
+      "sentence": {
+        "zh": "你别（ ），我们还有时间。"
+      },
+      "blank_pinyin": "jí",
+      "answer": "急"
+    },
+    {
+      "sentence": {
+        "zh": "这件衣服太大了，我想（ ）一件。"
+      },
+      "blank_pinyin": "huàn",
+      "answer": "换"
+    },
+    {
+      "sentence": {
+        "zh": "（ ）天的时候，这里的树都变成了黄色。"
+      },
+      "blank_pinyin": "qiū",
+      "answer": "秋"
+    }
+  ]
+}

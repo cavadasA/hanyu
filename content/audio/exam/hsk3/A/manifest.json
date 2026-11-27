@@ -1,0 +1,317 @@
+{
+  "kind": "neural",
+  "owner": "exam/hsk3/A",
+  "produced_by": "edge-tts:zh-CN-XiaoxiaoNeural+zh-CN-YunxiNeural+zh-CN-YunyangNeural",
+  "license": "provisional: edge-tts, no apto para publicar",
+  "provisional": true,
+  "clips": [
+    {
+      "key": "opening",
+      "file": "opening.m4a",
+      "duration_ms": 6547,
+      "voice": "zh-CN-YunyangNeural",
+      "source_hash": "6db1a852228cce80bec52bbebe3a626f78c95f42db971ea494b4b74b4830dc3d"
+    },
+    {
+      "key": "L1-instruction",
+      "file": "L1-instruction.m4a",
+      "duration_ms": 7963,
+      "voice": "zh-CN-YunyangNeural",
+      "source_hash": "c8fd8199278a794e3d9e089801cc592a9c55fa686290fd2c9ae866a750f645c6"
+    },
+    {
+      "key": "L1-example",
+      "file": "L1-example.m4a",
+      "duration_ms": 5747,
+      "voice": "zh-CN-YunxiNeural+zh-CN-XiaoxiaoNeural",
+      "source_hash": "950a4e6707926c1a0988fcb2f74d61c1f79e688a7e16469b2278fdf12317b0ff"
+    },
+    {
+      "key": "L1-start",
+      "file": "L1-start.m4a",
+      "duration_ms": 2347,
+      "voice": "zh-CN-YunyangNeural",
+      "source_hash": "68bd0073e38fc3e4f4d10a2a4af7dd3cc1ad4bf8464551b81975703cca4c274c"
+    },
+    {
+      "key": "L1-q01",
+      "file": "L1-q01.m4a",
+      "duration_ms": 6587,
+      "voice": "zh-CN-XiaoxiaoNeural+zh-CN-YunxiNeural",
+      "source_hash": "dfc8d50f622bfccd9df5bd063ab3bfb4ff6d36bac5de8e90ca10c0c7e69082c0"
+    },
+    {
+      "key": "L1-q02",
+      "file": "L1-q02.m4a",
+      "duration_ms": 5843,
+      "voice": "zh-CN-YunxiNeural+zh-CN-XiaoxiaoNeural",
+      "source_hash": "170029a4bcc33a591729e93dea823f32473442600a13908bb6722078e65af823"
+    },
+    {
+      "key": "L1-q03",
+      "file": "L1-q03.m4a",
+      "duration_ms": 5171,
+      "voice": "zh-CN-XiaoxiaoNeural+zh-CN-YunxiNeural",
+      "source_hash": "2cc18b15662bd07d52db5dc9721affaf96b839e33d0e68cf4f8dde4834fb1f35"
+    },
+    {
+      "key": "L1-q04",
+      "file": "L1-q04.m4a",
+      "duration_ms": 5891,
+      "voice": "zh-CN-YunxiNeural+zh-CN-XiaoxiaoNeural",
+      "source_hash": "db10d518420e5f7c8e7b679c7281881266a3b2863b0f8ff0b613b6564b064dbe"
+    },
+    {
+      "key": "L1-q05",
+      "file": "L1-q05.m4a",
+      "duration_ms": 5123,
+      "voice": "zh-CN-XiaoxiaoNeural+zh-CN-YunxiNeural",
+      "source_hash": "2b40f39344e5922c47f72b82eccd5debfc9f870aed5bb87f45c489ca07ca4ccd"
+    },
+    {
+      "key": "L1-start-2",
+      "file": "L1-start-2.m4a",
+      "duration_ms": 2419,
+      "voice": "zh-CN-YunyangNeural",
+      "source_hash": "fd7e4e8fee5db763a8b88114f08401b2d45cdc20d826259ad039dd790f8eee64"
+    },
+    {
+      "key": "L1-q06",
+      "file": "L1-q06.m4a",
+      "duration_ms": 7331,
+      "voice": "zh-CN-YunxiNeural+zh-CN-XiaoxiaoNeural",
+      "source_hash": "6ed4ed64a70e9eb86b0ad889a8b640b8d37a6810622adee4fef4fe492de6fd2f"
+    },
+    {
+      "key": "L1-q07",
+      "file": "L1-q07.m4a",
+      "duration_ms": 5915,
+      "voice": "zh-CN-XiaoxiaoNeural+zh-CN-YunxiNeural",
+      "source_hash": "bcd9059eb6a2e75ed503f5da66b1a1ef1ecbd88f385434b79dd1bb71b4d432ae"
+    },
+    {
+      "key": "L1-q08",
+      "file": "L1-q08.m4a",
+      "duration_ms": 6275,
+      "voice": "zh-CN-YunxiNeural+zh-CN-XiaoxiaoNeural",
+      "source_hash": "edd00851ec70022a36bd50419b723c6a0c53ddf4f6ea3838451de96554967512"
+    },
+    {
+      "key": "L1-q09",
+      "file": "L1-q09.m4a",
+      "duration_ms": 5459,
+      "voice": "zh-CN-XiaoxiaoNeural+zh-CN-YunxiNeural",
+      "source_hash": "a58d6e098356e37eb3fe6f45b73558a07f6ef677f6ef29d9134cc0b8874ad085"
+    },
+    {
+      "key": "L1-q10",
+      "file": "L1-q10.m4a",
+      "duration_ms": 5579,
+      "voice": "zh-CN-YunxiNeural+zh-CN-XiaoxiaoNeural",
+      "source_hash": "3bb304c8e07546cbaaaa401e10581a8a3808d09a3be83127523f9aef7e8d5224"
+    },
+    {
+      "key": "L2-instruction",
+      "file": "L2-instruction.m4a",
+      "duration_ms": 8515,
+      "voice": "zh-CN-YunyangNeural",
+      "source_hash": "d98ebcce67bbfd4acc6ebaabb049c52a1bf528b53bf732e97023705fa88fdd6c"
+    },
+    {
+      "key": "L2-example",
+      "file": "L2-example.m4a",
+      "duration_ms": 9723,
+      "voice": "zh-CN-XiaoxiaoNeural+zh-CN-YunxiNeural",
+      "source_hash": "b38b8b11742b4bee9ccdabd1e6a14253c4c02f7eb153e520070273a7ee7ba2cf"
+    },
+    {
+      "key": "L2-start",
+      "file": "L2-start.m4a",
+      "duration_ms": 2155,
+      "voice": "zh-CN-YunyangNeural",
+      "source_hash": "fea376ba0e6170b6a5f169a5569c0a1f34fc92805690357db55704f5ec0a9d69"
+    },
+    {
+      "key": "L2-q01",
+      "file": "L2-q01.m4a",
+      "duration_ms": 11379,
+      "voice": "zh-CN-YunxiNeural+zh-CN-XiaoxiaoNeural",
+      "source_hash": "7feec26810dba9ca3f8baa4abe5a1b234631cc1826d369d2d6fe78f6556e6158"
+    },
+    {
+      "key": "L2-q02",
+      "file": "L2-q02.m4a",
+      "duration_ms": 10371,
+      "voice": "zh-CN-XiaoxiaoNeural+zh-CN-YunxiNeural",
+      "source_hash": "a2a39b14581fa64d604d41a711dbd9f90c98f3f2e62c95d13cd4e026c10e6451"
+    },
+    {
+      "key": "L2-q03",
+      "file": "L2-q03.m4a",
+      "duration_ms": 10587,
+      "voice": "zh-CN-YunxiNeural+zh-CN-XiaoxiaoNeural",
+      "source_hash": "67a3edd9693b25708484d23aa1b6a68dcc2fa69b8c7b9a963f00f648c32bb7e6"
+    },
+    {
+      "key": "L2-q04",
+      "file": "L2-q04.m4a",
+      "duration_ms": 12003,
+      "voice": "zh-CN-XiaoxiaoNeural+zh-CN-YunxiNeural",
+      "source_hash": "15ee409b77506b113689d6721c81b90c4fd2b0cbf84ae79e520e3ad359fdfd37"
+    },
+    {
+      "key": "L2-q05",
+      "file": "L2-q05.m4a",
+      "duration_ms": 9747,
+      "voice": "zh-CN-YunxiNeural+zh-CN-XiaoxiaoNeural",
+      "source_hash": "9f3986c89a031802b1a090bf1ddf55fede9c85745092f00e1a8c3c4859b652d3"
+    },
+    {
+      "key": "L2-q06",
+      "file": "L2-q06.m4a",
+      "duration_ms": 9651,
+      "voice": "zh-CN-XiaoxiaoNeural+zh-CN-YunxiNeural",
+      "source_hash": "a011c2621f9de5b7fd8fa5dada27acdd0a33540b8875290c8e9355b4dd6503f9"
+    },
+    {
+      "key": "L2-q07",
+      "file": "L2-q07.m4a",
+      "duration_ms": 11187,
+      "voice": "zh-CN-YunxiNeural+zh-CN-XiaoxiaoNeural",
+      "source_hash": "9187703fb007bc7f1846263fbd260cc418218cd919f400e89625a136e4f5a408"
+    },
+    {
+      "key": "L2-q08",
+      "file": "L2-q08.m4a",
+      "duration_ms": 11019,
+      "voice": "zh-CN-XiaoxiaoNeural+zh-CN-YunxiNeural",
+      "source_hash": "a254d4d5d2bcbe75f17e2384a745d5f1141082850cf1d9d0437de45fabda9d72"
+    },
+    {
+      "key": "L2-q09",
+      "file": "L2-q09.m4a",
+      "duration_ms": 11043,
+      "voice": "zh-CN-YunxiNeural+zh-CN-XiaoxiaoNeural",
+      "source_hash": "e0d759699ef12e782ca9b93185e31cec7c548bd23e02f481da56775b3afd2108"
+    },
+    {
+      "key": "L2-q10",
+      "file": "L2-q10.m4a",
+      "duration_ms": 9459,
+      "voice": "zh-CN-XiaoxiaoNeural+zh-CN-YunxiNeural",
+      "source_hash": "0517188eb4f2aefd0e5ab543c1b4d0b7ab86ec81a0dbfe0a9cc146569e309b38"
+    },
+    {
+      "key": "L3-instruction",
+      "file": "L3-instruction.m4a",
+      "duration_ms": 8587,
+      "voice": "zh-CN-YunyangNeural",
+      "source_hash": "96037f5b07b6a645301bfddaf1c6e7e1a3237e3223926011d30e86e3a8e73a5e"
+    },
+    {
+      "key": "L3-example",
+      "file": "L3-example.m4a",
+      "duration_ms": 9679,
+      "voice": "zh-CN-XiaoxiaoNeural+zh-CN-YunxiNeural",
+      "source_hash": "6f80611bbc82266f121a277a930c445946fa57704dffe6644c95243e5a20c493"
+    },
+    {
+      "key": "L3-start",
+      "file": "L3-start.m4a",
+      "duration_ms": 2275,
+      "voice": "zh-CN-YunyangNeural",
+      "source_hash": "0b0f945ce86e7e6da277ee961aa36521995418376570d9efec59f563426501a4"
+    },
+    {
+      "key": "L3-q01",
+      "file": "L3-q01.m4a",
+      "duration_ms": 10903,
+      "voice": "zh-CN-YunxiNeural+zh-CN-XiaoxiaoNeural",
+      "source_hash": "0ab904f5570735589d21fbc688f1df6662ed434058f9a8fb9b8e495b7096900a"
+    },
+    {
+      "key": "L3-q02",
+      "file": "L3-q02.m4a",
+      "duration_ms": 9487,
+      "voice": "zh-CN-XiaoxiaoNeural+zh-CN-YunxiNeural",
+      "source_hash": "f0db9f09b0dade69ce51e2f189f762a75f5b65e7e4de3b8b36b5e1691ec37e76"
+    },
+    {
+      "key": "L3-q03",
+      "file": "L3-q03.m4a",
+      "duration_ms": 10951,
+      "voice": "zh-CN-YunxiNeural+zh-CN-XiaoxiaoNeural",
+      "source_hash": "2df5f0b3be97448e7538d1a2a2cf29c1ecc5673e28d82289d82b798b90cdb24a"
+    },
+    {
+      "key": "L3-q04",
+      "file": "L3-q04.m4a",
+      "duration_ms": 9223,
+      "voice": "zh-CN-XiaoxiaoNeural+zh-CN-YunxiNeural",
+      "source_hash": "40ddeff5dc3f143e53f8c2e761bae2ed8b9fec097ecddea5738861c73e2f2fde"
+    },
+    {
+      "key": "L3-q05",
+      "file": "L3-q05.m4a",
+      "duration_ms": 10759,
+      "voice": "zh-CN-YunxiNeural+zh-CN-XiaoxiaoNeural",
+      "source_hash": "2acfae53dce78db0515d2fed47d6caccb423d53e666d028074aad71ad46762a5"
+    },
+    {
+      "key": "L3-q06",
+      "file": "L3-q06.m4a",
+      "duration_ms": 11095,
+      "voice": "zh-CN-XiaoxiaoNeural+zh-CN-YunxiNeural",
+      "source_hash": "2dbd019c4365fd8053600425ae5a6dc46f5686f7ddec4f5464d30ec9fae8256c"
+    },
+    {
+      "key": "L3-q07",
+      "file": "L3-q07.m4a",
+      "duration_ms": 9943,
+      "voice": "zh-CN-YunxiNeural+zh-CN-XiaoxiaoNeural",
+      "source_hash": "acf6f126ce99b21292704238902d7845093f83ca50ac771228f5670342882cf6"
+    },
+    {
+      "key": "L3-q08",
+      "file": "L3-q08.m4a",
+      "duration_ms": 10231,
+      "voice": "zh-CN-XiaoxiaoNeural+zh-CN-YunxiNeural",
+      "source_hash": "6ee90ff1701034a5c3fd7c021924c35d56115e1dc42230d44d07400493c9cd9c"
+    },
+    {
+      "key": "L3-shared-1",
+      "file": "L3-shared-1.m4a",
+      "duration_ms": 3475,
+      "voice": "zh-CN-YunyangNeural",
+      "source_hash": "27b7ccb836adfc2efb22aa669254011f6f5bae765b9b7f550208b38c156201e0"
+    },
+    {
+      "key": "L3-s1",
+      "file": "L3-s1.m4a",
+      "duration_ms": 11251,
+      "voice": "zh-CN-YunxiNeural",
+      "source_hash": "430427f46164434c638f26da39a41f64c047e8099aa6bcb890ce2bde0d7995f8"
+    },
+    {
+      "key": "L3-q09",
+      "file": "L3-q09.m4a",
+      "duration_ms": 1915,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "source_hash": "878cd7e2017e891da98d880668f55fb0f3196c7900f74d9390749444330eca87"
+    },
+    {
+      "key": "L3-q10",
+      "file": "L3-q10.m4a",
+      "duration_ms": 2395,
+      "voice": "zh-CN-XiaoxiaoNeural",
+      "source_hash": "bf5bd77fb99e2e7db9559ec0f66add2ae679966794471058bf7ff8d692fb829f"
+    },
+    {
+      "key": "closing",
+      "file": "closing.m4a",
+      "duration_ms": 2227,
+      "voice": "zh-CN-YunyangNeural",
+      "source_hash": "e6a6eba4d6a11d8112d22aaceee79cb52e09513ea8d1053bc195a1abc51c00e1"
+    }
+  ]
+}

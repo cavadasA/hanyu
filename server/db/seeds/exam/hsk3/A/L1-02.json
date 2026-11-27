@@ -1,0 +1,78 @@
+{
+  "slug": "a-l1-02",
+  "part": "L1",
+  "images": [
+    "flower",
+    "dance",
+    "basketball",
+    "gift",
+    "bus"
+  ],
+  "items": [
+    {
+      "audio": [
+        {
+          "zh": "这些花真漂亮，是送给谁的？",
+          "speaker": "M"
+        },
+        {
+          "zh": "送给我奶奶的，今天是她的生日。",
+          "speaker": "F"
+        }
+      ],
+      "answer": 0
+    },
+    {
+      "audio": [
+        {
+          "zh": "你在给女朋友选礼物吗？",
+          "speaker": "F"
+        },
+        {
+          "zh": "对，我不知道她喜欢什么。",
+          "speaker": "M"
+        }
+      ],
+      "answer": 3
+    },
+    {
+      "audio": [
+        {
+          "zh": "我们等公交车吧，打车太贵了。",
+          "speaker": "M"
+        },
+        {
+          "zh": "好，车站就在前面。",
+          "speaker": "F"
+        }
+      ],
+      "answer": 4
+    },
+    {
+      "audio": [
+        {
+          "zh": "你周末一般做什么？",
+          "speaker": "F"
+        },
+        {
+          "zh": "我常常和同学打篮球。",
+          "speaker": "M"
+        }
+      ],
+      "answer": 2
+    },
+    {
+      "audio": [
+        {
+          "zh": "晚会上你要表演什么？",
+          "speaker": "M"
+        },
+        {
+          "zh": "我和姐姐一起跳舞。",
+          "speaker": "F"
+        }
+      ],
+      "answer": 1
+    }
+  ]
+}

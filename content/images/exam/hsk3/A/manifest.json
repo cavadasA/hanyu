@@ -1,0 +1,82 @@
+{
+  "owner": "exam/hsk3/A",
+  "images": [
+    {
+      "key": "basketball",
+      "file": "basketball.webp",
+      "depicts_es": "una persona lanzando un balón de baloncesto a la canasta",
+      "source": "svg-propio",
+      "license": "Dibujo propio del proyecto Hanyu, sin material de terceros"
+    },
+    {
+      "key": "bike",
+      "file": "bike.webp",
+      "depicts_es": "una bicicleta",
+      "source": "svg-propio",
+      "license": "Dibujo propio del proyecto Hanyu, sin material de terceros"
+    },
+    {
+      "key": "bus",
+      "file": "bus.webp",
+      "depicts_es": "un autobús",
+      "source": "svg-propio",
+      "license": "Dibujo propio del proyecto Hanyu, sin material de terceros"
+    },
+    {
+      "key": "cake",
+      "file": "cake.webp",
+      "depicts_es": "una tarta de cumpleaños con velas",
+      "source": "svg-propio",
+      "license": "Dibujo propio del proyecto Hanyu, sin material de terceros"
+    },
+    {
+      "key": "dance",
+      "file": "dance.webp",
+      "depicts_es": "una persona bailando con música",
+      "source": "svg-propio",
+      "license": "Dibujo propio del proyecto Hanyu, sin material de terceros"
+    },
+    {
+      "key": "flower",
+      "file": "flower.webp",
+      "depicts_es": "un ramo de flores",
+      "source": "svg-propio",
+      "license": "Dibujo propio del proyecto Hanyu, sin material de terceros"
+    },
+    {
+      "key": "gift",
+      "file": "gift.webp",
+      "depicts_es": "un regalo con lazo",
+      "source": "svg-propio",
+      "license": "Dibujo propio del proyecto Hanyu, sin material de terceros"
+    },
+    {
+      "key": "medicine",
+      "file": "medicine.webp",
+      "depicts_es": "un frasco de medicinas y pastillas",
+      "source": "svg-propio",
+      "license": "Dibujo propio del proyecto Hanyu, sin material de terceros"
+    },
+    {
+      "key": "swim",
+      "file": "swim.webp",
+      "depicts_es": "una persona nadando",
+      "source": "svg-propio",
+      "license": "Dibujo propio del proyecto Hanyu, sin material de terceros"
+    },
+    {
+      "key": "umbrella",
+      "file": "umbrella.webp",
+      "depicts_es": "un paraguas abierto bajo la lluvia",
+      "source": "svg-propio",
+      "license": "Dibujo propio del proyecto Hanyu, sin material de terceros"
+    },
+    {
+      "key": "watch",
+      "file": "watch.webp",
+      "depicts_es": "un reloj de pulsera",
+      "source": "svg-propio",
+      "license": "Dibujo propio del proyecto Hanyu, sin material de terceros"
+    }
+  ]
+}
