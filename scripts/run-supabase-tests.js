@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 const SKIP_EXIT_CODE = 78;
 
 const rootDir = dirname(dirname(fileURLToPath(import.meta.url)));
-const testFiles = ['exercises_exam_hardening.sql', 'exam_forms.sql', 'level_path.sql', 'deck_catalog_levels.sql', 'dashboard_suspended.sql', 'placement_lower_levels.sql'].map((file) =>
+const testFiles = ['exercises_exam_hardening.sql', 'exam_forms.sql', 'level_path.sql', 'deck_catalog_levels.sql', 'dashboard_suspended.sql', 'placement_lower_levels.sql', 'exam_pace_session.sql'].map((file) =>
   join(rootDir, 'supabase', 'tests', file),
 );
 const databaseUrl = process.env.SUPABASE_TEST_DATABASE_URL;
