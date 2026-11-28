@@ -1,5 +1,6 @@
 import { useRouter } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
+import { useStudyGoal } from '../lib/useStudyGoal';
 import { tokens } from '../theme/tokens';
 import { useTheme } from '../theme/ThemeProvider';
 import { HubTile } from '../ui/HubTile';
@@ -8,6 +9,18 @@ import { Screen } from '../ui/Screen';
 export function PracticeHomeScreen() {
   const router = useRouter();
   const { colors } = useTheme();
+  // Para quien sólo aprende, el simulacro no es lo primero: va al final.
+  const learning = useStudyGoal() === 'learn';
+
+  const exam = (
+    <HubTile
+      icon="timer-outline"
+      title="Simulacro"
+      description="El examen HSK 1, 2 o 3 entero con el formato 3.0, con tiempo"
+      actionLabel="Hacer un simulacro"
+      onPress={() => router.push('/exam/next')}
+    />
+  );
 
   return (
     <Screen>
@@ -18,13 +31,7 @@ export function PracticeHomeScreen() {
         </Text>
       </View>
 
-      <HubTile
-        icon="timer-outline"
-        title="Simulacro"
-        description="El examen HSK 1, 2 o 3 entero con el formato 3.0, con tiempo"
-        actionLabel="Hacer un simulacro"
-        onPress={() => router.push('/exam/next')}
-      />
+      {learning ? null : exam}
 
       <HubTile
         icon="create-outline"
@@ -57,6 +64,8 @@ export function PracticeHomeScreen() {
         actionLabel="Expresión"
         onPress={() => router.push('/practice/expression')}
       />
+
+      {learning ? exam : null}
     </Screen>
   );
 }

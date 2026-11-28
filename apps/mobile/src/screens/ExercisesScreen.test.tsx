@@ -6,6 +6,8 @@ const mockPush = jest.fn();
 const mockCheckExercise = jest.fn();
 const mockRateCard = jest.fn();
 
+const mockGetSettings = jest.fn(() => Promise.resolve({ goal: 'exam' }));
+
 jest.mock('../lib/data', () => ({
   getData: () => ({
     exercises: {
@@ -13,6 +15,7 @@ jest.mock('../lib/data', () => ({
       checkExercise: (...args: unknown[]) => mockCheckExercise(...args),
     },
     flashcards: { rateCard: (...args: unknown[]) => mockRateCard(...args) },
+    settings: { getSettings: () => mockGetSettings() },
   }),
 }));
 
@@ -169,6 +172,15 @@ describe('ExercisesScreen', () => {
     await fireEvent.press(screen.getByText('Simulacro completo'));
     expect(mockPush).toHaveBeenCalledWith('/exam/next');
     expect(screen.queryByText(/aún no se puede simular/)).toBeNull();
+  });
+
+  // Prueba integral multinivel: Ejercicios enseñaba «Simulacro completo» también a quien
+  // sólo quiere aprender. El simulacro sigue en Práctica.
+  it('para quien sólo aprende no ofrece el simulacro', async () => {
+    mockGetSettings.mockResolvedValueOnce({ goal: 'learn' });
+    mockBuildExerciseSession.mockResolvedValue({ unit_title: '离合词', exercises: [], length: 8 });
+    await renderExercises();
+    expect(screen.queryByText('Simulacro completo')).toBeNull();
   });
 
   // Prueba integral multinivel: las unidades del Plan 19 tienen un solo ejercicio.

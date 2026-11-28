@@ -4,6 +4,7 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { diagnose } from '@hanyu/domain';
 import { ExerciseRenderer } from '../exercises/ExerciseRenderer';
 import { useExerciseSession } from '../exercises/useExerciseSession';
+import { useStudyGoal } from '../lib/useStudyGoal';
 import { tokens } from '../theme/tokens';
 import { useTheme } from '../theme/ThemeProvider';
 import { Button } from '../ui/Button';
@@ -15,6 +16,7 @@ import { Screen } from '../ui/Screen';
 
 export function ExercisesScreen() {
   const { colors } = useTheme();
+  const goal = useStudyGoal();
   const params = useLocalSearchParams<{ mistakes?: string | string[] }>();
   const session = useExerciseSession();
 
@@ -78,7 +80,8 @@ export function ExercisesScreen() {
       ) : null}
 
 
-      {!isSessionActive ? (
+      {/* Para quien sólo aprende, el simulacro sigue en Práctica, pero no aquí. */}
+      {!isSessionActive && goal !== 'learn' ? (
         <Card>
           <Text style={[styles.unitLabel, { color: colors.textMuted }]}>Simulacro</Text>
           <Text style={[styles.unitMeta, { color: colors.textMuted }]}>
