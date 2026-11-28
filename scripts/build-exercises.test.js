@@ -54,22 +54,36 @@ describe('banco de ejercicios', () => {
     }
   });
 
+  it('con el corpus real, la palabra objetivo se busca en la unidad con su índice desde 0', () => {
+    const units = JSON.parse(readFileSync(join(defaultSeedDir, 'units.json'), 'utf8'));
+    const hsk1 = JSON.parse(readFileSync(join(defaultSeedDir, 'hsk1-words.json'), 'utf8'));
+    const unit = units.find((entry) => entry.code === '2.1.1' && entry.hsk_level === 1);
+    const id = (hanzi) => hsk1.findIndex((word) => word.hanzi === hanzi) + 1;
+    expect(unit.title).toBe('方位名词');
+    expect(exerciseCoversUnit({ hsk_level: 1, unit_code: '9.9', target_word_id: id('外') }, unit)).toBe(true);
+    expect(exerciseCoversUnit({ hsk_level: 1, unit_code: '9.9', target_word_id: id('同学') }, unit)).toBe(false);
+  });
+
   it('una unidad con dos ejercicios propios no llega al mínimo', () => {
     const unit = { code: '4.1', hsk_level: 1, word_ids: [7] };
     const two = [
       { hsk_level: 1, unit_code: '4.1', target_word_id: 1 },
-      { hsk_level: 1, unit_code: '9.9', target_word_id: 7 },
+      { hsk_level: 1, unit_code: '9.9', target_word_id: 8 },
       { hsk_level: 2, unit_code: '4.1', target_word_id: 7 },
     ];
     expect(unitsWithoutExercises([unit], two, 1, 3)).toEqual([unit]);
     expect(unitsWithoutExercises([unit], [...two, { hsk_level: 1, unit_code: '4.1', target_word_id: 2 }], 1, 3)).toEqual([]);
   });
 
+  // units.json guarda word_ids como índices desde 0 en el corpus (import-syllabus.js,
+  // y así los lee build-supabase-seed.js para unit_word); target_word_id es un id
+  // desde 1 (corpus[id - 1]). La palabra de índice 7 es la de id 8.
   it('un ejercicio cubre una unidad sólo en su nivel, por unit_code o por palabra objetivo', () => {
     const unit = { code: '2.1.1', hsk_level: 1, word_ids: [7] };
     expect(exerciseCoversUnit({ hsk_level: 2, unit_code: '2.1.1', target_word_id: 9 }, unit)).toBe(false);
     expect(exerciseCoversUnit({ hsk_level: 1, unit_code: '2.1.1', target_word_id: 9 }, unit)).toBe(true);
-    expect(exerciseCoversUnit({ hsk_level: 1, unit_code: '4.1', target_word_id: 7 }, unit)).toBe(true);
+    expect(exerciseCoversUnit({ hsk_level: 1, unit_code: '4.1', target_word_id: 8 }, unit)).toBe(true);
+    expect(exerciseCoversUnit({ hsk_level: 1, unit_code: '4.1', target_word_id: 7 }, unit)).toBe(false);
     expect(unitsWithoutExercises([unit, { code: '1.1', hsk_level: 1, word_ids: [] }], [], 1)).toEqual([unit]);
   });
 });

@@ -81,9 +81,10 @@ describe('levelCoverage', () => {
     write('hsk1-words.json', []);
     write('hsk2-words.json', []);
     write('units.json', [
-      { code: '2.1.1', hsk_level: 1, word_ids: [7] },
-      { code: '4.1', hsk_level: 1, word_ids: [8] },
+      { code: '2.1.1', hsk_level: 1, word_ids: [6] },
+      { code: '4.1', hsk_level: 1, word_ids: [7] },
     ]);
+    // word_ids son índices desde 0; target_word_id, ids desde 1: el índice 7 es el id 8.
     write('exercises/l2-x.json', { slug: 'l2-x', hsk_level: 2, unit_code: '2.1.1', target_word_id: 9 });
     write('exercises/l1-y.json', { slug: 'l1-y', hsk_level: 1, unit_code: '9.9', target_word_id: 8 });
 

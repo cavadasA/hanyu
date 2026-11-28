@@ -3,10 +3,21 @@
 // la unidad si es de su nivel y lleva su unit_code, o si su palabra objetivo es
 // una de las palabras de la unidad. Los códigos de unidad se repiten entre
 // niveles (`2.1.1` existe en HSK 1, 2 y 3), así que el nivel cuenta.
+//
+// Las dos listas no usan la misma numeración: `unit.word_ids` son índices desde 0
+// en el corpus HSK 1 + 2 + 3 (import-syllabus.js; build-supabase-seed.js los lee
+// como `corpus[index]` para unit_word), y `target_word_id` es un id desde 1
+// (`corpus[id - 1]`). Compararlos tal cual desplazaba cada unidad una palabra.
+
+/** Índice en el corpus, como los de `unit.word_ids`, de un `target_word_id`. */
+export function corpusIndexOf(targetWordId) {
+  return Number.isInteger(targetWordId) ? targetWordId - 1 : null;
+}
 
 export function exerciseCoversUnit(exercise, unit) {
   if (exercise.hsk_level !== unit.hsk_level) return false;
-  return exercise.unit_code === unit.code || (unit.word_ids ?? []).includes(exercise.target_word_id);
+  return exercise.unit_code === unit.code ||
+    (unit.word_ids ?? []).includes(corpusIndexOf(exercise.target_word_id));
 }
 
 /** Ejercicios propios que necesita cada unidad: con uno solo, la sesión se acaba en un minuto. */
