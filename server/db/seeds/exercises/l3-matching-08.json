@@ -3,7 +3,7 @@
   "type": "matching",
   "hsk_level": 3,
   "unit_code": "2.3.1",
-  "target_word_id": 973,
+  "target_word_id": 974,
   "prompt": {
     "pairs": [
       {
@@ -19,10 +19,10 @@
         "right": "en todas partes"
       },
       {
-        "left": "怎么办",
-        "right": "¿qué hacemos?"
+        "left": "怎样",
+        "right": "cómo; de qué manera"
       }
     ]
   },
-  "explanation": "Con «都» detrás, «谁», «什么» y «哪儿» dejan de preguntar y pasan a abarcarlo todo: «谁都知道», todo el mundo lo sabe. «怎么办» sí es una pregunta."
+  "explanation": "Con «都» detrás, «谁», «什么» y «哪儿» dejan de preguntar y pasan a abarcarlo todo: «谁都知道», todo el mundo lo sabe. «怎样» sí pregunta: cómo, de qué manera."
 }

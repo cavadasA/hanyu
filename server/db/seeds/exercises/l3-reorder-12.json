@@ -3,19 +3,21 @@
   "type": "reorder",
   "hsk_level": 3,
   "unit_code": "2.6.1",
-  "target_word_id": 663,
+  "target_word_id": 892,
   "prompt": {
     "words": [
-      "老师对",
-      "很关心",
-      "我们"
+      "向",
+      "我",
+      "老师",
+      "问了一个问题"
     ],
     "correct_order": [
-      "老师对",
-      "我们",
-      "很关心"
+      "我",
+      "向",
+      "老师",
+      "问了一个问题"
     ],
-    "translation": "老师对我们很关心"
+    "translation": "我向老师问了一个问题"
   },
-  "explanation": "«对» + persona va delante del verbo o del adjetivo: «对我们很关心», se preocupa mucho por nosotros. En español la persona va detrás; en chino, antes."
+  "explanation": "«向» + persona introduce a quién se dirige la acción y va delante del verbo: «我向老师问了一个问题», le hice una pregunta al profesor."
 }

@@ -3,16 +3,16 @@
   "type": "multiple_choice",
   "hsk_level": 3,
   "unit_code": "2.5.2",
-  "target_word_id": 935,
+  "target_word_id": 586,
   "prompt": {
-    "question": "¿Qué significa «以后我只坐火车，不坐飞机了»?",
+    "question": "¿Qué significa «周末公园里到处都是人»?",
     "options": [
-      "A partir de ahora sólo iré en tren, ya no en avión.",
-      "Después iré en tren y también en avión.",
-      "Ya no voy ni en tren ni en avión.",
-      "Antes iba sólo en tren."
+      "El fin de semana hay gente por todas partes en el parque.",
+      "El fin de semana no hay nadie en el parque.",
+      "Sólo hay gente en una parte del parque.",
+      "La gente va al parque todos los fines de semana."
     ],
-    "correct": "A partir de ahora sólo iré en tren, ya no en avión."
+    "correct": "El fin de semana hay gente por todas partes en el parque."
   },
-  "explanation": "«只» limita la acción a una cosa y va delante del verbo: «只坐火车», ir sólo en tren. «以后» sitúa el cambio a partir de ahora y «不…了» indica que se deja de hacer algo."
+  "explanation": "«到处» significa «por todas partes» y suele ir con «都»: «到处都是人», está todo lleno de gente. Es un adverbio de alcance, como «都» o «一共»."
 }

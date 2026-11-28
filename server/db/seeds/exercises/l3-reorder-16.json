@@ -3,7 +3,7 @@
   "type": "reorder",
   "hsk_level": 3,
   "unit_code": "3.2.2",
-  "target_word_id": 738,
+  "target_word_id": 739,
   "prompt": {
     "words": [
       "你今天",
@@ -17,5 +17,5 @@
     ],
     "translation": "你今天看起来很开心"
   },
-  "explanation": "«看起来» expresa una impresión, parece que, y va delante de lo que se ve: «你今天看起来很开心», hoy se te ve muy contento."
+  "explanation": "«看起来» expresa una impresión, como «看来», y va delante de lo que se ve: «你今天看起来很开心», hoy se te ve muy contento."
 }

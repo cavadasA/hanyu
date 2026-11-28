@@ -3,21 +3,21 @@
   "type": "reorder",
   "hsk_level": 3,
   "unit_code": "2.5.2",
-  "target_word_id": 986,
+  "target_word_id": 934,
   "prompt": {
     "words": [
-      "他直到",
-      "才",
-      "十二点",
-      "回家"
+      "一共",
+      "我们班",
+      "有",
+      "三十个学生"
     ],
     "correct_order": [
-      "他直到",
-      "十二点",
-      "才",
-      "回家"
+      "我们班",
+      "一共",
+      "有",
+      "三十个学生"
     ],
-    "translation": "他直到十二点才回家"
+    "translation": "我们班一共有三十个学生"
   },
-  "explanation": "«直到» marca un límite en el tiempo y suele ir con «才» delante del verbo: «他直到十二点才回家», no volvió a casa hasta las doce. «才» subraya que fue tarde."
+  "explanation": "«一共» suma el total y va delante del verbo: «我们班一共有三十个学生», en mi clase hay treinta alumnos en total."
 }

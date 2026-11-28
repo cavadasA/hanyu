@@ -3,16 +3,16 @@
   "type": "multiple_choice",
   "hsk_level": 3,
   "unit_code": "2.5.5",
-  "target_word_id": 931,
+  "target_word_id": 932,
   "prompt": {
-    "question": "¿Qué significa «我一般七点起床，周末九点才起床»?",
+    "question": "¿Qué significa «他一边走路，一边打电话»?",
     "options": [
-      "Normalmente me levanto a las siete; el fin de semana, no hasta las nueve.",
-      "Siempre me levanto a las siete, también el fin de semana.",
-      "El fin de semana me levanto antes de las nueve.",
-      "Hoy me he levantado a las siete y el sábado a las nueve."
+      "Habla por teléfono mientras camina.",
+      "Primero camina y luego llama.",
+      "Camina hacia el teléfono.",
+      "No camina porque está al teléfono."
     ],
-    "correct": "Normalmente me levanto a las siete; el fin de semana, no hasta las nueve."
+    "correct": "Habla por teléfono mientras camina."
   },
-  "explanation": "«一般» es lo normal, lo habitual. «才» delante del verbo indica que algo ocurre más tarde de lo esperado: «九点才起床», no me levanto hasta las nueve."
+  "explanation": "«一边…一边…» presenta dos acciones que se hacen a la vez, cada una detrás de su «一边»: anda y habla por teléfono al mismo tiempo."
 }

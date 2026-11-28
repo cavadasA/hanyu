@@ -3,23 +3,23 @@
   "type": "reorder",
   "hsk_level": 3,
   "unit_code": "2.2.1",
-  "target_word_id": 936,
+  "target_word_id": 961,
   "prompt": {
     "words": [
-      "一块儿",
-      "复习",
-      "我们",
-      "可以",
-      "吗"
+      "吗",
+      "你",
+      "愿意",
+      "一块儿复习",
+      "跟我"
     ],
     "correct_order": [
-      "我们",
-      "可以",
-      "一块儿",
-      "复习",
+      "你",
+      "愿意",
+      "跟我",
+      "一块儿复习",
       "吗"
     ],
-    "translation": "我们可以一块儿复习吗"
+    "translation": "你愿意跟我一块儿复习吗"
   },
-  "explanation": "El verbo modal va delante de todo el grupo verbal, también de «一块儿»: «我们可以一块儿复习吗？», ¿podemos repasar juntos? «吗» cierra la pregunta."
+  "explanation": "«愿意» expresa que alguien está dispuesto a hacer algo y, como los demás verbos modales, va delante de todo el grupo verbal: «你愿意跟我一块儿复习吗？», ¿quieres repasar conmigo?"
 }

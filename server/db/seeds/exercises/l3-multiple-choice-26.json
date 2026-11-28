@@ -3,16 +3,16 @@
   "type": "multiple_choice",
   "hsk_level": 3,
   "unit_code": "3.2.2",
-  "target_word_id": 738,
+  "target_word_id": 739,
   "prompt": {
-    "question": "¿Qué significa «他越来越开心了»?",
+    "question": "¿Qué significa «看来今天要下雨»?",
     "options": [
-      "Cada vez está más contento.",
-      "Ahora está muy contento.",
-      "Ya no está contento.",
-      "Estaba contento y luego dejó de estarlo."
+      "Parece que hoy va a llover.",
+      "Hoy ha llovido.",
+      "Hoy seguro que no llueve.",
+      "Miro si hoy llueve."
     ],
-    "correct": "Cada vez está más contento."
+    "correct": "Parece que hoy va a llover."
   },
-  "explanation": "«越来越» + adjetivo expresa un cambio progresivo, cada vez más: «越来越开心». El «了» final subraya que el cambio ya se nota."
+  "explanation": "«看来» saca una conclusión de lo que se ve: parece que, por lo visto. No significa mirar; para eso se usa «看»."
 }

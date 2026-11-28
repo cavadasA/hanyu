@@ -3,7 +3,7 @@
   "type": "fill_blank",
   "hsk_level": 3,
   "unit_code": "2.5.8",
-  "target_word_id": 552,
+  "target_word_id": 553,
   "prompt": {
     "sentence": "我想用一下你的电脑，可以吗？——___，我正在用呢。",
     "options": [

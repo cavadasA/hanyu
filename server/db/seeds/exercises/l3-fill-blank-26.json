@@ -3,16 +3,16 @@
   "type": "fill_blank",
   "hsk_level": 3,
   "unit_code": "2.1.1",
-  "target_word_id": 904,
+  "target_word_id": 606,
   "prompt": {
-    "sentence": "我的鞋在床___，你帮我拿一下。",
+    "sentence": "太阳从___边出来。",
     "options": [
-      "下",
-      "中",
-      "北",
-      "被"
+      "东",
+      "西",
+      "南",
+      "北"
     ],
-    "correct": "下"
+    "correct": "东"
   },
-  "explanation": "«床下» es debajo de la cama: el sustantivo de lugar «下» va detrás de la cosa que sirve de referencia. «北» es un punto cardinal y «被» marca la pasiva."
+  "explanation": "El sol sale por el este: «太阳从东边出来». Con «边» detrás, los puntos cardinales se vuelven sustantivos de lugar: «东边», «西边», «南边», «北边»."
 }

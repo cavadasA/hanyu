@@ -3,16 +3,16 @@
   "type": "fill_blank",
   "hsk_level": 3,
   "unit_code": "2.3.3",
-  "target_word_id": 534,
+  "target_word_id": 818,
   "prompt": {
-    "sentence": "我从来没有看过___好看的表演。",
+    "sentence": "他只会说汉语，不会说___外语。",
     "options": [
+      "其他",
+      "别人",
       "这么",
-      "这儿",
-      "那里",
-      "哪儿"
+      "那里"
     ],
-    "correct": "这么"
+    "correct": "其他"
   },
-  "explanation": "«这么» delante de un adjetivo intensifica, tan: «这么好看的表演», un espectáculo tan bonito. «这儿» y «那里» son lugares y no pueden ir delante de un adjetivo."
+  "explanation": "«其他» significa «los demás, otros» y va delante de un sustantivo: «其他外语», otras lenguas extranjeras. «别人» se refiere a personas y no acompaña a un sustantivo."
 }

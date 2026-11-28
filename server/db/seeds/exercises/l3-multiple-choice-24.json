@@ -3,16 +3,16 @@
   "type": "multiple_choice",
   "hsk_level": 3,
   "unit_code": "2.7.2",
-  "target_word_id": 821,
+  "target_word_id": 549,
   "prompt": {
-    "question": "¿Qué significa «这条裙子很好看，只是有一点儿贵»?",
+    "question": "¿Qué significa «他不但会说汉语，而且说得很好»?",
     "options": [
-      "Esta falda es bonita, sólo que un poco cara.",
-      "Esta falda es bonita porque es cara.",
-      "Esta falda es cara, así que no es bonita.",
-      "Sólo esta falda es bonita y cara."
+      "No sólo habla chino, sino que además lo habla muy bien.",
+      "Habla chino, pero no muy bien.",
+      "Si habla chino, lo habla bien.",
+      "Sólo habla chino y nada más."
     ],
-    "correct": "Esta falda es bonita, sólo que un poco cara."
+    "correct": "No sólo habla chino, sino que además lo habla muy bien."
   },
-  "explanation": "«只是» introduce una pega pequeña después de algo positivo: es bonita, sólo que algo cara. Es más suave que «但是»."
+  "explanation": "«不但…而且…» suma dos ideas y la segunda va más allá: no sólo sabe chino, sino que además lo habla bien. «而且» abre la segunda parte."
 }

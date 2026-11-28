@@ -1,0 +1,23 @@
+{
+  "slug": "l3-reorder-17",
+  "type": "reorder",
+  "hsk_level": 3,
+  "unit_code": "2.3.2",
+  "target_word_id": 536,
+  "prompt": {
+    "words": [
+      "别人的",
+      "不要",
+      "东西",
+      "拿"
+    ],
+    "correct_order": [
+      "不要",
+      "拿",
+      "别人的",
+      "东西"
+    ],
+    "translation": "不要拿别人的东西"
+  },
+  "explanation": "«别人» es «los demás, otra gente» y funciona como un pronombre: «别人的东西», las cosas de los demás. «不要» delante del verbo prohíbe."
+}
