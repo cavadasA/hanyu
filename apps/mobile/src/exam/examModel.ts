@@ -61,13 +61,17 @@ export function mediaUrls(form: Pick<ServedExamForm, 'media'>): string[] {
 }
 
 /**
- * El nivel del simulacro si la ruta no lo dice: el del examen que prepara el usuario o, si
- * no prepara ninguno, su nivel actual. Solo niveles que la app ofrece (1–3).
+ * El nivel del simulacro si la ruta no lo dice: el del simulacro a medias, si hay uno; si
+ * no, el del examen que prepara el usuario o, si no prepara ninguno, su nivel actual. Solo
+ * niveles que la app ofrece (1–3). Antes abría en el nivel del examen y el intento a medias
+ * de otro nivel no se veía.
  */
 export function examDefaultLevel(
   settings: { goal?: string | null; exam_level?: number | null; current_level?: number | null } | null,
   offered: readonly number[],
+  inProgress: { level: number } | null = null,
 ): number {
+  if (inProgress && offered.includes(inProgress.level)) return inProgress.level;
   const wanted = settings?.goal === 'exam' && settings.exam_level ? settings.exam_level : settings?.current_level;
   return wanted && offered.includes(wanted) ? wanted : offered[0];
 }

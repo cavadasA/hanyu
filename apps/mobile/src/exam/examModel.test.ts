@@ -80,6 +80,14 @@ describe('examModel', () => {
     expect(examDefaultLevel({ current_level: 4 }, offered)).toBe(1);
   });
 
+  it('con un simulacro a medias, abre en su nivel aunque el examen sea de otro', () => {
+    const offered = [1, 2, 3];
+    const settings = { goal: 'exam', exam_level: 3, current_level: 1 };
+    expect(examDefaultLevel(settings, offered, { level: 1 })).toBe(1);
+    expect(examDefaultLevel(settings, offered, null)).toBe(3);
+    expect(examDefaultLevel(settings, offered, { level: 4 })).toBe(3);
+  });
+
   it('el nivel de la ruta solo vale si es uno ofrecido', () => {
     expect(parseExamLevel('3', [1, 2, 3])).toBe(3);
     expect(parseExamLevel(['1'], [1, 2, 3])).toBe(1);
