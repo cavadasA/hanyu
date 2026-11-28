@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-29",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.9.2",
+  "target_word_id": 108,
+  "prompt": {
+    "sentence": "昨天我们去___商店。",
+    "options": [
+      "了",
+      "的",
+      "吗",
+      "很"
+    ],
+    "correct": "了"
+  },
+  "explanation": "Con una acción terminada, como ir ayer a la tienda, «了» va detrás del verbo: «去了商店». «的», «吗» y «很» no dicen que la acción haya terminado."
+}

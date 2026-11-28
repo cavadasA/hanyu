@@ -3,7 +3,7 @@
   "type": "multiple_choice",
   "hsk_level": 1,
   "unit_code": "2.6.6",
-  "target_word_id": 12,
+  "target_word_id": 13,
   "prompt": {
     "question": "¿Cuál dice «ayer no fui al médico»?",
     "options": [

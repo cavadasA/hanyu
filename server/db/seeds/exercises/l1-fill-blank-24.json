@@ -3,7 +3,7 @@
   "type": "fill_blank",
   "hsk_level": 1,
   "unit_code": "2.7.1",
-  "target_word_id": 270,
+  "target_word_id": 271,
   "prompt": {
     "sentence": "我们___饭店吃饭吧，吃了再回家。",
     "options": [

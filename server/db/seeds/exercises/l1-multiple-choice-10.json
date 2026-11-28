@@ -3,7 +3,7 @@
   "type": "multiple_choice",
   "hsk_level": 1,
   "unit_code": "2.3.1",
-  "target_word_id": 45,
+  "target_word_id": 46,
   "prompt": {
     "question": "Quieres saber el precio de algo. ¿Qué preguntas?",
     "options": [

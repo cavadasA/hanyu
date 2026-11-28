@@ -3,23 +3,23 @@
   "type": "reorder",
   "hsk_level": 1,
   "unit_code": "2.4",
-  "target_word_id": 162,
+  "target_word_id": 173,
   "prompt": {
     "words": [
       "块",
       "这个",
-      "两",
+      "三",
       "苹果",
       "钱"
     ],
     "correct_order": [
       "这个",
       "苹果",
-      "两",
+      "三",
       "块",
       "钱"
     ],
-    "translation": "这个苹果两块钱"
+    "translation": "这个苹果三块钱"
   },
-  "explanation": "Los precios se dicen con número + «块» + «钱» y no necesitan verbo: «这个苹果两块钱», esta manzana cuesta dos yuanes. Delante de «块» va «两», no «二»."
+  "explanation": "Los precios se dicen con número + «块» + «钱» y no necesitan verbo: «这个苹果三块钱», esta manzana cuesta tres yuanes. El número va delante de «块», como delante de cualquier clasificador."
 }

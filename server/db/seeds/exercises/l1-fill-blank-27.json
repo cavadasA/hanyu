@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-27",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.6.5",
+  "target_word_id": 253,
+  "prompt": {
+    "sentence": "他是学生，我___是学生。",
+    "options": [
+      "也",
+      "都",
+      "很",
+      "太"
+    ],
+    "correct": "也"
+  },
+  "explanation": "«也» suma al nuevo sujeto lo que ya se ha dicho de otro: él es estudiante y yo también. Va delante del verbo, «我也是学生»."
+}

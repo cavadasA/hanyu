@@ -1,0 +1,23 @@
+{
+  "slug": "l1-reorder-20",
+  "type": "reorder",
+  "hsk_level": 1,
+  "unit_code": "2.7.1",
+  "target_word_id": 271,
+  "prompt": {
+    "words": [
+      "在",
+      "我",
+      "吃午饭",
+      "学校"
+    ],
+    "correct_order": [
+      "我",
+      "在",
+      "学校",
+      "吃午饭"
+    ],
+    "translation": "我在学校吃午饭"
+  },
+  "explanation": "«在» + lugar va delante del verbo: «我在学校吃午饭», como en la escuela. En español el lugar puede ir al final; en chino, no."
+}

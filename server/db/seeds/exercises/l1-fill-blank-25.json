@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-25",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.5.2",
+  "target_word_id": 199,
+  "prompt": {
+    "sentence": "我女儿今年五___了。",
+    "options": [
+      "岁",
+      "年",
+      "天",
+      "号"
+    ],
+    "correct": "岁"
+  },
+  "explanation": "La edad se dice con número + «岁», y no hace falta verbo: «我女儿今年五岁了», mi hija ya tiene cinco años. «年» cuenta años de duración, no la edad."
+}

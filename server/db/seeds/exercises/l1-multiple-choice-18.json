@@ -3,16 +3,16 @@
   "type": "multiple_choice",
   "hsk_level": 1,
   "unit_code": "2.7.2",
-  "target_word_id": 42,
+  "target_word_id": 43,
   "prompt": {
-    "question": "¿Cómo dices «leerle un libro a mi hermana pequeña»?",
+    "question": "¿Cómo dices «el profesor es muy bueno con nosotros»?",
     "options": [
-      "给妹妹读书",
-      "妹妹给读书",
-      "读给书妹妹",
-      "给读书妹妹"
+      "老师对我们很好。",
+      "老师很好对我们。",
+      "对老师我们很好。",
+      "老师我们对很好。"
     ],
-    "correct": "给妹妹读书"
+    "correct": "老师对我们很好。"
   },
-  "explanation": "«给» introduce a la persona que recibe la acción y, con ella, va delante del verbo: «给妹妹读书». En español la persona va detrás del verbo; en chino, antes."
+  "explanation": "«对» + persona indica hacia quién se dirige una actitud y va delante del adjetivo: «对我们很好». En español «con nosotros» va al final; en chino, antes."
 }

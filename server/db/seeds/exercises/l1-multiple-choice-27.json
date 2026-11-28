@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-27",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.9.2",
+  "target_word_id": 108,
+  "prompt": {
+    "question": "¿Qué indica «了» en «我买了三本书»?",
+    "options": [
+      "que la compra ya ha ocurrido",
+      "que compraré los libros",
+      "que compro libros a menudo",
+      "que estoy comprando libros"
+    ],
+    "correct": "que la compra ya ha ocurrido"
+  },
+  "explanation": "«了» detrás del verbo indica que la acción se ha completado: «买了三本书», he comprado tres libros. No marca futuro, costumbre ni acción en curso."
+}

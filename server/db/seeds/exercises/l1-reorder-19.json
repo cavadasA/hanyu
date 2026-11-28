@@ -1,0 +1,23 @@
+{
+  "slug": "l1-reorder-19",
+  "type": "reorder",
+  "hsk_level": 1,
+  "unit_code": "2.6.1",
+  "target_word_id": 283,
+  "prompt": {
+    "words": [
+      "真",
+      "你",
+      "漂亮",
+      "女儿"
+    ],
+    "correct_order": [
+      "你",
+      "女儿",
+      "真",
+      "漂亮"
+    ],
+    "translation": "你女儿真漂亮"
+  },
+  "explanation": "«真» delante del adjetivo expresa admiración: «你女儿真漂亮», ¡qué guapa es tu hija! Como los demás adverbios de grado, va justo delante del adjetivo."
+}

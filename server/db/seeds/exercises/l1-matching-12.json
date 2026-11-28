@@ -1,0 +1,28 @@
+{
+  "slug": "l1-matching-12",
+  "type": "matching",
+  "hsk_level": 1,
+  "unit_code": "2.9.3",
+  "target_word_id": 144,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "你呢？",
+        "right": "¿y tú?"
+      },
+      {
+        "left": "你好吗？",
+        "right": "¿qué tal estás?"
+      },
+      {
+        "left": "我们去吧。",
+        "right": "vamos, ¿no?"
+      },
+      {
+        "left": "他来了。",
+        "right": "ya ha llegado."
+      }
+    ]
+  },
+  "explanation": "Cada partícula final cambia el tono de la frase: «呢» devuelve la pregunta, «吗» pregunta sí o no, «吧» propone y «了» anuncia que algo ya ha pasado."
+}

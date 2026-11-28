@@ -3,23 +3,21 @@
   "type": "reorder",
   "hsk_level": 1,
   "unit_code": "2.6.2",
-  "target_word_id": 40,
+  "target_word_id": 41,
   "prompt": {
     "words": [
-      "东西",
-      "我",
-      "只",
-      "买了",
-      "一个"
+      "都",
+      "我们",
+      "是",
+      "学生"
     ],
     "correct_order": [
-      "我",
-      "只",
-      "买了",
-      "一个",
-      "东西"
+      "我们",
+      "都",
+      "是",
+      "学生"
     ],
-    "translation": "我只买了一个东西"
+    "translation": "我们都是学生"
   },
-  "explanation": "«只» limita la acción y, como adverbio, va delante del verbo y no del objeto: «我只买了一个东西», solo he comprado una cosa. Ponerlo delante de «一个» es un calco del español."
+  "explanation": "«都» va detrás del sujeto plural y delante del verbo: «我们都是学生», todos somos estudiantes. Nunca va delante del sujeto, como sí puede hacerlo «todos» en español."
 }

@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-26",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.6.1",
+  "target_word_id": 203,
+  "prompt": {
+    "sentence": "这件衣服___贵了，我不买。",
+    "options": [
+      "太",
+      "也",
+      "都",
+      "还"
+    ],
+    "correct": "太"
+  },
+  "explanation": "«太…了» dice que algo pasa de la medida, demasiado, y por eso no lo compro. Lleva «了» al final, cosa que «很» no necesita."
+}

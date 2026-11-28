@@ -3,21 +3,21 @@
   "type": "reorder",
   "hsk_level": 1,
   "unit_code": "2.5.2",
-  "target_word_id": 70,
+  "target_word_id": 148,
   "prompt": {
     "words": [
-      "汉字",
+      "汉语",
       "学了",
       "我",
-      "四个月"
+      "两年"
     ],
     "correct_order": [
       "我",
       "学了",
-      "四个月",
-      "汉字"
+      "两年",
+      "汉语"
     ],
-    "translation": "我学了四个月汉字"
+    "translation": "我学了两年汉语"
   },
-  "explanation": "La duración va detrás del verbo y delante del objeto: «我学了四个月汉字», llevo cuatro meses estudiando caracteres. «个月» cuenta meses; sin «个», «四月» sería el mes de abril."
+  "explanation": "La duración va detrás del verbo y delante del objeto: «我学了两年汉语», llevo dos años estudiando chino. «年» no necesita clasificador: se dice «两年», no «两个年»."
 }

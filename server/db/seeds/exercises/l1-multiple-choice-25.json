@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-25",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.6.3",
+  "target_word_id": 271,
+  "prompt": {
+    "question": "¿Qué significa «他在看电视»?",
+    "options": [
+      "Está viendo la tele.",
+      "Ha visto la tele.",
+      "Verá la tele.",
+      "Ve la tele a menudo."
+    ],
+    "correct": "Está viendo la tele."
+  },
+  "explanation": "«在» delante del verbo, como «正在», indica que la acción está en curso: «他在看电视», está viendo la tele. Aquí no es la preposición de lugar."
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-28",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.8.1",
+  "target_word_id": 77,
+  "prompt": {
+    "sentence": "桌子上有书___手机。",
+    "options": [
+      "和",
+      "也",
+      "都",
+      "很"
+    ],
+    "correct": "和"
+  },
+  "explanation": "«和» une dos sustantivos: «书和手机», libros y un móvil. «也» y «都» son adverbios y van delante del verbo, nunca entre dos nombres."
+}

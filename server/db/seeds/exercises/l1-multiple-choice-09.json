@@ -3,16 +3,16 @@
   "type": "multiple_choice",
   "hsk_level": 1,
   "unit_code": "2.2.2",
-  "target_word_id": 226,
+  "target_word_id": 177,
   "prompt": {
-    "question": "¿Cómo se dice «ha llovido dos horas»?",
+    "question": "¿Cómo se dice «he tenido dos horas de clase»?",
     "options": [
-      "下了两个小时雨",
-      "下雨了两个小时",
-      "下了雨两个小时",
-      "两个小时了下雨"
+      "上了两个小时课",
+      "上课了两个小时",
+      "上了课两个小时",
+      "两个小时了上课"
     ],
-    "correct": "下了两个小时雨"
+    "correct": "上了两个小时课"
   },
-  "explanation": "«下雨» es un verbo separable: verbo «下» + objeto «雨». «了» y la duración se meten en medio, «下了两个小时雨». Poner la duración detrás de «雨» es el error más típico."
+  "explanation": "«上课» es un verbo separable: verbo «上» + objeto «课». «了» y la duración se meten en medio, «上了两个小时课». Poner la duración detrás de «课» es el error más típico."
 }

@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-23",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.5.2",
+  "target_word_id": 207,
+  "prompt": {
+    "question": "¿Qué significa «他在中国住了三天»?",
+    "options": [
+      "Estuvo tres días en China.",
+      "Estará en China el día tres.",
+      "Lleva tres años en China.",
+      "Llegó a China el día tres."
+    ],
+    "correct": "Estuvo tres días en China."
+  },
+  "explanation": "«三天» detrás del verbo dice cuánto duró la acción: tres días. Una fecha, como el día tres («三号»), iría delante del verbo."
+}

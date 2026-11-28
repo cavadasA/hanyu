@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-26",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.7.2",
+  "target_word_id": 77,
+  "prompt": {
+    "question": "¿Qué significa «我和他是同学»?",
+    "options": [
+      "Él y yo somos compañeros de clase.",
+      "Él es mi profesor.",
+      "Él y yo no nos conocemos.",
+      "Él es compañero de mi hermano."
+    ],
+    "correct": "Él y yo somos compañeros de clase."
+  },
+  "explanation": "«和» une a dos personas en el sujeto, «我和他», y el verbo va después: él y yo somos compañeros de clase. En chino es normal decir «我» primero."
+}

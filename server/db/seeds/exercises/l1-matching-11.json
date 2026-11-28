@@ -1,0 +1,28 @@
+{
+  "slug": "l1-matching-11",
+  "type": "matching",
+  "hsk_level": 1,
+  "unit_code": "2.3.3",
+  "target_word_id": 286,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "这儿",
+        "right": "aquí"
+      },
+      {
+        "left": "那儿",
+        "right": "allí"
+      },
+      {
+        "left": "这些",
+        "right": "estos"
+      },
+      {
+        "left": "那些",
+        "right": "esos"
+      }
+    ]
+  },
+  "explanation": "«这» señala lo cercano a quien habla y «那», lo lejano. «这儿» y «那儿» son lugares, aquí y allí, y «这些» y «那些» son plurales, estos y esos."
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-24",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.6.1",
+  "target_word_id": 53,
+  "prompt": {
+    "question": "¿Qué frase dice con más fuerza que estás contento?",
+    "options": [
+      "我非常高兴。",
+      "我很高兴。",
+      "我高兴。",
+      "我有一点儿高兴。"
+    ],
+    "correct": "我非常高兴。"
+  },
+  "explanation": "«很» delante de un adjetivo casi no añade fuerza: «我很高兴» es simplemente «estoy contento». «非常» sí la añade, muchísimo, y «有一点儿» la quita."
+}

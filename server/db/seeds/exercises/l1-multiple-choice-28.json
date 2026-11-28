@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-28",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.9.3",
+  "target_word_id": 114,
+  "prompt": {
+    "question": "¿Cómo conviertes «你是老师» en una pregunta de sí o no?",
+    "options": [
+      "你是老师吗？",
+      "吗你是老师？",
+      "你吗是老师？",
+      "你是吗老师？"
+    ],
+    "correct": "你是老师吗？"
+  },
+  "explanation": "Para preguntar sí o no basta con añadir «吗» al final, sin cambiar el orden: «你是老师吗？». La respuesta repite el verbo, «是» o «不是»."
+}
