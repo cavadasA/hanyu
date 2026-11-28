@@ -20,6 +20,12 @@ describe('textos legales', () => {
     expect(LEGAL_TEXTS[doc]).not.toMatch(/@(?!ejemplo)[a-z0-9-]+\.[a-z]/i);
   });
 
+  it('los términos describen la app por niveles, sin dar por hecho el HSK 2', () => {
+    expect(LEGAL_TEXTS.terminos).not.toContain('HSK 2');
+    expect(LEGAL_TEXTS.terminos).toContain('de HSK 1 a HSK 3');
+    expect(LEGAL_TEXTS.terminos).toContain('formato del HSK 3.0 (niveles 1 a 3)');
+  });
+
   it('LegalScreen pinta títulos, viñetas y párrafos', async () => {
     await render(<LegalScreen doc="privacidad" />);
 

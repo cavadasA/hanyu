@@ -6,7 +6,7 @@
 
 ## Quiénes somos
 
-Hanyu es una app para preparar el examen HSK 2 de chino, ofrecida por [RESPONSABLE], con domicilio en [DOMICILIO]. Contacto: [CORREO DE CONTACTO].
+Hanyu es una app para aprender chino en español, de HSK 1 a HSK 3, y preparar el examen HSK de esos niveles, ofrecida por [RESPONSABLE], con domicilio en [DOMICILIO]. Contacto: [CORREO DE CONTACTO].
 
 ## Tu cuenta
 
@@ -21,7 +21,7 @@ Hanyu es una app para preparar el examen HSK 2 de chino, ofrecida por [RESPONSAB
 
 ## Contenido y resultados
 
-- Los simulacros siguen el formato del HSK 2 (versión 3.0), pero no son exámenes oficiales, y su resultado no garantiza el del examen real.
+- Los simulacros siguen el formato del HSK 3.0 (niveles 1 a 3), pero no son exámenes oficiales, y su resultado no garantiza el del examen real.
 - Las correcciones automáticas (expresión escrita y pronunciación) son orientativas y pueden equivocarse.
 
 ## Precio
