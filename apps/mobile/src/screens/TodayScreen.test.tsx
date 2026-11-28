@@ -495,6 +495,22 @@ describe('TodayScreen', () => {
     expect(screen.getByText('Ritmo de examen: 25 al día para llegar a HSK 3 el 19 de diciembre de 2026.')).toBeTruthy();
   });
 
+  it('si el ritmo de siempre basta, dice que da tiempo', async () => {
+    mockGetToday.mockResolvedValue({
+      ...payload,
+      steps: [{
+        kind: 'new_items',
+        status: 'ready',
+        payload: { count: 10, unit_title: '离合词', unit_progress: '1/4', pace: { ...pace, new_per_day: 10, accelerated: false } },
+      }],
+    });
+    mockGetDashboard.mockResolvedValue(dashboard);
+    await renderToday();
+    expect(screen.getByText(
+      'Con tu ritmo de 10 al día te da tiempo a ver todo HSK 3 antes del 19 de diciembre de 2026.',
+    )).toBeTruthy();
+  });
+
   it('si ni con el máximo da tiempo, lo dice', async () => {
     mockGetToday.mockResolvedValue({
       ...payload,

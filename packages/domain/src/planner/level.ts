@@ -101,14 +101,16 @@ function dayNumber(date: string): number {
 }
 
 /**
- * Con un examen de nivel superior al actual y fecha futura, las palabras
+ * Con un examen del nivel actual o de uno superior y fecha futura, las palabras
  * nuevas al día que hacen falta para introducir lo que queda hasta ese nivel
- * antes de la semana de repaso. null cuando no hay nada que acelerar.
+ * antes de la semana de repaso. Si el ajuste del usuario basta, no acelera
+ * (accelerated: false) y Hoy dice que da tiempo. null sin examen con fecha o
+ * con un examen de un nivel ya superado.
  */
 export function examPace(input: ExamPaceInput): ExamPace | null {
   const { exam_level: examLevel, exam_date: examDate } = input;
   if (input.goal !== 'exam' || examLevel == null || !examDate) return null;
-  if (examLevel <= input.current_level) return null;
+  if (examLevel < input.current_level) return null;
 
   const daysToExam = dayNumber(examDate) - dayNumber(input.today);
   if (!Number.isFinite(daysToExam) || daysToExam <= 0) return null;

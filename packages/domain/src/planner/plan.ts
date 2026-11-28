@@ -87,8 +87,8 @@ export interface DailyPlanInput {
   /** Unidades del nivel actual asentadas y totales. null si no se sabe. */
   level_progress?: LevelProgress | null;
   /**
-   * Ritmo de examen (Plan 16). Si acelera, o si ni con el tope da tiempo, el
-   * paso de palabras nuevas lo lleva para que Hoy lo diga.
+   * Ritmo de examen (Plan 16). Con examen con fecha, el paso de palabras nuevas
+   * lo lleva para que Hoy diga si acelera, si no da tiempo o si va bien.
    */
   pace?: ExamPace | null;
   learner?: LearnerModel;
@@ -225,7 +225,7 @@ export function buildDailyPlan(input: DailyPlanInput): { steps: PlanStep[] } {
         unit_title: activeUnit.title,
         ...(activeUnit.title_es ? { unit_title_es: activeUnit.title_es } : {}),
         unit_progress: `${settledItems}/${totalItems}`,
-        ...(input.pace && (input.pace.accelerated || !input.pace.reachable) ? { pace: input.pace } : {}),
+        ...(input.pace ? { pace: input.pace } : {}),
       },
     });
   }

@@ -142,8 +142,19 @@ describe('examPace', () => {
     expect(examPace({ ...common, goal: 'learn', masteries: [mastery(1)] })).toBeNull();
   });
 
-  it('un examen del nivel actual no acelera', () => {
-    expect(examPace({ ...common, exam_level: 1, masteries: [mastery(1)] })).toBeNull();
+  it('un examen del nivel actual también tiene ritmo: el que falta de ese nivel', () => {
+    const pace = examPace({ ...common, exam_level: 1, masteries: [mastery(1, { introduced_words: 250 })] });
+    expect(pace).toMatchObject({
+      new_per_day: 10,
+      accelerated: false,
+      reachable: true,
+      remaining_words: 50,
+      exam_level: 1,
+    });
+  });
+
+  it('un examen de un nivel ya superado no tiene ritmo', () => {
+    expect(examPace({ ...common, exam_level: 1, current_level: 2, masteries: [mastery(1), mastery(2)] })).toBeNull();
   });
 
   it('sin fecha o con la fecha pasada no acelera', () => {

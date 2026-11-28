@@ -146,17 +146,22 @@ function examSub(payload: Record<string, unknown>): string {
 }
 
 /**
- * Plan 16: el ritmo de examen, cuando acelera o cuando ni con el máximo da
- * tiempo. Lo calcula el dominio (examPace); aquí sólo se dice.
+ * Plan 16: el ritmo de examen: si acelera, si ni con el máximo da tiempo o si
+ * el ritmo de siempre basta. Lo calcula el dominio (examPace); aquí sólo se dice.
  */
 function paceText(pace: unknown): string | null {
   if (!pace || typeof pace !== 'object') return null;
-  const { new_per_day: perDay, exam_level: level, exam_date: examDate, reachable } = pace as Record<string, unknown>;
+  const { new_per_day: perDay, exam_level: level, exam_date: examDate, reachable, accelerated } =
+    pace as Record<string, unknown>;
   const date = longDate(examDate);
   if (typeof perDay !== 'number' || typeof level !== 'number' || !date) return null;
-  return reachable === false
-    ? `Ritmo de examen: ${perDay} al día, el máximo. Aun así no da tiempo a ver todo HSK ${level} antes del ${date}.`
-    : `Ritmo de examen: ${perDay} al día para llegar a HSK ${level} el ${date}.`;
+  if (reachable === false) {
+    return `Ritmo de examen: ${perDay} al día, el máximo. Aun así no da tiempo a ver todo HSK ${level} antes del ${date}.`;
+  }
+  if (accelerated === false) {
+    return `Con tu ritmo de ${perDay} al día te da tiempo a ver todo HSK ${level} antes del ${date}.`;
+  }
+  return `Ritmo de examen: ${perDay} al día para llegar a HSK ${level} el ${date}.`;
 }
 
 /** «18 repasos», «3 en reaprendizaje», «10 palabras nuevas». */

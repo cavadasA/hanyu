@@ -427,8 +427,9 @@ describe('buildDailyPlan por niveles', () => {
     expect(plan.steps.find((step) => step.kind === 'new_items')?.payload?.pace).toEqual(pace);
   });
 
-  it('con ritmo no acelerado y alcanzable no lleva pace', () => {
-    const plan = buildDailyPlan({ ...base, pace: { ...pace, new_per_day: 10, accelerated: false } });
-    expect(plan.steps.find((step) => step.kind === 'new_items')?.payload).not.toHaveProperty('pace');
+  it('con ritmo no acelerado y alcanzable también lleva pace: Hoy dice que da tiempo', () => {
+    const calm = { ...pace, new_per_day: 10, accelerated: false };
+    const plan = buildDailyPlan({ ...base, pace: calm });
+    expect(plan.steps.find((step) => step.kind === 'new_items')?.payload?.pace).toEqual(calm);
   });
 });
