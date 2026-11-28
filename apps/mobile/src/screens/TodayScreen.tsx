@@ -706,7 +706,19 @@ export default function TodayScreen() {
             )}
           </Reveal>
 
+          {/* Expresión no está en el plan (no cuenta para la racha), pero Hoy la ofrece. */}
           <Reveal index={2}>
+            <Card style={{ gap: tokens.spacing.sm }}>
+              <Text style={[styles.taskSub, { color: colors.textMuted }]}>Si te sobra tiempo</Text>
+              <Text style={[styles.sectionTitle, { color: colors.text }]}>Expresión</Text>
+              <Text style={[styles.taskSub, { color: colors.textMuted }]}>
+                Escribe caracteres a mano y responde en situaciones. No cuenta para la racha.
+              </Text>
+              <Button label="Abrir Expresión" variant="outline" onPress={() => openInTab('/practice/expression', router)} />
+            </Card>
+          </Reveal>
+
+          <Reveal index={3}>
             <Card style={{ gap: tokens.spacing.sm }}>
               <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
                 <Text style={[styles.sectionTitle, { color: colors.text }]}>Progreso real</Text>
@@ -722,7 +734,7 @@ export default function TodayScreen() {
             </Card>
           </Reveal>
 
-          <Reveal index={3}>
+          <Reveal index={4}>
             <Card>
               <Text style={[styles.sectionTitle, { color: colors.text }]}>Estado de las tarjetas</Text>
               <StatusBarChart byStatus={cards} total={cardTotal} />

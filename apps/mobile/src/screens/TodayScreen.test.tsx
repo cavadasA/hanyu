@@ -140,6 +140,18 @@ describe('TodayScreen', () => {
     expect(mockPush).toHaveBeenLastCalledWith('/you/progress', { withAnchor: true });
   });
 
+  // Expresión no salía en Hoy: ahora es un bloque opcional, fuera de la racha.
+  it('ofrece Expresión como bloque opcional que no cuenta para la racha', async () => {
+    mockGetToday.mockResolvedValue(payload);
+    mockGetDashboard.mockResolvedValue(dashboard);
+    await renderToday();
+
+    expect(screen.getByText('Si te sobra tiempo')).toBeTruthy();
+    expect(screen.getByText(/No cuenta para la racha/)).toBeTruthy();
+    await fireEvent.press(screen.getByText('Abrir Expresión'));
+    expect(mockPush).toHaveBeenLastCalledWith('/practice/expression', { withAnchor: true });
+  });
+
   // El primer día, el héroe de Hoy decía «0 días de racha · Récord: 0 días».
   it('el primer día invita a empezar la racha en vez de enseñar ceros', async () => {
     mockGetToday.mockResolvedValue(payload);
