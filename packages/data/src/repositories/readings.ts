@@ -141,15 +141,17 @@ function tokensBySentence(sentences: ReadingSentence[], tokens: ReadingDetail['t
   });
 }
 
+type RecognitionState = { stability: number | null; suspended: boolean };
+
 async function getRecognitionStates(wordIds: number[], client: HanyuClient) {
-  const states = new Map<number, number | null>();
+  const states = new Map<number, RecognitionState>();
   if (wordIds.length === 0) return states;
 
   let query: any;
   try {
     query = client
       .from('learner_skill_state')
-      .select('target_id, stability')
+      .select('target_id, stability, suspended')
       .eq('target_kind', 'word')
       .eq('skill', 'recognition');
   } catch {
@@ -163,7 +165,10 @@ async function getRecognitionStates(wordIds: number[], client: HanyuClient) {
   }
 
   for (const state of data ?? []) {
-    states.set(Number(state.target_id), state.stability === null ? null : Number(state.stability));
+    states.set(Number(state.target_id), {
+      stability: state.stability === null || state.stability === undefined ? null : Number(state.stability),
+      suspended: state.suspended === true,
+    });
   }
   return states;
 }
@@ -239,7 +244,7 @@ async function getReadingProgressMap(
 function statusTokens(
   tokens: ReadingDetail['tokens'],
   targetWords: string[],
-  recognitionStates: Map<number, number | null>,
+  recognitionStates: Map<number, RecognitionState>,
 ) {
   const targets = new Set(targetWords);
 
@@ -252,12 +257,18 @@ function statusTokens(
       return { ...token, status: 'target' as const };
     }
 
-    const stability = recognitionStates.get(token.word.id);
-    if (stability !== undefined && stability !== null && stability >= KNOWN_MIN_STABILITY_DAYS) {
+    const state = recognitionStates.get(token.word.id);
+    const stability = state?.stability ?? null;
+    // Suspendida es lo que el diagnóstico da por sabido (el mismo criterio de
+    // «asentada» que las unidades y la subida de nivel).
+    if (state?.suspended || (stability !== null && stability >= KNOWN_MIN_STABILITY_DAYS)) {
       return { ...token, status: 'known' as const };
     }
 
-    return { ...token, status: token.word.in_srs ? 'learning' as const : 'unknown' as const };
+    // Estar en el mazo no basta: el onboarding crea todas las tarjetas del
+    // nivel como nuevas. En estudio es lo que ya se ha presentado (tiene
+    // estabilidad); lo demás sigue siendo desconocido.
+    return { ...token, status: token.word.in_srs && stability !== null ? 'learning' as const : 'unknown' as const };
   });
 }
 

@@ -539,6 +539,43 @@ describe('getReadingPlannerInput', () => {
     expect(input.learning_word_ids).toEqual([3]);
   });
 
+  // Prueba integral multinivel: el onboarding crea las 300 tarjetas de HSK 1
+  // como nuevas, y con ellas Hoy decía «conoces el 100 % de las palabras» a
+  // quien sólo había visto diez. Una tarjeta nueva no es una palabra en estudio.
+  it('una tarjeta que aún no se ha presentado no cuenta como palabra en estudio', async () => {
+    const client = plannerClient({
+      readings: catalog,
+      tokensByReading: {
+        r1: [
+          { id: 't0', text: '我', type: 'word', word: { id: 1, hanzi: '我', in_srs: true } },
+          { id: 't1', text: '书', type: 'word', word: { id: 3, hanzi: '书', in_srs: true } },
+          { id: 't2', text: '看', type: 'word', word: { id: 4, hanzi: '看', in_srs: true } },
+        ],
+      },
+      states: [{ target_id: 1, stability: null }, { target_id: 3, stability: 4 }],
+    });
+
+    const input = await getReadingPlannerInput(2, 'u1', client as never);
+
+    expect(input.learning_word_ids).toEqual([3]);
+    expect(input.known_word_ids).toEqual([]);
+  });
+
+  it('una palabra que el diagnóstico dio por sabida (suspendida) cuenta como conocida', async () => {
+    const client = plannerClient({
+      readings: catalog,
+      tokensByReading: {
+        r1: [{ id: 't0', text: '我', type: 'word', word: { id: 1, hanzi: '我', in_srs: true } }],
+      },
+      states: [{ target_id: 1, stability: null, suspended: true }],
+    });
+
+    const input = await getReadingPlannerInput(2, 'u1', client as never);
+
+    expect(input.known_word_ids).toEqual([1]);
+    expect(input.learning_word_ids).toEqual([]);
+  });
+
   it('saca las lecturas vistas hace poco del evento que markRead escribe', async () => {
     const client = plannerClient({
       readings: catalog,
