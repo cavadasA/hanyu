@@ -3,7 +3,7 @@
   "type": "fill_blank",
   "hsk_level": 2,
   "unit_code": "2.10.2",
-  "target_word_id": 350,
+  "target_word_id": 351,
   "prompt": {
     "sentence": "你坐___这路公交车吗？",
     "options": [

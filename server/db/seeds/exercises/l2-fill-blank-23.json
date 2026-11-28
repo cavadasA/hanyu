@@ -3,7 +3,7 @@
   "type": "fill_blank",
   "hsk_level": 2,
   "unit_code": "2.3.2",
-  "target_word_id": 496,
+  "target_word_id": 497,
   "prompt": {
     "sentence": "这个生日饭是我___准备的。",
     "options": [

@@ -3,21 +3,21 @@
   "type": "reorder",
   "hsk_level": 2,
   "unit_code": "2.1.1",
-  "target_word_id": 480,
+  "target_word_id": 501,
   "prompt": {
     "words": [
-      "游",
+      "坐在",
       "我",
-      "往",
-      "前面"
+      "你的",
+      "左边"
     ],
     "correct_order": [
       "我",
-      "往",
-      "前面",
-      "游"
+      "坐在",
+      "你的",
+      "左边"
     ],
-    "translation": "我往前面游"
+    "translation": "我坐在你的左边"
   },
-  "explanation": "El sustantivo de lugar «前面» puede ser el destino de un movimiento con «往» delante: «我往前面游», nado hacia delante. El lugar va antes del verbo, nunca detrás."
+  "explanation": "El sustantivo de lugar va detrás de la persona que sirve de referencia: «你的左边», a tu izquierda. Con «坐在» + lugar se dice dónde se sienta uno."
 }

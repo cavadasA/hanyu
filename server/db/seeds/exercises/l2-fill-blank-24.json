@@ -3,7 +3,7 @@
   "type": "fill_blank",
   "hsk_level": 2,
   "unit_code": "2.5",
-  "target_word_id": 451,
+  "target_word_id": 452,
   "prompt": {
     "sentence": "这本书我看了一___，还没有看完。",
     "options": [

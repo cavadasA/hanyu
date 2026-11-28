@@ -3,7 +3,7 @@
   "type": "fill_blank",
   "hsk_level": 2,
   "unit_code": "2.8.1",
-  "target_word_id": 327,
+  "target_word_id": 328,
   "prompt": {
     "sentence": "这次的考试___下午两点开始。",
     "options": [

@@ -3,12 +3,12 @@
   "type": "matching",
   "hsk_level": 2,
   "unit_code": "2.9.1",
-  "target_word_id": 347,
+  "target_word_id": 348,
   "prompt": {
     "pairs": [
       {
-        "left": "和",
-        "right": "y (entre nombres)"
+        "left": "跟",
+        "right": "con; y (entre nombres)"
       },
       {
         "left": "还是",
@@ -24,5 +24,5 @@
       }
     ]
   },
-  "explanation": "«和» une nombres, «还是» ofrece una elección en preguntas, «但是» presenta un contraste y «所以», una consecuencia. Los dos últimos unen frases enteras."
+  "explanation": "«跟» une nombres, como «和», e introduce a la persona con quien se hace algo, «跟朋友一起». «还是» ofrece elegir, «但是» contrasta y «所以» saca una consecuencia."
 }

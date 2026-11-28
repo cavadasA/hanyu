@@ -3,26 +3,26 @@
   "type": "matching",
   "hsk_level": 2,
   "unit_code": "1.1",
-  "target_word_id": 405,
+  "target_word_id": 406,
   "prompt": {
     "pairs": [
       {
-        "left": "本子",
-        "right": "cuaderno"
+        "left": "上面",
+        "right": "encima"
       },
       {
-        "left": "裤子",
-        "right": "pantalones"
+        "left": "下面",
+        "right": "debajo"
       },
       {
-        "left": "男孩儿",
-        "right": "niño"
+        "left": "里面",
+        "right": "dentro"
       },
       {
-        "left": "门票",
-        "right": "entrada (de un sitio)"
+        "left": "外面",
+        "right": "fuera"
       }
     ]
   },
-  "explanation": "La última sílaba de «本子», «裤子» y «男孩儿» es un sufijo: forma sustantivos sin cambiar mucho el significado de la raíz. En «门票», «票» es el billete que deja pasar por la «门», la puerta."
+  "explanation": "El sufijo «面» convierte una palabra de posición en un sustantivo de lugar: «上面», «下面», «里面», «外面». Así funciona también «边», en «旁边»."
 }

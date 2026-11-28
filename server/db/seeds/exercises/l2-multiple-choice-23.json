@@ -3,7 +3,7 @@
   "type": "multiple_choice",
   "hsk_level": 2,
   "unit_code": "2.10.3",
-  "target_word_id": 304,
+  "target_word_id": 305,
   "prompt": {
     "question": "¿Qué expresa «吧» en «那我们走吧»?",
     "options": [
@@ -14,5 +14,5 @@
     ],
     "correct": "una propuesta: vámonos, entonces"
   },
-  "explanation": "«吧» al final convierte la frase en una propuesta suave, y «那» la enlaza con lo anterior: entonces, vámonos. Para una pregunta de sí o no se usa «吗»."
+  "explanation": "«吧» al final convierte la frase en una propuesta suave, y «那» la enlaza con lo anterior: entonces, vámonos. Para una pregunta de sí o no se usa «吗», y para una exclamación, «啊»."
 }

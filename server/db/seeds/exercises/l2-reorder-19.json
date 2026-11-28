@@ -1,0 +1,25 @@
+{
+  "slug": "l2-reorder-19",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "2.3.2",
+  "target_word_id": 497,
+  "prompt": {
+    "words": [
+      "自己",
+      "我",
+      "做的",
+      "这是",
+      "饭"
+    ],
+    "correct_order": [
+      "这是",
+      "我",
+      "自己",
+      "做的",
+      "饭"
+    ],
+    "translation": "这是我自己做的饭"
+  },
+  "explanation": "«自己» va justo detrás de la persona a la que refuerza: «我自己做的饭», la comida que he hecho yo mismo. Todo lo que describe la comida va delante de «的»."
+}

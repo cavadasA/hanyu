@@ -3,21 +3,21 @@
   "type": "reorder",
   "hsk_level": 2,
   "unit_code": "2.10.3",
-  "target_word_id": 304,
+  "target_word_id": 305,
   "prompt": {
     "words": [
-      "那你",
-      "这个颜色",
-      "吗",
-      "喜欢"
+      "啊",
+      "这个",
+      "真好看",
+      "颜色"
     ],
     "correct_order": [
-      "那你",
-      "喜欢",
-      "这个颜色",
-      "吗"
+      "这个",
+      "颜色",
+      "真好看",
+      "啊"
     ],
-    "translation": "那你喜欢这个颜色吗"
+    "translation": "这个颜色真好看啊"
   },
-  "explanation": "Para preguntar sí o no basta con añadir «吗» al final de la frase afirmativa, sin cambiar el orden: «那你喜欢这个颜色吗？», entonces, ¿te gusta este color?"
+  "explanation": "«啊» al final de una exclamación añade emoción y suaviza el tono: «这个颜色真好看啊！», ¡qué bonito es este color! No cambia el significado de la frase."
 }

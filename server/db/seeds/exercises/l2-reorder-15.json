@@ -3,21 +3,21 @@
   "type": "reorder",
   "hsk_level": 2,
   "unit_code": "2.8.3",
-  "target_word_id": 347,
+  "target_word_id": 313,
   "prompt": {
     "words": [
-      "我哥哥的",
-      "对他",
-      "很好",
-      "高中老师"
+      "我哥哥比",
+      "高",
+      "我",
+      "一点儿"
     ],
     "correct_order": [
-      "我哥哥的",
-      "高中老师",
-      "对他",
-      "很好"
+      "我哥哥比",
+      "我",
+      "高",
+      "一点儿"
     ],
-    "translation": "我哥哥的高中老师对他很好"
+    "translation": "我哥哥比我高一点儿"
   },
-  "explanation": "«对» + persona introduce a quién se dirige una actitud y va delante del adjetivo: «对他很好», es muy bueno con él. En español «con él» va al final; en chino, antes."
+  "explanation": "En las comparaciones, «比» + lo comparado va delante del adjetivo y la diferencia, detrás: «我哥哥比我高一点儿», mi hermano es un poco más alto que yo. Con «比» no se añade «很»."
 }

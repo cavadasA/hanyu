@@ -3,16 +3,16 @@
   "type": "fill_blank",
   "hsk_level": 2,
   "unit_code": "2.1.1",
-  "target_word_id": 500,
+  "target_word_id": 481,
   "prompt": {
-    "sentence": "我最喜欢坐在教室的___面，离老师很近。",
+    "sentence": "你的左边是我，我的___边是你。",
     "options": [
-      "前",
+      "右",
+      "左",
       "最",
-      "往",
-      "从"
+      "往"
     ],
-    "correct": "前"
+    "correct": "右"
   },
-  "explanation": "«前面» es la parte de delante: sentado delante de la clase se está cerca del profesor, «离老师很近». «最» refuerza «喜欢» y «往» o «从» indican dirección u origen, no un sitio."
+  "explanation": "Si yo estoy a tu izquierda, «你的左边», tú estás a mi derecha: «我的右边是你». «左边» y «右边» se forman con «左», «右» y el sufijo «边»."
 }
