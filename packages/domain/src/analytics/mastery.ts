@@ -107,6 +107,6 @@ export function syllabusCoverage(
     in_scope: inScopeCount,
     started: relevant.filter((state) => !state.suspended).length,
     demonstrated,
-    percent_demonstrated: inScopeCount === 0 ? 0 : Math.round((demonstrated / inScopeCount) * 100),
+    percent_demonstrated: inScopeCount === 0 ? 0 : Math.floor((demonstrated / inScopeCount) * 100),
   };
 }

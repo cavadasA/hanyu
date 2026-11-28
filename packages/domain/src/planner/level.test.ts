@@ -176,6 +176,11 @@ describe('examPace', () => {
 });
 
 describe('levelExamReadiness', () => {
+  it('redondea hacia abajo: no da por alcanzado un porcentaje que no lo está', () => {
+    const readiness = levelExamReadiness([mastery(1, { settled_words: 239 })], 1);
+    expect(readiness?.percent).toBe(79);
+  });
+
   it('suma los niveles hasta el del examen', () => {
     const readiness = levelExamReadiness([
       mastery(1, { settled_words: 200, seen_grammar: 40 }),
@@ -188,7 +193,8 @@ describe('levelExamReadiness', () => {
       total_words: 1009,
       seen_grammar: 50,
       total_grammar: 165,
-      percent: 25,
+      // 250 de 1009 es el 24,8 %: hacia abajo.
+      percent: 24,
     });
   });
 

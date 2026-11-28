@@ -162,7 +162,7 @@ export function levelExamReadiness(masteries: LevelMastery[], examLevel: number)
   return {
     exam_level: examLevel,
     ...totals,
-    percent: totals.total_words > 0 ? Math.round((totals.settled_words / totals.total_words) * 100) : 0,
+    percent: totals.total_words > 0 ? Math.floor((totals.settled_words / totals.total_words) * 100) : 0,
   };
 }
 

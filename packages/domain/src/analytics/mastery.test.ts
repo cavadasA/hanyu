@@ -81,6 +81,11 @@ describe('syllabusCoverage', () => {
     expect(coverage.percent_demonstrated).toBe(10);
   });
 
+  it('redondea la cobertura hacia abajo: 239 de 300 es el 79 %, no el 80 % del umbral', () => {
+    const states = Array.from({ length: 239 }, (_, index) => ({ ...state(index + 1, 'recognition', 200), in_scope: true }));
+    expect(syllabusCoverage(states, 300, now).percent_demonstrated).toBe(79);
+  });
+
   it('deduplica ids si el alcance se proporciona como array con duplicados', () => {
     const scopeWithDups = [1, 1, 2, 2, 3];
     const states = [state(1, 'recognition', 200), state(2, 'recognition', 3)];
