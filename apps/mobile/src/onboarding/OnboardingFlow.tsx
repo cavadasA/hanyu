@@ -98,6 +98,11 @@ export function OnboardingFlow({ today }: { today?: Date }) {
       if (start === 'some' && answers.length > 0) {
         await getData().flashcards.submitDiagnostic(answers);
       }
+      // Quien empieza en HSK 2 o 3 sabe los niveles de abajo: no se le enseñan
+      // ni cuentan como nuevos, y sí cuentan en lecturas y examen.
+      if (level > 1) {
+        await getData().flashcards.markLowerLevelsKnown(level);
+      }
       await getData().settings.updateSettings({
         current_level: level,
         goal,

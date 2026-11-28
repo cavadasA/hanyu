@@ -371,6 +371,21 @@ export async function submitDiagnostic(
   return { suspended: Number(row?.suspended ?? 0), queued: Number(row?.queued ?? 0) };
 }
 
+/**
+ * Quien empieza en un nivel superior sabe los de abajo: sus palabras se dan por
+ * sabidas (suspendidas, sin tarjeta) si aún no están en estudio. Devuelve
+ * cuántas se marcaron.
+ */
+export async function markLowerLevelsKnown(level: number, client: HanyuClient): Promise<number> {
+  const { data, error } = await (client.rpc as any)('mark_lower_levels_known', { p_level: level });
+
+  if (error) {
+    throw createRepositoryError(error, 'No se pudo guardar tu nivel de partida');
+  }
+
+  return Number(data ?? 0);
+}
+
 export async function getFlashcardStats(client: HanyuClient) {
   const userId = await getRequiredUserId(client);
   const now = new Date();

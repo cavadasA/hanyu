@@ -28,6 +28,7 @@ import {
   revertReview,
   reviewCardEvent,
   submitDiagnostic,
+  markLowerLevelsKnown,
 } from './repositories/flashcards';
 import {
   buildExerciseSession,
@@ -279,6 +280,7 @@ export function createHanyuData(config: HanyuDataConfig) {
       createStudyPlan: (levels: number[]) => createStudyPlan(levels, client),
       submitDiagnostic: (results: Array<{ word_id: number; known: boolean }>) =>
         submitDiagnostic(results, client),
+      markLowerLevelsKnown: (level: number) => markLowerLevelsKnown(level, client),
       getFlashcardStats: () => getFlashcardStats(client),
     },
     exercises: {

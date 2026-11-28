@@ -3,6 +3,7 @@ import { OnboardingFlow } from './OnboardingFlow';
 
 const mockGetWords = jest.fn();
 const mockSubmitDiagnostic = jest.fn();
+const mockMarkLowerLevelsKnown = jest.fn();
 const mockCreateStudyPlan = jest.fn();
 const mockUpdateSettings = jest.fn();
 const mockMarkOnboarded = jest.fn();
@@ -13,6 +14,7 @@ jest.mock('../lib/data', () => ({
     words: { getWords: (params: unknown) => mockGetWords(params) },
     flashcards: {
       submitDiagnostic: (results: unknown) => mockSubmitDiagnostic(results),
+      markLowerLevelsKnown: (level: number) => mockMarkLowerLevelsKnown(level),
       createStudyPlan: (levels: number[]) => mockCreateStudyPlan(levels),
     },
     settings: { updateSettings: (input: unknown) => mockUpdateSettings(input) },
@@ -45,6 +47,7 @@ describe('OnboardingFlow', () => {
     mockCreateStudyPlan.mockResolvedValue({ deck_id: 'd1', scope_size: 300 });
     mockUpdateSettings.mockResolvedValue({});
     mockSubmitDiagnostic.mockResolvedValue({ suspended: 1, queued: 0 });
+    mockMarkLowerLevelsKnown.mockResolvedValue(0);
     // Una palabra por página, como pide el diagnóstico (Plan 16): id = nivel·1000 + página.
     mockGetWords.mockImplementation(({ level, page = 1 }: { level: number; page?: number }) =>
       Promise.resolve({
@@ -71,6 +74,7 @@ describe('OnboardingFlow', () => {
 
     expect(mockCreateStudyPlan).toHaveBeenCalledWith([1]);
     expect(mockSubmitDiagnostic).not.toHaveBeenCalled();
+    expect(mockMarkLowerLevelsKnown).not.toHaveBeenCalled();
     expect(mockUpdateSettings).toHaveBeenCalledWith({
       current_level: 1,
       goal: 'learn',
@@ -108,6 +112,8 @@ describe('OnboardingFlow', () => {
     await press('Crear mi plan');
 
     expect(mockCreateStudyPlan).toHaveBeenCalledWith([3]);
+    // Quien empieza en HSK 3 sabe HSK 1 y 2: no se le enseñan ni cuentan como nuevas.
+    expect(mockMarkLowerLevelsKnown).toHaveBeenCalledWith(3);
     expect(mockUpdateSettings).toHaveBeenCalledWith({
       current_level: 3,
       goal: 'exam',
@@ -186,6 +192,7 @@ describe('OnboardingFlow', () => {
       { word_id: 1276, known: true },
     ]);
     expect(mockCreateStudyPlan).toHaveBeenCalledWith([1]);
+    expect(mockMarkLowerLevelsKnown).not.toHaveBeenCalled();
     expect(mockUpdateSettings).toHaveBeenCalledWith(expect.objectContaining({ current_level: 1 }));
   });
 
@@ -206,6 +213,7 @@ describe('OnboardingFlow', () => {
 
     expect(mockSubmitDiagnostic.mock.calls[0][0]).toHaveLength(18);
     expect(mockCreateStudyPlan).toHaveBeenCalledWith([3]);
+    expect(mockMarkLowerLevelsKnown).toHaveBeenCalledWith(3);
     expect(mockUpdateSettings).toHaveBeenCalledWith(expect.objectContaining({ current_level: 3 }));
     expect(screen.getByText(/Empiezas en HSK 3/)).toBeTruthy();
   });

@@ -11,6 +11,7 @@ import {
   reviewCardEvent,
   revertReview,
   submitDiagnostic,
+  markLowerLevelsKnown,
 } from './flashcards';
 
 function queueRow(cardId: string, isNew: boolean) {
@@ -172,6 +173,13 @@ describe('study plan and diagnostic', () => {
       queued: 1,
     });
     expect(client.rpc).toHaveBeenCalledWith('submit_diagnostic', { p_results: results });
+  });
+
+  it('da por sabido el vocabulario de los niveles por debajo del de partida', async () => {
+    const client = { rpc: vi.fn().mockResolvedValue({ data: 503, error: null }) };
+
+    await expect(markLowerLevelsKnown(3, client as never)).resolves.toBe(503);
+    expect(client.rpc).toHaveBeenCalledWith('mark_lower_levels_known', { p_level: 3 });
   });
 });
 
