@@ -20,15 +20,28 @@ Prueba anterior, sólo de HSK 2: `docs/PRUEBA_INTEGRAL_2026-11.md`. Capturas de 
   - 3 de datos o SQL: el «conoces el X %» de las lecturas, las tarjetas nuevas infladas por el diagnóstico (dos sitios) y el catálogo de mazos;
   - 1 de la pantalla de ejercicios.
   Ver «Bugs corregidos».
-- **Lo más importante que queda requiere tu decisión, porque es de producto o legal:**
-  1. Quien el diagnóstico ubica en HSK 2 o 3 no tiene por sabido el vocabulario de los niveles de abajo. Una lectura le dice «conoces el 7 %» y el examen de HSK 3 sale «preparado al 2 %».
-  2. Los **Términos de uso** siguen diciendo «app para preparar el examen HSK 2».
-  3. En Hoy no se ve de qué nivel es la unidad, y 37 títulos de unidad se repiten entre niveles.
-  4. Expresión no está en el plan de Hoy, y «Simulacro» aparece el primero en Práctica y en Ejercicios también para quien sólo quiere aprender.
-- **Pendiente del Plan 19:** cada unidad tiene un solo ejercicio.
+- **Segunda tanda (misma tarde): todo lo pendiente quedó resuelto.** Primero se propuso un arreglo para cada pendiente y el usuario aceptó todos. Cada uno lleva su commit y su prueba. Ver «Arreglos de la segunda tanda».
+  - **Ubicación:** quien empieza en HSK 2 o 3 tiene por sabido el vocabulario de los niveles de abajo. La lectura de HSK 2 pasa del 7 % al 79 % de palabras conocidas.
+  - **Términos de uso:** describen la app de HSK 1 a HSK 3.
+  - **Ritmo de examen:**
+    - la sesión de palabras nuevas llega al ritmo (30);
+    - con fecha de examen, Hoy dice siempre si da tiempo.
+  - **Progreso:** redondea hacia abajo y, en el último nivel, dice lo que falta para dominarlo.
+  - **Diagnóstico:** corta el nivel en cuanto ya no se puede superar.
+  - **Simulacro:**
+    - abre en el intento a medias, aunque sea de otro nivel;
+    - el lienzo no admite trazos hasta estar listo.
+  - **Hoy:**
+    - dice el nivel de la unidad;
+    - ofrece Expresión como bloque opcional.
+  - **Simulacro para quien sólo aprende:** pasa al final de Práctica y desaparece de Ejercicios.
+  - **Ejercicios por unidad:** otra sesión los amplió a 3 o más en cada unidad.
+- **No era un fallo:** el «Ahora: ejemplo» de 1 s al reanudar. Era el ejemplo de la parte 2 de 听力, que va justo antes de la pregunta 11.
+- **No reproducido:** el aviso de LogBox.
 - **Se ha verificado:**
   - `npm test` en la raíz sale con 0;
-  - las pruebas SQL (`scripts/run-supabase-tests.js`) pasan contra la base local.
+  - las pruebas SQL (`scripts/run-supabase-tests.js`) pasan contra la base local;
+  - los arreglos de la segunda tanda, en la app (capturas `v-*`).
 
 ## Entorno
 
@@ -162,41 +175,78 @@ Las dos pruebas SQL se añadieron a `scripts/run-supabase-tests.js`. Pasan con `
   - cada nivel trae sus formas de simulacro, sus tareas comunicativas y su plantilla de mazo;
   - el selector de nivel del simulacro marca el nivel del examen.
 
-## Pendientes, por gravedad
+## Pendientes de la primera pasada (resueltos en la segunda tanda)
 
-### Grave
+Ninguno era grave. Lo que quedaba, de más a menos importante, y cómo se resolvió:
 
-Ninguno.
+| Pendiente | Gravedad | Resolución |
+|---|---|---|
+| Al ubicarse con el diagnóstico, el vocabulario de los niveles de abajo no contaba como sabido: «conoces el 7 %» en una lectura de HSK 2 (`r2-05`) y examen de HSK 3 «preparado al 2 %» (`r3-11`) | Media | `47ce526` |
+| Términos de uso con «HSK 2» fijo (`r7-01`) | Media | `29c4934` |
+| Un solo ejercicio por unidad (Plan 19) | Media | Otra sesión: `2fef841`, `7b59aa6`, `65283a2`, `b17f67e`, `c494142` |
+| «Ritmo de examen: 30 al día» con una sesión de «20 palabras nuevas» | Menor | `845f0bd` |
+| «Te falta 1 palabra» junto a «Cobertura 80 %» (`r5-01`) | Menor | `c8793c6`, `9abd9e6` |
+| «Has llegado al último nivel disponible» a quien acaba de empezar en HSK 3 | Menor | `61e0c5c` |
+| El diagnóstico seguía preguntando cuando ya no se podía superar el nivel | Menor | `7a56aec` |
+| «Simulacro» abría en el nivel del examen sin avisar del intento a medias de otro nivel | Menor | `aad1713` |
+| Se perdían los primeros trazos de 书写 mientras cargaba el lienzo | Menor | `1b249d6` |
+| 1 s de «Ahora: ejemplo» al reanudar | Menor | No era un fallo: era el ejemplo de la parte 2 (ver abajo) |
+| Aviso de LogBox durante el simulacro | Menor | No reproducido (ver abajo) |
+| «Quitar la fecha» y «Aprender» se aplican sin confirmación | Menor | Se deja así: no se pierde nada |
+| Hoy no decía de qué nivel es la unidad, y 37 títulos se repiten | Propuesta | `04f8d25` |
+| Expresión no salía en Hoy | Propuesta | `8122d69` |
+| «Simulacro» el primero en Práctica y en Ejercicios también para quien sólo aprende | Propuesta | `a25e86f` |
+| Con el examen del mismo nivel que el actual, Hoy no decía nada del ritmo | Propuesta | `9f7af52` |
 
-### Media
+## Arreglos de la segunda tanda
 
-1. **El vocabulario de los niveles inferiores no cuenta como sabido al ubicarse con el diagnóstico.** *Decisión de producto.*
-   - Lo que se ve:
-     - quien empieza en HSK 2 ve «conoces el 7 %» en una lectura de HSK 2 (`r2-05`);
-     - en HSK 3, el examen sale «preparado al 2 %» (18 de 1009 palabras; `r3-11`).
-   - Por qué: el diagnóstico sólo suspende las palabras que preguntó, no el resto del nivel superado.
-   - Propuesta: al ubicar en el nivel N, dar por conocidas (suspendidas) las palabras de los niveles por debajo de N, o al menos contarlas en la cobertura de lecturas y en la preparación del examen.
-2. **Términos de uso con HSK 2 fijo:** «app para preparar el examen HSK 2» y «los simulacros siguen el formato del HSK 2» (`apps/mobile/src/legal/texts.ts`; `r7-01`). Es texto legal: no lo he tocado. *Decisión tuya.*
-3. **Una sola actividad por unidad.** Cada unidad tiene un ejercicio. Está pendiente del Plan 19.
+| Commit | Qué cambia | Prueba |
+|---|---|---|
+| `47ce526` fix(ubicacion) | La RPC `mark_lower_levels_known(n)` da por sabidas (suspendidas, sin tarjeta) las palabras de HSK < n que no están en estudio. El onboarding la llama al empezar en HSK 2 o 3, sea por diagnóstico o eligiendo nivel. La migración `2026112803` la aplica una vez a quien ya empezó arriba | `supabase/tests/placement_lower_levels.sql`, `flashcards.test.ts`, `OnboardingFlow.test.tsx` |
+| `29c4934` fix(legal) | Cambian dos frases en `docs/legal/terminos.md` y en la copia de la app: «app para aprender chino en español, de HSK 1 a HSK 3, y preparar el examen HSK de esos niveles» y «formato del HSK 3.0 (niveles 1 a 3)» | `legal.test.tsx` |
+| `845f0bd` fix(ritmo) | `build_review_queue_mode('learn')` da tantas nuevas como pide el ritmo aunque pase de `session_size`. Con límite explícito, manda el límite (migración `2026112804`) | `supabase/tests/exam_pace_session.sql` |
+| `9f7af52` feat(ritmo) | `examPace` también cuenta el examen del nivel actual. Hoy dice «Con tu ritmo de N al día te da tiempo a ver todo HSK n antes del …» cuando basta el ajuste | `level.test.ts`, `plan.test.ts`, `TodayScreen.test.tsx` |
+| `c8793c6`, `9abd9e6` fix(progreso) | La cobertura y la preparación del examen se redondean hacia abajo (79,7 % → 79 %) | `mastery.test.ts`, `level.test.ts` (domain y data) |
+| `61e0c5c` fix(progreso) | En el último nivel: «HSK 3 es el último nivel de la app. Para dominarlo te faltan …», y «Has dominado HSK 3…» al cumplir el umbral | `LevelProgressCard.test.tsx` |
+| `7a56aec` fix(diagnostico) | El nivel termina en cuanto los «no» superan los que deja el aprobado (2 de 6) | `level.test.ts`, `OnboardingFlow.test.tsx` |
+| `aad1713` fix(simulacro) | Sin nivel en la ruta, manda el simulacro a medias: su nivel y su forma | `examModel.test.ts` |
+| `1b249d6` fix(escritura) | El lienzo avisa al estar listo y, hasta entonces, lo tapa «Preparando el lienzo…» | `CharacterWriting.test.tsx` |
+| `04f8d25` feat(hoy) | La unidad del día se presenta como «HSK 3 · 方位名词» | `plan.test.ts`, `TodayScreen.test.tsx` |
+| `8122d69` feat(hoy) | Tras el plan: «Si te sobra tiempo · Expresión», que no cuenta para la racha y abre Práctica → Expresión | `TodayScreen.test.tsx` |
+| `a25e86f` feat(practica) | Con `goal = learn`, el Simulacro va al final de Práctica y Ejercicios no lo ofrece. Con examen, todo sigue igual | `PracticeHomeScreen.test.tsx`, `ExercisesScreen.test.tsx` |
 
-### Menor
+Todas las pruebas de la tabla fallaban antes de su arreglo. Las migraciones `2026112803` y `2026112804` sólo están aplicadas en el Supabase local.
 
-1. **Ritmo de examen frente a tamaño de sesión.** Hoy dice «Ritmo de examen: 30 al día» pero el plan ofrece «20 palabras nuevas». La sesión está limitada por `session_size = 20`, y el resto sale en una segunda sesión. Propuesta: aclarar el texto, o que el ritmo suba el tamaño de esa sesión.
-2. **Redondeo en Progreso.** «Te falta 1 palabra asentada» convive con «Cobertura del vocabulario 80 % (239 de 300)»: el 79,7 % se redondea a 80 % (`r5-01`). Propuesta: no redondear hacia arriba al umbral, o mostrar «239 de 240».
-3. **«Has llegado al último nivel disponible»** en Progreso, para quien el diagnóstico acaba de ubicar en HSK 3 (`r3-11`). Es cierto, pero suena a meta cumplida.
-4. **El diagnóstico sigue preguntando** en HSK 2 cuando ya no puede superar el nivel (dos «no» de seis).
-5. **Simulacros a medias de dos niveles.** Con un intento de HSK 1 a medias, «Simulacro» abre en HSK 3 (el nivel del examen) sin avisar del otro intento. Sólo se ve al tocar HSK 1.
-6. **Trazos perdidos.** En 书写 a mano se pierden los primeros trazos si el lienzo (WebView) aún está cargando.
-7. **Pantalla de ejemplo al reanudar.** Durante 1 s sale «Ahora: ejemplo» antes de retomar la pregunta.
-8. **Aviso de LogBox** «Open debugger to view warnings» durante el simulacro. Es de desarrollo y el log del sistema no da detalle.
-9. **Cambios sin confirmación.** «Quitar la fecha» y «Aprender» se aplican sin pedir confirmación; bajar de nivel sí la pide. Es coherente, porque no se pierde nada, pero lo anoto.
+### Verificado en la app
 
-### Propuestas de producto (decisión tuya; no implementadas)
+- **`v-01`, pm.diag (ubicado en HSK 2):**
+  - la lectura de HSK 2 pasa de «conoces el 7 %» a «79 % conocidas»;
+  - la unidad sale como «HSK 2 · 后缀».
+- **`v-02`, pm.diag (objetivo «aprender»):** el Simulacro va el último en Práctica.
+- **`v-03`, pm.examen (examen de HSK 3, intento de HSK 1 a medias):** «Simulacro» abre «Simulacro HSK 1 · forma B» con «Reanudar».
+- **`v-04`, pm.examen en HSK 1 con examen de HSK 3 el 19-12:**
+  - «30 palabras nuevas» con «Ritmo de examen: 30 al día, el máximo…»;
+  - la unidad sale como «HSK 1 · 方位名词».
+- **`v-05`:** el bloque «Si te sobra tiempo · Expresión» tras el plan.
+- **`v-06`, pm.examen en HSK 3 con examen de HSK 3 el 1-6-2027:** «Con tu ritmo de 10 al día te da tiempo a ver todo HSK 3 antes del 1 de junio de 2027».
+- **`v-07`, Progreso:** «HSK 3 es el último nivel de la app. Para dominarlo te faltan 399 palabras asentadas y 57 puntos de gramática».
 
-1. **Nivel en las unidades de Hoy.** Hoy no dice de qué nivel es la unidad, y 37 títulos se repiten entre niveles (方位名词, 后缀, 主语…). Propuesta: «HSK 3 · 方位名词».
-2. **Expresión en el plan.** Expresión no figura en el plan de Hoy, que tiene 3 bloques: repasos y palabras, lectura y ejercicios.
-3. **Simulacro para quien sólo aprende.** «Simulacro» aparece el primero en Práctica (`r1-11`), y Ejercicios muestra «Simulacro completo», también a quien sólo quiere aprender. Propuesta: bajarlo o esconderlo si `goal = learn`.
-4. **Ritmo con examen del mismo nivel.** Con el examen del mismo nivel que el actual no se muestra ningún ritmo. Podría indicar si da tiempo a terminar el nivel antes de la fecha.
+Sólo se probaron con jest, no en la app: el corte del diagnóstico, el lienzo tapado mientras carga y los Términos.
+
+### Lo que no era un fallo y lo que no se reprodujo
+
+- **«Ahora: ejemplo» al reanudar.** En la forma A de HSK 3, la pregunta 10 termina hacia los 245 s y la 11 empieza a los 299 s. Entre medias suenan las instrucciones y el ejemplo de la parte 2. La prueba reanudó justo ahí, así que la pantalla decía lo correcto.
+- **Aviso de LogBox.** No apareció en un simulacro de HSK 1 de la segunda tanda. Tampoco se pudo leer su detalle:
+  - el Metro en marcha lo arrancó otra sesión y su consola no es accesible;
+  - el proxy de CDP de Metro (`/inspector/debug`) acepta la conexión, pero no responde;
+  - el log del sistema no recoge los `console.warn` de JS.
+
+  Queda por mirar con el depurador de Expo la próxima vez que salga.
+
+### Para tener en cuenta
+
+- **Cambiar de nivel desde Tú no da por sabidos los niveles de abajo; sólo lo hace el onboarding.** A propósito: quien sube de nivel ya tiene su mazo y su estudio.
+- **Quien ya tiene en estudio palabras de un nivel inferior conserva su estado.** Le pasa, por ejemplo, a quien bajó a HSK 1 y recibió su mazo. Así, pm.examen sigue «preparado al 1 %» tras pasar a HSK 3, porque 294 palabras de HSK 1 están en su mazo como nuevas.
 
 ## No se pudo probar
 
