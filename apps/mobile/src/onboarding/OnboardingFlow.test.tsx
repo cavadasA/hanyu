@@ -173,11 +173,12 @@ describe('OnboardingFlow', () => {
     await press('Ya sé algo');
     await press('Continuar');
 
-    for (const label of ['Ya la sé', 'No la sé', 'Ya la sé', 'Ya la sé', 'No la sé', 'Ya la sé']) {
+    for (const label of ['Ya la sé', 'No la sé', 'Ya la sé', 'Ya la sé', 'No la sé']) {
       await press(label);
     }
 
-    // 4 de 6 de HSK 1: el diagnóstico acaba sin enseñar HSK 2.
+    // Dos «no» en HSK 1: ya no puede superarlo y el diagnóstico acaba ahí, sin
+    // la sexta palabra ni HSK 2.
     expect(screen.getByText('Paso 3 de 4')).toBeTruthy();
     expect(mockGetWords).not.toHaveBeenCalledWith(expect.objectContaining({ level: 2 }));
     await press('Para aprender');
@@ -189,7 +190,6 @@ describe('OnboardingFlow', () => {
       { word_id: 1126, known: true },
       { word_id: 1176, known: true },
       { word_id: 1226, known: false },
-      { word_id: 1276, known: true },
     ]);
     expect(mockCreateStudyPlan).toHaveBeenCalledWith([1]);
     expect(mockMarkLowerLevelsKnown).not.toHaveBeenCalled();

@@ -229,6 +229,16 @@ describe('diagnóstico multinivel', () => {
     expect(nextDiagnosticLevel([...answers(1, 6), ...answers(2, 6), ...answers(3, 6)], levels)).toBeNull();
   });
 
+  it('termina en cuanto el nivel ya no se puede superar: dos «no» de seis', () => {
+    const no = (level: number) => ({ level, known: false });
+    const yes = (level: number) => ({ level, known: true });
+    expect(nextDiagnosticLevel([yes(1), no(1), no(1)], levels)).toBeNull();
+    expect(nextDiagnosticLevel([...answers(1, 6), no(2), no(2)], levels)).toBeNull();
+    expect(placeFromDiagnostic([...answers(1, 6), no(2), no(2)], levels)).toBe(2);
+    // Un «no» todavía deja pasar.
+    expect(nextDiagnosticLevel([no(1)], levels)).toBe(1);
+  });
+
   it('reparte las palabras por la lista de frecuencia del nivel', () => {
     expect(diagnosticPositions(300, 6)).toEqual([25, 75, 125, 175, 225, 275]);
     expect(diagnosticPositions(4, 6)).toEqual([0, 1, 2, 3]);

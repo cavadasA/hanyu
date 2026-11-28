@@ -195,13 +195,17 @@ export function placeFromDiagnostic(answers: DiagnosticLevelAnswer[], levels: re
 
 /**
  * Nivel del que preguntar ahora, o null si el diagnóstico ha terminado: el
- * diagnóstico es adaptativo y no enseña HSK 3 a quien no supera HSK 1.
+ * diagnóstico es adaptativo y no enseña HSK 3 a quien no supera HSK 1. Un
+ * nivel termina en cuanto ya no se puede superar (más «no» de los que deja el
+ * aprobado): seguir preguntando no cambia la ubicación.
  */
 export function nextDiagnosticLevel(answers: DiagnosticLevelAnswer[], levels: readonly number[]): number | null {
+  const allowedMisses = DIAGNOSTIC_WORDS_PER_LEVEL - DIAGNOSTIC_PASS;
   for (const level of levels) {
     const ofLevel = answers.filter((answer) => answer.level === level);
+    const misses = ofLevel.filter((answer) => !answer.known).length;
+    if (misses > allowedMisses) return null;
     if (ofLevel.length < DIAGNOSTIC_WORDS_PER_LEVEL) return level;
-    if (ofLevel.filter((answer) => answer.known).length < DIAGNOSTIC_PASS) return null;
   }
   return null;
 }

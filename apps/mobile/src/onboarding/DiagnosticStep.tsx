@@ -78,14 +78,15 @@ export function DiagnosticStep({ onDone }: { onDone(results: DiagnosticAnswer[],
     setAnswers(nextAnswers);
     setLevelAnswers(nextLevelAnswers);
 
-    if (index + 1 < queue.length) {
+    // El dominio dice si seguir con este nivel, pasar al siguiente o terminar:
+    // en cuanto el nivel ya no se puede superar, se termina sin agotar las seis.
+    const next = nextDiagnosticLevel(nextLevelAnswers, DIAGNOSTIC_LEVELS);
+    if (next === level && index + 1 < queue.length) {
       setIndex(index + 1);
       return;
     }
 
-    // Se acabaron las palabras de este nivel: el siguiente, o terminar. Si un
-    // nivel trae menos de seis palabras, también se termina.
-    const next = nextDiagnosticLevel(nextLevelAnswers, DIAGNOSTIC_LEVELS);
+    // Terminar; también si un nivel trae menos de seis palabras.
     if (next === null || next === level) {
       onDone(nextAnswers, seen);
       return;
