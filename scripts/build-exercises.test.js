@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadExercises, validateBank } from './build-exercises.js';
 import { defaultSeedDir, syllabusLevels } from './lib/corpus-levels.js';
-import { exerciseCoversUnit, unitsWithoutExercises } from './lib/unit-exercises.js';
+import { exerciseCoversUnit, MIN_EXERCISES_PER_UNIT, unitsWithoutExercises } from './lib/unit-exercises.js';
 
 describe('banco de ejercicios', () => {
   it('carga un fichero por ejercicio con slug único', () => {
@@ -40,6 +40,29 @@ describe('banco de ejercicios', () => {
     for (const level of syllabusLevels()) {
       expect(unitsWithoutExercises(units, exercises, level).map((unit) => unit.code), `HSK ${level}`).toEqual([]);
     }
+  });
+
+  // Prueba integral de noviembre de 2026: con un solo ejercicio la sesión de una
+  // unidad se acababa en un minuto.
+  it('cada unidad con palabras tiene al menos tres ejercicios propios', () => {
+    const units = JSON.parse(readFileSync(join(defaultSeedDir, 'units.json'), 'utf8'));
+    const exercises = loadExercises();
+    expect(MIN_EXERCISES_PER_UNIT).toBe(3);
+    for (const level of syllabusLevels()) {
+      const shallow = unitsWithoutExercises(units, exercises, level, MIN_EXERCISES_PER_UNIT);
+      expect(shallow.map((unit) => unit.code), `HSK ${level}`).toEqual([]);
+    }
+  });
+
+  it('una unidad con dos ejercicios propios no llega al mínimo', () => {
+    const unit = { code: '4.1', hsk_level: 1, word_ids: [7] };
+    const two = [
+      { hsk_level: 1, unit_code: '4.1', target_word_id: 1 },
+      { hsk_level: 1, unit_code: '9.9', target_word_id: 7 },
+      { hsk_level: 2, unit_code: '4.1', target_word_id: 7 },
+    ];
+    expect(unitsWithoutExercises([unit], two, 1, 3)).toEqual([unit]);
+    expect(unitsWithoutExercises([unit], [...two, { hsk_level: 1, unit_code: '4.1', target_word_id: 2 }], 1, 3)).toEqual([]);
   });
 
   it('un ejercicio cubre una unidad sólo en su nivel, por unit_code o por palabra objetivo', () => {

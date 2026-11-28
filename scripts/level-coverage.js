@@ -19,10 +19,11 @@ export const LEVEL_TARGETS = {
 };
 
 /**
- * Piezas cuya cobertura ya es obligatoria. El Plan 20 cerró las lecturas y el
- * Plan 19, las tareas comunicativas y los ejercicios.
+ * Piezas cuya cobertura ya es obligatoria. El Plan 20 cerró las lecturas; el
+ * Plan 19, las tareas comunicativas y los ejercicios, y la prueba integral de
+ * noviembre de 2026, los tres ejercicios por unidad.
  */
-export const STRICT = ['readings', 'communicative', 'exercises'];
+export const STRICT = ['readings', 'communicative', 'exercises', 'exercises_per_unit'];
 
 const LABELS = {
   readings: 'lecturas',

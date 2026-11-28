@@ -71,8 +71,8 @@ describe('levelCoverage', () => {
 
   // La estrictez es por pieza: el Plan 20 cierra las lecturas y el Plan 19, las
   // tareas comunicativas y los ejercicios; el simulacro sigue en modo informe.
-  it('lecturas, tareas y ejercicios son estrictos; el simulacro, de momento, informe', () => {
-    expect(STRICT).toEqual(['readings', 'communicative', 'exercises']);
+  it('lecturas, tareas, ejercicios y ejercicios por unidad son estrictos; el simulacro, de momento, informe', () => {
+    expect(STRICT).toEqual(['readings', 'communicative', 'exercises', 'exercises_per_unit']);
   });
 
   // Los códigos de unidad se repiten entre niveles; la sesión de ejercicios
