@@ -169,7 +169,7 @@ describe('getLevelOverview', () => {
     expect(overview.status).toMatchObject({ ready: false, words_needed: 120, grammar_needed: 29 });
     expect(overview.next_level).toBe(2);
     expect(overview.next_deck_added).toBe(false);
-    expect(overview.exam).toMatchObject({ exam_level: 3, exam_date: '2026-12-19', settled_words: 170, total_words: 1009, percent: 17 });
+    expect(overview.exam).toMatchObject({ exam_level: 3, exam_date: '2026-12-19', settled_words: 170, total_words: 1009, percent: 16 }); // 170 de 1009 es el 16,8 %: hacia abajo.
   });
 
   it('en el último nivel con contenido no hay siguiente; sin examen no hay preparación', async () => {
