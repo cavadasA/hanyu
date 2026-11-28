@@ -59,11 +59,28 @@ describe('LevelProgressCard', () => {
     expect(screen.getByText('Para pasar a HSK 2 te falta 1 punto de gramática.')).toBeTruthy();
   });
 
-  it('en el último nivel lo dice y no ofrece mazo', async () => {
-    mockGetOverview.mockResolvedValue(overview({ current_level: 3, next_level: null }));
+  it('en el último nivel, sin dominarlo, dice lo que falta para dominarlo y no ofrece mazo', async () => {
+    mockGetOverview.mockResolvedValue(overview({
+      current_level: 3,
+      next_level: null,
+      status: { ready: false, words_needed: 399, grammar_needed: 57, words_target: 405 },
+    }));
     await renderCard();
-    expect(screen.getByText('Has llegado al último nivel disponible.')).toBeTruthy();
+    expect(screen.queryByText(/Has llegado al último nivel/)).toBeNull();
+    expect(screen.getByText(
+      'HSK 3 es el último nivel de la app. Para dominarlo te faltan 399 palabras asentadas y 57 puntos de gramática.',
+    )).toBeTruthy();
     expect(screen.queryByText(/Añadir ya el mazo/)).toBeNull();
+  });
+
+  it('en el último nivel, dominado, lo celebra', async () => {
+    mockGetOverview.mockResolvedValue(overview({
+      current_level: 3,
+      next_level: null,
+      status: { ready: true, words_needed: 0, grammar_needed: 0, words_target: 405 },
+    }));
+    await renderCard();
+    expect(screen.getByText('Has dominado HSK 3, el último nivel de la app.')).toBeTruthy();
   });
 
   it('con examen enseña la preparación para ese nivel', async () => {

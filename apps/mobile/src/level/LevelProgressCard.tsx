@@ -26,18 +26,35 @@ function plural(count: number, one: string, many: string): string {
   return `${count} ${count === 1 ? one : many}`;
 }
 
-function missingText(overview: Overview): string {
-  const next = overview.next_level;
+function missingParts(overview: Overview): { parts: string[]; verb: 'falta' | 'faltan' } {
   const { words_needed: words, grammar_needed: grammar } = overview.status;
   const parts = [
     words > 0 ? plural(words, 'palabra asentada', 'palabras asentadas') : null,
     grammar > 0 ? plural(grammar, 'punto de gramática', 'puntos de gramática') : null,
   ].filter((part): part is string => part !== null);
+  const verb = (words > 0 ? words : grammar) === 1 && parts.length === 1 ? 'falta' : 'faltan';
+  return { parts, verb };
+}
+
+function missingText(overview: Overview): string {
+  const next = overview.next_level;
+  const { parts, verb } = missingParts(overview);
   if (parts.length === 0) {
     return `Ya cumples lo que pide HSK ${next}: subes la próxima vez que abras Hoy.`;
   }
-  const verb = (words > 0 ? words : grammar) === 1 && parts.length === 1 ? 'falta' : 'faltan';
   return `Para pasar a HSK ${next} te ${verb} ${parts.join(' y ')}.`;
+}
+
+/**
+ * En el último nivel de la app: lo que falta para dominarlo, con el mismo
+ * umbral que la subida. «Has llegado al último nivel» sonaba a meta cumplida
+ * para quien acababa de empezar en él.
+ */
+function lastLevelText(overview: Overview): string {
+  const level = overview.current_level;
+  const { parts, verb } = missingParts(overview);
+  if (parts.length === 0) return `Has dominado HSK ${level}, el último nivel de la app.`;
+  return `HSK ${level} es el último nivel de la app. Para dominarlo te ${verb} ${parts.join(' y ')}.`;
 }
 
 function thresholdText(): string {
@@ -104,7 +121,7 @@ export function LevelProgressCard() {
       </Text>
 
       {next === null ? (
-        <Text style={[styles.line, { color: colors.textMuted }]}>Has llegado al último nivel disponible.</Text>
+        <Text style={[styles.line, { color: colors.text }]}>{lastLevelText(overview)}</Text>
       ) : (
         <>
           <Text style={[styles.line, { color: colors.text }]}>{missingText(overview)}</Text>
