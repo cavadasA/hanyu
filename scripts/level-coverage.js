@@ -6,13 +6,15 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { defaultSeedDir, syllabusLevels } from './lib/corpus-levels.js';
 import { listExamForms } from './lib/exam.js';
-import { unitsWithoutExercises } from './lib/unit-exercises.js';
+import { MIN_EXERCISES_PER_UNIT, unitsWithoutExercises } from './lib/unit-exercises.js';
 
 /** Cifras de partida del plan maestro (docs/PLAN_MAESTRO_MULTINIVEL.md, Plan 17). */
 export const LEVEL_TARGETS = {
   // Plan 20: igualadas con HSK 2 por decisión del usuario (el mínimo era 30 y 40).
   readings: { 1: 48, 2: 48, 3: 48 },
   communicative: 16,
+  // Prueba integral de noviembre de 2026: tres ejercicios por unidad, no uno.
+  exercises_per_unit: MIN_EXERCISES_PER_UNIT,
   exam_forms: 3,
 };
 
@@ -26,6 +28,7 @@ const LABELS = {
   readings: 'lecturas',
   communicative: 'tareas comunicativas',
   exercises: 'ejercicios (unidades)',
+  exercises_per_unit: `ejercicios ≥${MIN_EXERCISES_PER_UNIT}/unidad`,
   exam_forms: 'simulacro (formas)',
 };
 const MAX_LISTED = 8;
@@ -41,7 +44,8 @@ const dirPieces = (seedDir, name) => {
 
 /**
  * Una fila por nivel y tipo de pieza. Los ejercicios cuentan unidades: `target` son
- * las unidades del nivel con palabras y `missing`, las que no tienen ningún ejercicio.
+ * las unidades del nivel con palabras y `missing`, las que no tienen ningún ejercicio
+ * (`exercises`) o tienen menos de los que pide `exercises_per_unit`.
  */
 export function levelCoverage(seedDir = defaultSeedDir) {
   const readings = dirPieces(seedDir, 'readings');
@@ -53,6 +57,8 @@ export function levelCoverage(seedDir = defaultSeedDir) {
     const withWords = units.filter(unit => unit.hsk_level === level && unit.word_ids?.length > 0);
     // La regla de la sesión de ejercicios: mismo nivel, y su unit_code o una de sus palabras.
     const unpractised = unitsWithoutExercises(units, exercises, level).map(unit => unit.code);
+    const shallow = unitsWithoutExercises(units, exercises, level, LEVEL_TARGETS.exercises_per_unit)
+      .map(unit => unit.code);
     return [
       {
         level,
@@ -74,6 +80,13 @@ export function levelCoverage(seedDir = defaultSeedDir) {
         have: withWords.length - unpractised.length,
         target: withWords.length,
         missing: unpractised,
+      },
+      {
+        level,
+        piece: 'exercises_per_unit',
+        have: withWords.length - shallow.length,
+        target: withWords.length,
+        missing: shallow,
       },
       {
         level,

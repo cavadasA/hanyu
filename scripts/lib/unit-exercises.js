@@ -9,9 +9,15 @@ export function exerciseCoversUnit(exercise, unit) {
   return exercise.unit_code === unit.code || (unit.word_ids ?? []).includes(exercise.target_word_id);
 }
 
-/** Unidades del nivel con palabras y sin ningún ejercicio propio, en el orden de `units`. */
-export function unitsWithoutExercises(units, exercises, level) {
+/** Ejercicios propios que necesita cada unidad: con uno solo, la sesión se acaba en un minuto. */
+export const MIN_EXERCISES_PER_UNIT = 3;
+
+/**
+ * Unidades del nivel con palabras y con menos de `minimum` ejercicios propios, en el
+ * orden de `units`. Por defecto, las que no tienen ninguno.
+ */
+export function unitsWithoutExercises(units, exercises, level, minimum = 1) {
   return units
     .filter(unit => unit.hsk_level === level && unit.word_ids?.length > 0)
-    .filter(unit => !exercises.some(exercise => exerciseCoversUnit(exercise, unit)));
+    .filter(unit => exercises.filter(exercise => exerciseCoversUnit(exercise, unit)).length < minimum);
 }
