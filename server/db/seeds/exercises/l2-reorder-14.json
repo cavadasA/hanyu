@@ -1,0 +1,23 @@
+{
+  "slug": "l2-reorder-14",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "2.8.2",
+  "target_word_id": 327,
+  "prompt": {
+    "words": [
+      "请您",
+      "从",
+      "进去",
+      "这个门"
+    ],
+    "correct_order": [
+      "请您",
+      "从",
+      "这个门",
+      "进去"
+    ],
+    "translation": "请您从这个门进去"
+  },
+  "explanation": "«从» también marca el camino por donde se pasa: «从这个门进去», entrar por esta puerta. El recorrido va delante del verbo, al contrario que en español."
+}

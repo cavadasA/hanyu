@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-26",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.7.6",
+  "target_word_id": 377,
+  "prompt": {
+    "sentence": "我们一买到机票___给你打电话。",
+    "options": [
+      "就",
+      "也",
+      "还",
+      "都"
+    ],
+    "correct": "就"
+  },
+  "explanation": "«一…就…» une dos acciones seguidas: en cuanto ocurre la primera, ocurre la segunda. «就» va delante del segundo verbo: en cuanto tengamos los billetes, te llamamos."
+}

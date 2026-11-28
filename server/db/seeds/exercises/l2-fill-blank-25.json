@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-25",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.7.5",
+  "target_word_id": 314,
+  "prompt": {
+    "sentence": "你___忘了拿笔，明天要考试。",
+    "options": [
+      "别",
+      "不",
+      "很",
+      "最"
+    ],
+    "correct": "别"
+  },
+  "explanation": "«别» delante del verbo pide a alguien que no haga algo: «别忘了», no te olvides. «不» niega un hecho o una costumbre, pero no sirve para aconsejar ni dar órdenes."
+}

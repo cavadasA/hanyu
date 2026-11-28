@@ -1,0 +1,28 @@
+{
+  "slug": "l2-matching-10",
+  "type": "matching",
+  "hsk_level": 2,
+  "unit_code": "2.3.1",
+  "target_word_id": 456,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "为什么",
+        "right": "por qué"
+      },
+      {
+        "left": "怎么样",
+        "right": "qué tal"
+      },
+      {
+        "left": "哪位",
+        "right": "quién (cortés)"
+      },
+      {
+        "left": "多少",
+        "right": "cuánto"
+      }
+    ]
+  },
+  "explanation": "Los interrogativos ocupan en la frase el sitio de la respuesta: a «你为什么不去？» se responde con «因为…», y a «您是哪位？», con el nombre en el lugar de «哪位»."
+}

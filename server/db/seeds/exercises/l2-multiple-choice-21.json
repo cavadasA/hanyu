@@ -1,0 +1,18 @@
+{
+  "slug": "l2-multiple-choice-21",
+  "type": "multiple_choice",
+  "hsk_level": 2,
+  "unit_code": "2.10.1",
+  "target_word_id": 336,
+  "prompt": {
+    "question": "¿Qué frase está bien escrita?",
+    "options": [
+      "他高兴地笑了。",
+      "他高兴的笑了。",
+      "他笑地很高兴。",
+      "他高兴笑地了。"
+    ],
+    "correct": "他高兴地笑了。"
+  },
+  "explanation": "«地» une una palabra de modo con el verbo que la sigue: «高兴地笑», reír contento. «的» va delante de sustantivos y «得», detrás del verbo para valorar cómo se hace algo."
+}

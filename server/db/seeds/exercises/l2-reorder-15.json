@@ -1,0 +1,23 @@
+{
+  "slug": "l2-reorder-15",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "2.8.3",
+  "target_word_id": 347,
+  "prompt": {
+    "words": [
+      "我哥哥的",
+      "对他",
+      "很好",
+      "高中老师"
+    ],
+    "correct_order": [
+      "我哥哥的",
+      "高中老师",
+      "对他",
+      "很好"
+    ],
+    "translation": "我哥哥的高中老师对他很好"
+  },
+  "explanation": "«对» + persona introduce a quién se dirige una actitud y va delante del adjetivo: «对他很好», es muy bueno con él. En español «con él» va al final; en chino, antes."
+}

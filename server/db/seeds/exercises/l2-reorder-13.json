@@ -1,0 +1,23 @@
+{
+  "slug": "l2-reorder-13",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "2.7.4",
+  "target_word_id": 373,
+  "prompt": {
+    "words": [
+      "我经常",
+      "那家饭馆",
+      "去",
+      "吃饭"
+    ],
+    "correct_order": [
+      "我经常",
+      "去",
+      "那家饭馆",
+      "吃饭"
+    ],
+    "translation": "我经常去那家饭馆吃饭"
+  },
+  "explanation": "«经常» va detrás del sujeto y delante de todo el grupo verbal: «我经常去那家饭馆吃饭», voy a menudo a comer a ese restaurante. El sitio va antes de la acción que se hace allí."
+}

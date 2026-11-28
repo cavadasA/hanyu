@@ -1,0 +1,23 @@
+{
+  "slug": "l2-reorder-10",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "2.3.3",
+  "target_word_id": 400,
+  "prompt": {
+    "words": [
+      "奶奶没有",
+      "慢",
+      "我",
+      "那么"
+    ],
+    "correct_order": [
+      "奶奶没有",
+      "我",
+      "那么",
+      "慢"
+    ],
+    "translation": "奶奶没有我那么慢"
+  },
+  "explanation": "En las comparaciones negativas el orden es A + «没有» + B + «那么» + adjetivo: «奶奶没有我那么慢», la abuela no es tan lenta como yo. «那么» va justo delante del adjetivo."
+}

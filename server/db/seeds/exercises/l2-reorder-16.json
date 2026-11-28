@@ -1,0 +1,23 @@
+{
+  "slug": "l2-reorder-16",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "2.8.4",
+  "target_word_id": 476,
+  "prompt": {
+    "words": [
+      "所以",
+      "因为",
+      "今天阴天",
+      "我们不出去了"
+    ],
+    "correct_order": [
+      "因为",
+      "今天阴天",
+      "所以",
+      "我们不出去了"
+    ],
+    "translation": "因为今天阴天所以我们不出去了"
+  },
+  "explanation": "En chino la causa va primero, con «因为», y la consecuencia detrás, con «所以»: es el orden contrario al de «no salimos porque está nublado»."
+}

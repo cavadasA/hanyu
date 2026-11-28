@@ -1,0 +1,23 @@
+{
+  "slug": "l2-reorder-11",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "2.6.2",
+  "target_word_id": 326,
+  "prompt": {
+    "words": [
+      "找了",
+      "他",
+      "两次",
+      "我"
+    ],
+    "correct_order": [
+      "我",
+      "找了",
+      "他",
+      "两次"
+    ],
+    "translation": "我找了他两次"
+  },
+  "explanation": "Cuando el objeto es un pronombre, el número de veces va detrás de él: «我找了他两次», lo busqué dos veces. Con un sustantivo, en cambio, puede ir delante: «去过两次中国»."
+}

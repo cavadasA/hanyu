@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-22",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.2.2",
+  "target_word_id": 384,
+  "prompt": {
+    "sentence": "老师说考试的时候不___看书。",
+    "options": [
+      "可以",
+      "会",
+      "想",
+      "爱"
+    ],
+    "correct": "可以"
+  },
+  "explanation": "«可以» expresa permiso, y «不可以», que algo no está permitido: durante el examen no se puede mirar el libro. «会» es saber hacer algo aprendido y «想», querer; ninguno habla de normas."
+}

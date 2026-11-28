@@ -1,0 +1,18 @@
+{
+  "slug": "l2-multiple-choice-08",
+  "type": "multiple_choice",
+  "hsk_level": 2,
+  "unit_code": "2.2.3",
+  "target_word_id": 484,
+  "prompt": {
+    "question": "¿Qué frase está bien?",
+    "options": [
+      "他有时候帮我的忙。",
+      "他有时候帮忙我。",
+      "他有时候帮我忙了忙。",
+      "他有时候忙帮我。"
+    ],
+    "correct": "他有时候帮我的忙。"
+  },
+  "explanation": "«帮忙» es un verbo separable y no admite objeto detrás. La persona ayudada se mete en medio, «帮我的忙», o se usa sólo «帮», «帮我». «帮忙我» es el error más típico."
+}

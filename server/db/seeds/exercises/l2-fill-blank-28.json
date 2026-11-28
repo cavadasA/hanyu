@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-28",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.10.2",
+  "target_word_id": 350,
+  "prompt": {
+    "sentence": "你坐___这路公交车吗？",
+    "options": [
+      "过",
+      "着",
+      "得",
+      "地"
+    ],
+    "correct": "过"
+  },
+  "explanation": "«过» detrás del verbo habla de una experiencia: «坐过», haber tomado alguna vez ese autobús. «着» indica un estado que dura y «得» introduce cómo se hace algo."
+}

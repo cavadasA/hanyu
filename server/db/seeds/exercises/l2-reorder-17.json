@@ -1,0 +1,23 @@
+{
+  "slug": "l2-reorder-17",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "2.9.2",
+  "target_word_id": 441,
+  "prompt": {
+    "words": [
+      "但是",
+      "这本书",
+      "虽然很贵",
+      "我很喜欢"
+    ],
+    "correct_order": [
+      "这本书",
+      "虽然很贵",
+      "但是",
+      "我很喜欢"
+    ],
+    "translation": "这本书虽然很贵但是我很喜欢"
+  },
+  "explanation": "«虽然» puede ir detrás del sujeto, «这本书虽然很贵», y la segunda parte empieza con «但是»: aunque es caro, me gusta. En chino se usan los dos a la vez."
+}

@@ -1,0 +1,28 @@
+{
+  "slug": "l2-matching-12",
+  "type": "matching",
+  "hsk_level": 2,
+  "unit_code": "2.9.1",
+  "target_word_id": 347,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "和",
+        "right": "y (entre nombres)"
+      },
+      {
+        "left": "还是",
+        "right": "o (en preguntas)"
+      },
+      {
+        "left": "但是",
+        "right": "pero"
+      },
+      {
+        "left": "所以",
+        "right": "por eso"
+      }
+    ]
+  },
+  "explanation": "«和» une nombres, «还是» ofrece una elección en preguntas, «但是» presenta un contraste y «所以», una consecuencia. Los dos últimos unen frases enteras."
+}

@@ -1,0 +1,28 @@
+{
+  "slug": "l2-matching-13",
+  "type": "matching",
+  "hsk_level": 2,
+  "unit_code": "2.10.1",
+  "target_word_id": 336,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "的",
+        "right": "delante de un sustantivo"
+      },
+      {
+        "left": "地",
+        "right": "delante de un verbo"
+      },
+      {
+        "left": "得",
+        "right": "detrás de un verbo"
+      },
+      {
+        "left": "但是",
+        "right": "entre dos frases"
+      }
+    ]
+  },
+  "explanation": "Las tres partículas se pronuncian «de», pero cada una tiene su sitio: «的» delante del sustantivo («我的书»), «地» delante del verbo («慢慢地走») y «得» detrás («走得很慢»). «但是» une frases."
+}

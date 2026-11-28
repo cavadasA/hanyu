@@ -1,0 +1,23 @@
+{
+  "slug": "l2-reorder-18",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "2.10.3",
+  "target_word_id": 304,
+  "prompt": {
+    "words": [
+      "那你",
+      "这个颜色",
+      "吗",
+      "喜欢"
+    ],
+    "correct_order": [
+      "那你",
+      "喜欢",
+      "这个颜色",
+      "吗"
+    ],
+    "translation": "那你喜欢这个颜色吗"
+  },
+  "explanation": "Para preguntar sí o no basta con añadir «吗» al final de la frase afirmativa, sin cambiar el orden: «那你喜欢这个颜色吗？», entonces, ¿te gusta este color?"
+}

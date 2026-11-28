@@ -1,0 +1,23 @@
+{
+  "slug": "l2-reorder-09",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "2.1.1",
+  "target_word_id": 480,
+  "prompt": {
+    "words": [
+      "游",
+      "我",
+      "往",
+      "前面"
+    ],
+    "correct_order": [
+      "我",
+      "往",
+      "前面",
+      "游"
+    ],
+    "translation": "我往前面游"
+  },
+  "explanation": "El sustantivo de lugar «前面» puede ser el destino de un movimiento con «往» delante: «我往前面游», nado hacia delante. El lugar va antes del verbo, nunca detrás."
+}

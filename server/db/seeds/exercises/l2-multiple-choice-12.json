@@ -1,0 +1,18 @@
+{
+  "slug": "l2-multiple-choice-12",
+  "type": "multiple_choice",
+  "hsk_level": 2,
+  "unit_code": "2.6.1",
+  "target_word_id": 455,
+  "prompt": {
+    "question": "Hablas con respeto de un profesor que has conocido en internet («网上»). ¿Qué dices?",
+    "options": [
+      "一位老师",
+      "一条老师",
+      "一本老师",
+      "一只老师"
+    ],
+    "correct": "一位老师"
+  },
+  "explanation": "«位» es el clasificador cortés para personas: «一位老师». «条» es para cosas largas como pantalones o peces, «本» para libros y «只» para animales."
+}

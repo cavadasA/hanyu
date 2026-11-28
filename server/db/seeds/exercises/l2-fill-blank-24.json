@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-24",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.5",
+  "target_word_id": 451,
+  "prompt": {
+    "sentence": "这本书我看了一___，还没有看完。",
+    "options": [
+      "半",
+      "万",
+      "两",
+      "第"
+    ],
+    "correct": "半"
+  },
+  "explanation": "«一半» es la mitad: «看了一半», he leído la mitad, y por eso «还没有看完», todavía no lo he terminado. «第» ordena (primero, segundo) y no expresa una parte."
+}

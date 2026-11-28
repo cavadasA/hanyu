@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-27",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.8.1",
+  "target_word_id": 327,
+  "prompt": {
+    "sentence": "这次的考试___下午两点开始。",
+    "options": [
+      "从",
+      "往",
+      "给",
+      "跟"
+    ],
+    "correct": "从"
+  },
+  "explanation": "«从» marca el punto de partida, en el tiempo o en el espacio: «从下午两点开始», empieza a partir de las dos. «往» indica hacia dónde se va, no desde cuándo."
+}

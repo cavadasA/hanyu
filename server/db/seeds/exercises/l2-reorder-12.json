@@ -1,0 +1,23 @@
+{
+  "slug": "l2-reorder-12",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "2.7.1",
+  "target_word_id": 499,
+  "prompt": {
+    "words": [
+      "最",
+      "我",
+      "喜欢",
+      "走路"
+    ],
+    "correct_order": [
+      "我",
+      "最",
+      "喜欢",
+      "走路"
+    ],
+    "translation": "我最喜欢走路"
+  },
+  "explanation": "«最» marca el grado más alto y va delante del verbo o del adjetivo al que afecta: «我最喜欢走路», lo que más me gusta es andar."
+}

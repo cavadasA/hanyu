@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-23",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.3.2",
+  "target_word_id": 496,
+  "prompt": {
+    "sentence": "这个生日饭是我___准备的。",
+    "options": [
+      "自己",
+      "大家",
+      "我们",
+      "别"
+    ],
+    "correct": "自己"
+  },
+  "explanation": "«自己» refuerza el pronombre que va delante: «我自己», yo mismo, sin ayuda de nadie. Aquí se combina con «是…的» para subrayar quién preparó la comida."
+}

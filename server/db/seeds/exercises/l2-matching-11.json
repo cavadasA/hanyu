@@ -1,0 +1,28 @@
+{
+  "slug": "l2-matching-11",
+  "type": "matching",
+  "hsk_level": 2,
+  "unit_code": "2.6.1",
+  "target_word_id": 445,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "一条鱼",
+        "right": "un pez"
+      },
+      {
+        "left": "一条裤子",
+        "right": "unos pantalones"
+      },
+      {
+        "left": "一个足球",
+        "right": "un balón de fútbol"
+      },
+      {
+        "left": "一本书",
+        "right": "un libro"
+      }
+    ]
+  },
+  "explanation": "«条» acompaña a cosas largas y flexibles, como peces, pantalones o calles; por eso «鱼» y «裤子» llevan el mismo. El balón que se «踢» lleva el general «个» y el libro, «本»."
+}

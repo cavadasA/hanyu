@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-29",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "6.3.5",
+  "target_word_id": 332,
+  "prompt": {
+    "sentence": "你是怎么来的？——我是打车来___。",
+    "options": [
+      "的",
+      "了",
+      "过",
+      "着"
+    ],
+    "correct": "的"
+  },
+  "explanation": "La construcción «是…的» se cierra con «的», no con «了», aunque hable del pasado: «我是打车来的» subraya la manera de venir, en taxi."
+}

@@ -1,0 +1,28 @@
+{
+  "slug": "l2-matching-08",
+  "type": "matching",
+  "hsk_level": 2,
+  "unit_code": "1.1",
+  "target_word_id": 405,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "本子",
+        "right": "cuaderno"
+      },
+      {
+        "left": "裤子",
+        "right": "pantalones"
+      },
+      {
+        "left": "男孩儿",
+        "right": "niño"
+      },
+      {
+        "left": "门票",
+        "right": "entrada (de un sitio)"
+      }
+    ]
+  },
+  "explanation": "La última sílaba de «本子», «裤子» y «男孩儿» es un sufijo: forma sustantivos sin cambiar mucho el significado de la raíz. En «门票», «票» es el billete que deja pasar por la «门», la puerta."
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-21",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.1.1",
+  "target_word_id": 500,
+  "prompt": {
+    "sentence": "我最喜欢坐在教室的___面，离老师很近。",
+    "options": [
+      "前",
+      "最",
+      "往",
+      "从"
+    ],
+    "correct": "前"
+  },
+  "explanation": "«前面» es la parte de delante: sentado delante de la clase se está cerca del profesor, «离老师很近». «最» refuerza «喜欢» y «往» o «从» indican dirección u origen, no un sitio."
+}
