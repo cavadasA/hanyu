@@ -200,7 +200,11 @@ function planStepTask(
   const primary = grammarOnly
     ? 'Práctica de gramática'
     : count === null ? label : countLabel(step.kind, count);
-  const unitTitle = typeof payload.unit_title === 'string' ? payload.unit_title : undefined;
+  // Los títulos de unidad se repiten entre niveles: con el nivel, «HSK 3 · 方位名词».
+  const unitLevel = typeof payload.unit_level === 'number' ? payload.unit_level : null;
+  const unitTitle = typeof payload.unit_title === 'string'
+    ? unitLevel !== null ? `HSK ${unitLevel} · ${payload.unit_title}` : payload.unit_title
+    : undefined;
   const unitTitleEs = typeof payload.unit_title_es === 'string' && payload.unit_title_es.trim()
     ? payload.unit_title_es
     : undefined;

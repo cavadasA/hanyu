@@ -224,6 +224,7 @@ export function buildDailyPlan(input: DailyPlanInput): { steps: PlanStep[] } {
         unit_code: activeUnit.code,
         unit_title: activeUnit.title,
         ...(activeUnit.title_es ? { unit_title_es: activeUnit.title_es } : {}),
+        ...(activeUnit.hsk_level != null ? { unit_level: activeUnit.hsk_level } : {}),
         unit_progress: `${settledItems}/${totalItems}`,
         ...(input.pace ? { pace: input.pace } : {}),
       },

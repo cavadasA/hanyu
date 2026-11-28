@@ -370,6 +370,22 @@ describe('TodayScreen', () => {
     expect(screen.getByText('Todavía no hay lecturas disponibles')).toBeTruthy();
   });
 
+  it('dice de qué nivel es la unidad, porque los títulos se repiten entre niveles', async () => {
+    mockGetToday.mockResolvedValue({
+      ...payload,
+      steps: [{
+        kind: 'new_items',
+        status: 'ready',
+        payload: { count: 5, unit_title: '方位名词', unit_title_es: 'Palabras de lugar', unit_level: 3, unit_progress: '0/9' },
+      }],
+    });
+    mockGetDashboard.mockResolvedValue(dashboard);
+
+    await renderToday();
+
+    expect(screen.getByText('HSK 3 · 方位名词')).toBeTruthy();
+  });
+
   it('dice la unidad que se estudia también en español', async () => {
     mockGetToday.mockResolvedValue({
       ...payload,

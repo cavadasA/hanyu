@@ -196,6 +196,15 @@ describe('buildDailyPlan', () => {
     expect(newItems?.payload?.unit_title).toBe('离合词');
   });
 
+  // Los títulos de unidad se repiten entre niveles (方位名词 está en HSK 1, 2 y 3):
+  // el paso dice de qué nivel es la unidad.
+  it('lleva el nivel de la unidad activa', () => {
+    const plan = buildDailyPlan({ ...base, active_unit: { ...base.active_unit!, hsk_level: 3 } });
+    const newItems = plan.steps.find((step) => step.kind === 'new_items');
+
+    expect(newItems?.payload?.unit_level).toBe(3);
+  });
+
   // P5: el título de la unidad va con su traducción.
   it('lleva también el título en español de la unidad', () => {
     const plan = buildDailyPlan({
