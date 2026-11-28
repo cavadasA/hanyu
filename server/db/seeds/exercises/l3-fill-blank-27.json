@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-27",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.3.3",
+  "target_word_id": 534,
+  "prompt": {
+    "sentence": "我从来没有看过___好看的表演。",
+    "options": [
+      "这么",
+      "这儿",
+      "那里",
+      "哪儿"
+    ],
+    "correct": "这么"
+  },
+  "explanation": "«这么» delante de un adjetivo intensifica, tan: «这么好看的表演», un espectáculo tan bonito. «这儿» y «那里» son lugares y no pueden ir delante de un adjetivo."
+}

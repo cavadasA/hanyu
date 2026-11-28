@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-08",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.2.1",
+  "target_word_id": 923,
+  "prompt": {
+    "question": "¿Qué significa «这个学期我得好好学习»?",
+    "options": [
+      "Este semestre tengo que estudiar en serio.",
+      "Este semestre he estudiado mucho.",
+      "Este semestre puedo estudiar poco.",
+      "Este semestre quiero dejar de estudiar."
+    ],
+    "correct": "Este semestre tengo que estudiar en serio."
+  },
+  "explanation": "Delante de un verbo, «得» se lee děi y expresa obligación, tener que: «我得好好学习». Es más coloquial que «应该» y no es el «得» que va detrás del verbo."
+}

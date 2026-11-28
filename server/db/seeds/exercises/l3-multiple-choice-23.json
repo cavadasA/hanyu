@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-23",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.7.1",
+  "target_word_id": 692,
+  "prompt": {
+    "question": "¿Cómo preguntas «¿la reunión es hoy o mañana?»?",
+    "options": [
+      "会议是今天还是明天？",
+      "会议是今天或者明天？",
+      "会议是今天和明天？",
+      "会议是今天而且明天？"
+    ],
+    "correct": "会议是今天还是明天？"
+  },
+  "explanation": "En las preguntas de elección se usa «还是». «或者» ofrece alternativas en frases afirmativas: «今天或者明天都可以», hoy o mañana, da igual."
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-16",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.5.4",
+  "target_word_id": 1001,
+  "prompt": {
+    "question": "¿Qué significa «他又骑自行车去上班了»?",
+    "options": [
+      "Ha vuelto a ir al trabajo en bici.",
+      "Irá otra vez al trabajo en bici.",
+      "Nunca va al trabajo en bici.",
+      "Siempre va andando al trabajo."
+    ],
+    "correct": "Ha vuelto a ir al trabajo en bici."
+  },
+  "explanation": "«又» indica que algo ya se ha repetido, y por eso va con «了»: «又…了». Para una repetición que todavía no ha ocurrido se usa «再»: «明天再骑»."
+}

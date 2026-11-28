@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-25",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.8.1",
+  "target_word_id": 595,
+  "prompt": {
+    "question": "¿Qué indica «等» en «我喜欢足球、篮球等运动»?",
+    "options": [
+      "que la lista de deportes sigue",
+      "que hay que esperar",
+      "que sólo son dos deportes",
+      "que los dos deportes son iguales"
+    ],
+    "correct": "que la lista de deportes sigue"
+  },
+  "explanation": "«等» al final de una enumeración indica que la lista continúa: fútbol, baloncesto y otros deportes. Detrás suele ir la palabra que los resume, aquí «运动»."
+}

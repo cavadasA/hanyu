@@ -1,0 +1,23 @@
+{
+  "slug": "l3-reorder-14",
+  "type": "reorder",
+  "hsk_level": 3,
+  "unit_code": "2.6.4",
+  "target_word_id": 515,
+  "prompt": {
+    "words": [
+      "把",
+      "阿姨",
+      "洗干净了",
+      "衣服"
+    ],
+    "correct_order": [
+      "阿姨",
+      "把",
+      "衣服",
+      "洗干净了"
+    ],
+    "translation": "阿姨把衣服洗干净了"
+  },
+  "explanation": "Con «把», el objeto pasa delante del verbo y la frase cuenta qué le ha pasado: la tía ha dejado la ropa limpia. El verbo con «把» siempre lleva algo detrás, aquí «干净了»."
+}

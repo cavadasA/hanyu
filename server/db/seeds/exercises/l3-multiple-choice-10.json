@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-10",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.3.1",
+  "target_word_id": 973,
+  "prompt": {
+    "question": "¿Qué significa «他什么都不想吃»?",
+    "options": [
+      "No quiere comer nada.",
+      "No sabe qué quiere comer.",
+      "Quiere comer de todo.",
+      "¿Qué es lo que no quiere comer?"
+    ],
+    "correct": "No quiere comer nada."
+  },
+  "explanation": "Un interrogativo seguido de «都» deja de preguntar y lo abarca todo: «什么都不想吃», no quiere comer nada. En afirmativa sería todo: «什么都想吃»."
+}

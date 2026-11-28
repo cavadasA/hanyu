@@ -1,0 +1,21 @@
+{
+  "slug": "l3-reorder-12",
+  "type": "reorder",
+  "hsk_level": 3,
+  "unit_code": "2.6.1",
+  "target_word_id": 663,
+  "prompt": {
+    "words": [
+      "老师对",
+      "很关心",
+      "我们"
+    ],
+    "correct_order": [
+      "老师对",
+      "我们",
+      "很关心"
+    ],
+    "translation": "老师对我们很关心"
+  },
+  "explanation": "«对» + persona va delante del verbo o del adjetivo: «对我们很关心», se preocupa mucho por nosotros. En español la persona va detrás; en chino, antes."
+}

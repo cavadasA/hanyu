@@ -1,0 +1,28 @@
+{
+  "slug": "l3-matching-08",
+  "type": "matching",
+  "hsk_level": 3,
+  "unit_code": "2.3.1",
+  "target_word_id": 973,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "谁都",
+        "right": "todo el mundo"
+      },
+      {
+        "left": "什么都",
+        "right": "todo"
+      },
+      {
+        "left": "哪儿都",
+        "right": "en todas partes"
+      },
+      {
+        "left": "怎么办",
+        "right": "¿qué hacemos?"
+      }
+    ]
+  },
+  "explanation": "Con «都» detrás, «谁», «什么» y «哪儿» dejan de preguntar y pasan a abarcarlo todo: «谁都知道», todo el mundo lo sabe. «怎么办» sí es una pregunta."
+}

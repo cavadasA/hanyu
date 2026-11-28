@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-29",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.5.8",
+  "target_word_id": 552,
+  "prompt": {
+    "sentence": "我想用一下你的电脑，可以吗？——___，我正在用呢。",
+    "options": [
+      "不行",
+      "不用",
+      "不同",
+      "没有"
+    ],
+    "correct": "不行"
+  },
+  "explanation": "«不行» rechaza una petición: no puede ser, porque el ordenador está ocupado. «不用» respondería que no hace falta y «不同» significa diferente."
+}

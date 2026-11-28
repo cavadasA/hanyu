@@ -1,0 +1,28 @@
+{
+  "slug": "l3-matching-10",
+  "type": "matching",
+  "hsk_level": 3,
+  "unit_code": "2.7.1",
+  "target_word_id": 693,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "或者",
+        "right": "o (en afirmaciones)"
+      },
+      {
+        "left": "还是",
+        "right": "o (en preguntas)"
+      },
+      {
+        "left": "而且",
+        "right": "y además"
+      },
+      {
+        "left": "跟",
+        "right": "con; y (entre nombres)"
+      }
+    ]
+  },
+  "explanation": "«或者» y «还是» se traducen los dos por «o», pero «还是» va en preguntas y «或者», en afirmaciones. «而且» añade una idea más fuerte y «跟» une nombres."
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-26",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.1.1",
+  "target_word_id": 904,
+  "prompt": {
+    "sentence": "我的鞋在床___，你帮我拿一下。",
+    "options": [
+      "下",
+      "中",
+      "北",
+      "被"
+    ],
+    "correct": "下"
+  },
+  "explanation": "«床下» es debajo de la cama: el sustantivo de lugar «下» va detrás de la cosa que sirve de referencia. «北» es un punto cardinal y «被» marca la pasiva."
+}

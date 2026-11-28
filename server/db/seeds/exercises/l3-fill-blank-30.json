@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-30",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.6.3",
+  "target_word_id": 884,
+  "prompt": {
+    "sentence": "你考得这么好，大家都___你高兴。",
+    "options": [
+      "为",
+      "被",
+      "把",
+      "向"
+    ],
+    "correct": "为"
+  },
+  "explanation": "«为» + persona indica por quién se siente algo o a quién beneficia: «为你高兴», alegrarse por ti. Va delante del adjetivo o del verbo, nunca detrás."
+}

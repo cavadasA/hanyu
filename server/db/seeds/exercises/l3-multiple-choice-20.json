@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-20",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.6.2",
+  "target_word_id": 891,
+  "prompt": {
+    "question": "¿Qué significa «先向东走，再向北走»?",
+    "options": [
+      "Primero hacia el este y luego hacia el norte.",
+      "Primero hacia el norte y luego hacia el este.",
+      "Hacia el este y quedarse en el norte.",
+      "Hacia el este sin girar nunca."
+    ],
+    "correct": "Primero hacia el este y luego hacia el norte."
+  },
+  "explanation": "«向» + dirección indica hacia dónde se mueve uno y va delante del verbo. «先…再…» ordena dos pasos: primero uno y después el otro."
+}

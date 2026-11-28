@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-12",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.3.3",
+  "target_word_id": 817,
+  "prompt": {
+    "question": "¿Qué significa «其实，那样做也不难»?",
+    "options": [
+      "En realidad, hacerlo así tampoco es difícil.",
+      "En realidad, allí no es difícil hacerlo.",
+      "Hacer eso es muy difícil.",
+      "No sé hacerlo de esa manera."
+    ],
+    "correct": "En realidad, hacerlo así tampoco es difícil."
+  },
+  "explanation": "«那样» señala una manera ya mencionada, así o de esa forma: «那样做», hacerlo así. «其实» introduce lo que de verdad pasa, en contra de lo que se esperaba."
+}

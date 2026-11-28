@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-21",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.6.3",
+  "target_word_id": 883,
+  "prompt": {
+    "question": "¿Qué significa «为了这个晚会，我们准备了一个月»?",
+    "options": [
+      "Hemos pasado un mes preparando esta fiesta.",
+      "Por culpa de la fiesta no hemos preparado nada.",
+      "La fiesta dura un mes.",
+      "Prepararemos la fiesta dentro de un mes."
+    ],
+    "correct": "Hemos pasado un mes preparando esta fiesta."
+  },
+  "explanation": "«为了» presenta el objetivo de una acción y suele abrir la frase: «为了这个晚会», para esta fiesta. Lo que se hace para conseguirlo viene después."
+}

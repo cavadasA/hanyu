@@ -1,0 +1,28 @@
+{
+  "slug": "l3-matching-09",
+  "type": "matching",
+  "hsk_level": 3,
+  "unit_code": "2.4.1",
+  "target_word_id": 929,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "一张桌子",
+        "right": "una mesa"
+      },
+      {
+        "left": "一句中文",
+        "right": "una frase en chino"
+      },
+      {
+        "left": "一公斤苹果",
+        "right": "un kilo de manzanas"
+      },
+      {
+        "left": "一把牙刷",
+        "right": "un cepillo de dientes"
+      }
+    ]
+  },
+  "explanation": "Cada clasificador va con su tipo de cosa: «张» con cosas planas como mesas o billetes, «句» con frases, «公斤» con lo que se pesa y «把» con lo que se coge por un mango."
+}

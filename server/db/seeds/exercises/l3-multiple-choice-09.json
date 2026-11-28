@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-09",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.2.2",
+  "target_word_id": 763,
+  "prompt": {
+    "question": "¿Qué frase está bien?",
+    "options": [
+      "我常常跟朋友聊天儿。",
+      "我常常聊天儿朋友。",
+      "我常常聊天儿跟朋友。",
+      "我常常跟聊天儿朋友。"
+    ],
+    "correct": "我常常跟朋友聊天儿。"
+  },
+  "explanation": "«聊天儿» es un verbo separable y no admite objeto detrás. La persona con quien se habla se introduce con «跟» delante del verbo: «跟朋友聊天儿»."
+}

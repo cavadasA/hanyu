@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-13",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.4.1",
+  "target_word_id": 515,
+  "prompt": {
+    "question": "La tía («阿姨») ha hecho arroz. ¿Cómo dices «un cuenco de arroz»?",
+    "options": [
+      "一碗米饭",
+      "一双米饭",
+      "一句米饭",
+      "一张米饭"
+    ],
+    "correct": "一碗米饭"
+  },
+  "explanation": "«碗» es el cuenco y sirve también para contar lo que lleva dentro: «一碗米饭», un cuenco de arroz. «双» va con pares, «句» con frases y «张» con cosas planas."
+}

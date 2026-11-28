@@ -1,0 +1,23 @@
+{
+  "slug": "l3-reorder-11",
+  "type": "reorder",
+  "hsk_level": 3,
+  "unit_code": "2.5.4",
+  "target_word_id": 950,
+  "prompt": {
+    "words": [
+      "我常常",
+      "用",
+      "看书",
+      "手机"
+    ],
+    "correct_order": [
+      "我常常",
+      "用",
+      "手机",
+      "看书"
+    ],
+    "translation": "我常常用手机看书"
+  },
+  "explanation": "El adverbio de frecuencia va delante de todo el grupo verbal, también del instrumento: lo que se usa va antes de la acción, «用手机看书», leer con el móvil."
+}

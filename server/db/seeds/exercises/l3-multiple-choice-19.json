@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-19",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.5.8",
+  "target_word_id": 552,
+  "prompt": {
+    "question": "Te ofrecen más té y ya has bebido bastante. ¿Qué dices?",
+    "options": [
+      "不用了，谢谢。",
+      "不行了，谢谢。",
+      "没有了，谢谢。",
+      "不同了，谢谢。"
+    ],
+    "correct": "不用了，谢谢。"
+  },
+  "explanation": "«不用» dice con amabilidad que no hace falta: «不用了，谢谢», no, gracias, ya está bien. «不行» rechazaría algo como imposible o prohibido, y sería brusco."
+}

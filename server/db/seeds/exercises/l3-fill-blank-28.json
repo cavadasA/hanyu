@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-28",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.5.5",
+  "target_word_id": 931,
+  "prompt": {
+    "sentence": "这件衣服___漂亮又便宜，我一般不会买这么好的。",
+    "options": [
+      "又",
+      "也",
+      "还",
+      "就"
+    ],
+    "correct": "又"
+  },
+  "explanation": "«又…又…» une dos cualidades que se suman: «又漂亮又便宜», bonita y además barata. Se repite «又» delante de cada adjetivo."
+}

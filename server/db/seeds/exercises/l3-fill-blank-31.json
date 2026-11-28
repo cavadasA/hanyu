@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-31",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.7.2",
+  "target_word_id": 988,
+  "prompt": {
+    "sentence": "___你多练习，就能说得很好。",
+    "options": [
+      "只要",
+      "只是",
+      "虽然",
+      "因为"
+    ],
+    "correct": "只要"
+  },
+  "explanation": "«只要…就…» pone una condición suficiente: basta con practicar para hablar bien. «只是» significa «sólo que» y «虽然» presenta una concesión, no una condición."
+}

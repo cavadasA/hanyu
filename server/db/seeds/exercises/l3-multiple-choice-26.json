@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-26",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "3.2.2",
+  "target_word_id": 738,
+  "prompt": {
+    "question": "¿Qué significa «他越来越开心了»?",
+    "options": [
+      "Cada vez está más contento.",
+      "Ahora está muy contento.",
+      "Ya no está contento.",
+      "Estaba contento y luego dejó de estarlo."
+    ],
+    "correct": "Cada vez está más contento."
+  },
+  "explanation": "«越来越» + adjetivo expresa un cambio progresivo, cada vez más: «越来越开心». El «了» final subraya que el cambio ya se nota."
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-07",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.1.1",
+  "target_word_id": 888,
+  "prompt": {
+    "question": "¿Qué significa «屋子中间有一张桌子»?",
+    "options": [
+      "En medio de la habitación hay una mesa.",
+      "Al norte de la habitación hay una mesa.",
+      "Fuera de la habitación hay una mesa.",
+      "Debajo de la habitación hay una mesa."
+    ],
+    "correct": "En medio de la habitación hay una mesa."
+  },
+  "explanation": "«中间» es el centro, en medio: «屋子中间», en medio de la habitación. Para decir qué hay en un sitio, primero va el lugar y después «有» y la cosa."
+}

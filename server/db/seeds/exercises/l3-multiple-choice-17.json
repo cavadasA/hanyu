@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-17",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.5.5",
+  "target_word_id": 931,
+  "prompt": {
+    "question": "¿Qué significa «我一般七点起床，周末九点才起床»?",
+    "options": [
+      "Normalmente me levanto a las siete; el fin de semana, no hasta las nueve.",
+      "Siempre me levanto a las siete, también el fin de semana.",
+      "El fin de semana me levanto antes de las nueve.",
+      "Hoy me he levantado a las siete y el sábado a las nueve."
+    ],
+    "correct": "Normalmente me levanto a las siete; el fin de semana, no hasta las nueve."
+  },
+  "explanation": "«一般» es lo normal, lo habitual. «才» delante del verbo indica que algo ocurre más tarde de lo esperado: «九点才起床», no me levanto hasta las nueve."
+}

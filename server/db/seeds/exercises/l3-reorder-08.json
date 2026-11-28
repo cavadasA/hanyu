@@ -1,0 +1,23 @@
+{
+  "slug": "l3-reorder-08",
+  "type": "reorder",
+  "hsk_level": 3,
+  "unit_code": "2.2.2",
+  "target_word_id": 763,
+  "prompt": {
+    "words": [
+      "见过",
+      "我们",
+      "面",
+      "两次"
+    ],
+    "correct_order": [
+      "我们",
+      "见过",
+      "两次",
+      "面"
+    ],
+    "translation": "我们见过两次面"
+  },
+  "explanation": "«见面» es separable, como «聊天儿»: «过» y el número de veces se meten entre «见» y «面»: «我们见过两次面», nos hemos visto dos veces."
+}

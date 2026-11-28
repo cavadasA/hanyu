@@ -1,0 +1,23 @@
+{
+  "slug": "l3-reorder-15",
+  "type": "reorder",
+  "hsk_level": 3,
+  "unit_code": "2.8.1",
+  "target_word_id": 595,
+  "prompt": {
+    "words": [
+      "的话",
+      "你不舒服",
+      "就",
+      "休息吧"
+    ],
+    "correct_order": [
+      "你不舒服",
+      "的话",
+      "就",
+      "休息吧"
+    ],
+    "translation": "你不舒服的话就休息吧"
+  },
+  "explanation": "«的话» va al final de la condición, nunca al principio: «你不舒服的话», si no te encuentras bien. Después, «就» presenta lo que conviene hacer."
+}

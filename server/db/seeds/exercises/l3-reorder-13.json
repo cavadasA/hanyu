@@ -1,0 +1,23 @@
+{
+  "slug": "l3-reorder-13",
+  "type": "reorder",
+  "hsk_level": 3,
+  "unit_code": "2.6.2",
+  "target_word_id": 891,
+  "prompt": {
+    "words": [
+      "我们先",
+      "走过去",
+      "从",
+      "这条路"
+    ],
+    "correct_order": [
+      "我们先",
+      "从",
+      "这条路",
+      "走过去"
+    ],
+    "translation": "我们先从这条路走过去"
+  },
+  "explanation": "«从» + camino indica por dónde se pasa y va delante del verbo: «从这条路走过去», ir por esta calle. «先» deja claro que es el primer paso."
+}

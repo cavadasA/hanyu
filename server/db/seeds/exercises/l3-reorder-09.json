@@ -1,0 +1,23 @@
+{
+  "slug": "l3-reorder-09",
+  "type": "reorder",
+  "hsk_level": 3,
+  "unit_code": "2.4.2",
+  "target_word_id": 530,
+  "prompt": {
+    "words": [
+      "看了",
+      "我把",
+      "三遍",
+      "这本书"
+    ],
+    "correct_order": [
+      "我把",
+      "这本书",
+      "看了",
+      "三遍"
+    ],
+    "translation": "我把这本书看了三遍"
+  },
+  "explanation": "El número de veces va detrás del verbo: «看了三遍», lo he leído entero tres veces. Con «把» el objeto pasa delante del verbo y le deja ese sitio libre."
+}

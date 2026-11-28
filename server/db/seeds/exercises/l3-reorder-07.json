@@ -1,0 +1,25 @@
+{
+  "slug": "l3-reorder-07",
+  "type": "reorder",
+  "hsk_level": 3,
+  "unit_code": "2.2.1",
+  "target_word_id": 936,
+  "prompt": {
+    "words": [
+      "一块儿",
+      "复习",
+      "我们",
+      "可以",
+      "吗"
+    ],
+    "correct_order": [
+      "我们",
+      "可以",
+      "一块儿",
+      "复习",
+      "吗"
+    ],
+    "translation": "我们可以一块儿复习吗"
+  },
+  "explanation": "El verbo modal va delante de todo el grupo verbal, también de «一块儿»: «我们可以一块儿复习吗？», ¿podemos repasar juntos? «吗» cierra la pregunta."
+}

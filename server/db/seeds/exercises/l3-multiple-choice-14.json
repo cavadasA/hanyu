@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-14",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.4.2",
+  "target_word_id": 835,
+  "prompt": {
+    "question": "¿Qué diferencia hay entre «看一次» y «看一遍»?",
+    "options": [
+      "«一遍» es de principio a fin; «一次» sólo cuenta la vez.",
+      "Son exactamente lo mismo.",
+      "«一遍» es para el futuro y «一次» para el pasado.",
+      "«一次» es más formal."
+    ],
+    "correct": "«一遍» es de principio a fin; «一次» sólo cuenta la vez."
+  },
+  "explanation": "Los dos cuentan veces, pero «遍» subraya que la acción se hace entera, de principio a fin: «看一遍», leerlo todo una vez. «次» sólo cuenta cuántas veces ocurre."
+}

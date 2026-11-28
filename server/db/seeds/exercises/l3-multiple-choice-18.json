@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-18",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.5.7",
+  "target_word_id": 993,
+  "prompt": {
+    "question": "¿Qué matiz añade «当然» en «这个会议当然很重要»?",
+    "options": [
+      "que es evidente",
+      "que es una sorpresa",
+      "que es dudoso",
+      "que por fin ha llegado"
+    ],
+    "correct": "que es evidente"
+  },
+  "explanation": "«当然» presenta algo como evidente, por supuesto: nadie lo pone en duda. Para algo que por fin ocurre se usa «终于» y para lo que es en realidad, «其实»."
+}

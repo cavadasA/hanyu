@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-24",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.7.2",
+  "target_word_id": 821,
+  "prompt": {
+    "question": "¿Qué significa «这条裙子很好看，只是有一点儿贵»?",
+    "options": [
+      "Esta falda es bonita, sólo que un poco cara.",
+      "Esta falda es bonita porque es cara.",
+      "Esta falda es cara, así que no es bonita.",
+      "Sólo esta falda es bonita y cara."
+    ],
+    "correct": "Esta falda es bonita, sólo que un poco cara."
+  },
+  "explanation": "«只是» introduce una pega pequeña después de algo positivo: es bonita, sólo que algo cara. Es más suave que «但是»."
+}

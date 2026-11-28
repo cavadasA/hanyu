@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-22",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.6.4",
+  "target_word_id": 526,
+  "prompt": {
+    "question": "¿Quién se ha llevado el periódico en «报纸被弟弟拿走了»?",
+    "options": [
+      "el hermano pequeño",
+      "el periódico",
+      "nadie",
+      "yo"
+    ],
+    "correct": "el hermano pequeño"
+  },
+  "explanation": "En la pasiva con «被», el sujeto es lo que sufre la acción, «报纸», y detrás de «被» va quien la hace, «弟弟»: mi hermano pequeño se ha llevado el periódico."
+}
