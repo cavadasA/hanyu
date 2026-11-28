@@ -54,6 +54,23 @@ describe('el lienzo no se puede seleccionar como texto', () => {
   });
 });
 
+// En el simulacro, los primeros trazos se perdían si se dibujaba mientras la WebView aún
+// cargaba el lienzo. Hasta que el lienzo avisa de que está listo, se tapa y se dice.
+describe('el lienzo no recibe trazos hasta estar listo', () => {
+  it.each([
+    ['exam', <CharacterWriting key="exam" mode="exam" onResult={jest.fn()} />],
+    ['quiz', <CharacterWriting key="quiz" mode="quiz" hanzi="学" onResult={jest.fn()} />],
+  ])('en modo %s', async (_mode, element) => {
+    await render(element);
+    expect(lastWebView?.html ?? '').toContain("type:'ready'");
+    expect(screen.getByText('Preparando el lienzo…')).toBeTruthy();
+    await act(async () => {
+      lastWebView!.onMessage({ nativeEvent: { data: JSON.stringify({ type: 'ready' }) } });
+    });
+    expect(screen.queryByText('Preparando el lienzo…')).toBeNull();
+  });
+});
+
 describe('CharacterWriting en modo exam', () => {
   it('no emite ningún resultado hasta «Hecho»', async () => {
     const onResult = jest.fn();

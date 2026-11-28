@@ -81,6 +81,7 @@ window.ReactNativeWebView.postMessage(JSON.stringify({type:'strokes',strokes:str
 c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end);
 window.clearCanvas=function(){strokes=[];current=null;draw();};
 window.addEventListener('resize',size);size();
+window.ReactNativeWebView.postMessage(JSON.stringify({type:'ready'}));
 </script></body></html>`;
 }
 
@@ -117,7 +118,20 @@ window.hint=function(i){hinted=i;draw();};
 window.reset=function(){done=[];pending=null;hinted=-1;draw();};
 window.animate=function(){clearTimeout(timer);shown=0;draw();(function next(){timer=setTimeout(function(){shown++;if(shown>paths.length){shown=-1;}draw();if(shown>=0)next();},shown<paths.length-1?550:900);})();};
 window.addEventListener('resize',size);size();
+window.ReactNativeWebView.postMessage(JSON.stringify({type:'ready'}));
 </script></body></html>`;
+}
+
+/**
+ * Tapa el lienzo hasta que la WebView avisa de que está lista: antes, lo que se dibujaba
+ * mientras cargaba (en el simulacro, los primeros trazos) se perdía sin decir nada.
+ */
+function CanvasLoading({ color, background }: { color: string; background: string }) {
+  return (
+    <View style={[styles.loading, { backgroundColor: background }]}>
+      <Text style={[styles.loadingText, { color }]}>Preparando el lienzo…</Text>
+    </View>
+  );
 }
 
 export function CharacterWriting(props: CharacterWritingProps) {
@@ -131,9 +145,11 @@ function ExamWriting({ onResult, onDrawingChange, size = 260 }: CharacterWriting
   const [strokes, setStrokes] = useState<Point[][]>([]);
   // Sin esto, un dibujo no reconocido dejaba la pregunta en «Sin escribir» sin explicar por qué.
   const [notice, setNotice] = useState<string | null>(null);
+  const [ready, setReady] = useState(false);
 
   const onMessage = (event: WebViewMessageEvent) => {
     const message = JSON.parse(event.nativeEvent.data) as { type: string; strokes?: Point[][] };
+    if (message.type === 'ready') setReady(true);
     if (message.type === 'strokes' && Array.isArray(message.strokes)) setStrokes(message.strokes);
   };
 
@@ -179,6 +195,7 @@ function ExamWriting({ onResult, onDrawingChange, size = 260 }: CharacterWriting
           bounces={false}
           style={styles.web}
         />
+        {ready ? null : <CanvasLoading color={colors.textMuted} background={colors.surface} />}
       </View>
       <View style={styles.actions}>
         <View style={styles.action}>
@@ -209,6 +226,8 @@ function TraceWriting({
     data ? traceHtml(data.strokes, mode === 'guided', { ink: colors.text, grid: colors.border, accent: colors.vermilion }) : '',
   );
 
+  const [ready, setReady] = useState(false);
+
   useEffect(() => {
     if (!data) onContentError?.({ kind: 'missing_strokes', hanzi });
     // Solo al montar: el carácter de un ejercicio no cambia.
@@ -236,6 +255,10 @@ function TraceWriting({
 
   const onMessage = (event: WebViewMessageEvent) => {
     const message = JSON.parse(event.nativeEvent.data) as { type: string; stroke?: Point[] };
+    if (message.type === 'ready') {
+      setReady(true);
+      return;
+    }
     if (message.type !== 'stroke' || !Array.isArray(message.stroke) || !quiz.current) return;
     const expected = quiz.current.next;
     apply(quizStroke(quiz.current, message.stroke), expected);
@@ -265,6 +288,7 @@ function TraceWriting({
           bounces={false}
           style={styles.web}
         />
+        {ready ? null : <CanvasLoading color={colors.textMuted} background={colors.surface} />}
       </View>
       <View style={styles.actions}>
         {mode === 'guided' ? (
@@ -291,6 +315,8 @@ const styles = StyleSheet.create({
   notice: { fontSize: 14, textAlign: 'center' },
   canvas: { borderWidth: 1, borderRadius: 12, overflow: 'hidden' },
   web: { backgroundColor: 'transparent' },
+  loading: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, alignItems: 'center', justifyContent: 'center' },
+  loadingText: { fontSize: 14 },
   actions: { flexDirection: 'row', gap: 12, alignSelf: 'stretch' },
   action: { flex: 1 },
 });
