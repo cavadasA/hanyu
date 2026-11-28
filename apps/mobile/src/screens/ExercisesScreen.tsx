@@ -67,7 +67,7 @@ export function ExercisesScreen() {
             </Text>
           ) : null}
           <Text style={[styles.unitMeta, { color: colors.textMuted }]}>
-            {`${session.exercises.length} ejercicios, de reconocer a producir`}
+            {`${session.exercises.length} ${session.exercises.length === 1 ? 'ejercicio' : 'ejercicios'}, de reconocer a producir`}
           </Text>
           <Button
             label="Empezar"
@@ -115,7 +115,7 @@ export function ExercisesScreen() {
                   {session.result.explanation}
                 </Text>
               ) : null}
-              {!session.result.correct ? (
+              {!session.result.correct && !session.result.answer_correct ? (
                 <Text style={[styles.explanation, { color: colors.textMuted }]}>
                   {diagnose(session.result.detail)}
                 </Text>

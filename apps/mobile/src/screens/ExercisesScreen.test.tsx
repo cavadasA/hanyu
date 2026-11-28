@@ -171,6 +171,43 @@ describe('ExercisesScreen', () => {
     expect(screen.queryByText(/aún no se puede simular/)).toBeNull();
   });
 
+  // Prueba integral multinivel: las unidades del Plan 19 tienen un solo ejercicio.
+  it('con un solo ejercicio dice «1 ejercicio», en singular', async () => {
+    mockBuildExerciseSession.mockResolvedValue({
+      unit_title: '方位名词', exercises: [exercise('e1', 'multiple_choice')], length: 1,
+    });
+
+    await renderExercises();
+
+    expect(screen.getByText('1 ejercicio, de reconocer a producir')).toBeTruthy();
+    expect(screen.queryByText(/1 ejercicios/)).toBeNull();
+  });
+
+  // Visto por el Plan 19: con pista y respuesta correcta salía a la vez
+  // «Correcto con ayuda» y «No es la respuesta correcta.».
+  it('con pista y respuesta correcta no dice que la respuesta es incorrecta', async () => {
+    mockBuildExerciseSession.mockResolvedValue({
+      unit_title: '离合词', exercises: [exercise('e1', 'multiple_choice')], length: 1,
+    });
+    mockCheckExercise.mockResolvedValue({
+      correct: false,
+      answer_correct: true,
+      hint_used: true,
+      expected_answer: { kind: 'multiple_choice', correct: 'A' },
+      submitted_answer: { kind: 'multiple_choice', option: 'A' },
+      detail: { kind: 'simple' },
+      explanation: null,
+    });
+
+    await renderExercises();
+    await fireEvent.press(screen.getByText('Empezar'));
+    await fireEvent.press(screen.getByText('A'));
+    await fireEvent.press(screen.getByText('Comprobar'));
+
+    await waitFor(() => expect(screen.getByText('Correcto con ayuda')).toBeTruthy());
+    expect(screen.queryByText(/No es la respuesta correcta/)).toBeNull();
+  });
+
   it('enseña la unidad activa también en español', async () => {
     mockBuildExerciseSession.mockResolvedValue({
       unit_title: '离合词', unit_title_es: 'Verbos separables', exercises: [], length: 8,
