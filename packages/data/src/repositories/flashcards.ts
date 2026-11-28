@@ -391,7 +391,10 @@ export async function getFlashcardStats(client: HanyuClient) {
       .select('fsrs_state, difficulty, stability, reps, lapses, learning_steps, scheduled_days, elapsed_days, next_review_at, last_reviewed_at')
       .eq('user_id', userId)
       .eq('target_kind', 'word')
-      .eq('skill', 'recognition'),
+      .eq('skill', 'recognition')
+      // Lo suspendido (lo que el diagnóstico da por sabido, aunque no tenga
+      // tarjeta) no es una tarjeta nueva ni en estudio.
+      .eq('suspended', false),
     client
       .from('srs_cards')
       .select('word_id, words:word_id(hsk_level)')
