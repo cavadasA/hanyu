@@ -1,0 +1,23 @@
+{
+  "slug": "l1-reorder-18",
+  "type": "reorder",
+  "hsk_level": 1,
+  "unit_code": "7.2",
+  "target_word_id": 268,
+  "prompt": {
+    "words": [
+      "星期三",
+      "三月八号",
+      "是",
+      "今天"
+    ],
+    "correct_order": [
+      "今天",
+      "是",
+      "三月八号",
+      "星期三"
+    ],
+    "translation": "今天是三月八号星期三"
+  },
+  "explanation": "Las fechas van de lo grande a lo pequeño: mes, día y, al final, el día de la semana: «三月八号星期三». Es el orden contrario al español, que empieza por el día."
+}

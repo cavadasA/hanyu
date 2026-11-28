@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-13",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.5.1",
+  "target_word_id": 84,
+  "prompt": {
+    "question": "¿Cómo preguntas «¿cuántos vasos quieres?»?",
+    "options": [
+      "你要几个杯子？",
+      "你要几杯子？",
+      "你要杯子几个？",
+      "你几要杯子？"
+    ],
+    "correct": "你要几个杯子？"
+  },
+  "explanation": "«几» pregunta por una cantidad pequeña y, como cualquier número, necesita clasificador delante del sustantivo: «几个杯子». Sin «个», o detrás del sustantivo, no funciona."
+}

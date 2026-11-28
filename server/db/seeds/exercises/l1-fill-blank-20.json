@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-20",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.2.2",
+  "target_word_id": 227,
+  "prompt": {
+    "sentence": "他今天下___班还去了商店。",
+    "options": [
+      "了",
+      "的",
+      "吗",
+      "呢"
+    ],
+    "correct": "了"
+  },
+  "explanation": "En los verbos separables como «下班», «了» se mete entre el verbo «下» y su objeto, y parte la palabra en dos: después de salir del trabajo. «的», «吗» y «呢» no pueden ir en medio."
+}

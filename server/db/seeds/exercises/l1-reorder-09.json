@@ -1,0 +1,23 @@
+{
+  "slug": "l1-reorder-09",
+  "type": "reorder",
+  "hsk_level": 1,
+  "unit_code": "2.1.1",
+  "target_word_id": 173,
+  "prompt": {
+    "words": [
+      "有",
+      "书",
+      "桌子上",
+      "三本"
+    ],
+    "correct_order": [
+      "桌子上",
+      "有",
+      "三本",
+      "书"
+    ],
+    "translation": "桌子上有三本书"
+  },
+  "explanation": "Para decir qué hay en un sitio, el lugar abre la frase y el sustantivo de lugar va detrás de la cosa: «桌子上» + «有» + lo que hay. Así se dice que hay tres libros encima de la mesa."
+}

@@ -1,0 +1,23 @@
+{
+  "slug": "l1-reorder-17",
+  "type": "reorder",
+  "hsk_level": 1,
+  "unit_code": "2.9.2",
+  "target_word_id": 107,
+  "prompt": {
+    "words": [
+      "老师",
+      "了",
+      "来",
+      "我们的"
+    ],
+    "correct_order": [
+      "我们的",
+      "老师",
+      "来",
+      "了"
+    ],
+    "translation": "我们的老师来了"
+  },
+  "explanation": "«了» detrás del verbo indica que la acción ya ha ocurrido: «我们的老师来了», ya ha llegado nuestro profesor. Va pegado al verbo o al final de la frase, nunca delante."
+}

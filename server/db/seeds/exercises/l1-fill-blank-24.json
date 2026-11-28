@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-24",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.7.1",
+  "target_word_id": 270,
+  "prompt": {
+    "sentence": "我们___饭店吃饭吧，吃了再回家。",
+    "options": [
+      "在",
+      "对",
+      "和",
+      "也"
+    ],
+    "correct": "在"
+  },
+  "explanation": "«在» + lugar va delante del verbo para decir dónde ocurre la acción: «在饭店吃饭», comer en el restaurante. A diferencia del español, el lugar no va al final de la frase."
+}

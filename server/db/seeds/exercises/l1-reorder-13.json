@@ -1,0 +1,25 @@
+{
+  "slug": "l1-reorder-13",
+  "type": "reorder",
+  "hsk_level": 1,
+  "unit_code": "2.6.2",
+  "target_word_id": 40,
+  "prompt": {
+    "words": [
+      "东西",
+      "我",
+      "只",
+      "买了",
+      "一个"
+    ],
+    "correct_order": [
+      "我",
+      "只",
+      "买了",
+      "一个",
+      "东西"
+    ],
+    "translation": "我只买了一个东西"
+  },
+  "explanation": "«只» limita la acción y, como adverbio, va delante del verbo y no del objeto: «我只买了一个东西», solo he comprado una cosa. Ponerlo delante de «一个» es un calco del español."
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-21",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.3.2",
+  "target_word_id": 201,
+  "prompt": {
+    "sentence": "我家有一只猫，___很小。",
+    "options": [
+      "它",
+      "他",
+      "她",
+      "你"
+    ],
+    "correct": "它"
+  },
+  "explanation": "«它» es el pronombre de tercera persona para animales y cosas; «他» y «她» se usan para personas. Como se habla de un gato, se usa «它»."
+}

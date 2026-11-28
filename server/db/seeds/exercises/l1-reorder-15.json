@@ -1,0 +1,25 @@
+{
+  "slug": "l1-reorder-15",
+  "type": "reorder",
+  "hsk_level": 1,
+  "unit_code": "2.6.5",
+  "target_word_id": 252,
+  "prompt": {
+    "words": [
+      "包子",
+      "我",
+      "还要",
+      "一个",
+      "吃"
+    ],
+    "correct_order": [
+      "我",
+      "还要",
+      "吃",
+      "一个",
+      "包子"
+    ],
+    "translation": "我还要吃一个包子"
+  },
+  "explanation": "«还» añade algo a lo que ya hay: «我还要吃一个包子», quiero comerme otro bollo más. Como todos los adverbios, va delante del verbo, aquí «要»."
+}

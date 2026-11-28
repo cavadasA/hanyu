@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-16",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.6.5",
+  "target_word_id": 66,
+  "prompt": {
+    "question": "¿Cómo dices «yo también quiero ir a China»?",
+    "options": [
+      "我也想去中国。",
+      "也我想去中国。",
+      "我想去也中国。",
+      "我想去中国也。"
+    ],
+    "correct": "我也想去中国。"
+  },
+  "explanation": "«也» es un adverbio y va detrás del sujeto y delante del verbo: «我也想去中国». Nunca abre la frase ni la cierra, aunque «también» sí pueda hacerlo en español."
+}

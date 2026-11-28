@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-08",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.1.1",
+  "target_word_id": 211,
+  "prompt": {
+    "question": "¿Dónde está el compañero en «同学在学校外边»?",
+    "options": [
+      "fuera de la escuela",
+      "dentro de la escuela",
+      "delante de la escuela",
+      "encima de la escuela"
+    ],
+    "correct": "fuera de la escuela"
+  },
+  "explanation": "«外边» es un sustantivo de lugar: con «在» + sitio + «外边» se dice que alguien está fuera de ese sitio. Dentro sería «里» y delante, «前»."
+}

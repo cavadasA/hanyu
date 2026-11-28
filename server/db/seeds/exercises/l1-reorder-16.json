@@ -1,0 +1,25 @@
+{
+  "slug": "l1-reorder-16",
+  "type": "reorder",
+  "hsk_level": 1,
+  "unit_code": "2.9.1",
+  "target_word_id": 29,
+  "prompt": {
+    "words": [
+      "喜欢",
+      "大学生",
+      "看的",
+      "书",
+      "这是"
+    ],
+    "correct_order": [
+      "这是",
+      "大学生",
+      "喜欢",
+      "看的",
+      "书"
+    ],
+    "translation": "这是大学生喜欢看的书"
+  },
+  "explanation": "«的» también une una descripción con el sustantivo, que va siempre al final: «大学生喜欢看的书», el libro que les gusta leer a los universitarios. Todo lo que describe va delante de «的»."
+}

@@ -1,0 +1,23 @@
+{
+  "slug": "l1-reorder-14",
+  "type": "reorder",
+  "hsk_level": 1,
+  "unit_code": "2.6.4",
+  "target_word_id": 269,
+  "prompt": {
+    "words": [
+      "你下个月",
+      "吧",
+      "来",
+      "再"
+    ],
+    "correct_order": [
+      "你下个月",
+      "再",
+      "来",
+      "吧"
+    ],
+    "translation": "你下个月再来吧"
+  },
+  "explanation": "«再» va justo delante del verbo que se repite, «再来», volver a venir. «吧» cierra la frase y la convierte en una propuesta amable."
+}

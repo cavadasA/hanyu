@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-18",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.7.2",
+  "target_word_id": 42,
+  "prompt": {
+    "question": "¿Cómo dices «leerle un libro a mi hermana pequeña»?",
+    "options": [
+      "给妹妹读书",
+      "妹妹给读书",
+      "读给书妹妹",
+      "给读书妹妹"
+    ],
+    "correct": "给妹妹读书"
+  },
+  "explanation": "«给» introduce a la persona que recibe la acción y, con ella, va delante del verbo: «给妹妹读书». En español la persona va detrás del verbo; en chino, antes."
+}

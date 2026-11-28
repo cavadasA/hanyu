@@ -1,0 +1,28 @@
+{
+  "slug": "l1-matching-08",
+  "type": "matching",
+  "hsk_level": 1,
+  "unit_code": "2.5.1",
+  "target_word_id": 9,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "一本书",
+        "right": "un libro"
+      },
+      {
+        "left": "一件衣服",
+        "right": "una prenda de ropa"
+      },
+      {
+        "left": "一只猫",
+        "right": "un gato"
+      },
+      {
+        "left": "一个人",
+        "right": "una persona"
+      }
+    ]
+  },
+  "explanation": "Cada clasificador va con un tipo de cosa: «本» con libros, «件» con ropa, «只» con animales y «个» con personas y cosas en general. Entre el número y el sustantivo siempre hay uno."
+}

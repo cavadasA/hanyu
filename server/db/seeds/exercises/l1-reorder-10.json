@@ -1,0 +1,23 @@
+{
+  "slug": "l1-reorder-10",
+  "type": "reorder",
+  "hsk_level": 1,
+  "unit_code": "2.2.1",
+  "target_word_id": 81,
+  "prompt": {
+    "words": [
+      "回",
+      "我",
+      "家",
+      "想"
+    ],
+    "correct_order": [
+      "我",
+      "想",
+      "回",
+      "家"
+    ],
+    "translation": "我想回家"
+  },
+  "explanation": "El verbo modal «想» expresa deseo y va delante del verbo principal: «我想回家», quiero volver a casa. Por eso no se dice «我回想家»."
+}

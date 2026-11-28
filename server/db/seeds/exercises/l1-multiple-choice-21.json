@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-21",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.10",
+  "target_word_id": 217,
+  "prompt": {
+    "question": "Suena el teléfono por la noche, «晚上». ¿Qué dices al contestar?",
+    "options": [
+      "喂，你好！",
+      "再见！",
+      "对不起！",
+      "谢谢！"
+    ],
+    "correct": "喂，你好！"
+  },
+  "explanation": "«喂» es una interjección para llamar la atención y, sobre todo, para contestar al teléfono: «喂，你好！». Para despedirse se usa «再见» y para pedir perdón, «对不起»."
+}

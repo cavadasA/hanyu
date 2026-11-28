@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-15",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.6.4",
+  "target_word_id": 269,
+  "prompt": {
+    "question": "¿Qué significa «我下个月再来»?",
+    "options": [
+      "Volveré el mes que viene.",
+      "Vine el mes pasado.",
+      "Vengo todos los meses.",
+      "Este mes no vendré."
+    ],
+    "correct": "Volveré el mes que viene."
+  },
+  "explanation": "«再» indica que una acción se repetirá en el futuro, y «下个月» sitúa cuándo: el mes que viene. Para algo que ya se repitió en el pasado no se usa «再»."
+}

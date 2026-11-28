@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-23",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.6.3",
+  "target_word_id": 270,
+  "prompt": {
+    "sentence": "他现在___睡觉呢，明天再给他打电话吧。",
+    "options": [
+      "正在",
+      "再",
+      "也",
+      "都"
+    ],
+    "correct": "正在"
+  },
+  "explanation": "«正在» indica que la acción está en curso en este momento y suele cerrarse con «呢»: «他正在睡觉呢», está durmiendo. El «再» de la segunda parte deja la llamada para más adelante."
+}

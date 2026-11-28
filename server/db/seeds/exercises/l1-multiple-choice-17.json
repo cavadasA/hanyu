@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-17",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.6.6",
+  "target_word_id": 12,
+  "prompt": {
+    "question": "¿Cuál dice «ayer no fui al médico»?",
+    "options": [
+      "我昨天没有去看病。",
+      "我昨天不去看病。",
+      "我昨天没有去看病了。",
+      "我昨天去没有看病。"
+    ],
+    "correct": "我昨天没有去看病。"
+  },
+  "explanation": "Para negar algo que no ocurrió se usa «没有», no «不», delante del verbo, y la frase pierde «了»: «我昨天没有去看病». «不» niega costumbres, deseos o el futuro."
+}

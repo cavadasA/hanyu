@@ -1,0 +1,28 @@
+{
+  "slug": "l1-matching-09",
+  "type": "matching",
+  "hsk_level": 1,
+  "unit_code": "2.6.6",
+  "target_word_id": 14,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "谢谢",
+        "right": "gracias"
+      },
+      {
+        "left": "不客气",
+        "right": "de nada"
+      },
+      {
+        "left": "对不起",
+        "right": "perdón"
+      },
+      {
+        "left": "没关系",
+        "right": "no pasa nada"
+      }
+    ]
+  },
+  "explanation": "Son pares de fórmulas: a «谢谢» se responde «不客气» y a «对不起», «没关系». Las dos respuestas llevan una negación dentro para quitar importancia a lo que ha dicho el otro: no hace falta dar las gracias, no ha pasado nada."
+}

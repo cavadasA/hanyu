@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-22",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.3.3",
+  "target_word_id": 280,
+  "prompt": {
+    "sentence": "你的手机不在那边，在___。",
+    "options": [
+      "这边",
+      "哪儿",
+      "这个",
+      "那些"
+    ],
+    "correct": "这边"
+  },
+  "explanation": "«这边» y «那边» se oponen: aquí, cerca de quien habla, y allí, lejos. Si el móvil no está «那边», está «这边». «哪儿» pregunta dónde y «这个» señala una cosa, no un sitio."
+}

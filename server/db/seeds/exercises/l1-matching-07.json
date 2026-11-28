@@ -1,0 +1,28 @@
+{
+  "slug": "l1-matching-07",
+  "type": "matching",
+  "hsk_level": 1,
+  "unit_code": "2.3.1",
+  "target_word_id": 276,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "谁",
+        "right": "quién"
+      },
+      {
+        "left": "哪儿",
+        "right": "dónde"
+      },
+      {
+        "left": "怎么",
+        "right": "cómo"
+      },
+      {
+        "left": "什么时候",
+        "right": "cuándo"
+      }
+    ]
+  },
+  "explanation": "Los interrogativos chinos ocupan el lugar de la información que se pide, sin cambiar el orden de la frase: a «你去哪儿？» se responde «我去学校», con «学校» en el mismo sitio."
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-14",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.6.2",
+  "target_word_id": 40,
+  "prompt": {
+    "question": "¿Qué significa «我们都买了东西»?",
+    "options": [
+      "Todos nosotros hemos comprado cosas.",
+      "Nosotros también hemos comprado cosas.",
+      "Solo nosotros hemos comprado cosas.",
+      "Nosotros no hemos comprado nada."
+    ],
+    "correct": "Todos nosotros hemos comprado cosas."
+  },
+  "explanation": "«都» abarca a todos los que forman el sujeto que va delante: «我们都…», todos nosotros. «也» añadiría «también» y «只» limitaría a «solo»."
+}

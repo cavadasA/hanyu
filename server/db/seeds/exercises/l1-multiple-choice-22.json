@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-22",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "7.2",
+  "target_word_id": 171,
+  "prompt": {
+    "question": "¿Cómo se dice «a las ocho y media»?",
+    "options": [
+      "八点半",
+      "半八点",
+      "八半点",
+      "点八半"
+    ],
+    "correct": "八点半"
+  },
+  "explanation": "Las horas se dicen con número + «点», y la media hora se añade detrás: «八点半». Igual que en «八点十分», se va de la unidad grande a la pequeña."
+}

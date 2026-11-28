@@ -1,0 +1,28 @@
+{
+  "slug": "l1-matching-10",
+  "type": "matching",
+  "hsk_level": 1,
+  "unit_code": "2.10",
+  "target_word_id": 217,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "喂",
+        "right": "¿diga? (al teléfono)"
+      },
+      {
+        "left": "你好",
+        "right": "hola"
+      },
+      {
+        "left": "晚上好",
+        "right": "buenas noches"
+      },
+      {
+        "left": "再见",
+        "right": "adiós"
+      }
+    ]
+  },
+  "explanation": "Son fórmulas para abrir y cerrar una conversación. «喂» se usa al teléfono o para llamar a alguien; para saludar en persona se dice «你好» o, por la noche, «晚上好»."
+}
