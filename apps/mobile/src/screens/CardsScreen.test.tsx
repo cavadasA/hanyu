@@ -525,6 +525,26 @@ describe('CardsScreen', () => {
     expect(mockGetDashboard.mock.calls.length).toBeGreaterThan(dashboards);
   });
 
+  // Cambiar de habilidad sin pendientes tapaba toda la pantalla con el spinner
+  // mientras llegaba el dashboard: la pantalla parpadeaba en cada toque.
+  it('cambiar de opción no sustituye la pantalla por el spinner', async () => {
+    mockSearchParams = {};
+    mockLoadQueue.mockResolvedValue([]);
+    await renderCards();
+    expect(screen.getByText('Modo de estudio')).toBeTruthy();
+
+    let releaseDashboard: (value: unknown) => void = () => undefined;
+    mockGetDashboard.mockReturnValueOnce(new Promise((resolve) => { releaseDashboard = resolve; }));
+    await fireEvent.press(screen.getByText('Escuchar'));
+    await waitFor(() => expect(mockLoadQueue).toHaveBeenLastCalledWith('listening', null));
+
+    expect(screen.getByText('Modo de estudio')).toBeTruthy();
+    await act(async () => {
+      releaseDashboard({ cards: { total: 150, due: 0, by_status: {} } });
+    });
+    expect(screen.getByText('Modo de estudio')).toBeTruthy();
+  });
+
   it('en modo Learn solo entran elementos nuevos', async () => {
     mockLoadQueue.mockResolvedValue([]);
 

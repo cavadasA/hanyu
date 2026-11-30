@@ -120,6 +120,7 @@ export default function CardsScreen() {
   const [revealed, setRevealed] = useState(false);
   const [reviewed, setReviewed] = useState(0);
   const [loading, setLoading] = useState(true);
+  const [loadedOnce, setLoadedOnce] = useState(false);
   const [reviewing, setReviewing] = useState(false);
   const [pendingGrade, setPendingGrade] = useState<Grade | null>(null);
   const [retryGrade, setRetryGrade] = useState<Grade | null>(null);
@@ -180,7 +181,9 @@ export default function CardsScreen() {
         setError(toUserMessage(new Error(service.lastQueueError)));
       }
       setAllDueCards(cards);
-      setDeckSize(focusedDeckId ? service.lastDeckSize : null);
+      // Sin mazo, el tamaño llega del dashboard justo después: no se borra el
+      // que ya había, o la pantalla entera cae al spinner mientras tanto.
+      if (focusedDeckId) setDeckSize(service.lastDeckSize);
       setIndex(0);
       setReviewed(0);
       setRevealed(false);
@@ -210,6 +213,7 @@ export default function CardsScreen() {
     } finally {
       if (seq === loadSeq.current) {
         setLoading(false);
+        if (service && ready) setLoadedOnce(true);
       }
     }
   }, [focusedDeckId, ready, service, skill, studyMode]);
@@ -244,6 +248,10 @@ export default function CardsScreen() {
 
   const dueCount = allDueCards.length;
 
+  // El contenido sólo entra desde cero la primera vez. Al cambiar de modo o
+  // habilidad se queda donde está: sólo se atenúa si la carga tarda de verdad,
+  // y vuelve desde donde esté, sin pasar por transparente.
+  const contentShown = useRef(false);
   useEffect(() => {
     if (phase !== 'pre-session') return;
     if (MOTION_DISABLED || reduceMotion.current) {
@@ -251,22 +259,28 @@ export default function CardsScreen() {
       return;
     }
     if (loading) {
-      Animated.timing(contentAnim, {
-        toValue: 0.45,
-        duration: 140,
+      if (!contentShown.current) return;
+      const dim = Animated.timing(contentAnim, {
+        toValue: 0.6,
+        duration: 160,
+        delay: 250,
         easing: EASE,
         useNativeDriver: true,
-      }).start();
-    } else {
-      contentAnim.setValue(0);
-      Animated.timing(contentAnim, {
-        toValue: 1,
-        duration: 220,
-        easing: EASE,
-        useNativeDriver: true,
-      }).start();
+      });
+      dim.start();
+      return () => dim.stop();
     }
-  }, [loading, phase, studyMode, skill, allDueCards.length, contentAnim]);
+    if (!contentShown.current) contentAnim.setValue(0);
+    contentShown.current = true;
+    const show = Animated.timing(contentAnim, {
+      toValue: 1,
+      duration: 220,
+      easing: EASE,
+      useNativeDriver: true,
+    });
+    show.start();
+    return () => show.stop();
+  }, [loading, phase, contentAnim]);
 
   useEffect(() => {
     if (MOTION_DISABLED || reduceMotion.current) {
@@ -561,7 +575,7 @@ export default function CardsScreen() {
     });
   }
 
-  if (loading && !allDueCards.length && deckSize === null) {
+  if (loading && !loadedOnce && !allDueCards.length && deckSize === null) {
     return (
       <Screen scroll={false}>
         <ActivityIndicator />
