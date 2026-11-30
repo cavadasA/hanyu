@@ -1,0 +1,23 @@
+{
+  "slug": "l2-reorder-48",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "2.7.6",
+  "target_word_id": 270,
+  "prompt": {
+    "words": [
+      "再",
+      "你",
+      "吧",
+      "想想"
+    ],
+    "correct_order": [
+      "你",
+      "再",
+      "想想",
+      "吧"
+    ],
+    "translation": "你再想想吧"
+  },
+  "explanation": "«再» delante del verbo pide repetir o seguir: «你再想想吧», piénsalo un poco más."
+}

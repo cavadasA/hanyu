@@ -1,0 +1,18 @@
+{
+  "slug": "l2-multiple-choice-35",
+  "type": "multiple_choice",
+  "hsk_level": 2,
+  "unit_code": "2.2.3",
+  "target_word_id": 447,
+  "prompt": {
+    "question": "¿Cuál dice «bailo con mi novia»?",
+    "options": [
+      "我跟女朋友跳舞。",
+      "我跳舞女朋友。",
+      "我跳舞跟女朋友。",
+      "我跟跳舞女朋友。"
+    ],
+    "correct": "我跟女朋友跳舞。"
+  },
+  "explanation": "«跳舞» no admite objeto detrás: con quién se baila se dice con «跟» delante del verbo, «跟女朋友跳舞»."
+}

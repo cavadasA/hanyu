@@ -1,0 +1,18 @@
+{
+  "slug": "l2-multiple-choice-28",
+  "type": "multiple_choice",
+  "hsk_level": 2,
+  "unit_code": "1.1",
+  "target_word_id": 406,
+  "prompt": {
+    "question": "¿Qué diferencia hay entre «外面» y «外边»?",
+    "options": [
+      "Ninguna importante: «面» y «边» son dos sufijos de lugar.",
+      "«外面» es dentro y «外边», fuera.",
+      "«外边» sólo se usa por escrito.",
+      "«外面» sólo se dice de personas."
+    ],
+    "correct": "Ninguna importante: «面» y «边» son dos sufijos de lugar."
+  },
+  "explanation": "«面» y «边» funcionan igual detrás de una posición: «外面» y «外边» significan fuera. Lo mismo pasa con «上面» y «上边»."
+}

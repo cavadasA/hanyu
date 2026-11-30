@@ -1,0 +1,25 @@
+{
+  "slug": "l2-reorder-45",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "2.7.5",
+  "target_word_id": 315,
+  "prompt": {
+    "words": [
+      "别",
+      "在",
+      "这里",
+      "你",
+      "睡觉"
+    ],
+    "correct_order": [
+      "你",
+      "别",
+      "在",
+      "这里",
+      "睡觉"
+    ],
+    "translation": "你别在这里睡觉"
+  },
+  "explanation": "«别» va delante de todo el grupo verbal, también del lugar: «你别在这里睡觉», no duermas aquí."
+}

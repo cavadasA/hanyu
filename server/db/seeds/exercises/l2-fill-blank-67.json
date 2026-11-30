@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-67",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.8.4",
+  "target_word_id": 477,
+  "prompt": {
+    "sentence": "___今天是他的生日，我们给他买了很多花。",
+    "options": [
+      "因为",
+      "所以",
+      "但是",
+      "虽然"
+    ],
+    "correct": "因为"
+  },
+  "explanation": "La primera parte es la causa, hoy es su cumpleaños, y por eso le hemos comprado flores: se abre con «因为»."
+}

@@ -1,0 +1,23 @@
+{
+  "slug": "l2-reorder-20",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "1.1",
+  "target_word_id": 406,
+  "prompt": {
+    "words": [
+      "前面",
+      "我家",
+      "有",
+      "一个饭馆"
+    ],
+    "correct_order": [
+      "我家",
+      "前面",
+      "有",
+      "一个饭馆"
+    ],
+    "translation": "我家前面有一个饭馆"
+  },
+  "explanation": "Lugar + «有» + lo que hay: «我家前面有一个饭馆», delante de mi casa hay un restaurante."
+}

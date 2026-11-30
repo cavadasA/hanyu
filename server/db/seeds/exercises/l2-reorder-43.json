@@ -1,0 +1,23 @@
+{
+  "slug": "l2-reorder-43",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "2.7.4",
+  "target_word_id": 374,
+  "prompt": {
+    "words": [
+      "我经常",
+      "去",
+      "和朋友",
+      "踢足球"
+    ],
+    "correct_order": [
+      "我经常",
+      "和朋友",
+      "去",
+      "踢足球"
+    ],
+    "translation": "我经常和朋友去踢足球"
+  },
+  "explanation": "«经常» va delante de todo el grupo verbal, incluido «和朋友»: juego a menudo al fútbol con amigos."
+}

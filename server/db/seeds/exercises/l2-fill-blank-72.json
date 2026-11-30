@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-72",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.10.1",
+  "target_word_id": 336,
+  "prompt": {
+    "sentence": "你写___太快了，我看不懂。",
+    "options": [
+      "得",
+      "地",
+      "的",
+      "了"
+    ],
+    "correct": "得"
+  },
+  "explanation": "«写得太快» valora cómo escribes: demasiado rápido. Detrás del verbo va «得»."
+}

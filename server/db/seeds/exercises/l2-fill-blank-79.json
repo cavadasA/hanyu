@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-79",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "6.3.5",
+  "target_word_id": 27,
+  "prompt": {
+    "sentence": "你___什么时候到的？",
+    "options": [
+      "是",
+      "在",
+      "有",
+      "要"
+    ],
+    "correct": "是"
+  },
+  "explanation": "«是…的» pregunta por un detalle de algo ya ocurrido: ¿cuándo llegaste? «是» va delante de lo que se pregunta y «的», al final."
+}

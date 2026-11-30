@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-58",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.7.5",
+  "target_word_id": 315,
+  "prompt": {
+    "sentence": "___忘了明天的考试！",
+    "options": [
+      "别",
+      "不",
+      "没有",
+      "也"
+    ],
+    "correct": "别"
+  },
+  "explanation": "«别忘了» es «no te olvides»: «别» delante del verbo sirve para avisar o aconsejar."
+}

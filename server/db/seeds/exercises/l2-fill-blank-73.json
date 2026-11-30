@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-73",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.10.1",
+  "target_word_id": 337,
+  "prompt": {
+    "sentence": "他慢慢___打开了门。",
+    "options": [
+      "地",
+      "得",
+      "的",
+      "过"
+    ],
+    "correct": "地"
+  },
+  "explanation": "Delante del verbo, la manera se une con «地»: «慢慢地打开了门», abrió la puerta despacio."
+}

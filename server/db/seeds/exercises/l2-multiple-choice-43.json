@@ -1,0 +1,18 @@
+{
+  "slug": "l2-multiple-choice-43",
+  "type": "multiple_choice",
+  "hsk_level": 2,
+  "unit_code": "2.3.2",
+  "target_word_id": 497,
+  "prompt": {
+    "question": "¿Cuál dice «esto lo he escrito yo mismo»?",
+    "options": [
+      "这是我自己写的。",
+      "这是自己我写的。",
+      "这是我写自己的。",
+      "这自己是我写的。"
+    ],
+    "correct": "这是我自己写的。"
+  },
+  "explanation": "«自己» va justo detrás del pronombre al que refuerza: «我自己写的». Con «是…的» se subraya quién lo hizo."
+}

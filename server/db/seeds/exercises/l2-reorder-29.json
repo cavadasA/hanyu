@@ -1,0 +1,23 @@
+{
+  "slug": "l2-reorder-29",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "2.3.2",
+  "target_word_id": 497,
+  "prompt": {
+    "words": [
+      "自己的",
+      "书包",
+      "这是",
+      "我"
+    ],
+    "correct_order": [
+      "这是",
+      "我",
+      "自己的",
+      "书包"
+    ],
+    "translation": "这是我自己的书包"
+  },
+  "explanation": "Se forma con pronombre + «自己的» + sustantivo: «我自己的书包», mi propia mochila."
+}

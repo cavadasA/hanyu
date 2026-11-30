@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-78",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.10.3",
+  "target_word_id": 2,
+  "prompt": {
+    "sentence": "我们一起去吃饭___。",
+    "options": [
+      "吧",
+      "过",
+      "着",
+      "地"
+    ],
+    "correct": "吧"
+  },
+  "explanation": "«吧» convierte la frase en una propuesta: vamos a comer juntos, ¿te parece?"
+}

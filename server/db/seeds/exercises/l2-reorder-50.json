@@ -1,0 +1,23 @@
+{
+  "slug": "l2-reorder-50",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "2.8.1",
+  "target_word_id": 328,
+  "prompt": {
+    "words": [
+      "从",
+      "他",
+      "回来了",
+      "中国"
+    ],
+    "correct_order": [
+      "他",
+      "从",
+      "中国",
+      "回来了"
+    ],
+    "translation": "他从中国回来了"
+  },
+  "explanation": "«从» + lugar va delante del verbo de movimiento: «他从中国回来了», ha vuelto de China."
+}

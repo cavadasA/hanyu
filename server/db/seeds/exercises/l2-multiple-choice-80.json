@@ -1,0 +1,18 @@
+{
+  "slug": "l2-multiple-choice-80",
+  "type": "multiple_choice",
+  "hsk_level": 2,
+  "unit_code": "2.8.4",
+  "target_word_id": 477,
+  "prompt": {
+    "question": "¿Dónde suele ir «因为…» en chino?",
+    "options": [
+      "al principio, antes de la consecuencia",
+      "siempre al final de la frase",
+      "en medio del verbo",
+      "sólo en preguntas"
+    ],
+    "correct": "al principio, antes de la consecuencia"
+  },
+  "explanation": "Lo normal en chino es causa primero y consecuencia después: «因为下雨，所以我们没有出去». También puede ir detrás para explicar algo ya dicho."
+}

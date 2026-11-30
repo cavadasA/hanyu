@@ -1,0 +1,25 @@
+{
+  "slug": "l2-reorder-31",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "2.3.3",
+  "target_word_id": 401,
+  "prompt": {
+    "words": [
+      "每",
+      "都",
+      "我",
+      "天",
+      "八点起床"
+    ],
+    "correct_order": [
+      "我",
+      "每",
+      "天",
+      "都",
+      "八点起床"
+    ],
+    "translation": "我每天都八点起床"
+  },
+  "explanation": "«每天» va delante del verbo y «都» lo refuerza: «我每天都八点起床», me levanto todos los días a las ocho."
+}

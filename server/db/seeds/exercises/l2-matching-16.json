@@ -1,0 +1,28 @@
+{
+  "slug": "l2-matching-16",
+  "type": "matching",
+  "hsk_level": 2,
+  "unit_code": "2.1.1",
+  "target_word_id": 501,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "左边",
+        "right": "a la izquierda"
+      },
+      {
+        "left": "右边",
+        "right": "a la derecha"
+      },
+      {
+        "left": "左手",
+        "right": "la mano izquierda"
+      },
+      {
+        "left": "右手",
+        "right": "la mano derecha"
+      }
+    ]
+  },
+  "explanation": "«左» y «右» se combinan con «边» para formar lugares y también describen partes del cuerpo: «左手», «右手»."
+}

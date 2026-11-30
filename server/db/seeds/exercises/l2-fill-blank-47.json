@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-47",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.6.2",
+  "target_word_id": 327,
+  "prompt": {
+    "sentence": "这是我第一___来中国。",
+    "options": [
+      "次",
+      "个",
+      "本",
+      "位"
+    ],
+    "correct": "次"
+  },
+  "explanation": "«第一次» es la primera vez: es la primera vez que vengo a China."
+}

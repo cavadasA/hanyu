@@ -1,0 +1,25 @@
+{
+  "slug": "l2-reorder-47",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "2.7.6",
+  "target_word_id": 378,
+  "prompt": {
+    "words": [
+      "一",
+      "到家",
+      "就",
+      "我",
+      "给你打电话"
+    ],
+    "correct_order": [
+      "我",
+      "一",
+      "到家",
+      "就",
+      "给你打电话"
+    ],
+    "translation": "我一到家就给你打电话"
+  },
+  "explanation": "«一» va delante de la primera acción y «就» de la segunda: «我一到家就给你打电话», en cuanto llegue a casa te llamo."
+}

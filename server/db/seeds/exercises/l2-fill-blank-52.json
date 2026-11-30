@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-52",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.7.2",
+  "target_word_id": 478,
+  "prompt": {
+    "sentence": "明天你想和我们___去看电影吗？",
+    "options": [
+      "一起",
+      "一会儿",
+      "已经",
+      "一点儿"
+    ],
+    "correct": "一起"
+  },
+  "explanation": "«和我们一起去», ir con nosotros: «一起» va delante del verbo y dice que la acción se hace en compañía."
+}

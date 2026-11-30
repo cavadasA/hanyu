@@ -1,0 +1,23 @@
+{
+  "slug": "l2-reorder-55",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "2.10.1",
+  "target_word_id": 336,
+  "prompt": {
+    "words": [
+      "得",
+      "她",
+      "很好",
+      "唱"
+    ],
+    "correct_order": [
+      "她",
+      "唱",
+      "得",
+      "很好"
+    ],
+    "translation": "她唱得很好"
+  },
+  "explanation": "Verbo + «得» + valoración: «她唱得很好», canta muy bien."
+}

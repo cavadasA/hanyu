@@ -1,0 +1,18 @@
+{
+  "slug": "l2-multiple-choice-60",
+  "type": "multiple_choice",
+  "hsk_level": 2,
+  "unit_code": "2.7.2",
+  "target_word_id": 478,
+  "prompt": {
+    "question": "¿Cuál dice «estudio chino con mi amigo»?",
+    "options": [
+      "我跟朋友一起学习汉语。",
+      "我一起朋友学习汉语。",
+      "我学习汉语一起跟朋友。",
+      "一起我跟朋友学习汉语。"
+    ],
+    "correct": "我跟朋友一起学习汉语。"
+  },
+  "explanation": "Con quién se hace algo: «跟» + persona + «一起» + verbo. «一起» va justo antes del verbo."
+}

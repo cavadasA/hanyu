@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-61",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.7.6",
+  "target_word_id": 270,
+  "prompt": {
+    "sentence": "现在太忙了，我们明天___说吧。",
+    "options": [
+      "再",
+      "就",
+      "也",
+      "都"
+    ],
+    "correct": "再"
+  },
+  "explanation": "«再» deja algo para más adelante: ahora estamos muy ocupados, ya lo hablaremos mañana."
+}

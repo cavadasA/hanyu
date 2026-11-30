@@ -1,0 +1,18 @@
+{
+  "slug": "l2-multiple-choice-38",
+  "type": "multiple_choice",
+  "hsk_level": 2,
+  "unit_code": "2.3.1",
+  "target_word_id": 457,
+  "prompt": {
+    "question": "¿Con qué palabra se suele contestar a «为什么»?",
+    "options": [
+      "因为",
+      "所以",
+      "但是",
+      "还是"
+    ],
+    "correct": "因为"
+  },
+  "explanation": "A «为什么» se responde con «因为»: «因为我不舒服». «所以» introduce la consecuencia, no la causa."
+}

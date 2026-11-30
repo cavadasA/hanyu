@@ -1,0 +1,25 @@
+{
+  "slug": "l2-reorder-34",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "2.6.1",
+  "target_word_id": 366,
+  "prompt": {
+    "words": [
+      "间",
+      "我家",
+      "房间",
+      "有",
+      "三"
+    ],
+    "correct_order": [
+      "我家",
+      "有",
+      "三",
+      "间",
+      "房间"
+    ],
+    "translation": "我家有三间房间"
+  },
+  "explanation": "Número + «间» + «房间»: «我家有三间房间», mi casa tiene tres habitaciones."
+}

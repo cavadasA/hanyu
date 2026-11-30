@@ -1,0 +1,18 @@
+{
+  "slug": "l2-multiple-choice-53",
+  "type": "multiple_choice",
+  "hsk_level": 2,
+  "unit_code": "2.6.2",
+  "target_word_id": 327,
+  "prompt": {
+    "question": "¿Qué significa «我去过三次中国»?",
+    "options": [
+      "He ido a China tres veces.",
+      "Fui a China hace tres años.",
+      "Voy a China tres días.",
+      "Iré tres veces a China."
+    ],
+    "correct": "He ido a China tres veces."
+  },
+  "explanation": "«过» habla de una experiencia y «三次» cuenta las veces: he estado tres veces en China."
+}

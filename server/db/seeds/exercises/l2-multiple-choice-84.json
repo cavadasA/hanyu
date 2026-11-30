@@ -1,0 +1,18 @@
+{
+  "slug": "l2-multiple-choice-84",
+  "type": "multiple_choice",
+  "hsk_level": 2,
+  "unit_code": "2.10.1",
+  "target_word_id": 336,
+  "prompt": {
+    "question": "¿Qué significa «他汉语说得很好»?",
+    "options": [
+      "Habla chino muy bien.",
+      "Habla mucho chino.",
+      "Habla chino desde hace mucho.",
+      "Quiere hablar bien chino."
+    ],
+    "correct": "Habla chino muy bien."
+  },
+  "explanation": "Verbo + «得» + valoración dice cómo se hace algo: «说得很好», lo habla muy bien. El objeto, «汉语», se adelanta."
+}

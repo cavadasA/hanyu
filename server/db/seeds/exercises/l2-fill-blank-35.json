@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-35",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.2.3",
+  "target_word_id": 418,
+  "prompt": {
+    "sentence": "我每天早上都去外面___。",
+    "options": [
+      "跑步",
+      "帮忙",
+      "上网",
+      "考试"
+    ],
+    "correct": "跑步"
+  },
+  "explanation": "«跑步» es salir a correr: «去外面跑步», ir a correr fuera. «上网» se hace con el ordenador y «考试» es examinarse."
+}

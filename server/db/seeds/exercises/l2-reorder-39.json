@@ -1,0 +1,23 @@
+{
+  "slug": "l2-reorder-39",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "2.7.1",
+  "target_word_id": 72,
+  "prompt": {
+    "words": [
+      "好",
+      "今天",
+      "啊",
+      "热"
+    ],
+    "correct_order": [
+      "今天",
+      "好",
+      "热",
+      "啊"
+    ],
+    "translation": "今天好热啊"
+  },
+  "explanation": "Exclamación coloquial con «好» + adjetivo + «啊»: «今天好热啊！», ¡qué calor hace hoy!"
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-51",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.7.1",
+  "target_word_id": 72,
+  "prompt": {
+    "sentence": "这个菜___好吃啊！",
+    "options": [
+      "好",
+      "每",
+      "别",
+      "往"
+    ],
+    "correct": "好"
+  },
+  "explanation": "«好» delante de un adjetivo y «啊» al final forman una exclamación coloquial: ¡qué bueno está este plato!"
+}

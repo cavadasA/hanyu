@@ -1,0 +1,28 @@
+{
+  "slug": "l2-matching-18",
+  "type": "matching",
+  "hsk_level": 2,
+  "unit_code": "2.2.2",
+  "target_word_id": 385,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "可能",
+        "right": "quizá, posiblemente"
+      },
+      {
+        "left": "可以",
+        "right": "poder (permiso)"
+      },
+      {
+        "left": "能",
+        "right": "poder (capacidad)"
+      },
+      {
+        "left": "会",
+        "right": "saber; ir a"
+      }
+    ]
+  },
+  "explanation": "Los cuatro van delante de un verbo, pero «可能» es una suposición, «可以» da permiso, «能» habla de capacidad o circunstancias y «会», de habilidad o de futuro."
+}

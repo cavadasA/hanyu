@@ -1,0 +1,18 @@
+{
+  "slug": "l2-multiple-choice-89",
+  "type": "multiple_choice",
+  "hsk_level": 2,
+  "unit_code": "2.10.2",
+  "target_word_id": 491,
+  "prompt": {
+    "question": "¿Qué significa «门开着»?",
+    "options": [
+      "La puerta está abierta.",
+      "Abre la puerta.",
+      "La puerta se acaba de abrir.",
+      "La puerta estuvo abierta alguna vez."
+    ],
+    "correct": "La puerta está abierta."
+  },
+  "explanation": "«着» detrás del verbo describe un estado que dura: «门开着», la puerta está abierta."
+}

@@ -1,0 +1,23 @@
+{
+  "slug": "l2-reorder-42",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "2.7.3",
+  "target_word_id": 493,
+  "prompt": {
+    "words": [
+      "正",
+      "他",
+      "呢",
+      "上网"
+    ],
+    "correct_order": [
+      "他",
+      "正",
+      "上网",
+      "呢"
+    ],
+    "translation": "他正上网呢"
+  },
+  "explanation": "«正» delante del verbo, como «正在», indica una acción en curso, y «呢» la cierra: está navegando por internet."
+}

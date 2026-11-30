@@ -1,0 +1,18 @@
+{
+  "slug": "l2-multiple-choice-72",
+  "type": "multiple_choice",
+  "hsk_level": 2,
+  "unit_code": "2.7.7",
+  "target_word_id": 355,
+  "prompt": {
+    "question": "¿Qué significa «下雨了，我们还是在家吧»?",
+    "options": [
+      "Llueve; mejor nos quedamos en casa.",
+      "Llueve, pero salimos igual.",
+      "Llueva o no, da igual.",
+      "Ya ha dejado de llover."
+    ],
+    "correct": "Llueve; mejor nos quedamos en casa."
+  },
+  "explanation": "«还是…吧» presenta la opción que, pensándolo bien, parece mejor: llueve, así que mejor nos quedamos en casa."
+}

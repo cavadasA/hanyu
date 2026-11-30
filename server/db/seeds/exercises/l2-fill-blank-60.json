@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-60",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.7.6",
+  "target_word_id": 378,
+  "prompt": {
+    "sentence": "你喜欢___买吧，不贵。",
+    "options": [
+      "就",
+      "也",
+      "很",
+      "最"
+    ],
+    "correct": "就"
+  },
+  "explanation": "«就» enlaza una condición con su consecuencia: si te gusta, cómpralo. Va delante del segundo verbo."
+}

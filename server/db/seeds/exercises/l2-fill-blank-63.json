@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-63",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.8.1",
+  "target_word_id": 328,
+  "prompt": {
+    "sentence": "我们___九月开始上课。",
+    "options": [
+      "从",
+      "往",
+      "给",
+      "跟"
+    ],
+    "correct": "从"
+  },
+  "explanation": "«从» + tiempo marca desde cuándo: «从九月开始», a partir de septiembre. Suele ir con «开始»."
+}

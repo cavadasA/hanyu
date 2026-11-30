@@ -1,0 +1,28 @@
+{
+  "slug": "l2-matching-24",
+  "type": "matching",
+  "hsk_level": 2,
+  "unit_code": "2.3.2",
+  "target_word_id": 497,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "自己做",
+        "right": "hacerlo uno mismo"
+      },
+      {
+        "left": "自己的",
+        "right": "propio"
+      },
+      {
+        "left": "大家",
+        "right": "todos"
+      },
+      {
+        "left": "我们",
+        "right": "nosotros"
+      }
+    ]
+  },
+  "explanation": "«自己» señala al propio sujeto; «大家», a todo el grupo, y «我们», a los que hablan."
+}

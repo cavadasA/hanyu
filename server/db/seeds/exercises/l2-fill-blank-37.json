@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-37",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.3.1",
+  "target_word_id": 457,
+  "prompt": {
+    "sentence": "你___不去？——因为我很累。",
+    "options": [
+      "为什么",
+      "什么",
+      "怎么样",
+      "哪儿"
+    ],
+    "correct": "为什么"
+  },
+  "explanation": "La respuesta empieza con «因为», así que la pregunta era por la causa: «为什么不去？»."
+}

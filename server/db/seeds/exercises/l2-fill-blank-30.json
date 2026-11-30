@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-30",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "1.1",
+  "target_word_id": 406,
+  "prompt": {
+    "sentence": "天气很好，我们去___面走走吧。",
+    "options": [
+      "外",
+      "里",
+      "下",
+      "的"
+    ],
+    "correct": "外"
+  },
+  "explanation": "Con buen tiempo se sale a pasear fuera: «外面». «里面» sería dentro y «下面», debajo."
+}

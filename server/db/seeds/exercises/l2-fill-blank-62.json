@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-62",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.7.7",
+  "target_word_id": 355,
+  "prompt": {
+    "sentence": "太晚了，你___坐出租车回家吧。",
+    "options": [
+      "还是",
+      "但是",
+      "也",
+      "最"
+    ],
+    "correct": "还是"
+  },
+  "explanation": "«还是» + verbo + «吧» aconseja la mejor opción: es muy tarde, mejor vuelve en taxi."
+}

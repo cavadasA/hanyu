@@ -1,0 +1,18 @@
+{
+  "slug": "l2-multiple-choice-30",
+  "type": "multiple_choice",
+  "hsk_level": 2,
+  "unit_code": "2.1.1",
+  "target_word_id": 481,
+  "prompt": {
+    "question": "¿Qué significa «我家右边是一个药店»?",
+    "options": [
+      "A la derecha de mi casa hay una farmacia.",
+      "A la izquierda de mi casa hay una farmacia.",
+      "Mi casa está a la derecha de la farmacia.",
+      "Detrás de mi casa hay una farmacia."
+    ],
+    "correct": "A la derecha de mi casa hay una farmacia."
+  },
+  "explanation": "«我家右边» es a la derecha de mi casa; lo que hay allí va después de «是». La referencia va siempre primero."
+}

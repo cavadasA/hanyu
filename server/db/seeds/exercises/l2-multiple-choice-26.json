@@ -1,0 +1,18 @@
+{
+  "slug": "l2-multiple-choice-26",
+  "type": "multiple_choice",
+  "hsk_level": 2,
+  "unit_code": "1.1",
+  "target_word_id": 406,
+  "prompt": {
+    "question": "¿Qué significa «学校后面有一个商场»?",
+    "options": [
+      "Detrás de la escuela hay un centro comercial.",
+      "Delante de la escuela hay un centro comercial.",
+      "Dentro de la escuela hay un centro comercial.",
+      "La escuela está detrás del centro comercial."
+    ],
+    "correct": "Detrás de la escuela hay un centro comercial."
+  },
+  "explanation": "«后面» es detrás: «学校后面», detrás de la escuela. Se forma con «后» y el sufijo «面», igual que «前面», delante."
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-66",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.8.3",
+  "target_word_id": 348,
+  "prompt": {
+    "sentence": "你明天___我一起去商场吧。",
+    "options": [
+      "跟",
+      "比",
+      "给",
+      "往"
+    ],
+    "correct": "跟"
+  },
+  "explanation": "«跟» + persona + «一起» dice con quién se hace algo: «跟我一起去», ven conmigo."
+}

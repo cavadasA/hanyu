@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-40",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.3.2",
+  "target_word_id": 497,
+  "prompt": {
+    "sentence": "这是我___的房间，不是我哥哥的。",
+    "options": [
+      "自己",
+      "大家",
+      "每",
+      "别"
+    ],
+    "correct": "自己"
+  },
+  "explanation": "«我自己的房间», mi propia habitación: «自己» refuerza el posesivo y lo contrasta con el de otra persona."
+}

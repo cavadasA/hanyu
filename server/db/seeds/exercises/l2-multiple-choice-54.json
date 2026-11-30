@@ -1,0 +1,18 @@
+{
+  "slug": "l2-multiple-choice-54",
+  "type": "multiple_choice",
+  "hsk_level": 2,
+  "unit_code": "2.6.2",
+  "target_word_id": 327,
+  "prompt": {
+    "question": "¿Cómo preguntas «¿cuántas veces?»?",
+    "options": [
+      "几次？",
+      "几个？",
+      "几天？",
+      "几点？"
+    ],
+    "correct": "几次？"
+  },
+  "explanation": "«次» cuenta veces, así que la pregunta es «几次？». «几天» pregunta días y «几点», la hora."
+}

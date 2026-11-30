@@ -1,0 +1,21 @@
+{
+  "slug": "l2-reorder-22",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "2.1.1",
+  "target_word_id": 481,
+  "prompt": {
+    "words": [
+      "车站在",
+      "右边",
+      "我家"
+    ],
+    "correct_order": [
+      "车站在",
+      "我家",
+      "右边"
+    ],
+    "translation": "车站在我家右边"
+  },
+  "explanation": "Cosa + «在» + referencia + lugar: «车站在我家右边», la estación está a la derecha de mi casa."
+}

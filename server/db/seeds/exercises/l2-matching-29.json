@@ -1,0 +1,28 @@
+{
+  "slug": "l2-matching-29",
+  "type": "matching",
+  "hsk_level": 2,
+  "unit_code": "2.6.1",
+  "target_word_id": 311,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "一条路",
+        "right": "una calle"
+      },
+      {
+        "left": "一位老师",
+        "right": "un profesor"
+      },
+      {
+        "left": "一间教室",
+        "right": "un aula"
+      },
+      {
+        "left": "一包药",
+        "right": "un paquete de medicinas"
+      }
+    ]
+  },
+  "explanation": "«条» va con cosas largas, «位» con personas a las que se respeta, «间» con habitaciones y «包» con paquetes."
+}

@@ -1,0 +1,28 @@
+{
+  "slug": "l2-matching-27",
+  "type": "matching",
+  "hsk_level": 2,
+  "unit_code": "2.5",
+  "target_word_id": 452,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "一万",
+        "right": "10.000"
+      },
+      {
+        "left": "十万",
+        "right": "100.000"
+      },
+      {
+        "left": "一百万",
+        "right": "1.000.000"
+      },
+      {
+        "left": "一千",
+        "right": "1.000"
+      }
+    ]
+  },
+  "explanation": "El chino cuenta por grupos de cuatro cifras: «万» es 10.000, «十万» 100.000 y «一百万», un millón."
+}

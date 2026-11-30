@@ -1,0 +1,21 @@
+{
+  "slug": "l2-reorder-40",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "2.7.2",
+  "target_word_id": 478,
+  "prompt": {
+    "words": [
+      "我们一起",
+      "吃饭吧",
+      "去"
+    ],
+    "correct_order": [
+      "我们一起",
+      "去",
+      "吃饭吧"
+    ],
+    "translation": "我们一起去吃饭吧"
+  },
+  "explanation": "«一起» va delante de todo el grupo verbal: «我们一起去吃饭吧», vamos a comer juntos."
+}

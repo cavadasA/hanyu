@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-49",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.7.1",
+  "target_word_id": 500,
+  "prompt": {
+    "sentence": "我们家我___喜欢运动。",
+    "options": [
+      "最",
+      "很多",
+      "每",
+      "别"
+    ],
+    "correct": "最"
+  },
+  "explanation": "«最» señala al que más: en mi familia, al que más le gusta el deporte es a mí. Va delante del verbo «喜欢»."
+}

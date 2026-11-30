@@ -1,0 +1,28 @@
+{
+  "slug": "l2-matching-49",
+  "type": "matching",
+  "hsk_level": 2,
+  "unit_code": "6.3.5",
+  "target_word_id": 328,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "是昨天来的",
+        "right": "el momento"
+      },
+      {
+        "left": "是坐飞机来的",
+        "right": "la manera"
+      },
+      {
+        "left": "是跟朋友来的",
+        "right": "la compañía"
+      },
+      {
+        "left": "是从中国来的",
+        "right": "el origen"
+      }
+    ]
+  },
+  "explanation": "«是…的» destaca un detalle de algo ya pasado: cuándo, cómo, con quién o de dónde. Lo destacado va entre «是» y el verbo."
+}

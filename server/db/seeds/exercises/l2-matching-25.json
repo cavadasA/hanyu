@@ -1,0 +1,28 @@
+{
+  "slug": "l2-matching-25",
+  "type": "matching",
+  "hsk_level": 2,
+  "unit_code": "2.3.3",
+  "target_word_id": 494,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "这么好",
+        "right": "tan bueno"
+      },
+      {
+        "left": "这样做",
+        "right": "hacerlo así"
+      },
+      {
+        "left": "那么远",
+        "right": "tan lejos"
+      },
+      {
+        "left": "那样说",
+        "right": "decirlo de ese modo"
+      }
+    ]
+  },
+  "explanation": "«这么» y «那么» van delante de adjetivos: tan… «这样» y «那样» van delante de verbos: así, de ese modo."
+}

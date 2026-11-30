@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-71",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.9.2",
+  "target_word_id": 442,
+  "prompt": {
+    "sentence": "今天下雨，___我们不去踢足球了。",
+    "options": [
+      "所以",
+      "虽然",
+      "因为",
+      "但"
+    ],
+    "correct": "所以"
+  },
+  "explanation": "«所以» introduce la consecuencia de lo dicho antes: llueve, así que no vamos a jugar al fútbol."
+}

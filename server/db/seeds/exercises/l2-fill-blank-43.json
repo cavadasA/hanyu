@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-43",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.5",
+  "target_word_id": 452,
+  "prompt": {
+    "sentence": "这个手机一___块钱，太贵了。",
+    "options": [
+      "万",
+      "半",
+      "第",
+      "次"
+    ],
+    "correct": "万"
+  },
+  "explanation": "«一万块钱» son diez mil yuanes; por eso «太贵了». Los números grandes en chino se cuentan por «万»."
+}

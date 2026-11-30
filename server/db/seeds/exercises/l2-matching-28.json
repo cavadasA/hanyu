@@ -1,0 +1,28 @@
+{
+  "slug": "l2-matching-28",
+  "type": "matching",
+  "hsk_level": 2,
+  "unit_code": "2.5",
+  "target_word_id": 45,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "十多个",
+        "right": "más de diez"
+      },
+      {
+        "left": "一个多小时",
+        "right": "más de una hora"
+      },
+      {
+        "left": "二十多岁",
+        "right": "veintitantos años"
+      },
+      {
+        "left": "很多",
+        "right": "muchos"
+      }
+    ]
+  },
+  "explanation": "«多» detrás de un número significa «y pico»: va antes del clasificador con decenas y después con números menores que diez. «很多», solo, es «mucho»."
+}

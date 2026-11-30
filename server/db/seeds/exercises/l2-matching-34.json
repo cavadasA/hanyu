@@ -1,0 +1,28 @@
+{
+  "slug": "l2-matching-34",
+  "type": "matching",
+  "hsk_level": 2,
+  "unit_code": "2.7.2",
+  "target_word_id": 478,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "一起",
+        "right": "juntos"
+      },
+      {
+        "left": "一会儿",
+        "right": "un rato"
+      },
+      {
+        "left": "已经",
+        "right": "ya"
+      },
+      {
+        "left": "一点儿",
+        "right": "un poco"
+      }
+    ]
+  },
+  "explanation": "Son palabras que suenan parecido pero significan cosas distintas: compañía, un rato corto, algo ya pasado y una pequeña cantidad."
+}

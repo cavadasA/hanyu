@@ -1,0 +1,28 @@
+{
+  "slug": "l2-matching-35",
+  "type": "matching",
+  "hsk_level": 2,
+  "unit_code": "2.7.4",
+  "target_word_id": 374,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "经常",
+        "right": "a menudo"
+      },
+      {
+        "left": "有时候",
+        "right": "a veces"
+      },
+      {
+        "left": "每天",
+        "right": "todos los días"
+      },
+      {
+        "left": "第一次",
+        "right": "la primera vez"
+      }
+    ]
+  },
+  "explanation": "Todas dicen con qué frecuencia pasa algo y van delante del verbo."
+}

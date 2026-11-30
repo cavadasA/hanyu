@@ -1,0 +1,23 @@
+{
+  "slug": "l2-reorder-59",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "2.10.3",
+  "target_word_id": 305,
+  "prompt": {
+    "words": [
+      "啊",
+      "好看",
+      "这件衣服",
+      "真"
+    ],
+    "correct_order": [
+      "这件衣服",
+      "真",
+      "好看",
+      "啊"
+    ],
+    "translation": "这件衣服真好看啊"
+  },
+  "explanation": "Exclamación: sujeto + «真» + adjetivo + «啊»: «这件衣服真好看啊！», ¡qué bonita es esta ropa!"
+}

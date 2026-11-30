@@ -1,0 +1,23 @@
+{
+  "slug": "l2-reorder-58",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "2.10.2",
+  "target_word_id": 491,
+  "prompt": {
+    "words": [
+      "着",
+      "坐",
+      "他",
+      "在椅子上"
+    ],
+    "correct_order": [
+      "他",
+      "在椅子上",
+      "坐",
+      "着"
+    ],
+    "translation": "他在椅子上坐着"
+  },
+  "explanation": "Lugar + verbo + «着»: «他在椅子上坐着», está sentado en la silla."
+}

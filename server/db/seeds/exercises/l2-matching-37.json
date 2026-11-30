@@ -1,0 +1,28 @@
+{
+  "slug": "l2-matching-37",
+  "type": "matching",
+  "hsk_level": 2,
+  "unit_code": "2.7.5",
+  "target_word_id": 315,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "别走",
+        "right": "no te vayas"
+      },
+      {
+        "left": "别说了",
+        "right": "deja de hablar"
+      },
+      {
+        "left": "别忘了",
+        "right": "no te olvides"
+      },
+      {
+        "left": "别笑",
+        "right": "no te rías"
+      }
+    ]
+  },
+  "explanation": "Con «别» delante del verbo se pide que alguien no haga algo; con «了» al final, que deje de hacerlo."
+}

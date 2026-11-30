@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-42",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.3.3",
+  "target_word_id": 401,
+  "prompt": {
+    "sentence": "___个学生都有一本汉语书。",
+    "options": [
+      "每",
+      "这",
+      "那",
+      "哪"
+    ],
+    "correct": "每"
+  },
+  "explanation": "«每» + clasificador + sustantivo, con «都» delante del verbo: «每个学生都有…», cada estudiante tiene…"
+}

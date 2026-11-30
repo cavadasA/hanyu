@@ -1,0 +1,18 @@
+{
+  "slug": "l2-multiple-choice-65",
+  "type": "multiple_choice",
+  "hsk_level": 2,
+  "unit_code": "2.7.4",
+  "target_word_id": 374,
+  "prompt": {
+    "question": "¿Qué palabra indica más frecuencia?",
+    "options": [
+      "经常",
+      "有时候",
+      "不经常",
+      "第一次"
+    ],
+    "correct": "经常"
+  },
+  "explanation": "«经常» es a menudo; «有时候», a veces; «不经常», pocas veces, y «第一次» es la primera vez."
+}

@@ -1,0 +1,28 @@
+{
+  "slug": "l2-matching-48",
+  "type": "matching",
+  "hsk_level": 2,
+  "unit_code": "2.10.3",
+  "target_word_id": 144,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "你呢？",
+        "right": "¿y tú?"
+      },
+      {
+        "left": "你是学生吧？",
+        "right": "eres estudiante, ¿no?"
+      },
+      {
+        "left": "你是学生吗？",
+        "right": "¿eres estudiante?"
+      },
+      {
+        "left": "真好啊！",
+        "right": "¡qué bien!"
+      }
+    ]
+  },
+  "explanation": "«呢» devuelve la pregunta, «吧» pide confirmar algo que se supone, «吗» pregunta sin idea previa y «啊» añade emoción."
+}

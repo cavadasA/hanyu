@@ -1,0 +1,28 @@
+{
+  "slug": "l2-matching-36",
+  "type": "matching",
+  "hsk_level": 2,
+  "unit_code": "2.7.4",
+  "target_word_id": 374,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "我经常去",
+        "right": "voy a menudo"
+      },
+      {
+        "left": "我不经常去",
+        "right": "voy pocas veces"
+      },
+      {
+        "left": "我有时候去",
+        "right": "voy a veces"
+      },
+      {
+        "left": "我每天去",
+        "right": "voy cada día"
+      }
+    ]
+  },
+  "explanation": "La frecuencia cambia sólo con el adverbio que va delante del verbo; «不经常» es la forma suave de decir «pocas veces»."
+}

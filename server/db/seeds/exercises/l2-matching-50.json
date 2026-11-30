@@ -1,0 +1,28 @@
+{
+  "slug": "l2-matching-50",
+  "type": "matching",
+  "hsk_level": 2,
+  "unit_code": "6.3.5",
+  "target_word_id": 183,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "你是什么时候来的？",
+        "right": "昨天来的。"
+      },
+      {
+        "left": "你是怎么来的？",
+        "right": "坐出租车来的。"
+      },
+      {
+        "left": "你是跟谁来的？",
+        "right": "跟朋友来的。"
+      },
+      {
+        "left": "你是从哪儿来的？",
+        "right": "从中国来的。"
+      }
+    ]
+  },
+  "explanation": "En las respuestas con «是…的» se suele omitir «是», pero el «的» del final se mantiene."
+}

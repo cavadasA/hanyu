@@ -1,0 +1,18 @@
+{
+  "slug": "l2-multiple-choice-70",
+  "type": "multiple_choice",
+  "hsk_level": 2,
+  "unit_code": "2.7.6",
+  "target_word_id": 378,
+  "prompt": {
+    "question": "¿Qué indica «就» en «他八点就来了»?",
+    "options": [
+      "que llegó pronto, antes de lo esperado",
+      "que llegó tarde",
+      "que llegará a las ocho",
+      "que no ha llegado"
+    ],
+    "correct": "que llegó pronto, antes de lo esperado"
+  },
+  "explanation": "«就» delante del verbo puede indicar que algo ocurre antes o más rápido de lo esperado: ya a las ocho estaba aquí."
+}

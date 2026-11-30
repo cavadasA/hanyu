@@ -1,0 +1,28 @@
+{
+  "slug": "l2-matching-17",
+  "type": "matching",
+  "hsk_level": 2,
+  "unit_code": "2.1.1",
+  "target_word_id": 481,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "往左走",
+        "right": "ir hacia la izquierda"
+      },
+      {
+        "left": "往右走",
+        "right": "ir hacia la derecha"
+      },
+      {
+        "left": "在左边",
+        "right": "estar a la izquierda"
+      },
+      {
+        "left": "在右边",
+        "right": "estar a la derecha"
+      }
+    ]
+  },
+  "explanation": "«往» indica hacia dónde se va; «在», dónde se está. Los dos van delante de la dirección."
+}

@@ -1,0 +1,23 @@
+{
+  "slug": "l2-reorder-56",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "2.10.1",
+  "target_word_id": 337,
+  "prompt": {
+    "words": [
+      "地",
+      "笑了",
+      "高兴",
+      "他"
+    ],
+    "correct_order": [
+      "他",
+      "高兴",
+      "地",
+      "笑了"
+    ],
+    "translation": "他高兴地笑了"
+  },
+  "explanation": "Palabra de modo + «地» + verbo: «他高兴地笑了», sonrió contento."
+}

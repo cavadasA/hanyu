@@ -1,0 +1,18 @@
+{
+  "slug": "l2-multiple-choice-82",
+  "type": "multiple_choice",
+  "hsk_level": 2,
+  "unit_code": "2.9.1",
+  "target_word_id": 348,
+  "prompt": {
+    "question": "¿Qué diferencia hay entre «跟» y «和» al unir dos nombres?",
+    "options": [
+      "Ninguna importante: los dos significan «y».",
+      "«跟» es para cosas y «和», para personas.",
+      "«和» sólo se usa en preguntas.",
+      "«跟» une frases y «和», palabras."
+    ],
+    "correct": "Ninguna importante: los dos significan «y»."
+  },
+  "explanation": "Al unir dos nombres, «跟» y «和» significan lo mismo: «我跟你» es «我和你». «跟» es algo más coloquial."
+}

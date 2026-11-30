@@ -1,0 +1,28 @@
+{
+  "slug": "l2-matching-26",
+  "type": "matching",
+  "hsk_level": 2,
+  "unit_code": "2.3.3",
+  "target_word_id": 401,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "每天",
+        "right": "cada día"
+      },
+      {
+        "left": "每个人",
+        "right": "cada persona"
+      },
+      {
+        "left": "每年",
+        "right": "cada año"
+      },
+      {
+        "left": "每次",
+        "right": "cada vez"
+      }
+    ]
+  },
+  "explanation": "«每» significa «cada» y va delante de un clasificador o de palabras de tiempo: «每个人», «每天», «每年»."
+}

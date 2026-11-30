@@ -1,0 +1,28 @@
+{
+  "slug": "l2-matching-22",
+  "type": "matching",
+  "hsk_level": 2,
+  "unit_code": "2.3.1",
+  "target_word_id": 457,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "你为什么不来？",
+        "right": "因为我生病了。"
+      },
+      {
+        "left": "你怎么来的？",
+        "right": "坐出租车来的。"
+      },
+      {
+        "left": "你什么时候来？",
+        "right": "明天来。"
+      },
+      {
+        "left": "你和谁来？",
+        "right": "和朋友来。"
+      }
+    ]
+  },
+  "explanation": "Cada respuesta encaja con su interrogativo: «为什么» pide la causa, «怎么» la manera, «什么时候» el momento y «谁» la persona."
+}

@@ -1,0 +1,23 @@
+{
+  "slug": "l2-reorder-32",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "2.5",
+  "target_word_id": 452,
+  "prompt": {
+    "words": [
+      "有",
+      "三万",
+      "这个学校",
+      "学生"
+    ],
+    "correct_order": [
+      "这个学校",
+      "有",
+      "三万",
+      "学生"
+    ],
+    "translation": "这个学校有三万学生"
+  },
+  "explanation": "Lugar + «有» + número + sustantivo: «这个学校有三万学生», esta escuela tiene treinta mil alumnos. Con «万» se suele omitir el clasificador."
+}

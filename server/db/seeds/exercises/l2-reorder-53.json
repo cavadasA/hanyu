@@ -1,0 +1,23 @@
+{
+  "slug": "l2-reorder-53",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "2.8.4",
+  "target_word_id": 477,
+  "prompt": {
+    "words": [
+      "所以",
+      "我身体不舒服",
+      "不能去",
+      "因为"
+    ],
+    "correct_order": [
+      "因为",
+      "我身体不舒服",
+      "所以",
+      "不能去"
+    ],
+    "translation": "因为我身体不舒服所以不能去"
+  },
+  "explanation": "Causa con «因为» y consecuencia con «所以»: no me encuentro bien, así que no puedo ir."
+}

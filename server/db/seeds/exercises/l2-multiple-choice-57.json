@@ -1,0 +1,18 @@
+{
+  "slug": "l2-multiple-choice-57",
+  "type": "multiple_choice",
+  "hsk_level": 2,
+  "unit_code": "2.7.1",
+  "target_word_id": 72,
+  "prompt": {
+    "question": "¿Qué significa «今天好冷啊！»?",
+    "options": [
+      "¡Qué frío hace hoy!",
+      "Hoy hace buen tiempo.",
+      "Hoy hace un poco de frío.",
+      "¿Hace frío hoy?"
+    ],
+    "correct": "¡Qué frío hace hoy!"
+  },
+  "explanation": "Delante de un adjetivo, «好» puede ser un intensificador coloquial: «好冷», qué frío. Aquí no significa «bueno»."
+}

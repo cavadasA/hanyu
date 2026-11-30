@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-70",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.9.1",
+  "target_word_id": 348,
+  "prompt": {
+    "sentence": "爸爸___妈妈今天都不在家。",
+    "options": [
+      "跟",
+      "也",
+      "还",
+      "往"
+    ],
+    "correct": "跟"
+  },
+  "explanation": "«跟» une los dos sujetos, y «都» dice que ninguno de los dos está hoy en casa."
+}

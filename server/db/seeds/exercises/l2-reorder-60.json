@@ -1,0 +1,23 @@
+{
+  "slug": "l2-reorder-60",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "2.10.3",
+  "target_word_id": 2,
+  "prompt": {
+    "words": [
+      "吧",
+      "我们",
+      "走",
+      "快"
+    ],
+    "correct_order": [
+      "我们",
+      "快",
+      "走",
+      "吧"
+    ],
+    "translation": "我们快走吧"
+  },
+  "explanation": "«吧» al final de una propuesta la suaviza: «我们快走吧», vámonos rápido."
+}

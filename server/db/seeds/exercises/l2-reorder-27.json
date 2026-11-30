@@ -1,0 +1,21 @@
+{
+  "slug": "l2-reorder-27",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "2.3.1",
+  "target_word_id": 457,
+  "prompt": {
+    "words": [
+      "你为什么",
+      "汉语",
+      "学习"
+    ],
+    "correct_order": [
+      "你为什么",
+      "学习",
+      "汉语"
+    ],
+    "translation": "你为什么学习汉语"
+  },
+  "explanation": "«为什么» va normalmente detrás del sujeto y delante del verbo: «你为什么学习汉语？», ¿por qué estudias chino?"
+}

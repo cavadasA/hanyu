@@ -1,0 +1,28 @@
+{
+  "slug": "l2-matching-21",
+  "type": "matching",
+  "hsk_level": 2,
+  "unit_code": "2.3.1",
+  "target_word_id": 457,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "为什么",
+        "right": "por qué"
+      },
+      {
+        "left": "因为",
+        "right": "porque"
+      },
+      {
+        "left": "所以",
+        "right": "por eso"
+      },
+      {
+        "left": "怎么",
+        "right": "cómo"
+      }
+    ]
+  },
+  "explanation": "«为什么» pregunta la causa y «因为» la da; «所以» saca la consecuencia; «怎么» pregunta la manera."
+}

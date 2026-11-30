@@ -1,0 +1,23 @@
+{
+  "slug": "l2-reorder-33",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "2.5",
+  "target_word_id": 45,
+  "prompt": {
+    "words": [
+      "十多",
+      "我们班",
+      "有",
+      "个外国学生"
+    ],
+    "correct_order": [
+      "我们班",
+      "有",
+      "十多",
+      "个外国学生"
+    ],
+    "translation": "我们班有十多个外国学生"
+  },
+  "explanation": "Con números redondos, «多» va entre el número y el clasificador: «十多个», más de diez."
+}

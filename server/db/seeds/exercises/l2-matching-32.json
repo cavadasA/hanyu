@@ -1,0 +1,28 @@
+{
+  "slug": "l2-matching-32",
+  "type": "matching",
+  "hsk_level": 2,
+  "unit_code": "2.7.1",
+  "target_word_id": 500,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "很高",
+        "right": "alto"
+      },
+      {
+        "left": "太高了",
+        "right": "demasiado alto"
+      },
+      {
+        "left": "最高",
+        "right": "el más alto"
+      },
+      {
+        "left": "好高啊",
+        "right": "¡qué alto!"
+      }
+    ]
+  },
+  "explanation": "Cada adverbio da un grado distinto: «很» es neutro, «太…了» expresa exceso, «最» el máximo y «好…啊», una exclamación."
+}

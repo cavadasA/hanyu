@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-69",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.9.1",
+  "target_word_id": 348,
+  "prompt": {
+    "sentence": "桌子上有一本书___一个本子。",
+    "options": [
+      "跟",
+      "也",
+      "都",
+      "还"
+    ],
+    "correct": "跟"
+  },
+  "explanation": "«跟» une dos sustantivos, como «和»: un libro y un cuaderno. «也», «都» y «还» van delante de verbos."
+}

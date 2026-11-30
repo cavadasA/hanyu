@@ -1,0 +1,18 @@
+{
+  "slug": "l2-multiple-choice-40",
+  "type": "multiple_choice",
+  "hsk_level": 2,
+  "unit_code": "2.3.1",
+  "target_word_id": 457,
+  "prompt": {
+    "question": "¿Qué responde mejor a «你为什么学习汉语？»?",
+    "options": [
+      "因为我想去中国工作。",
+      "所以我想去中国工作。",
+      "但是我想去中国工作。",
+      "还是我想去中国工作。"
+    ],
+    "correct": "因为我想去中国工作。"
+  },
+  "explanation": "La causa se presenta con «因为». «所以» es «por eso», «但是» «pero» y «还是» «o», que no responden a «为什么»."
+}

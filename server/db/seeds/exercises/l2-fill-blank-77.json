@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-77",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.10.3",
+  "target_word_id": 305,
+  "prompt": {
+    "sentence": "这里的花真漂亮___！",
+    "options": [
+      "啊",
+      "吗",
+      "过",
+      "着"
+    ],
+    "correct": "啊"
+  },
+  "explanation": "«啊» cierra exclamaciones y les da emoción: ¡qué bonitas son las flores de aquí!"
+}

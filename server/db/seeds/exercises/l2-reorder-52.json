@@ -1,0 +1,23 @@
+{
+  "slug": "l2-reorder-52",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "2.8.3",
+  "target_word_id": 313,
+  "prompt": {
+    "words": [
+      "姐姐比",
+      "大",
+      "我",
+      "三岁"
+    ],
+    "correct_order": [
+      "姐姐比",
+      "我",
+      "大",
+      "三岁"
+    ],
+    "translation": "姐姐比我大三岁"
+  },
+  "explanation": "En las comparaciones, la diferencia va detrás del adjetivo: «姐姐比我大三岁», mi hermana es tres años mayor que yo."
+}

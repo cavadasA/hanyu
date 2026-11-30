@@ -1,0 +1,25 @@
+{
+  "slug": "l2-reorder-37",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "2.6.2",
+  "target_word_id": 327,
+  "prompt": {
+    "words": [
+      "第一次",
+      "是",
+      "这",
+      "我",
+      "吃饺子"
+    ],
+    "correct_order": [
+      "这",
+      "是",
+      "我",
+      "第一次",
+      "吃饺子"
+    ],
+    "translation": "这是我第一次吃饺子"
+  },
+  "explanation": "«这是我第一次…» presenta una primera experiencia: es la primera vez que como jiaozi."
+}

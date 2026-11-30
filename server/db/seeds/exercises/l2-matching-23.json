@@ -1,0 +1,28 @@
+{
+  "slug": "l2-matching-23",
+  "type": "matching",
+  "hsk_level": 2,
+  "unit_code": "2.3.2",
+  "target_word_id": 497,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "我自己",
+        "right": "yo mismo"
+      },
+      {
+        "left": "你自己",
+        "right": "tú mismo"
+      },
+      {
+        "left": "他自己",
+        "right": "él mismo"
+      },
+      {
+        "left": "我们自己",
+        "right": "nosotros mismos"
+      }
+    ]
+  },
+  "explanation": "«自己» se pone detrás de cualquier pronombre para decir «mismo»: «我自己», «我们自己»."
+}

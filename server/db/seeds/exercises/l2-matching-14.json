@@ -1,0 +1,28 @@
+{
+  "slug": "l2-matching-14",
+  "type": "matching",
+  "hsk_level": 2,
+  "unit_code": "1.1",
+  "target_word_id": 406,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "前面",
+        "right": "delante"
+      },
+      {
+        "left": "后面",
+        "right": "detrás"
+      },
+      {
+        "left": "旁边",
+        "right": "al lado"
+      },
+      {
+        "left": "下面",
+        "right": "debajo"
+      }
+    ]
+  },
+  "explanation": "Los sustantivos de lugar se forman con una posición y un sufijo, «面» o «边». «旁边», al lado, sólo se dice con «边»."
+}

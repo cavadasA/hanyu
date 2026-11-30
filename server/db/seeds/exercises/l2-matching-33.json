@@ -1,0 +1,28 @@
+{
+  "slug": "l2-matching-33",
+  "type": "matching",
+  "hsk_level": 2,
+  "unit_code": "2.7.2",
+  "target_word_id": 478,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "一起",
+        "right": "juntos"
+      },
+      {
+        "left": "一起去",
+        "right": "ir juntos"
+      },
+      {
+        "left": "跟我一起",
+        "right": "conmigo"
+      },
+      {
+        "left": "一起吃饭",
+        "right": "comer juntos"
+      }
+    ]
+  },
+  "explanation": "«一起» siempre va delante del verbo; con «跟» + persona dice con quién: «跟我一起»."
+}

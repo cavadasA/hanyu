@@ -1,0 +1,23 @@
+{
+  "slug": "l2-reorder-44",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "2.7.4",
+  "target_word_id": 374,
+  "prompt": {
+    "words": [
+      "不",
+      "经常",
+      "他",
+      "生病"
+    ],
+    "correct_order": [
+      "他",
+      "不",
+      "经常",
+      "生病"
+    ],
+    "translation": "他不经常生病"
+  },
+  "explanation": "«不» va delante de «经常»: «他不经常生病», no se pone enfermo a menudo."
+}

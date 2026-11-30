@@ -1,0 +1,23 @@
+{
+  "slug": "l2-reorder-30",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "2.3.3",
+  "target_word_id": 492,
+  "prompt": {
+    "words": [
+      "这么",
+      "天气",
+      "好",
+      "今天"
+    ],
+    "correct_order": [
+      "今天",
+      "天气",
+      "这么",
+      "好"
+    ],
+    "translation": "今天天气这么好"
+  },
+  "explanation": "«这么» + adjetivo expresa sorpresa o énfasis: «今天天气这么好», ¡qué buen tiempo hace hoy!"
+}

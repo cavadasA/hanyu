@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-54",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.7.3",
+  "target_word_id": 475,
+  "prompt": {
+    "sentence": "我___吃过饭了，你吃吧。",
+    "options": [
+      "已经",
+      "快要",
+      "正",
+      "还"
+    ],
+    "correct": "已经"
+  },
+  "explanation": "«已经…了» dice que algo ya ha ocurrido: ya he comido, come tú. «快要» anunciaría algo inminente."
+}

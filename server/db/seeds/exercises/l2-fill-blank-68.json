@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-68",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.8.4",
+  "target_word_id": 477,
+  "prompt": {
+    "sentence": "因为路上车很多，___我来晚了。",
+    "options": [
+      "所以",
+      "因为",
+      "但是",
+      "还是"
+    ],
+    "correct": "所以"
+  },
+  "explanation": "«因为…所以…»: la causa va con «因为» y la consecuencia con «所以». Había mucho tráfico, así que llegué tarde."
+}

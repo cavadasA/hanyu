@@ -1,0 +1,23 @@
+{
+  "slug": "l2-reorder-26",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "2.2.3",
+  "target_word_id": 485,
+  "prompt": {
+    "words": [
+      "去",
+      "游泳",
+      "我们",
+      "吧"
+    ],
+    "correct_order": [
+      "我们",
+      "去",
+      "游泳",
+      "吧"
+    ],
+    "translation": "我们去游泳吧"
+  },
+  "explanation": "Con «去» + actividad se propone ir a hacer algo, y «吧» lo suaviza: «我们去游泳吧», vamos a nadar."
+}

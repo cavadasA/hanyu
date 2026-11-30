@@ -1,0 +1,25 @@
+{
+  "slug": "l2-reorder-38",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "2.7.1",
+  "target_word_id": 500,
+  "prompt": {
+    "words": [
+      "最",
+      "这个",
+      "饭馆的",
+      "菜",
+      "好吃"
+    ],
+    "correct_order": [
+      "这个",
+      "饭馆的",
+      "菜",
+      "最",
+      "好吃"
+    ],
+    "translation": "这个饭馆的菜最好吃"
+  },
+  "explanation": "«最» va justo delante del adjetivo: «最好吃», el más rico. El sujeto, «这个饭馆的菜», va delante."
+}

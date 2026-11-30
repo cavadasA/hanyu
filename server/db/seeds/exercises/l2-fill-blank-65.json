@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-65",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.8.3",
+  "target_word_id": 61,
+  "prompt": {
+    "sentence": "我___你打电话，你没有听见吗？",
+    "options": [
+      "给",
+      "比",
+      "从",
+      "往"
+    ],
+    "correct": "给"
+  },
+  "explanation": "«给» + persona introduce a quién se dirige la acción: «给你打电话», llamarte por teléfono."
+}

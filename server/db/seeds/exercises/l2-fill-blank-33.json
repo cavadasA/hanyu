@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-33",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.1.1",
+  "target_word_id": 501,
+  "prompt": {
+    "sentence": "从这儿往___走，就是车站。",
+    "options": [
+      "左",
+      "最",
+      "从",
+      "的"
+    ],
+    "correct": "左"
+  },
+  "explanation": "«往» + dirección: «往左走», ir hacia la izquierda. Detrás de «往» va una dirección, no «最» ni «的»."
+}

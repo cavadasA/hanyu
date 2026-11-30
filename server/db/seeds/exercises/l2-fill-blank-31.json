@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-31",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "1.1",
+  "target_word_id": 406,
+  "prompt": {
+    "sentence": "你的手机在桌子上___。",
+    "options": [
+      "面",
+      "们",
+      "个",
+      "家"
+    ],
+    "correct": "面"
+  },
+  "explanation": "Detrás de una posición, como «上», el sufijo «面» forma el sustantivo de lugar: «桌子上面», encima de la mesa. «们» es el plural de las personas."
+}

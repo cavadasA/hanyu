@@ -1,0 +1,18 @@
+{
+  "slug": "l2-multiple-choice-78",
+  "type": "multiple_choice",
+  "hsk_level": 2,
+  "unit_code": "2.8.3",
+  "target_word_id": 348,
+  "prompt": {
+    "question": "¿Qué significa «我跟他说了这件事»?",
+    "options": [
+      "Le he contado esto a él.",
+      "Él me ha contado esto.",
+      "No he dicho nada.",
+      "Hemos hablado de él."
+    ],
+    "correct": "Le he contado esto a él."
+  },
+  "explanation": "«跟» + persona + «说» es contarle algo a alguien: «跟他说了», se lo he dicho. Va delante del verbo."
+}

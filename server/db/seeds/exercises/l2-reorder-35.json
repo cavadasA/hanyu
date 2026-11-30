@@ -1,0 +1,23 @@
+{
+  "slug": "l2-reorder-35",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "2.6.1",
+  "target_word_id": 446,
+  "prompt": {
+    "words": [
+      "买了",
+      "两条",
+      "鱼",
+      "妈妈"
+    ],
+    "correct_order": [
+      "妈妈",
+      "买了",
+      "两条",
+      "鱼"
+    ],
+    "translation": "妈妈买了两条鱼"
+  },
+  "explanation": "Los peces se cuentan con «条»: «两条鱼». Número + clasificador + sustantivo, detrás del verbo."
+}

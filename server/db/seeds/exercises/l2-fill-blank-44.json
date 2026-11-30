@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-44",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.5",
+  "target_word_id": 45,
+  "prompt": {
+    "sentence": "我等了他一个___小时。",
+    "options": [
+      "多",
+      "万",
+      "第",
+      "每"
+    ],
+    "correct": "多"
+  },
+  "explanation": "«一个多小时» es más de una hora: con números menores que diez, «多» va detrás del clasificador."
+}

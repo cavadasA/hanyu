@@ -1,0 +1,28 @@
+{
+  "slug": "l2-matching-31",
+  "type": "matching",
+  "hsk_level": 2,
+  "unit_code": "2.6.2",
+  "target_word_id": 327,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "几次",
+        "right": "¿cuántas veces?"
+      },
+      {
+        "left": "几天",
+        "right": "¿cuántos días?"
+      },
+      {
+        "left": "几个",
+        "right": "¿cuántos?"
+      },
+      {
+        "left": "几点",
+        "right": "¿qué hora?"
+      }
+    ]
+  },
+  "explanation": "«几» pregunta un número pequeño; la palabra de detrás dice qué se cuenta: veces, días, cosas u horas."
+}

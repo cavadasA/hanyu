@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-34",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.2.2",
+  "target_word_id": 385,
+  "prompt": {
+    "sentence": "他今天没有来上课，___生病了。",
+    "options": [
+      "可能",
+      "可以",
+      "能",
+      "会"
+    ],
+    "correct": "可能"
+  },
+  "explanation": "Para hacer una suposición se usa «可能»: quizá esté enfermo. «可以» es permiso y «能», capacidad; ninguno sirve para suponer."
+}

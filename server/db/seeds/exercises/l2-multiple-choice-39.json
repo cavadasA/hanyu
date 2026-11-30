@@ -1,0 +1,18 @@
+{
+  "slug": "l2-multiple-choice-39",
+  "type": "multiple_choice",
+  "hsk_level": 2,
+  "unit_code": "2.3.1",
+  "target_word_id": 457,
+  "prompt": {
+    "question": "¿Cuál pregunta «¿por qué llegas tarde?»?",
+    "options": [
+      "你为什么来晚了？",
+      "为什么你来了晚？",
+      "你来晚为什么了？",
+      "你为什么了来晚？"
+    ],
+    "correct": "你为什么来晚了？"
+  },
+  "explanation": "«为什么» va delante del verbo: «你为什么来晚了？». «来晚了» es llegar tarde."
+}

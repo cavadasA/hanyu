@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-55",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.7.4",
+  "target_word_id": 374,
+  "prompt": {
+    "sentence": "他很喜欢运动，___去打篮球。",
+    "options": [
+      "经常",
+      "已经",
+      "最",
+      "每"
+    ],
+    "correct": "经常"
+  },
+  "explanation": "Si le gusta el deporte, juega al baloncesto a menudo: «经常» delante del verbo indica frecuencia."
+}

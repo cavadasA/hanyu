@@ -1,0 +1,21 @@
+{
+  "slug": "l2-reorder-24",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "2.2.2",
+  "target_word_id": 385,
+  "prompt": {
+    "words": [
+      "可能",
+      "下雪",
+      "今天晚上"
+    ],
+    "correct_order": [
+      "今天晚上",
+      "可能",
+      "下雪"
+    ],
+    "translation": "今天晚上可能下雪"
+  },
+  "explanation": "«可能» va delante del verbo: «今天晚上可能下雪», puede que esta noche nieve. El tiempo abre la frase."
+}

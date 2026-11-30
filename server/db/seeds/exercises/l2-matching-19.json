@@ -1,0 +1,28 @@
+{
+  "slug": "l2-matching-19",
+  "type": "matching",
+  "hsk_level": 2,
+  "unit_code": "2.2.3",
+  "target_word_id": 447,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "跑步",
+        "right": "correr"
+      },
+      {
+        "left": "游泳",
+        "right": "nadar"
+      },
+      {
+        "left": "跳舞",
+        "right": "bailar"
+      },
+      {
+        "left": "踢足球",
+        "right": "jugar al fútbol"
+      }
+    ]
+  },
+  "explanation": "Son actividades de tiempo libre. Las tres primeras son verbo + objeto; con «足球» se usa el verbo «踢», dar patadas."
+}

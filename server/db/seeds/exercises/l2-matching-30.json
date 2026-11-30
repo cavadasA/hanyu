@@ -1,0 +1,28 @@
+{
+  "slug": "l2-matching-30",
+  "type": "matching",
+  "hsk_level": 2,
+  "unit_code": "2.6.2",
+  "target_word_id": 327,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "一次",
+        "right": "una vez"
+      },
+      {
+        "left": "两次",
+        "right": "dos veces"
+      },
+      {
+        "left": "第一次",
+        "right": "la primera vez"
+      },
+      {
+        "left": "每次",
+        "right": "cada vez"
+      }
+    ]
+  },
+  "explanation": "«次» cuenta las veces que ocurre algo. Con «第» forma ordinales y con «每», «cada vez»."
+}

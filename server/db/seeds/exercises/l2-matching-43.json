@@ -1,0 +1,28 @@
+{
+  "slug": "l2-matching-43",
+  "type": "matching",
+  "hsk_level": 2,
+  "unit_code": "2.9.1",
+  "target_word_id": 348,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "我跟你",
+        "right": "tú y yo"
+      },
+      {
+        "left": "茶跟咖啡",
+        "right": "té y café"
+      },
+      {
+        "left": "爸爸跟妈妈",
+        "right": "papá y mamá"
+      },
+      {
+        "left": "书跟本子",
+        "right": "libros y cuadernos"
+      }
+    ]
+  },
+  "explanation": "«跟» une nombres igual que «和», y en español se traduce por «y»."
+}

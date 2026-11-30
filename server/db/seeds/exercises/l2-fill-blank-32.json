@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-32",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.1.1",
+  "target_word_id": 481,
+  "prompt": {
+    "sentence": "洗手间不在左边，在___边。",
+    "options": [
+      "右",
+      "的",
+      "在",
+      "是"
+    ],
+    "correct": "右"
+  },
+  "explanation": "Lo contrario de «左边» es «右边»: si no está a la izquierda, está a la derecha."
+}

@@ -1,0 +1,28 @@
+{
+  "slug": "l2-matching-15",
+  "type": "matching",
+  "hsk_level": 2,
+  "unit_code": "1.1",
+  "target_word_id": 406,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "门口",
+        "right": "la entrada"
+      },
+      {
+        "left": "里面",
+        "right": "dentro"
+      },
+      {
+        "left": "外面",
+        "right": "fuera"
+      },
+      {
+        "left": "上面",
+        "right": "encima"
+      }
+    ]
+  },
+  "explanation": "«门口» es la boca de la puerta, la entrada; los otros tres llevan el sufijo «面» detrás de una posición."
+}

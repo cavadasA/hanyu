@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-57",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.7.5",
+  "target_word_id": 315,
+  "prompt": {
+    "sentence": "外面很冷，你___出去了。",
+    "options": [
+      "别",
+      "没有",
+      "不是",
+      "没意思"
+    ],
+    "correct": "别"
+  },
+  "explanation": "«别…了» desaconseja algo: hace frío, no salgas. «没有» negaría un hecho pasado."
+}

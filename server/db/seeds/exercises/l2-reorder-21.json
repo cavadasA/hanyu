@@ -1,0 +1,23 @@
+{
+  "slug": "l2-reorder-21",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "1.1",
+  "target_word_id": 406,
+  "prompt": {
+    "words": [
+      "在",
+      "里面",
+      "教室",
+      "老师"
+    ],
+    "correct_order": [
+      "老师",
+      "在",
+      "教室",
+      "里面"
+    ],
+    "translation": "老师在教室里面"
+  },
+  "explanation": "Persona + «在» + lugar: «老师在教室里面», el profesor está dentro de la clase. «里面» va detrás de «教室»."
+}

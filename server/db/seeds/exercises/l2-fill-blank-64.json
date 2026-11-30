@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-64",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.8.1",
+  "target_word_id": 328,
+  "prompt": {
+    "sentence": "你是___哪儿来的？",
+    "options": [
+      "从",
+      "往",
+      "在",
+      "给"
+    ],
+    "correct": "从"
+  },
+  "explanation": "Para preguntar el origen: «从哪儿来？», ¿de dónde vienes? Con «是…的» se pregunta por algo ya ocurrido."
+}

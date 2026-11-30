@@ -1,0 +1,21 @@
+{
+  "slug": "l2-reorder-25",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "2.2.3",
+  "target_word_id": 310,
+  "prompt": {
+    "words": [
+      "我的",
+      "他帮了",
+      "忙"
+    ],
+    "correct_order": [
+      "他帮了",
+      "我的",
+      "忙"
+    ],
+    "translation": "他帮了我的忙"
+  },
+  "explanation": "En «帮忙», la persona ayudada se mete en medio con «的»: «帮了我的忙», me ha ayudado. «了» va detrás de «帮»."
+}

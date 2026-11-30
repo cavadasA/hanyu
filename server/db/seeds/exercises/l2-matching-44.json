@@ -1,0 +1,28 @@
+{
+  "slug": "l2-matching-44",
+  "type": "matching",
+  "hsk_level": 2,
+  "unit_code": "2.10.1",
+  "target_word_id": 336,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "说得很好",
+        "right": "lo dice muy bien"
+      },
+      {
+        "left": "慢慢地说",
+        "right": "decirlo despacio"
+      },
+      {
+        "left": "我的书",
+        "right": "mi libro"
+      },
+      {
+        "left": "跑得很快",
+        "right": "corre muy rápido"
+      }
+    ]
+  },
+  "explanation": "«得» va detrás del verbo y lo valora; «地» va delante y dice la manera; «的» va delante de un sustantivo."
+}

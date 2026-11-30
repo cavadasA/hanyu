@@ -1,0 +1,23 @@
+{
+  "slug": "l2-reorder-41",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "2.7.2",
+  "target_word_id": 478,
+  "prompt": {
+    "words": [
+      "你跟",
+      "一起",
+      "我",
+      "去吗"
+    ],
+    "correct_order": [
+      "你跟",
+      "我",
+      "一起",
+      "去吗"
+    ],
+    "translation": "你跟我一起去吗"
+  },
+  "explanation": "El orden es sujeto + «跟» + persona + «一起» + verbo: «你跟我一起去吗？», ¿vienes conmigo?"
+}

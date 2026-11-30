@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-74",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.10.2",
+  "target_word_id": 351,
+  "prompt": {
+    "sentence": "这个电影我看___，很有意思。",
+    "options": [
+      "过",
+      "着",
+      "得",
+      "地"
+    ],
+    "correct": "过"
+  },
+  "explanation": "«看过» es haberla visto ya: hablo de una experiencia, por eso «过»."
+}

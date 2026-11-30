@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-59",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.7.6",
+  "target_word_id": 378,
+  "prompt": {
+    "sentence": "你等一会儿，我十分钟___回来。",
+    "options": [
+      "就",
+      "也",
+      "都",
+      "最"
+    ],
+    "correct": "就"
+  },
+  "explanation": "«就» detrás de una cantidad de tiempo subraya que es poco: vuelvo en sólo diez minutos."
+}

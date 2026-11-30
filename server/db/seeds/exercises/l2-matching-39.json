@@ -1,0 +1,28 @@
+{
+  "slug": "l2-matching-39",
+  "type": "matching",
+  "hsk_level": 2,
+  "unit_code": "2.7.6",
+  "target_word_id": 378,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "一…就…",
+        "right": "en cuanto…"
+      },
+      {
+        "left": "就",
+        "right": "enseguida; justo"
+      },
+      {
+        "left": "再",
+        "right": "otra vez; luego"
+      },
+      {
+        "left": "也",
+        "right": "también"
+      }
+    ]
+  },
+  "explanation": "«就» une una acción con la que llega en seguida; «再» deja algo para después o lo repite; «也» suma."
+}

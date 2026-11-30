@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-45",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.6.1",
+  "target_word_id": 446,
+  "prompt": {
+    "sentence": "我家门口有一___路，路上有很多车。",
+    "options": [
+      "条",
+      "位",
+      "间",
+      "包"
+    ],
+    "correct": "条"
+  },
+  "explanation": "«条» va con cosas largas y estrechas, como calles, ríos o peces: «一条路»."
+}

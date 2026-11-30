@@ -1,0 +1,21 @@
+{
+  "slug": "l2-reorder-46",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "2.7.5",
+  "target_word_id": 315,
+  "prompt": {
+    "words": [
+      "了",
+      "别",
+      "笑"
+    ],
+    "correct_order": [
+      "别",
+      "笑",
+      "了"
+    ],
+    "translation": "别笑了"
+  },
+  "explanation": "«别» + verbo + «了» pide que alguien pare: «别笑了», deja de reírte."
+}

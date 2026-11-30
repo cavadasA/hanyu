@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-41",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.3.3",
+  "target_word_id": 494,
+  "prompt": {
+    "sentence": "这个字要___写，你看。",
+    "options": [
+      "这样",
+      "这些",
+      "这里",
+      "这个"
+    ],
+    "correct": "这样"
+  },
+  "explanation": "«这样» delante del verbo dice cómo se hace algo: así, de esta manera. «这里» es un lugar y «这个» señala una cosa."
+}

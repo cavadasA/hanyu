@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-53",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.7.2",
+  "target_word_id": 478,
+  "prompt": {
+    "sentence": "我和妹妹___住在一个房间。",
+    "options": [
+      "一起",
+      "最",
+      "每",
+      "往"
+    ],
+    "correct": "一起"
+  },
+  "explanation": "«一起住» es vivir juntos: mi hermana y yo compartimos habitación."
+}

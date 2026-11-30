@@ -1,0 +1,23 @@
+{
+  "slug": "l2-reorder-61",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "6.3.5",
+  "target_word_id": 170,
+  "prompt": {
+    "words": [
+      "是",
+      "他",
+      "一个人",
+      "来的"
+    ],
+    "correct_order": [
+      "他",
+      "是",
+      "一个人",
+      "来的"
+    ],
+    "translation": "他是一个人来的"
+  },
+  "explanation": "Se forma con «是» + lo destacado + verbo + «的»: «他是一个人来的», vino solo."
+}

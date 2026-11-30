@@ -1,0 +1,28 @@
+{
+  "slug": "l2-matching-20",
+  "type": "matching",
+  "hsk_level": 2,
+  "unit_code": "2.2.3",
+  "target_word_id": 418,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "帮忙",
+        "right": "ayudar"
+      },
+      {
+        "left": "帮了我一个忙",
+        "right": "me hizo un favor"
+      },
+      {
+        "left": "帮帮忙",
+        "right": "ayúdame, por favor"
+      },
+      {
+        "left": "帮我",
+        "right": "ayudarme"
+      }
+    ]
+  },
+  "explanation": "«帮» admite objeto, «帮我»; «帮忙» no, y la persona se mete en medio: «帮了我一个忙»."
+}

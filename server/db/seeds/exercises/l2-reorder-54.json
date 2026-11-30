@@ -1,0 +1,23 @@
+{
+  "slug": "l2-reorder-54",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "2.9.1",
+  "target_word_id": 348,
+  "prompt": {
+    "words": [
+      "我跟",
+      "是",
+      "他",
+      "好朋友"
+    ],
+    "correct_order": [
+      "我跟",
+      "他",
+      "是",
+      "好朋友"
+    ],
+    "translation": "我跟他是好朋友"
+  },
+  "explanation": "«跟» une a las dos personas del sujeto: «我跟他», él y yo. Lo que se dice de ellas va después: «是好朋友»."
+}

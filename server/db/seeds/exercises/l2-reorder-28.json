@@ -1,0 +1,21 @@
+{
+  "slug": "l2-reorder-28",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "2.3.2",
+  "target_word_id": 497,
+  "prompt": {
+    "words": [
+      "他",
+      "自己做饭",
+      "会"
+    ],
+    "correct_order": [
+      "他",
+      "会",
+      "自己做饭"
+    ],
+    "translation": "他会自己做饭"
+  },
+  "explanation": "«自己» va delante del verbo al que se refiere: «他会自己做饭», sabe hacerse la comida él solo."
+}

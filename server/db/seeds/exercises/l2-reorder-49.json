@@ -1,0 +1,23 @@
+{
+  "slug": "l2-reorder-49",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "2.8.1",
+  "target_word_id": 328,
+  "prompt": {
+    "words": [
+      "从我家",
+      "学校",
+      "到",
+      "很远"
+    ],
+    "correct_order": [
+      "从我家",
+      "到",
+      "学校",
+      "很远"
+    ],
+    "translation": "从我家到学校很远"
+  },
+  "explanation": "«从…到…» marca un recorrido: «从我家到学校很远», de mi casa a la escuela hay mucha distancia."
+}

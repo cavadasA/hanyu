@@ -1,0 +1,23 @@
+{
+  "slug": "l2-reorder-51",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "2.8.2",
+  "target_word_id": 454,
+  "prompt": {
+    "words": [
+      "往",
+      "你",
+      "走",
+      "右"
+    ],
+    "correct_order": [
+      "你",
+      "往",
+      "右",
+      "走"
+    ],
+    "translation": "你往右走"
+  },
+  "explanation": "«往» + dirección va delante del verbo de movimiento: «你往右走», ve hacia la derecha."
+}

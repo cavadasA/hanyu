@@ -1,0 +1,21 @@
+{
+  "slug": "l2-reorder-36",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "2.6.2",
+  "target_word_id": 327,
+  "prompt": {
+    "words": [
+      "我见过",
+      "两次",
+      "他"
+    ],
+    "correct_order": [
+      "我见过",
+      "他",
+      "两次"
+    ],
+    "translation": "我见过他两次"
+  },
+  "explanation": "Con un pronombre como objeto, el número de veces va detrás: «我见过他两次», lo he visto dos veces."
+}

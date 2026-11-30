@@ -1,0 +1,28 @@
+{
+  "slug": "l2-matching-46",
+  "type": "matching",
+  "hsk_level": 2,
+  "unit_code": "2.10.2",
+  "target_word_id": 351,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "我去过",
+        "right": "he estado (alguna vez)"
+      },
+      {
+        "left": "我去了",
+        "right": "fui"
+      },
+      {
+        "left": "门开着",
+        "right": "la puerta está abierta"
+      },
+      {
+        "left": "我在吃",
+        "right": "estoy comiendo"
+      }
+    ]
+  },
+  "explanation": "«过» habla de experiencias, «了» de acciones terminadas, «着» de estados que duran y «在», de acciones en curso."
+}

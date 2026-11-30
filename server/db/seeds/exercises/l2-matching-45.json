@@ -1,0 +1,28 @@
+{
+  "slug": "l2-matching-45",
+  "type": "matching",
+  "hsk_level": 2,
+  "unit_code": "2.10.1",
+  "target_word_id": 337,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "高兴地",
+        "right": "alegremente"
+      },
+      {
+        "left": "慢慢地",
+        "right": "despacio"
+      },
+      {
+        "left": "快快地",
+        "right": "deprisa"
+      },
+      {
+        "left": "好好地",
+        "right": "a conciencia"
+      }
+    ]
+  },
+  "explanation": "Un adjetivo, a veces repetido, más «地» forma una expresión de modo que va delante del verbo, como los adverbios en «-mente»."
+}

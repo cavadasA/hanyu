@@ -1,0 +1,18 @@
+{
+  "slug": "l2-multiple-choice-61",
+  "type": "multiple_choice",
+  "hsk_level": 2,
+  "unit_code": "2.7.2",
+  "target_word_id": 478,
+  "prompt": {
+    "question": "¿Qué significa «我们不一起走»?",
+    "options": [
+      "No vamos juntos.",
+      "No vamos.",
+      "Vamos juntos.",
+      "No va ninguno."
+    ],
+    "correct": "No vamos juntos."
+  },
+  "explanation": "«不» delante de «一起» niega el hacerlo juntos: vamos, pero cada uno por su lado."
+}

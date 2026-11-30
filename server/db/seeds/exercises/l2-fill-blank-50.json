@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-50",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "2.7.1",
+  "target_word_id": 500,
+  "prompt": {
+    "sentence": "这三个颜色，我觉得红色___好看。",
+    "options": [
+      "最",
+      "每",
+      "往",
+      "别"
+    ],
+    "correct": "最"
+  },
+  "explanation": "Al comparar tres o más cosas, «最» marca la que destaca: de estos tres colores, el rojo es el más bonito."
+}

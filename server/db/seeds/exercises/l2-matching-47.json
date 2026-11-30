@@ -1,0 +1,28 @@
+{
+  "slug": "l2-matching-47",
+  "type": "matching",
+  "hsk_level": 2,
+  "unit_code": "2.10.2",
+  "target_word_id": 491,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "坐着",
+        "right": "estar sentado"
+      },
+      {
+        "left": "站着",
+        "right": "estar de pie"
+      },
+      {
+        "left": "开着",
+        "right": "estar abierto"
+      },
+      {
+        "left": "笑着说",
+        "right": "decir sonriendo"
+      }
+    ]
+  },
+  "explanation": "«着» describe un estado que se mantiene, y también la manera en que se hace otra acción: «笑着说», decirlo sonriendo."
+}

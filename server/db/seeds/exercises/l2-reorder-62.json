@@ -1,0 +1,25 @@
+{
+  "slug": "l2-reorder-62",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "6.3.5",
+  "target_word_id": 171,
+  "prompt": {
+    "words": [
+      "是",
+      "在",
+      "我们",
+      "认识的",
+      "大学"
+    ],
+    "correct_order": [
+      "我们",
+      "是",
+      "在",
+      "大学",
+      "认识的"
+    ],
+    "translation": "我们是在大学认识的"
+  },
+  "explanation": "«是…的» también destaca el lugar: «我们是在大学认识的», nos conocimos en la universidad."
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "l2-multiple-choice-63",
+  "type": "multiple_choice",
+  "hsk_level": 2,
+  "unit_code": "2.7.4",
+  "target_word_id": 374,
+  "prompt": {
+    "question": "¿Qué significa «我经常去那个饭馆»?",
+    "options": [
+      "Voy a menudo a ese restaurante.",
+      "Fui una vez a ese restaurante.",
+      "Nunca voy a ese restaurante.",
+      "Voy a ir a ese restaurante."
+    ],
+    "correct": "Voy a menudo a ese restaurante."
+  },
+  "explanation": "«经常» significa «a menudo» y va delante del verbo: «经常去», ir a menudo."
+}
