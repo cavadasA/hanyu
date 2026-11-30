@@ -41,35 +41,33 @@ export function ReadingSentence({
       style={styles.sentence}
     >
       <View style={styles.line}>
-        {sentenceTokens.map((token) =>
-          token.type === 'punctuation' ? (
-            <Text key={token.id} style={[styles.token, { color: colors.text }]}>
-              {token.text}
-            </Text>
-          ) : (
-            <Pressable
-              key={token.id}
-              accessibilityRole="button"
-              accessibilityLabel={token.text}
-              accessibilityHint={
-                token.status === 'unknown' || token.type === 'unknown'
-                  ? 'Esta palabra no está en tus tarjetas.'
-                  : undefined
-              }
-              onPress={() => onSelectToken(token)}
-            >
-              <Text
-                style={[
-                  styles.token,
-                  { color: colorForToken(token, colors) },
-                  token.status === 'unknown' || token.type === 'unknown' ? styles.unknown : null,
-                ]}
+        {groupTokens(sentenceTokens).map(group => (
+          // Cada grupo es una palabra con la puntuación que la rodea: así un
+          // «。» o un «”» nunca empieza línea solo.
+          <View key={group.word?.id ?? group.before[0]?.id} testID={group.word ? `token-group-${group.word.id}` : undefined} style={styles.group}>
+            {group.before.map(punct => (
+              <Text key={punct.id} style={[styles.token, { color: colors.text }]}>{punct.text}</Text>
+            ))}
+            {group.word ? (
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={group.word.text}
+                accessibilityHint={isUnknown(group.word) ? 'Esta palabra no está en tus tarjetas.' : undefined}
+                onPress={() => onSelectToken(group.word!)}
               >
-                {token.text}
-              </Text>
-            </Pressable>
-          ),
-        )}
+                {/* Sin subrayado: en chino cae encima de la parte baja del carácter,
+                    y «no está en tus tarjetas» es el estado normal de casi todo el
+                    texto para quien empieza. Lo dice el lector de pantalla. */}
+                <Text style={[styles.token, { color: colorForToken(group.word, colors) }]}>
+                  {group.word.text}
+                </Text>
+              </Pressable>
+            ) : null}
+            {group.after.map(punct => (
+              <Text key={punct.id} style={[styles.token, { color: colors.text }]}>{punct.text}</Text>
+            ))}
+          </View>
+        ))}
       </View>
 
       <Pressable
@@ -104,6 +102,43 @@ export function ReadingSentence({
   );
 }
 
+const OPENING_PUNCTUATION = new Set(['“', '‘', '「', '『', '《', '〈', '（', '(', '【', '[']);
+
+interface TokenGroup {
+  before: ReadingToken[];
+  word: ReadingToken | null;
+  after: ReadingToken[];
+}
+
+/**
+ * Agrupa cada palabra con la puntuación que va pegada a ella: la de apertura
+ * («“», «《», «（») con la palabra siguiente y la de cierre («。», «，», «”») con
+ * la anterior. Una puntuación sin palabra cerca forma un grupo propio.
+ */
+export function groupTokens(tokens: ReadingToken[]): TokenGroup[] {
+  const groups: TokenGroup[] = [];
+  let pendingOpening: ReadingToken[] = [];
+  for (const token of tokens) {
+    if (token.type === 'punctuation') {
+      const last = groups[groups.length - 1];
+      if (OPENING_PUNCTUATION.has(token.text) || !last) {
+        pendingOpening.push(token);
+      } else {
+        last.after.push(token);
+      }
+      continue;
+    }
+    groups.push({ before: pendingOpening, word: token, after: [] });
+    pendingOpening = [];
+  }
+  if (pendingOpening.length > 0) groups.push({ before: pendingOpening, word: null, after: [] });
+  return groups;
+}
+
+function isUnknown(token: ReadingToken) {
+  return token.status === 'unknown' || token.type === 'unknown';
+}
+
 function colorForToken(
   token: ReadingToken,
   colors: ReturnType<typeof useTheme>['colors'],
@@ -124,9 +159,9 @@ function colorForToken(
 
 const styles = StyleSheet.create({
   sentence: { marginBottom: t.spacing.md },
-  line: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end' },
-  token: { fontSize: t.fontSize.xl, lineHeight: 38, marginRight: t.spacing.xs },
-  unknown: { textDecorationLine: 'underline', textDecorationStyle: 'dotted' },
+  line: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-start' },
+  group: { flexDirection: 'row', alignItems: 'flex-start', marginRight: t.spacing.xs, marginBottom: 2 },
+  token: { fontSize: t.fontSize.xl, lineHeight: 40 },
   translate: { fontSize: t.fontSize.xs, marginTop: t.spacing.xs, fontWeight: '700' },
   play: { fontSize: t.fontSize.xs, marginTop: t.spacing.xs, fontWeight: '700' },
   pinyin: { fontSize: t.fontSize.xs, marginTop: 2 },
