@@ -2,11 +2,23 @@
   "expo": {
     "name": "Hanyu",
     "slug": "hanyu",
+    "owner": "antonio_trakker",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "scheme": "hanyu",
+    "runtimeVersion": {
+      "policy": "fingerprint"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/b7285d3c-1b89-414f-a221-d8ad4c963708",
+      "checkAutomatically": "ON_LOAD",
+      "fallbackToCacheTimeout": 0,
+      "requestHeaders": {
+        "expo-channel-name": "production"
+      }
+    },
     "plugins": [
       "expo-router",
       "expo-status-bar",
@@ -30,7 +42,9 @@
       "buildNumber": "3",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
-        "NSPhotoLibraryUsageDescription": "Hanyu no usa tus fotos. Este permiso solo se pediría si abrieras o guardaras un archivo de tu fototeca desde la app."
+        "NSPhotoLibraryUsageDescription": "Hanyu no usa tus fotos. Este permiso solo se pediría si abrieras o guardaras un archivo de tu fototeca desde la app.",
+        "NSSpeechRecognitionUsageDescription": "Hanyu usa el reconocimiento de voz para comprobar si se te entiende al pronunciar en chino.",
+        "NSMicrophoneUsageDescription": "Hanyu usa el micrófono para comprobar si se te entiende al pronunciar en chino."
       }
     },
     "android": {
@@ -41,10 +55,19 @@
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.RECORD_AUDIO"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "b7285d3c-1b89-414f-a221-d8ad4c963708"
+      }
     }
   }
 }

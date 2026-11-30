@@ -10,7 +10,8 @@
     "web": "expo start --web",
     "test": "jest",
     "typecheck": "tsc --noEmit",
-    "testflight": "bash scripts/testflight.sh"
+    "testflight": "bash scripts/testflight.sh",
+    "ota": "npx eas-cli@latest update --channel production --platform ios --message"
   },
   "dependencies": {
     "@expo/vector-icons": "^15.1.1",
@@ -30,6 +31,7 @@
     "expo-speech-recognition": "~57.1.1",
     "expo-sqlite": "~57.0.7",
     "expo-status-bar": "~57.0.1",
+    "expo-updates": "~57.0.29",
     "pinyin-pro": "^3.29.5",
     "react": "19.2.3",
     "react-dom": "^19.2.3",
