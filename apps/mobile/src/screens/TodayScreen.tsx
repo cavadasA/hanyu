@@ -447,10 +447,11 @@ export default function TodayScreen() {
       openInTab('/practice/readings', router);
       return;
     }
-    openInTab({
-      pathname: '/practice/readings/[id]',
+    // El lector va a pantalla completa, fuera de las pestañas.
+    router.push({
+      pathname: '/reading/[id]',
       params: assisted ? { id: slug, pinyin: '1' } : { id: slug },
-    }, router);
+    });
   }
 
   const planSteps = Array.isArray((today as (TodayPayload & { steps?: unknown }) | null)?.steps)

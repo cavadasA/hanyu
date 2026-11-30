@@ -1,3 +1,4 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { act, fireEvent, render, waitFor } from '@testing-library/react-native';
 import { createAudioPlayer } from 'expo-audio';
 import { ReadingDetailScreen } from './ReadingDetailScreen';
@@ -13,9 +14,20 @@ const mockStop = jest.fn();
 let mockReadingId = 'reading-1';
 let mockPinyinParam: string | undefined;
 
+const mockBack = jest.fn();
+
 jest.mock('expo-router', () => ({
   useLocalSearchParams: () => ({ id: mockReadingId, pinyin: mockPinyinParam }),
+  useRouter: () => ({ back: mockBack, canGoBack: () => true, replace: jest.fn() }),
 }));
+
+/** Simula llegar con el scroll al final del texto. */
+async function scrollToEndOfText(view: Awaited<ReturnType<typeof render>>) {
+  await fireEvent(view.getByTestId('reading-text'), 'layout', { nativeEvent: { layout: { x: 0, y: 100, width: 300, height: 300 } } });
+  await fireEvent.scroll(view.getByTestId('reading-scroll'), {
+    nativeEvent: { contentOffset: { y: 600 }, layoutMeasurement: { height: 800 }, contentSize: { height: 1400 } },
+  });
+}
 
 jest.mock('../lib/data', () => ({
   getData: () => ({
@@ -42,7 +54,9 @@ jest.mock('../audio/useSpeech', () => ({
 }));
 
 describe('ReadingDetailScreen', () => {
-  beforeEach(() => {
+  beforeEach(async () => {
+    await AsyncStorage.clear();
+    mockBack.mockReset();
     mockGetReading.mockReset();
     mockCompleteReading.mockReset();
     mockMarkRead.mockReset();
@@ -55,7 +69,7 @@ describe('ReadingDetailScreen', () => {
     mockPinyinParam = undefined;
   });
 
-  it('loads a reading, toggles pinyin, and submits answers once', async () => {
+  it('carga una lectura, activa el pinyin desde «Aa» y envía las respuestas una vez', async () => {
     mockGetReading.mockResolvedValue({
       id: 'reading-1',
       slug: 'reading-1',
@@ -115,10 +129,11 @@ describe('ReadingDetailScreen', () => {
     const view = await render(<ReadingDetailScreen />);
 
     await waitFor(() => expect(view.getByText('Ordering tea')).toBeTruthy());
-    expect(view.getByRole('button', { name: 'Reproducir' })).toBeTruthy();
+    expect(view.getByLabelText('Escuchar la lectura')).toBeTruthy();
 
-    await fireEvent.press(view.getByRole('button', { name: 'Mostrar pinyin' }));
-    expect(view.getByText('wo yao cha.')).toBeTruthy();
+    await fireEvent.press(view.getByLabelText('Ajustes de lectura'));
+    await fireEvent.press(view.getByText('Todo'));
+    await fireEvent.press(view.getByText('Hecho'));
 
     expect(view.getByRole('button', { name: 'Enviar respuestas' }).props.accessibilityState)
       .toMatchObject({ disabled: true });
@@ -184,16 +199,16 @@ describe('ReadingDetailScreen', () => {
     expect(view.queryByText('Voz neuronal')).toBeNull();
   });
 
-  it('una lectura con voz neuronal tiene reproducción frase a frase, velocidades y su nota', async () => {
+  it('una lectura con voz neuronal tiene la barra de audio con su velocidad y su nota', async () => {
     mockGetReading.mockResolvedValue(readingWithClips());
 
     const view = await render(<ReadingDetailScreen />);
     await waitFor(() => expect(view.getByText('Ordering tea')).toBeTruthy());
 
-    expect(view.getByLabelText('Reproducir')).toBeTruthy();
-    expect(view.getByText('0.75x')).toBeTruthy();
-    expect(view.getByText('1x')).toBeTruthy();
-    expect(view.getByText('1.25x')).toBeTruthy();
+    expect(view.getByLabelText('Escuchar la lectura')).toBeTruthy();
+    expect(view.getByText('Frase 1/2')).toBeTruthy();
+    expect(view.getByLabelText(/Velocidad 1×/)).toBeTruthy();
+    expect(view.queryByText('Reproducir')).toBeNull();
     expect(view.getByText('Voz neuronal')).toBeTruthy();
     expect(view.queryByText('Voz sintética')).toBeNull();
   });
@@ -205,7 +220,7 @@ describe('ReadingDetailScreen', () => {
 
     const view = await render(<ReadingDetailScreen />);
     await waitFor(() => expect(view.getByText('Ordering tea')).toBeTruthy());
-    await fireEvent.press(view.getByLabelText('Reproducir'));
+    await fireEvent.press(view.getByLabelText('Escuchar la lectura'));
     await act(async () => {
       await Promise.resolve();
     });
@@ -224,7 +239,7 @@ describe('ReadingDetailScreen', () => {
 
     const view = await render(<ReadingDetailScreen />);
     await waitFor(() => expect(view.getByText('Ordering tea')).toBeTruthy());
-    await fireEvent.press(view.getByLabelText('Reproducir'));
+    await fireEvent.press(view.getByLabelText('Escuchar la lectura'));
     await act(async () => {
       await Promise.resolve();
     });
@@ -242,7 +257,7 @@ describe('ReadingDetailScreen', () => {
 
     const view = await render(<ReadingDetailScreen />);
     await waitFor(() => expect(view.getByText('Ordering tea')).toBeTruthy());
-    await fireEvent.press(view.getByLabelText('Reproducir'));
+    await fireEvent.press(view.getByLabelText('Escuchar la lectura'));
 
     expect(view.getByTestId('sentence-0').props.accessibilityState.selected).toBe(true);
   });
@@ -258,7 +273,7 @@ describe('ReadingDetailScreen', () => {
 
     const view = await render(<ReadingDetailScreen />);
     await waitFor(() => expect(view.getByText('Ordering tea')).toBeTruthy());
-    await fireEvent.press(view.getByLabelText('Reproducir'));
+    await fireEvent.press(view.getByLabelText('Escuchar la lectura'));
     await act(async () => {
       sentenceCallbacks[0].onSentence(1);
       sentenceCallbacks[0].onSentence(0);
@@ -271,7 +286,7 @@ describe('ReadingDetailScreen', () => {
     ]);
   });
 
-  it('empieza por la frase que se toca y aplica la velocidad elegida', async () => {
+  it('«Seguir desde aquí» en una frase empieza por ella, con la velocidad elegida', async () => {
     mockGetReading.mockResolvedValue(readingForAudio());
     mockSpeakSentences.mockImplementation((_sentences, fromIndex, options) => {
       options.onSentence(fromIndex);
@@ -280,29 +295,54 @@ describe('ReadingDetailScreen', () => {
 
     const view = await render(<ReadingDetailScreen />);
     await waitFor(() => expect(view.getByText('Ordering tea')).toBeTruthy());
-    await fireEvent.press(view.getByText('0.75x'));
-    await fireEvent.press(view.getAllByLabelText('Leer desde aquí', { exact: false })[0]);
+    await fireEvent.press(view.getByLabelText(/Velocidad 1×/));
+    await fireEvent(view.getByTestId('sentence-1'), 'longPress');
+    await fireEvent.press(view.getByText('Seguir desde aquí'));
 
     expect(mockSpeakSentences).toHaveBeenCalledWith(
       ['我要茶。', '咖啡比茶贵。'],
-      0,
-      expect.objectContaining({ rate: 0.75 }),
+      1,
+      expect.objectContaining({ rate: 1.25 }),
     );
-    expect(mockSaveReadingProgress).toHaveBeenCalledTimes(1);
   });
 
-  it('traducir una frase guarda progreso sin marcarla como activa', async () => {
+  it('«Escuchar» en una frase suena sólo esa', async () => {
     mockGetReading.mockResolvedValue(readingForAudio());
     mockSpeakSentences.mockReturnValue(jest.fn());
 
     const view = await render(<ReadingDetailScreen />);
     await waitFor(() => expect(view.getByText('Ordering tea')).toBeTruthy());
-    await fireEvent.press(view.getAllByLabelText('Traducir la frase')[0]);
+    await fireEvent(view.getByTestId('sentence-1'), 'longPress');
+    await fireEvent.press(view.getByText('Escuchar'));
 
-    expect(view.getByTestId('sentence-0').props.accessibilityState.selected).toBe(false);
-    expect(view.getByRole('button', { name: 'Reproducir' })).toBeTruthy();
+    expect(mockSpeakSentences).toHaveBeenCalledWith(['咖啡比茶贵。'], 0, expect.anything());
+  });
+
+  it('mantener pulsada una frase la traduce y guarda progreso sin ponerla a sonar', async () => {
+    mockGetReading.mockResolvedValue(readingForAudio());
+    mockSpeakSentences.mockReturnValue(jest.fn());
+
+    const view = await render(<ReadingDetailScreen />);
+    await waitFor(() => expect(view.getByText('Ordering tea')).toBeTruthy());
+    await fireEvent(view.getByTestId('sentence-0'), 'longPress');
+
+    expect(view.getByText('Quiero té.')).toBeTruthy();
+    expect(view.getByLabelText('Escuchar la lectura')).toBeTruthy();
     expect(mockSaveReadingProgress).toHaveBeenCalledWith('reading-1', 0);
     expect(mockSpeakSentences).not.toHaveBeenCalled();
+  });
+
+  it('la barra pasa de frase sin sonar y luego reproduce desde ahí', async () => {
+    mockGetReading.mockResolvedValue(readingForAudio());
+    mockSpeakSentences.mockReturnValue(jest.fn());
+
+    const view = await render(<ReadingDetailScreen />);
+    await waitFor(() => expect(view.getByText('Ordering tea')).toBeTruthy());
+    await fireEvent.press(view.getByLabelText('Frase siguiente'));
+    expect(view.getByText('Frase 2/2')).toBeTruthy();
+    await fireEvent.press(view.getByLabelText('Escuchar la lectura'));
+
+    expect(mockSpeakSentences).toHaveBeenCalledWith(['我要茶。', '咖啡比茶贵。'], 1, expect.anything());
   });
 
   it('para el audio al salir de la pantalla', async () => {
@@ -311,7 +351,7 @@ describe('ReadingDetailScreen', () => {
 
     const view = await render(<ReadingDetailScreen />);
     await waitFor(() => expect(view.getByText('Ordering tea')).toBeTruthy());
-    await fireEvent.press(view.getByLabelText('Reproducir'));
+    await fireEvent.press(view.getByLabelText('Escuchar la lectura'));
     view.unmount();
 
     expect(mockStop).toHaveBeenCalled();
@@ -330,15 +370,15 @@ describe('ReadingDetailScreen', () => {
 
     const view = await render(<ReadingDetailScreen />);
     await waitFor(() => expect(view.getByText('Ordering tea')).toBeTruthy());
-    expect(view.getByText('Quitar marcador')).toBeTruthy();
-    expect(view.getByText('Continuar')).toBeTruthy();
+    expect(view.getByLabelText('Quitar de marcadores')).toBeTruthy();
+    expect(view.getByLabelText('Continuar desde la frase 2')).toBeTruthy();
 
-    await fireEvent.press(view.getByText('Quitar marcador'));
+    await fireEvent.press(view.getByLabelText('Quitar de marcadores'));
 
     expect(mockToggleBookmark).toHaveBeenCalledWith('reading-1');
   });
 
-  it('permite marcar como leída una lectura sin preguntas', async () => {
+  it('se marca como leída sola al llegar al final del texto, una sola vez', async () => {
     mockGetReading.mockResolvedValue(readingForAudio());
     mockGetReadingProgress.mockResolvedValue({
       reading_slug: 'reading-1', bookmarked: false, last_sentence: 0, finished_at: null,
@@ -351,9 +391,45 @@ describe('ReadingDetailScreen', () => {
 
     const view = await render(<ReadingDetailScreen />);
     await waitFor(() => expect(view.getByText('Ordering tea')).toBeTruthy());
-    await fireEvent.press(view.getByRole('button', { name: 'Marcar como leída' }));
+    expect(view.queryByText('Marcar como leída')).toBeNull();
+    await scrollToEndOfText(view);
+    await scrollToEndOfText(view);
 
     await waitFor(() => expect(mockMarkRead).toHaveBeenCalledWith('reading-1', { pinyinShown: false }));
+    expect(mockMarkRead).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(view.getByText('Leída')).toBeTruthy());
+  });
+
+  it('se marca como leída al sonar la última frase', async () => {
+    mockGetReading.mockResolvedValue(readingForAudio());
+    mockGetReadingProgress.mockResolvedValue({
+      reading_slug: 'reading-1', bookmarked: false, last_sentence: 0, finished_at: null,
+      updated_at: '2026-09-05T00:00:00Z',
+    });
+    mockMarkRead.mockResolvedValue({
+      reading_slug: 'reading-1', bookmarked: false, last_sentence: 1,
+      finished_at: '2026-09-05T00:00:00Z', updated_at: '2026-09-05T00:00:00Z',
+    });
+    mockSpeakSentences.mockImplementation((_sentences, _fromIndex, options) => {
+      options.onSentence(1);
+      return jest.fn();
+    });
+
+    const view = await render(<ReadingDetailScreen />);
+    await waitFor(() => expect(view.getByText('Ordering tea')).toBeTruthy());
+    await fireEvent.press(view.getByLabelText('Escuchar la lectura'));
+
+    await waitFor(() => expect(mockMarkRead).toHaveBeenCalledWith('reading-1', { pinyinShown: false }));
+  });
+
+  it('«Volver» vuelve a la pantalla anterior', async () => {
+    mockGetReading.mockResolvedValue(readingForAudio());
+
+    const view = await render(<ReadingDetailScreen />);
+    await waitFor(() => expect(view.getByText('Ordering tea')).toBeTruthy());
+    await fireEvent.press(view.getByLabelText('Volver'));
+
+    expect(mockBack).toHaveBeenCalled();
   });
 
   it('enseña el título de la lectura en español bajo el chino', async () => {
@@ -366,15 +442,21 @@ describe('ReadingDetailScreen', () => {
   });
 
   // P7: la lectura con ayuda que propone Hoy se abre con el pinyin visible.
-  it('con pinyin=1 arranca con el pinyin visible, y se puede ocultar', async () => {
+  it('con pinyin=1 arranca con el pinyin visible', async () => {
     mockPinyinParam = '1';
-    mockGetReading.mockResolvedValue(readingForAudio());
+    mockGetReading.mockResolvedValue({
+      ...readingForAudio(),
+      sentences: [{
+        zh: '我要茶。',
+        pinyin: 'Wǒ yào chá.',
+        es: 'Quiero té.',
+        tokens: [{ id: 't0', text: '我', type: 'word', status: 'known', word: { id: 1, hanzi: '我', pinyin: 'wǒ' } }],
+      }],
+    });
 
     const view = await render(<ReadingDetailScreen />);
 
-    await waitFor(() => expect(view.getByRole('button', { name: 'Ocultar pinyin' })).toBeTruthy());
-    await fireEvent.press(view.getByRole('button', { name: 'Ocultar pinyin' }));
-    expect(view.getByRole('button', { name: 'Mostrar pinyin' })).toBeTruthy();
+    await waitFor(() => expect(view.getByText('wǒ')).toBeTruthy());
   });
 
   it('muestra el error al fallar el marcador', async () => {
@@ -386,8 +468,8 @@ describe('ReadingDetailScreen', () => {
     mockToggleBookmark.mockRejectedValue(new Error('Failed to fetch'));
 
     const view = await render(<ReadingDetailScreen />);
-    await waitFor(() => expect(view.getByText('Quitar marcador')).toBeTruthy());
-    await fireEvent.press(view.getByRole('button', { name: 'Quitar marcador' }));
+    await waitFor(() => expect(view.getByLabelText('Quitar de marcadores')).toBeTruthy());
+    await fireEvent.press(view.getByLabelText('Quitar de marcadores'));
 
     await waitFor(() => expect(view.getByText('Sin conexión. Revisa la red e inténtalo de nuevo.')).toBeTruthy());
   });
@@ -400,7 +482,7 @@ describe('ReadingDetailScreen', () => {
 
     const view = await render(<ReadingDetailScreen />);
     await waitFor(() => expect(view.getByText('reading-1')).toBeTruthy());
-    await fireEvent.press(view.getByLabelText('Reproducir'));
+    await fireEvent.press(view.getByLabelText('Escuchar la lectura'));
     mockReadingId = 'reading-2';
     await act(async () => {
       view.rerender(<ReadingDetailScreen />);

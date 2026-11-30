@@ -1,5 +1,4 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { openInTab } from '../navigation/openInTab';
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import { toUserMessage, type GrammarPoint, type GrammarReading, type HskLevel } from '@hanyu/data';
@@ -169,7 +168,7 @@ export function GrammarDetailScreen() {
                   key={reading.slug}
                   accessibilityRole="button"
                   accessibilityLabel={bilingualLabel(reading.title, reading.title_es)}
-                  onPress={() => openInTab(`/practice/readings/${reading.slug}`, router)}
+                  onPress={() => router.push(`/reading/${reading.slug}`)}
                   style={styles.example}
                 >
                   <Text style={[styles.body, { color: colors.text }]}>{reading.title}</Text>

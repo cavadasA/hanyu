@@ -176,8 +176,7 @@ describe('TodayScreen', () => {
 
     await fireEvent.press(screen.getByText('Empezar lectura'));
     expect(mockPush).toHaveBeenLastCalledWith(
-      { pathname: '/practice/readings/[id]', params: { id: 'r1' } },
-      { withAnchor: true },
+      { pathname: '/reading/[id]', params: { id: 'r1' } },
     );
   });
 
@@ -194,8 +193,7 @@ describe('TodayScreen', () => {
     expect(screen.getByText('Con el pinyin activado para ayudarte: conoces el 40 % de las palabras')).toBeTruthy();
     await fireEvent.press(screen.getByText('Empezar lectura'));
     expect(mockPush).toHaveBeenLastCalledWith(
-      { pathname: '/practice/readings/[id]', params: { id: 'casa-03', pinyin: '1' } },
-      { withAnchor: true },
+      { pathname: '/reading/[id]', params: { id: 'casa-03', pinyin: '1' } },
     );
   });
 
@@ -210,8 +208,7 @@ describe('TodayScreen', () => {
     await fireEvent.press(screen.getByText('Empezar lectura'));
 
     expect(mockPush).toHaveBeenLastCalledWith(
-      { pathname: '/practice/readings/[id]', params: { id: 'casa-03' } },
-      { withAnchor: true },
+      { pathname: '/reading/[id]', params: { id: 'casa-03' } },
     );
   });
 
