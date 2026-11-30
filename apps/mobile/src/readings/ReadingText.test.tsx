@@ -52,7 +52,6 @@ describe('ReadingText', () => {
     const view = await render(
       <ReadingText
         sentences={[{ zh: '你好，龘。', pinyin: 'ni hao', es: 'Hello.', tokens }]}
-        showPinyin={false}
         readingId="reading-1"
       />,
     );
@@ -73,7 +72,6 @@ describe('ReadingText', () => {
     const view = await render(
       <ReadingText
         sentences={[{ zh: '你好，龘。', pinyin: 'ni hao', es: 'Hello.', tokens }]}
-        showPinyin={false}
         readingId="reading-1"
       />,
     );
@@ -113,7 +111,6 @@ describe('ReadingText', () => {
     const view = await render(
       <ReadingText
         sentences={[{ zh: '还', pinyin: '', es: '', tokens: sentenceTokens }]}
-        showPinyin={false}
         readingId="reading-1"
       />,
     );
@@ -123,6 +120,35 @@ describe('ReadingText', () => {
     expect(view.getAllByRole('button', { name: /Añadir a tus tarjetas/ })[0].props.accessibilityLabel)
       .toContain('huán');
     expect(view.queryByText('todavía')).toBeNull();
+  });
+
+  it('mantener pulsada una frase enseña sus acciones; «Escuchar» suena sólo esa y «Seguir desde aquí» continúa', async () => {
+    const onPlayOne = jest.fn();
+    const onPlaySentence = jest.fn();
+    const onSentenceRead = jest.fn();
+    const view = await render(
+      <ReadingText
+        sentences={[
+          { zh: '你好，龘。', pinyin: 'ni hao', es: 'Hello.', tokens },
+          { zh: '你好。', pinyin: 'ni hao', es: 'Hola otra vez.', tokens: [{ ...tokens[0], id: 'b0' }] },
+        ]}
+        readingId="reading-1"
+        onPlayOne={onPlayOne}
+        onPlaySentence={onPlaySentence}
+        onSentenceRead={onSentenceRead}
+      />,
+    );
+
+    expect(view.queryByText('Hola otra vez.')).toBeNull();
+    await fireEvent(view.getAllByRole('button', { name: '你好' })[1], 'longPress');
+
+    expect(view.getByText('Hola otra vez.')).toBeTruthy();
+    expect(onSentenceRead).toHaveBeenCalledWith(1);
+    await fireEvent.press(view.getByText('Escuchar'));
+    expect(onPlayOne).toHaveBeenCalledWith(1);
+    await fireEvent.press(view.getByText('Seguir desde aquí'));
+    expect(onPlaySentence).toHaveBeenCalledWith(1);
+    expect(view.queryByText('Seguir desde aquí')).toBeNull();
   });
 
   it('reinicia el estado de la ficha al cambiar de palabra', async () => {
@@ -136,7 +162,6 @@ describe('ReadingText', () => {
     const view = await render(
       <ReadingText
         sentences={[{ zh: '你好谢谢', pinyin: '', es: '', tokens: [first, second] }]}
-        showPinyin={false}
         readingId="reading-1"
       />,
     );

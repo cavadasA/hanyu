@@ -126,6 +126,23 @@ describe('useSentencePlayer', () => {
     expect(Speech.speak).not.toHaveBeenCalled();
   });
 
+  it('playOne reproduce sólo esa frase y se para al acabarla', async () => {
+    const players = fakePlayers();
+    const onSentence = jest.fn();
+    const { result } = await renderHook(() => useSentencePlayer({ sentences, clips, rate: 1, onSentence }));
+
+    await act(() => result.current.playOne(1));
+    await flush();
+
+    expect(players[0].source).toEqual({ uri: 'https://cdn.test/media/b.m4a' });
+    expect(result.current.activeIndex).toBe(1);
+
+    await act(() => players[0].finish());
+
+    expect(players).toHaveLength(1);
+    expect(result.current.activeIndex).toBeNull();
+  });
+
   it('stop libera el reproductor', async () => {
     const players = fakePlayers();
     const { result } = await renderHook(() => useSentencePlayer({ sentences, clips, rate: 1 }));

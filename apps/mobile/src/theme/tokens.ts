@@ -11,6 +11,8 @@ const light = {
   onAccent: '#ffffff',
   // Texto secundario sobre el bermellón: 4,76:1 (onAccent al 90 % daba 4,497:1).
   onAccentMuted: '#fcf3f2',
+  // Fondo suave del bermellón: la frase que suena, un control activo.
+  vermilionSoft: '#fbedea',
 };
 
 const dark = {
@@ -26,6 +28,7 @@ const dark = {
   onAccent: '#0f172a',
   // Texto secundario sobre el bermellón: 6,35:1.
   onAccentMuted: '#1d1d2d',
+  vermilionSoft: '#3b2226',
 };
 
 export type ThemeColors = typeof light;
