@@ -14,11 +14,13 @@
 #
 # Credenciales: con una clave de API de App Store Connect no depende de la
 # sesión de Xcode (Xcode 27 no la comparte de forma fiable con xcodebuild).
-# Pon en apps/mobile/.env.testflight.local (gitignorado):
+# Pon en ~/.appstoreconnect/hanyu.env (fuera del repo: Metro empaqueta los
+# .env* del proyecto, y uno que no sea JS rompe el bundle):
 #   ASC_KEY_ID=XXXXXXXXXX
 #   ASC_ISSUER_ID=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
 # y la clave descargada en ~/.appstoreconnect/private_keys/AuthKey_<ASC_KEY_ID>.p8.
-# Sin ese fichero, usa la cuenta iniciada en Xcode → Ajustes → Cuentas.
+# Otra ruta: HANYU_ASC_ENV=/ruta/al/fichero. Sin ese fichero, usa la cuenta
+# iniciada en Xcode → Ajustes → Cuentas.
 #
 # Antes de cada subida, sube `expo.ios.buildNumber` en app.json: App Store
 # Connect rechaza un número de build repetido para la misma versión.
@@ -34,15 +36,16 @@ ARCHIVE="$OUT/Hanyu.xcarchive"
 cd "$MOBILE_DIR"
 
 AUTH=()
-if [ -f .env.testflight.local ]; then
-  # shellcheck disable=SC1091
-  . ./.env.testflight.local
+ASC_ENV="${HANYU_ASC_ENV:-$HOME/.appstoreconnect/hanyu.env}"
+if [ -f "$ASC_ENV" ]; then
+  # shellcheck disable=SC1090
+  . "$ASC_ENV"
   KEY_FILE="$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID:-}.p8"
   if [ -n "${ASC_KEY_ID:-}" ] && [ -n "${ASC_ISSUER_ID:-}" ] && [ -f "$KEY_FILE" ]; then
     AUTH=(-authenticationKeyPath "$KEY_FILE" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
     echo "▶ credenciales: clave de API de App Store Connect ($ASC_KEY_ID)"
   else
-    echo "✗ .env.testflight.local no tiene ASC_KEY_ID y ASC_ISSUER_ID, o falta $KEY_FILE" >&2
+    echo "✗ $ASC_ENV no tiene ASC_KEY_ID y ASC_ISSUER_ID, o falta $KEY_FILE" >&2
     exit 1
   fi
 else
