@@ -9,9 +9,16 @@
 #   3. pod install, archivo en Release firmado con el equipo, y comprobación de
 #      que el JS empaquetado no apunta al Supabase local.
 #   4. Añade los dSYM de React Native y Hermes (scripts/add-prebuilt-dsyms.sh).
-#   5. Exporta y sube a App Store Connect. Hace falta la cuenta del equipo
-#      iniciada en Xcode → Ajustes → Cuentas. Si la subida falla, deja el archivo
+#   5. Exporta y sube a App Store Connect. Si la subida falla, deja el archivo
 #      en el Organizer de Xcode para subirlo con «Distribute App».
+#
+# Credenciales: con una clave de API de App Store Connect no depende de la
+# sesión de Xcode (Xcode 27 no la comparte de forma fiable con xcodebuild).
+# Pon en apps/mobile/.env.testflight.local (gitignorado):
+#   ASC_KEY_ID=XXXXXXXXXX
+#   ASC_ISSUER_ID=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+# y la clave descargada en ~/.appstoreconnect/private_keys/AuthKey_<ASC_KEY_ID>.p8.
+# Sin ese fichero, usa la cuenta iniciada en Xcode → Ajustes → Cuentas.
 #
 # Antes de cada subida, sube `expo.ios.buildNumber` en app.json: App Store
 # Connect rechaza un número de build repetido para la misma versión.
@@ -25,6 +32,22 @@ REPO_DIR="$(cd "$MOBILE_DIR/../.." && pwd)"
 OUT="${HANYU_TESTFLIGHT_OUT:-$MOBILE_DIR/ios/build/testflight}"
 ARCHIVE="$OUT/Hanyu.xcarchive"
 cd "$MOBILE_DIR"
+
+AUTH=()
+if [ -f .env.testflight.local ]; then
+  # shellcheck disable=SC1091
+  . ./.env.testflight.local
+  KEY_FILE="$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID:-}.p8"
+  if [ -n "${ASC_KEY_ID:-}" ] && [ -n "${ASC_ISSUER_ID:-}" ] && [ -f "$KEY_FILE" ]; then
+    AUTH=(-authenticationKeyPath "$KEY_FILE" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
+    echo "▶ credenciales: clave de API de App Store Connect ($ASC_KEY_ID)"
+  else
+    echo "✗ .env.testflight.local no tiene ASC_KEY_ID y ASC_ISSUER_ID, o falta $KEY_FILE" >&2
+    exit 1
+  fi
+else
+  echo "▶ credenciales: la cuenta iniciada en Xcode"
+fi
 
 VERSION="$(node -p "require('./app.json').expo.version")"
 BUILD="$(node -p "require('./app.json').expo.ios.buildNumber")"
@@ -46,7 +69,7 @@ echo "▶ pod install"
 echo "▶ archivo en Release"
 rm -rf "$OUT" && mkdir -p "$OUT"
 (cd ios && xcodebuild -workspace Hanyu.xcworkspace -scheme Hanyu -configuration Release \
-  -destination 'generic/platform=iOS' -archivePath "$ARCHIVE" -allowProvisioningUpdates \
+  -destination 'generic/platform=iOS' -archivePath "$ARCHIVE" -allowProvisioningUpdates ${AUTH[@]+"${AUTH[@]}"} \
   DEVELOPMENT_TEAM="$TEAM_ID" CODE_SIGN_STYLE=Automatic archive > "$OUT/archive.log" 2>&1) \
   || { grep -E "error:" "$OUT/archive.log" | head -20 >&2; echo "✗ Falló el archivo; log en $OUT/archive.log" >&2; exit 1; }
 
@@ -61,7 +84,7 @@ echo "▶ dSYM de React Native y Hermes"
 echo "▶ subida a App Store Connect"
 if xcodebuild -exportArchive -archivePath "$ARCHIVE" \
   -exportOptionsPlist "$MOBILE_DIR/scripts/ExportOptions.plist" \
-  -exportPath "$OUT/export" -allowProvisioningUpdates > "$OUT/export.log" 2>&1; then
+  -exportPath "$OUT/export" -allowProvisioningUpdates ${AUTH[@]+"${AUTH[@]}"} > "$OUT/export.log" 2>&1; then
   grep -E "Upload succeeded|warning:" "$OUT/export.log" || true
   echo "✓ Subido Hanyu $VERSION ($BUILD). Aparecerá en TestFlight cuando Apple lo procese."
 else
