@@ -9,7 +9,8 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "test": "jest",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "testflight": "bash scripts/testflight.sh"
   },
   "dependencies": {
     "@expo/vector-icons": "^15.1.1",

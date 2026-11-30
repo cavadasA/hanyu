@@ -27,7 +27,7 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.antoniocavadas.hanyu",
-      "buildNumber": "2",
+      "buildNumber": "3",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
         "NSPhotoLibraryUsageDescription": "Hanyu no usa tus fotos. Este permiso solo se pediría si abrieras o guardaras un archivo de tu fototeca desde la app."
