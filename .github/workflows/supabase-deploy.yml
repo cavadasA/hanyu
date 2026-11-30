@@ -72,10 +72,15 @@ jobs:
         run: |
           echo "y" | supabase db reset --linked --password "$SUPABASE_DB_PASSWORD"
 
+      # Sin --include-seed, `db push` sólo aplica migraciones y el catálogo (lecturas
+      # con sus clips, gramática, ejercicios, simulacros, tareas) no llegaba nunca a
+      # producción: la app de TestFlight sólo tenía las 10 lecturas de la migración
+      # inicial, con voz sintética. El seed es idempotente (todo son upserts), y la
+      # CLI lo vuelve a ejecutar sólo cuando cambia.
       - name: Push Database Migrations & Seed
         if: ${{ github.event.inputs.reset_database != 'true' }}
         run: |
-          supabase db push --password "$SUPABASE_DB_PASSWORD"
+          supabase db push --include-seed --password "$SUPABASE_DB_PASSWORD"
 
       - name: Deploy Edge Function - generate-exercise
         run: |
