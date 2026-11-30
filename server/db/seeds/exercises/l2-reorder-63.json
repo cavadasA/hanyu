@@ -1,0 +1,23 @@
+{
+  "slug": "l2-reorder-63",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "6.3.4",
+  "target_word_id": 313,
+  "prompt": {
+    "words": [
+      "他跑得",
+      "我",
+      "快",
+      "比"
+    ],
+    "correct_order": [
+      "他跑得",
+      "比",
+      "我",
+      "快"
+    ],
+    "translation": "他跑得比我快"
+  },
+  "explanation": "Con un verbo y «得», «比» + B va entre «得» y el adjetivo: «他跑得比我快», corre más rápido que yo."
+}

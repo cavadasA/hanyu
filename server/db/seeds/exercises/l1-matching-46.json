@@ -1,0 +1,28 @@
+{
+  "slug": "l1-matching-46",
+  "type": "matching",
+  "hsk_level": 1,
+  "unit_code": "5.3.2",
+  "target_word_id": 263,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "我有",
+        "right": "tengo"
+      },
+      {
+        "left": "我没有",
+        "right": "no tengo"
+      },
+      {
+        "left": "你有吗？",
+        "right": "¿tienes?"
+      },
+      {
+        "left": "他有两个",
+        "right": "él tiene dos"
+      }
+    ]
+  },
+  "explanation": "«有» es tener; se niega con «没有» y en las preguntas lleva «吗» al final."
+}

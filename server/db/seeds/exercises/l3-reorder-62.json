@@ -1,0 +1,23 @@
+{
+  "slug": "l3-reorder-62",
+  "type": "reorder",
+  "hsk_level": 3,
+  "unit_code": "6.3.6",
+  "target_word_id": 828,
+  "prompt": {
+    "words": [
+      "如果",
+      "我就",
+      "不去了",
+      "你不去"
+    ],
+    "correct_order": [
+      "如果",
+      "你不去",
+      "我就",
+      "不去了"
+    ],
+    "translation": "如果你不去我就不去了"
+  },
+  "explanation": "«如果» abre la condición y «就» va detrás del sujeto de la consecuencia: si tú no vas, yo tampoco."
+}

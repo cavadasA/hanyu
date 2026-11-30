@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-96",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "5.1",
+  "target_word_id": 617,
+  "prompt": {
+    "question": "¿Cuál es el sujeto de «锻炼身体很重要»?",
+    "options": [
+      "锻炼身体",
+      "很重要",
+      "身体",
+      "重要"
+    ],
+    "correct": "锻炼身体"
+  },
+  "explanation": "En chino, una acción puede ser el sujeto sin cambiar de forma: «锻炼身体», hacer ejercicio, es el sujeto de «很重要»."
+}

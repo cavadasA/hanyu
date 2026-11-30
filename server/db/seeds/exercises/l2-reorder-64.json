@@ -1,0 +1,21 @@
+{
+  "slug": "l2-reorder-64",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "6.4.2",
+  "target_word_id": 441,
+  "prompt": {
+    "words": [
+      "虽然很累",
+      "我",
+      "但是很高兴"
+    ],
+    "correct_order": [
+      "我",
+      "虽然很累",
+      "但是很高兴"
+    ],
+    "translation": "我虽然很累但是很高兴"
+  },
+  "explanation": "«虽然» puede ir detrás del sujeto: «我虽然很累，但是很高兴», aunque estoy cansado, estoy contento."
+}

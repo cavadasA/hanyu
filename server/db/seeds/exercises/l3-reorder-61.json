@@ -1,0 +1,21 @@
+{
+  "slug": "l3-reorder-61",
+  "type": "reorder",
+  "hsk_level": 3,
+  "unit_code": "6.3.4",
+  "target_word_id": 549,
+  "prompt": {
+    "words": [
+      "他不但",
+      "而且很努力",
+      "聪明"
+    ],
+    "correct_order": [
+      "他不但",
+      "聪明",
+      "而且很努力"
+    ],
+    "translation": "他不但聪明而且很努力"
+  },
+  "explanation": "«不但» va detrás del sujeto y «而且» abre la segunda cualidad: no sólo es listo, sino también muy trabajador."
+}

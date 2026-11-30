@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-98",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "5.3.2",
+  "target_word_id": 123,
+  "prompt": {
+    "question": "¿Cómo se niega «我有电脑»?",
+    "options": [
+      "我没有电脑。",
+      "我不有电脑。",
+      "有我不电脑。",
+      "我有不电脑。"
+    ],
+    "correct": "我没有电脑。"
+  },
+  "explanation": "«有» se niega siempre con «没有», nunca con «不»: «我没有电脑», no tengo ordenador."
+}

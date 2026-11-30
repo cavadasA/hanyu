@@ -1,0 +1,21 @@
+{
+  "slug": "l3-reorder-60",
+  "type": "reorder",
+  "hsk_level": 3,
+  "unit_code": "5.1",
+  "target_word_id": 247,
+  "prompt": {
+    "words": [
+      "很",
+      "有意思",
+      "学汉语"
+    ],
+    "correct_order": [
+      "学汉语",
+      "很",
+      "有意思"
+    ],
+    "translation": "学汉语很有意思"
+  },
+  "explanation": "El sujeto es una acción, «学汉语», estudiar chino; lo que se dice de ella va detrás: «很有意思»."
+}

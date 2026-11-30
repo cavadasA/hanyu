@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-98",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "6.3.4",
+  "target_word_id": 549,
+  "prompt": {
+    "question": "¿Qué significa «这家饭馆不但便宜，而且很好吃»?",
+    "options": [
+      "Este restaurante no sólo es barato, sino que además está muy rico.",
+      "Este restaurante es barato pero malo.",
+      "Si es barato, está rico.",
+      "Este restaurante es caro y rico."
+    ],
+    "correct": "Este restaurante no sólo es barato, sino que además está muy rico."
+  },
+  "explanation": "«不但…而且…» suma dos cualidades, y la segunda va más allá: no sólo es barato, además está muy rico."
+}

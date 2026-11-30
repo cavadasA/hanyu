@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-99",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "6.3.6",
+  "target_word_id": 828,
+  "prompt": {
+    "question": "¿Qué significa «如果你有时间，就来我家吧»?",
+    "options": [
+      "Si tienes tiempo, ven a mi casa.",
+      "Como tienes tiempo, vienes.",
+      "Aunque no tengas tiempo, ven.",
+      "Tienes tiempo y vienes."
+    ],
+    "correct": "Si tienes tiempo, ven a mi casa."
+  },
+  "explanation": "«如果…就…» presenta una condición y su consecuencia. «就» va delante del verbo de la segunda parte."
+}

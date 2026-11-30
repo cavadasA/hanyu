@@ -1,0 +1,18 @@
+{
+  "slug": "l2-fill-blank-82",
+  "type": "fill_blank",
+  "hsk_level": 2,
+  "unit_code": "6.4.2",
+  "target_word_id": 335,
+  "prompt": {
+    "sentence": "这个菜虽然很贵，___很好吃。",
+    "options": [
+      "但是",
+      "所以",
+      "因为",
+      "每"
+    ],
+    "correct": "但是"
+  },
+  "explanation": "Después de «虽然», la segunda parte empieza con «但是»: aunque es caro, está muy rico."
+}

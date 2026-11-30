@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-79",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "5.3.2",
+  "target_word_id": 263,
+  "prompt": {
+    "sentence": "你___手机吗？",
+    "options": [
+      "有",
+      "是",
+      "在",
+      "很"
+    ],
+    "correct": "有"
+  },
+  "explanation": "Para preguntar si alguien tiene algo se dice «你有…吗？». «是» identifica y «在» indica lugar."
+}

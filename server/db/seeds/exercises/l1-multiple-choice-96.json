@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-96",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "4.1",
+  "target_word_id": 208,
+  "prompt": {
+    "question": "¿Cuál es el sujeto de «今天的天气很好»?",
+    "options": [
+      "今天的天气",
+      "很好",
+      "今天",
+      "好"
+    ],
+    "correct": "今天的天气"
+  },
+  "explanation": "El sujeto es aquello de lo que se habla y va al principio: «今天的天气». Lo que se dice de él, «很好», es el predicado."
+}

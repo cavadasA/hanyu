@@ -1,0 +1,23 @@
+{
+  "slug": "l1-reorder-63",
+  "type": "reorder",
+  "hsk_level": 1,
+  "unit_code": "5.3.4",
+  "target_word_id": 297,
+  "prompt": {
+    "words": [
+      "坐",
+      "我",
+      "上班",
+      "出租车"
+    ],
+    "correct_order": [
+      "我",
+      "坐",
+      "出租车",
+      "上班"
+    ],
+    "translation": "我坐出租车上班"
+  },
+  "explanation": "El modo va antes que la acción: «我坐出租车上班», voy a trabajar en taxi."
+}

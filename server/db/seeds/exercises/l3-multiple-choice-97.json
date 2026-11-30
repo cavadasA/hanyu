@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-97",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "6.2.1",
+  "target_word_id": 516,
+  "prompt": {
+    "question": "¿Qué frase es correcta?",
+    "options": [
+      "请把这本书给我。",
+      "请把给我这本书。",
+      "请这本书把给我。",
+      "把请这本书给我。"
+    ],
+    "correct": "请把这本书给我。"
+  },
+  "explanation": "«把» + objeto va delante del verbo, y la persona que lo recibe, detrás: «把这本书给我», dame este libro."
+}

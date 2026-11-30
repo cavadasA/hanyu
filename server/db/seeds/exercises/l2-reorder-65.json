@@ -1,0 +1,23 @@
+{
+  "slug": "l2-reorder-65",
+  "type": "reorder",
+  "hsk_level": 2,
+  "unit_code": "6.4.3",
+  "target_word_id": 477,
+  "prompt": {
+    "words": [
+      "所以",
+      "因为",
+      "我穿了很多衣服",
+      "今天很冷"
+    ],
+    "correct_order": [
+      "因为",
+      "今天很冷",
+      "所以",
+      "我穿了很多衣服"
+    ],
+    "translation": "因为今天很冷所以我穿了很多衣服"
+  },
+  "explanation": "«因为» abre la causa y «所以», la consecuencia: hace frío, así que me he puesto mucha ropa."
+}

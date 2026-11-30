@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-84",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "6.3.6",
+  "target_word_id": 596,
+  "prompt": {
+    "sentence": "你不想去___，就在家休息吧。",
+    "options": [
+      "的话",
+      "还是",
+      "而且",
+      "可是"
+    ],
+    "correct": "的话"
+  },
+  "explanation": "«…的话» cierra la condición: si no quieres ir, quédate en casa descansando."
+}

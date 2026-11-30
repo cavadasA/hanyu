@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-78",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "4.1",
+  "target_word_id": 117,
+  "prompt": {
+    "sentence": "___在家做饭。",
+    "options": [
+      "我妈妈",
+      "很",
+      "在",
+      "的"
+    ],
+    "correct": "我妈妈"
+  },
+  "explanation": "La frase necesita un sujeto, quien hace la acción, delante del verbo: «我妈妈在家做饭». «很», «在» y «的» no pueden ser sujeto."
+}

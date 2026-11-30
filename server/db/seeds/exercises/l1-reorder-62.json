@@ -1,0 +1,23 @@
+{
+  "slug": "l1-reorder-62",
+  "type": "reorder",
+  "hsk_level": 1,
+  "unit_code": "4.1",
+  "target_word_id": 156,
+  "prompt": {
+    "words": [
+      "朋友",
+      "我的",
+      "很多",
+      "中国"
+    ],
+    "correct_order": [
+      "我的",
+      "中国",
+      "朋友",
+      "很多"
+    ],
+    "translation": "我的中国朋友很多"
+  },
+  "explanation": "El sujeto puede ser un grupo de palabras: «我的中国朋友». Va entero al principio y lo que se dice de él, «很多», detrás."
+}

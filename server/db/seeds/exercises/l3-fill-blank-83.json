@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-83",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "6.3.6",
+  "target_word_id": 828,
+  "prompt": {
+    "sentence": "___明天天气好，我们就去爬山。",
+    "options": [
+      "如果",
+      "因为",
+      "虽然",
+      "但是"
+    ],
+    "correct": "如果"
+  },
+  "explanation": "Una condición sobre el futuro se abre con «如果»: si mañana hace buen tiempo, iremos al monte."
+}
