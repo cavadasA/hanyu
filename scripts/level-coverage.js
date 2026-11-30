@@ -13,7 +13,7 @@ export const LEVEL_TARGETS = {
   // Plan 20: igualadas con HSK 2 por decisión del usuario (el mínimo era 30 y 40).
   readings: { 1: 48, 2: 48, 3: 48 },
   communicative: 16,
-  // Prueba integral de noviembre de 2026: tres ejercicios por unidad, no uno.
+  // Doce ejercicios por unidad: sesiones de 5 y «Otra ronda» sin repetir (30-11-2026).
   exercises_per_unit: MIN_EXERCISES_PER_UNIT,
   exam_forms: 3,
 };
@@ -21,7 +21,7 @@ export const LEVEL_TARGETS = {
 /**
  * Piezas cuya cobertura ya es obligatoria. El Plan 20 cerró las lecturas; el
  * Plan 19, las tareas comunicativas y los ejercicios, y la prueba integral de
- * noviembre de 2026, los tres ejercicios por unidad.
+ * noviembre de 2026, los ejercicios por unidad (doce desde el 30-11-2026).
  */
 export const STRICT = ['readings', 'communicative', 'exercises', 'exercises_per_unit'];
 

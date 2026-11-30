@@ -43,15 +43,31 @@ describe('banco de ejercicios', () => {
   });
 
   // Prueba integral de noviembre de 2026: con un solo ejercicio la sesión de una
-  // unidad se acababa en un minuto.
-  it('cada unidad con palabras tiene al menos tres ejercicios propios', () => {
+  // unidad se acababa en un minuto. Con sesiones de 5 y «Otra ronda» sin repetir,
+  // hacen falta al menos 12 por unidad.
+  it('cada unidad con palabras tiene al menos doce ejercicios propios', () => {
     const units = JSON.parse(readFileSync(join(defaultSeedDir, 'units.json'), 'utf8'));
     const exercises = loadExercises();
-    expect(MIN_EXERCISES_PER_UNIT).toBe(3);
+    expect(MIN_EXERCISES_PER_UNIT).toBe(12);
     for (const level of syllabusLevels()) {
       const shallow = unitsWithoutExercises(units, exercises, level, MIN_EXERCISES_PER_UNIT);
       expect(shallow.map((unit) => unit.code), `HSK ${level}`).toEqual([]);
     }
+  });
+
+  // Una unidad con doce ejercicios del mismo tipo cansa igual que una con uno: al
+  // menos tres tipos, y alguno de ordenar o emparejar para producir.
+  it('cada unidad con palabras mezcla al menos tres tipos, con reorder o matching', () => {
+    const units = JSON.parse(readFileSync(join(defaultSeedDir, 'units.json'), 'utf8'));
+    const exercises = loadExercises();
+    const poor = [];
+    for (const unit of units.filter((entry) => entry.word_ids?.length > 0)) {
+      const types = new Set(exercises.filter((exercise) => exerciseCoversUnit(exercise, unit)).map((exercise) => exercise.type));
+      if (types.size < 3 || !(types.has('reorder') || types.has('matching'))) {
+        poor.push(`HSK ${unit.hsk_level} ${unit.code}: ${[...types].join(', ')}`);
+      }
+    }
+    expect(poor).toEqual([]);
   });
 
   it('con el corpus real, la palabra objetivo se busca en la unidad con su índice desde 0', () => {

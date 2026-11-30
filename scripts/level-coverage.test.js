@@ -64,7 +64,7 @@ describe('levelCoverage', () => {
     expect(LEVEL_TARGETS).toEqual({
       readings: { 1: 48, 2: 48, 3: 48 },
       communicative: 16,
-      exercises_per_unit: 3,
+      exercises_per_unit: 12,
       exam_forms: 3,
     });
   });
@@ -93,25 +93,32 @@ describe('levelCoverage', () => {
   });
 
   // La prueba integral de noviembre: una unidad con un solo ejercicio se acaba en
-  // un minuto. Cada unidad necesita al menos tres, de reconocer a producir.
-  it('cuenta las unidades con al menos tres ejercicios propios, con la misma regla', () => {
+  // un minuto. Con sesiones de 5 y «Otra ronda» sin repetir, cada unidad necesita
+  // al menos 12 (decisión del usuario, 30-11-2026).
+  it('cuenta las unidades con al menos doce ejercicios propios, con la misma regla', () => {
     write('hsk1-words.json', []);
     write('hsk2-words.json', []);
     write('units.json', [
       { code: '2.1.1', hsk_level: 1, word_ids: [7, 8] },
       { code: '4.1', hsk_level: 1, word_ids: [9] },
     ]);
-    write('exercises/l1-a.json', { slug: 'l1-a', hsk_level: 1, unit_code: '2.1.1', target_word_id: 7 });
-    write('exercises/l1-b.json', { slug: 'l1-b', hsk_level: 1, unit_code: '9.9', target_word_id: 8 });
-    write('exercises/l1-c.json', { slug: 'l1-c', hsk_level: 1, unit_code: '2.1.1', target_word_id: 1 });
-    write('exercises/l1-d.json', { slug: 'l1-d', hsk_level: 1, unit_code: '4.1', target_word_id: 9 });
-    write('exercises/l2-e.json', { slug: 'l2-e', hsk_level: 2, unit_code: '4.1', target_word_id: 9 });
-    write('exercises/l2-f.json', { slug: 'l2-f', hsk_level: 2, unit_code: '4.1', target_word_id: 9 });
+    // 2.1.1: diez por código y dos por palabra (índice 7 = id 8) → 12.
+    for (let i = 0; i < 10; i += 1) {
+      write(`exercises/l1-a${i}.json`, { slug: `l1-a${i}`, hsk_level: 1, unit_code: '2.1.1', target_word_id: 1 });
+    }
+    write('exercises/l1-b0.json', { slug: 'l1-b0', hsk_level: 1, unit_code: '9.9', target_word_id: 8 });
+    write('exercises/l1-b1.json', { slug: 'l1-b1', hsk_level: 1, unit_code: '9.9', target_word_id: 9 });
+    // 4.1: once de HSK 1 y dos de HSK 2, que no cuentan → 11.
+    for (let i = 0; i < 11; i += 1) {
+      write(`exercises/l1-c${i}.json`, { slug: `l1-c${i}`, hsk_level: 1, unit_code: '4.1', target_word_id: 1 });
+    }
+    write('exercises/l2-e.json', { slug: 'l2-e', hsk_level: 2, unit_code: '4.1', target_word_id: 10 });
+    write('exercises/l2-f.json', { slug: 'l2-f', hsk_level: 2, unit_code: '4.1', target_word_id: 10 });
 
     const rows = levelCoverage(seedDir);
     const row = rows.find(r => r.level === 1 && r.piece === 'exercises_per_unit');
     expect(row).toEqual({ level: 1, piece: 'exercises_per_unit', have: 1, target: 2, missing: ['4.1'] });
-    expect(formatCoverage(rows)).toContain('HSK 1  ejercicios ≥3/unidad 1/2  faltan 1: 4.1');
+    expect(formatCoverage(rows)).toContain('HSK 1  ejercicios ≥12/unidad 1/2  faltan 1: 4.1');
   });
 
   it('en el repositorio, cada nivel del sílabo tiene su informe y las piezas estrictas no tienen huecos', () => {

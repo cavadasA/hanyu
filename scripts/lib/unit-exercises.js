@@ -20,8 +20,11 @@ export function exerciseCoversUnit(exercise, unit) {
     (unit.word_ids ?? []).includes(corpusIndexOf(exercise.target_word_id));
 }
 
-/** Ejercicios propios que necesita cada unidad: con uno solo, la sesión se acaba en un minuto. */
-export const MIN_EXERCISES_PER_UNIT = 3;
+/**
+ * Ejercicios propios que necesita cada unidad. Con uno solo la sesión se acababa en un
+ * minuto; con sesiones de 5 y «Otra ronda» sin repetir, hacen falta al menos 12.
+ */
+export const MIN_EXERCISES_PER_UNIT = 12;
 
 /**
  * Unidades del nivel con palabras y con menos de `minimum` ejercicios propios, en el
