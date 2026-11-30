@@ -24,7 +24,7 @@ import { Card } from './Card';
 import { WrittenAnswer, type WrittenGrade } from './WrittenAnswer';
 
 export type ReviewSkill = 'recognition' | 'recall' | 'listening' | 'reading';
-export type StudyMode = 'learn' | 'review' | 'exam';
+export type StudyMode = 'learn' | 'review' | 'exam' | 'practice';
 /** Legacy name kept for callers that selected the presentation skill directly. */
 export type ReviewMode = ReviewSkill;
 
@@ -64,7 +64,7 @@ const EASE = Easing.out(Easing.cubic);
 const MOTION_DISABLED = process.env.NODE_ENV === 'test';
 
 function isStudyMode(mode: ReviewMode | StudyMode): mode is StudyMode {
-  return mode === 'learn' || mode === 'review' || mode === 'exam';
+  return mode === 'learn' || mode === 'review' || mode === 'exam' || mode === 'practice';
 }
 
 function readingPrompt(card: DueCard): string {

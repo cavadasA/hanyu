@@ -52,7 +52,11 @@ export interface WordContext {
 }
 
 export type LearningTargetKind = 'word' | 'grammar' | 'character';
-export type StudyMode = 'learn' | 'review' | 'exam';
+/**
+ * 'practice' es la práctica libre: tarjetas ya estudiadas, aunque no toque
+ * repasarlas, que se califican sin tocar el calendario.
+ */
+export type StudyMode = 'learn' | 'review' | 'exam' | 'practice';
 
 export type LearningEventKind =
   | 'review_rated'
@@ -402,6 +406,8 @@ export interface BuildQueueInput {
   deckId?: string | null;
   limit?: number | null;
   mode?: StudyMode;
+  /** Sólo en Learn: N palabras nuevas más aunque ya se haya llegado al límite del día. */
+  extraNew?: number;
 }
 
 export interface DueCard {

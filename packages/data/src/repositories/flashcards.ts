@@ -104,7 +104,7 @@ export async function buildQueue(
 ): Promise<{ cards: VersionedCard[]; deck_size: number | null }> {
   // writing es de carácter y tiene su propia cola (build_writing_queue).
   const validSkills = ['recognition', 'recall', 'listening', 'reading', 'production', 'pronunciation'];
-  const validModes = ['learn', 'review', 'exam'];
+  const validModes = ['learn', 'review', 'exam', 'practice'];
   const queueArgs = {
     p_deck_id: typeof input.deckId === 'string' ? input.deckId : null,
     p_skill: (typeof input.skill === 'string' && validSkills.includes(input.skill)
@@ -115,11 +115,19 @@ export async function buildQueue(
       ? input.mode
       : 'review',
   };
+  // «Aprender N más»: la sesión da N y el tope del día sube al máximo que
+  // admite el servidor (100), así que sólo corta quien ya ha metido 100 hoy.
+  const extraNew = queueArgs.p_mode === 'learn' && typeof input.extraNew === 'number' && input.extraNew > 0
+    ? Math.min(Math.floor(input.extraNew), 100)
+    : null;
+  if (extraNew !== null) queueArgs.p_limit = extraNew;
   // Ritmo de examen (Plan 16): sólo en Learn de reconocimiento, que es la cola
   // de palabras nuevas; si no acelera, el ajuste del usuario.
-  const newPerDay = queueArgs.p_mode === 'learn' && queueArgs.p_skill === 'recognition'
-    ? await resolveNewPerDay(client)
-    : null;
+  const newPerDay = extraNew !== null
+    ? 100
+    : queueArgs.p_mode === 'learn' && queueArgs.p_skill === 'recognition'
+      ? await resolveNewPerDay(client)
+      : null;
   const { data, error } = await client.rpc(
     'build_review_queue_mode',
     newPerDay !== null ? { ...queueArgs, p_new_per_day: newPerDay } : queueArgs,

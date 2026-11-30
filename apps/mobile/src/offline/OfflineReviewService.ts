@@ -29,6 +29,7 @@ export interface OfflineReviewServiceDeps {
     skill: LearningSkill;
     deckId: string | null;
     mode?: StudyMode;
+    extraNew?: number;
   }) => Promise<{ cards: unknown[]; deck_size?: number | null }>;
   /** The server selects the queue; this strategy orders that selected set. */
   cardOrder: () => QueueStrategy;
@@ -53,6 +54,7 @@ export class OfflineReviewService {
     skill: LearningSkill;
     deckId: string | null;
     mode?: StudyMode;
+    extraNew?: number;
   }) => Promise<{ cards: unknown[]; deck_size?: number | null }>;
   private readonly cardOrder: () => QueueStrategy;
   private readonly now: () => Date;
@@ -95,6 +97,7 @@ export class OfflineReviewService {
     skill: LearningSkill = 'recognition',
     deckId: string | null = null,
     mode: StudyMode = 'review',
+    options: { extraNew?: number } = {},
   ): Promise<VersionedCard[]> {
     const nowIso = this.now().toISOString();
     const cached = await this.store.getDueProjectedCards(nowIso, 200);
@@ -105,6 +108,7 @@ export class OfflineReviewService {
         skill,
         deckId,
         mode,
+        ...(options.extraNew ? { extraNew: options.extraNew } : {}),
       });
       const freshCards: VersionedCard[] = [];
 

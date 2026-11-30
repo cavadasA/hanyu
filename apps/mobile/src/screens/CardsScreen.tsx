@@ -54,8 +54,17 @@ import { useRequestedStudyMode } from '../lib/useRequestedStudyMode';
 const MOTION_DISABLED = process.env.NODE_ENV === 'test';
 const EASE = Easing.bezier(0.25, 0.1, 0.25, 1);
 
+// La práctica libre no es un modo del selector: se entra desde el estado vacío
+// y la sesión la lleva `sessionOverride`.
 const STUDY_MODES: StudyMode[] = ['learn', 'review', 'exam'];
-const STUDY_MODE_LABELS: Record<StudyMode, string> = { learn: 'Aprender', review: 'Repasar', exam: 'Examen' };
+const STUDY_MODE_LABELS: Record<StudyMode, string> = {
+  learn: 'Aprender',
+  review: 'Repasar',
+  exam: 'Examen',
+  practice: 'Práctica libre',
+};
+// Cuántas nuevas da «Aprender más» cuando ya se ha llegado al tope del día.
+const EXTRA_NEW_WORDS = 5;
 const STUDY_MODE_OPTIONS: SegmentedOption<StudyMode>[] = STUDY_MODES.map((value) => ({
   value,
   label: STUDY_MODE_LABELS[value],
@@ -76,6 +85,7 @@ const STUDY_MODE_DESCRIPTIONS: Record<StudyMode, string> = {
   learn: 'Presenta palabras nuevas con audio, pinyin y guía de trazos',
   review: 'Repasa lo pendiente con repetición espaciada (FSRS)',
   exam: 'Evaluación con tiempo y sin pistas para medir lo que recuerdas',
+  practice: 'Lo que ya has estudiado, sin cambiar tu calendario de repasos',
 };
 
 const SKILL_DESCRIPTIONS: Record<ReviewSkill, string> = {
@@ -116,6 +126,10 @@ export default function CardsScreen() {
 
   const [index, setIndex] = useState(0);
   const [studyMode, setStudyMode] = useState<StudyMode>('review');
+  // Una sesión que no sale de la cola del selector: la práctica libre o
+  // «Aprender N más». Se olvida en cuanto se vuelve a cargar la cola.
+  const [sessionOverride, setSessionOverride] = useState<StudyMode | null>(null);
+  const sessionMode: StudyMode = sessionOverride ?? studyMode;
   const [skill, setSkill] = useState<ReviewSkill>('recognition');
   const [revealed, setRevealed] = useState(false);
   const [reviewed, setReviewed] = useState(0);
@@ -181,6 +195,7 @@ export default function CardsScreen() {
         setError(toUserMessage(new Error(service.lastQueueError)));
       }
       setAllDueCards(cards);
+      setSessionOverride(null);
       // Sin mazo, el tamaño llega del dashboard justo después: no se borra el
       // que ya había, o la pantalla entera cae al spinner mientras tanto.
       if (focusedDeckId) setDeckSize(service.lastDeckSize);
@@ -311,7 +326,11 @@ export default function CardsScreen() {
   }, [phase, reviewEntrance]);
 
   function startReview() {
-    const sessionCards = allDueCards;
+    beginSession(allDueCards, studyMode);
+  }
+
+  function beginSession(sessionCards: VersionedCard[], mode: StudyMode) {
+    setSessionOverride(mode === studyMode ? null : mode);
     setActiveCards(sessionCards);
     setIndex(0);
     setReviewed(0);
@@ -321,21 +340,50 @@ export default function CardsScreen() {
     sessionStartedAt.current = Date.now();
     cardStartedAt.current = Date.now();
     sessionId.current = randomUUID();
-    if (studyMode !== 'learn') {
+    if (isTimed(mode)) {
       timer.start();
     }
     setPhase('reviewing');
+    if (!isResumable(mode)) return;
     void saveReviewSession({
       session_id: sessionId.current,
       deck_id: focusedDeckId,
       card_ids: sessionCards.map((card) => card.id),
       index: 0,
-      mode: studyMode,
+      mode,
       skill,
       started_at: sessionStartedAt.current,
       reviewed: 0,
       stats: { reviewed: 0, correct: 0, again: 0 },
     });
+  }
+
+  // Las colas que no salen del selector se piden al pulsar y la sesión empieza
+  // sin pasar por el resumen.
+  async function startExtraSession(mode: StudyMode) {
+    if (!service || loading) return;
+    setLoading(true);
+    setError('');
+    try {
+      const cards = mode === 'learn'
+        ? await service.loadQueue(skill, focusedDeckId, 'learn', { extraNew: EXTRA_NEW_WORDS })
+        : await service.loadQueue(skill, focusedDeckId, mode);
+      if (service.lastQueueError) {
+        setError(toUserMessage(new Error(service.lastQueueError)));
+        return;
+      }
+      if (cards.length === 0) {
+        setError(mode === 'learn'
+          ? 'No quedan palabras nuevas en tus mazos.'
+          : 'Aún no has estudiado palabras que practicar. Empieza por Aprender.');
+        return;
+      }
+      beginSession(cards, mode);
+    } catch (caught) {
+      setError(toUserMessage(caught));
+    } finally {
+      setLoading(false);
+    }
   }
 
   function resumeSession(snapshot: ReviewSessionSnapshot) {
@@ -463,17 +511,17 @@ export default function CardsScreen() {
     let ratedCard = current;
     try {
       const elapsedMs = timeMs ?? Date.now() - cardStartedAt.current;
-      if (studyMode === 'exam') {
+      if (!updatesSchedule(sessionMode)) {
         await getData().events.recordEvent({
           kind: 'exercise_attempted',
           target_kind: 'word',
           target_id: current.word_id,
           skill: current.skill,
           payload: {
-            mode: studyMode,
+            mode: sessionMode,
             grade,
             correct: grade !== 'again',
-            time_ms: studyMode === 'exam' ? elapsedMs : null,
+            time_ms: sessionMode === 'exam' ? elapsedMs : null,
           },
         });
       } else {
@@ -510,8 +558,11 @@ export default function CardsScreen() {
       (count, entry) => (entry.id === current.id ? count + 1 : count),
       0,
     );
-    const requeueIntraday = studyMode !== 'exam' &&
-      shouldRequeueInSession({ state: ratedCard.scheduling, shown });
+    // En la práctica el calendario no se mueve, así que la regla de FSRS no
+    // sirve: lo fallado vuelve una vez al final de la sesión.
+    const requeueIntraday = sessionMode === 'practice'
+      ? grade === 'again' && shown < 2
+      : sessionMode !== 'exam' && shouldRequeueInSession({ state: ratedCard.scheduling, shown });
     const nextCards = requeueIntraday ? [...activeCards, ratedCard] : activeCards;
 
     if (reviewId) {
@@ -545,7 +596,7 @@ export default function CardsScreen() {
           });
       }
 
-      if (studyMode !== 'learn') {
+      if (sessionMode !== 'learn') {
         try {
           await getData().stats.logTime(Date.now() - sessionStartedAt.current);
         } catch {
@@ -562,12 +613,13 @@ export default function CardsScreen() {
     setRevealed(false);
     cardStartedAt.current = Date.now();
 
+    if (!isResumable(sessionMode)) return;
     void saveReviewSession({
       session_id: sessionId.current ?? randomUUID(),
       deck_id: focusedDeckId,
       card_ids: nextCards.map((card) => card.id),
       index: nextIndex,
-      mode: studyMode,
+      mode: sessionMode,
       skill,
       started_at: sessionStartedAt.current,
       reviewed: nextReviewed,
@@ -593,9 +645,13 @@ export default function CardsScreen() {
           <View style={[styles.doneIcon, { backgroundColor: colors.vermilion }]}>
             <Ionicons name="checkmark" size={32} color={colors.onAccent} />
           </View>
-          <Text style={[styles.doneTitle, { color: colors.text }]}>Sesión completada</Text>
+          <Text style={[styles.doneTitle, { color: colors.text }]}>
+            {sessionMode === 'practice' ? 'Práctica completada' : 'Sesión completada'}
+          </Text>
           <Text style={[styles.doneBody, { color: colors.textMuted }]}>
-            ¡Buen trabajo! Has repasado {stats.reviewed} {stats.reviewed === 1 ? 'tarjeta' : 'tarjetas'}.
+            {sessionMode === 'practice'
+              ? `Has practicado ${stats.reviewed} ${stats.reviewed === 1 ? 'tarjeta' : 'tarjetas'}. Tu calendario de repasos no ha cambiado.`
+              : `¡Buen trabajo! Has repasado ${stats.reviewed} ${stats.reviewed === 1 ? 'tarjeta' : 'tarjetas'}.`}
           </Text>
 
           <Card style={styles.statsCard}>
@@ -608,7 +664,7 @@ export default function CardsScreen() {
                 <Text style={[styles.statValue, { color: colors.vermilion }]}>{accuracy}%</Text>
                 <Text style={[styles.statLabel, { color: colors.textMuted }]}>Aciertos</Text>
               </View>
-              {studyMode !== 'learn' ? (
+              {isTimed(sessionMode) ? (
                 <View style={styles.statCell}>
                   <Text style={[styles.statValue, { color: colors.text }]}>{timer.formatted}</Text>
                   <Text style={[styles.statLabel, { color: colors.textMuted }]}>Tiempo</Text>
@@ -622,19 +678,29 @@ export default function CardsScreen() {
           </Card>
 
           <View style={styles.completeActions}>
-            <Button
-              label="Repasar otra vez"
-              variant="outline"
-              onPress={() => {
-                if (sync) {
-                  void Promise.resolve(sync())
-                    .then(() => void load())
-                    .catch(() => void load());
-                } else {
-                  void load();
-                }
-              }}
-            />
+            {sessionMode === 'practice' ? (
+              <Button
+                label="Practicar otra vez"
+                variant="outline"
+                onPress={() => void startExtraSession('practice')}
+                disabled={loading}
+              />
+            ) : (
+              <Button
+                label="Repasar otra vez"
+                variant="outline"
+                onPress={() => {
+                  if (sync) {
+                    void Promise.resolve(sync())
+                      .then(() => void load())
+                      .catch(() => void load());
+                  } else {
+                    void load();
+                  }
+                }}
+              />
+            )}
+            {error ? <ErrorBanner message={error} /> : null}
             <Button
               label="Volver a Hoy"
               variant="primary"
@@ -751,9 +817,12 @@ export default function CardsScreen() {
                 actionDisabled={loading}
               />
             ) : (
-              <EmptyState
-                title="No hay tarjetas pendientes"
-                body="Has repasado todo lo de hoy. ¡Vuelve mañana para mantener la racha!"
+              <NothingQueued
+                mode={studyMode}
+                loading={loading}
+                onPractice={() => void startExtraSession('practice')}
+                onLearnMore={() => void startExtraSession('learn')}
+                onGoToLearn={() => setStudyMode('learn')}
               />
             )
           ) : (
@@ -818,7 +887,7 @@ export default function CardsScreen() {
           </View>
 
           <View style={styles.reviewHeaderRight}>
-            {studyMode !== 'learn' ? (
+            {isTimed(sessionMode) ? (
               <Text style={[styles.timerLabel, { color: colors.textMuted }]}>{timer.formatted}</Text>
             ) : null}
             {undoStack.length > 0 ? (
@@ -835,6 +904,12 @@ export default function CardsScreen() {
             ) : null}
           </View>
         </View>
+
+        {sessionMode === 'practice' ? (
+          <Text style={[styles.modeHint, { color: colors.textMuted }]}>
+            Práctica libre: no cambia tu calendario de repasos
+          </Text>
+        ) : null}
 
         {error ? (
           <ErrorBanner
@@ -854,18 +929,18 @@ export default function CardsScreen() {
                   key={next.id}
                   preview
                   card={next}
-                  mode={studyMode}
+                  mode={sessionMode}
                   skill={skill}
-                  allowHints={studyMode !== 'exam'}
+                  allowHints={sessionMode !== 'exam'}
                 />
               ) : null}
               <FlashCardView
                 key={current.id}
                 card={current}
-                mode={studyMode}
+                mode={sessionMode}
                 skill={skill}
-                allowHints={studyMode !== 'exam'}
-                intervals={currentIntervals}
+                allowHints={sessionMode !== 'exam'}
+                intervals={updatesSchedule(sessionMode) ? currentIntervals : undefined}
                 revealed={revealed}
                 onReveal={() => setRevealed(true)}
                 onRate={rate}
@@ -883,6 +958,77 @@ export default function CardsScreen() {
         ) : null}
       </Animated.View>
     </Screen>
+  );
+}
+
+/** Sólo Repasar y Aprender escriben en FSRS; Examen y Práctica dejan un evento. */
+function updatesSchedule(mode: StudyMode): boolean {
+  return mode === 'learn' || mode === 'review';
+}
+
+function isTimed(mode: StudyMode): boolean {
+  return mode === 'review' || mode === 'exam';
+}
+
+/** Lo que no sale de la cola del selector no se puede reconstruir al reanudar. */
+function isResumable(mode: StudyMode): boolean {
+  return mode !== 'practice';
+}
+
+/**
+ * La cola del modo elegido está vacía, pero hay mazo: en vez de «vuelve
+ * mañana», lo que se puede hacer ahora sin estropear el calendario.
+ */
+function NothingQueued({
+  mode,
+  loading,
+  onPractice,
+  onLearnMore,
+  onGoToLearn,
+}: {
+  mode: StudyMode;
+  loading: boolean;
+  onPractice(): void;
+  onLearnMore(): void;
+  onGoToLearn(): void;
+}) {
+  if (mode === 'learn') {
+    return (
+      <>
+        <EmptyState
+          title="Ya tienes tus palabras nuevas de hoy"
+          body={`Si te sobra energía, aprende ${EXTRA_NEW_WORDS} más: se repasarán como las demás.`}
+        />
+        <Button
+          label={`Aprender ${EXTRA_NEW_WORDS} palabras más`}
+          variant="primary"
+          onPress={onLearnMore}
+          disabled={loading}
+        />
+        <Button label="Práctica libre" variant="outline" onPress={onPractice} disabled={loading} />
+      </>
+    );
+  }
+  if (mode === 'exam') {
+    return (
+      <>
+        <EmptyState
+          title="Aún no hay tarjetas que evaluar"
+          body="El examen usa las palabras que ya has estudiado. Empieza por Aprender."
+        />
+        <Button label="Aprender palabras nuevas" variant="primary" onPress={onGoToLearn} disabled={loading} />
+      </>
+    );
+  }
+  return (
+    <>
+      <EmptyState
+        title="Lo de hoy está repasado"
+        body="Si quieres seguir, practica lo que ya sabes sin cambiar tu calendario, o aprende palabras nuevas."
+      />
+      <Button label="Práctica libre" variant="primary" onPress={onPractice} disabled={loading} />
+      <Button label="Aprender palabras nuevas" variant="outline" onPress={onGoToLearn} disabled={loading} />
+    </>
   );
 }
 

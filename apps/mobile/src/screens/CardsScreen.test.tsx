@@ -28,10 +28,12 @@ const mockPreviewIntervals = jest.fn((..._args: unknown[]) => ({
 }));
 let mockRequestRetention = 0.9;
 const mockOfflineService = {
-  loadQueue: (skill?: string, deckId?: string | null, mode?: string) =>
-    mode && mode !== 'review'
-      ? mockLoadQueue(skill ?? 'recognition', deckId, mode)
-      : mockLoadQueue(skill ?? 'recognition', deckId),
+  loadQueue: (skill?: string, deckId?: string | null, mode?: string, options?: unknown) =>
+    options
+      ? mockLoadQueue(skill ?? 'recognition', deckId, mode, options)
+      : mode && mode !== 'review'
+        ? mockLoadQueue(skill ?? 'recognition', deckId, mode)
+        : mockLoadQueue(skill ?? 'recognition', deckId),
   lastDeckSize: null as number | null,
   lastQueueError: null as string | null,
   rateCard: (card: unknown, grade: string, timeMs: number | null) =>
@@ -279,7 +281,7 @@ describe('CardsScreen', () => {
     await renderCards();
 
     expect(screen.queryByText('Set up your HSK2 study plan')).toBeNull();
-    expect(screen.getByText('No hay tarjetas pendientes')).toBeTruthy();
+    expect(screen.getByText('Lo de hoy está repasado')).toBeTruthy();
     expect(mockPush).not.toHaveBeenCalledWith('/diagnostic');
   });
 
@@ -288,7 +290,7 @@ describe('CardsScreen', () => {
 
     await renderCards();
 
-    expect(screen.getByText('No hay tarjetas pendientes')).toBeTruthy();
+    expect(screen.getByText('Lo de hoy está repasado')).toBeTruthy();
   });
 
   it('no pide un número fijo de tarjetas: la cola la decide el servidor', async () => {
@@ -631,5 +633,94 @@ describe('CardsScreen', () => {
     // Change to Listening skill
     await fireEvent.press(screen.getByRole('button', { name: 'Escuchar' }));
     expect(screen.getByText('Escuchar: audio → identifica el hanzi')).toBeTruthy();
+  });
+
+  describe('con la cola vacía', () => {
+    function practiceQueue(cards: unknown[]) {
+      mockLoadQueue.mockImplementation(async (_skill: string, _deck: string | null, mode?: string) =>
+        mode === 'practice' ? cards : []);
+    }
+
+    it('en Repasar ofrece la práctica libre y aprender, no «vuelve mañana»', async () => {
+      mockLoadQueue.mockResolvedValue([]);
+
+      await renderCards();
+
+      expect(screen.queryByText(/[Vv]uelve mañana/)).toBeNull();
+      expect(screen.getByText('Práctica libre')).toBeTruthy();
+      expect(screen.getByText('Aprender palabras nuevas')).toBeTruthy();
+    });
+
+    it('la práctica libre pide su cola y califica sin tocar el calendario', async () => {
+      practiceQueue([card('c1', '你好')]);
+
+      await renderCards();
+      await fireEvent.press(screen.getByText('Práctica libre'));
+
+      expect(mockLoadQueue).toHaveBeenCalledWith('recognition', 'd1', 'practice');
+      expect(screen.getByText('Práctica libre: no cambia tu calendario de repasos')).toBeTruthy();
+      await fireEvent.press(screen.getByText('Mostrar respuesta'));
+      await fireEvent.press(screen.getByText('Bien'));
+
+      expect(mockRateCard).not.toHaveBeenCalled();
+      expect(mockRecordEvent).toHaveBeenCalledWith(
+        expect.objectContaining({
+          kind: 'exercise_attempted',
+          payload: expect.objectContaining({ mode: 'practice', grade: 'good', time_ms: null }),
+        }),
+      );
+      expect(screen.getByText('Práctica completada')).toBeTruthy();
+      expect(screen.getByText(/Tu calendario de repasos no ha cambiado/)).toBeTruthy();
+      expect(screen.getByText('Practicar otra vez')).toBeTruthy();
+    });
+
+    it('en la práctica, lo fallado vuelve una vez al final', async () => {
+      practiceQueue([card('c1', '你好')]);
+
+      await renderCards();
+      await fireEvent.press(screen.getByText('Práctica libre'));
+      await fireEvent.press(screen.getByText('Mostrar respuesta'));
+      await fireEvent.press(screen.getByText('Otra vez'));
+
+      expect(screen.getByText('2/2')).toBeTruthy();
+      await fireEvent.press(screen.getByText('Mostrar respuesta'));
+      await fireEvent.press(screen.getByText('Otra vez'));
+      expect(screen.getByText('Práctica completada')).toBeTruthy();
+    });
+
+    it('la práctica no se guarda para reanudar', async () => {
+      practiceQueue([card('c1', '你好'), card('c2', '谢谢')]);
+
+      await renderCards();
+      await fireEvent.press(screen.getByText('Práctica libre'));
+      await fireEvent.press(screen.getByText('Mostrar respuesta'));
+      await fireEvent.press(screen.getByText('Bien'));
+
+      await expect(loadReviewSession()).resolves.toBeNull();
+    });
+
+    it('sin nada estudiado, la práctica lo explica en vez de abrir una sesión vacía', async () => {
+      practiceQueue([]);
+
+      await renderCards();
+      await fireEvent.press(screen.getByText('Práctica libre'));
+
+      expect(screen.getByText(/Aún no has estudiado palabras que practicar/)).toBeTruthy();
+      expect(screen.queryByText('Mostrar respuesta')).toBeNull();
+    });
+
+    it('en Aprender, con el cupo del día hecho, ofrece aprender 5 más', async () => {
+      mockLoadQueue.mockImplementation(async (_s: string, _d: string | null, mode?: string, options?: unknown) =>
+        mode === 'learn' && options ? [card('c1', '你好')] : []);
+
+      await renderCards();
+      await fireEvent.press(screen.getByText('Aprender'));
+      expect(screen.getByText('Ya tienes tus palabras nuevas de hoy')).toBeTruthy();
+      await fireEvent.press(screen.getByText('Aprender 5 palabras más'));
+
+      expect(mockLoadQueue).toHaveBeenCalledWith('recognition', 'd1', 'learn', { extraNew: 5 });
+      expect(screen.queryByText('Lo de hoy está repasado')).toBeNull();
+      expect(screen.getByText('1/1')).toBeTruthy();
+    });
   });
 });

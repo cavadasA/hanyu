@@ -112,6 +112,22 @@ describe('loadQueue – cache-first load', () => {
 
     await expect(service.loadQueue('recognition', null, 'learn')).resolves.toEqual([]);
     expect(service.lastQueueError).toBe('active unit failed');
+    // La práctica libre tampoco es la cola de pendientes: sin red, nada.
+    await expect(service.loadQueue('recognition', null, 'practice')).resolves.toEqual([]);
+  });
+
+  test('pasa «Aprender N más» al servidor', async () => {
+    const buildQueueOnline = jest.fn().mockResolvedValue({ cards: [] });
+    const service = makeService({ buildQueueOnline });
+
+    await service.loadQueue('recognition', null, 'learn', { extraNew: 5 });
+
+    expect(buildQueueOnline).toHaveBeenCalledWith({
+      skill: 'recognition',
+      deckId: null,
+      mode: 'learn',
+      extraNew: 5,
+    });
   });
 
   test('reads cached cards with the injected clock timestamp', async () => {

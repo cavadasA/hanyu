@@ -168,8 +168,13 @@ export function OfflineReviewProvider({ children }: { children: ReactNode }) {
 
       const svc = new OfflineReviewService({
         store,
-        buildQueueOnline: ({ skill, deckId, mode }) =>
-          getData().flashcards.buildQueue({ skill, deckId, ...(mode ? { mode } : {}) }),
+        buildQueueOnline: ({ skill, deckId, mode, extraNew }) =>
+          getData().flashcards.buildQueue({
+            skill,
+            deckId,
+            ...(mode ? { mode } : {}),
+            ...(extraNew ? { extraNew } : {}),
+          }),
         cardOrder: () => cardOrderRef.current,
         now: () => new Date(),
         uuid: () => randomUUID(),

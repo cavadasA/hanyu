@@ -106,6 +106,35 @@ describe('buildQueue', () => {
     });
   });
 
+  it('la práctica libre pasa su modo al servidor', async () => {
+    const client = queueClient([]);
+
+    await buildQueue({ skill: 'recall', mode: 'practice' }, client);
+
+    expect((client as any).rpc).toHaveBeenCalledWith('build_review_queue_mode', {
+      p_deck_id: null,
+      p_skill: 'recall',
+      p_limit: null,
+      p_mode: 'practice',
+    });
+  });
+
+  it('«Aprender N más» pide N nuevas por encima del límite del día', async () => {
+    levelMock.resolveNewPerDay.mockClear();
+    const client = queueClient([]);
+
+    await buildQueue({ skill: 'recognition', mode: 'learn', extraNew: 5 }, client);
+
+    expect((client as any).rpc).toHaveBeenCalledWith('build_review_queue_mode', {
+      p_deck_id: null,
+      p_skill: 'recognition',
+      p_limit: 5,
+      p_mode: 'learn',
+      p_new_per_day: 100,
+    });
+    expect(levelMock.resolveNewPerDay).not.toHaveBeenCalled();
+  });
+
   it('el ritmo de examen no se pide fuera de Learn de reconocimiento', async () => {
     levelMock.resolveNewPerDay.mockClear();
     await buildQueue({ skill: 'recognition', mode: 'review' }, queueClient([]));
