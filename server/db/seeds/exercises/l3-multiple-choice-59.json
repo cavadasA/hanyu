@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-59",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.5.4",
+  "target_word_id": 951,
+  "prompt": {
+    "question": "¿Qué frase es correcta?",
+    "options": [
+      "他昨天又来了。",
+      "他明天又来了。",
+      "他又明天来。",
+      "他来又了。"
+    ],
+    "correct": "他昨天又来了。"
+  },
+  "explanation": "«又» indica que algo ya se ha repetido, en pasado: «昨天又来了», ayer volvió a venir. Para el futuro se usa «再»."
+}

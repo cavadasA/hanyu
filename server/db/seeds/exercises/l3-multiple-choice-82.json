@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-82",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.6.5",
+  "target_word_id": 655,
+  "prompt": {
+    "question": "¿Qué significa «根据老师说的，明天考试»?",
+    "options": [
+      "Según lo que ha dicho el profesor, mañana hay examen.",
+      "El profesor dice que no hay examen.",
+      "Mañana el profesor examina lo que dijo.",
+      "Hay que preguntar al profesor."
+    ],
+    "correct": "Según lo que ha dicho el profesor, mañana hay examen."
+  },
+  "explanation": "«根据» + fuente dice en qué se basa una afirmación: según lo que dijo el profesor, mañana hay examen."
+}

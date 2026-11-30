@@ -1,0 +1,28 @@
+{
+  "slug": "l3-matching-42",
+  "type": "matching",
+  "hsk_level": 3,
+  "unit_code": "2.7.1",
+  "target_word_id": 693,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "你去还是我去？",
+        "right": "¿Vas tú o voy yo?"
+      },
+      {
+        "left": "你去或者我去都行。",
+        "right": "Puedes ir tú o yo, da igual."
+      },
+      {
+        "left": "你和我都去。",
+        "right": "Vamos los dos."
+      },
+      {
+        "left": "我去，而且他也去。",
+        "right": "Voy yo y además él."
+      }
+    ]
+  },
+  "explanation": "El conector cambia el sentido: elección en una pregunta, alternativa indiferente, suma o añadido."
+}

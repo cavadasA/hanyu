@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-53",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.5.3",
+  "target_word_id": 554,
+  "prompt": {
+    "sentence": "电影七点开始，他七点半___来。",
+    "options": [
+      "才",
+      "就",
+      "马上",
+      "先"
+    ],
+    "correct": "才"
+  },
+  "explanation": "«才» indica que algo ocurre más tarde de lo esperado: la película empezaba a las siete y él no llegó hasta las siete y media. «就» indicaría lo contrario."
+}

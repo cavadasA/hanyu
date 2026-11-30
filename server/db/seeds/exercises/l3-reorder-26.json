@@ -1,0 +1,25 @@
+{
+  "slug": "l3-reorder-26",
+  "type": "reorder",
+  "hsk_level": 3,
+  "unit_code": "2.3.3",
+  "target_word_id": 535,
+  "prompt": {
+    "words": [
+      "别的",
+      "我",
+      "去",
+      "地方",
+      "想"
+    ],
+    "correct_order": [
+      "我",
+      "想",
+      "去",
+      "别的",
+      "地方"
+    ],
+    "translation": "我想去别的地方"
+  },
+  "explanation": "«别的» + sustantivo va donde iría el objeto: «我想去别的地方», quiero ir a otro sitio."
+}

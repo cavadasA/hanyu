@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-54",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.5.4",
+  "target_word_id": 951,
+  "prompt": {
+    "sentence": "你怎么___忘了带手机？",
+    "options": [
+      "又",
+      "再",
+      "常",
+      "一共"
+    ],
+    "correct": "又"
+  },
+  "explanation": "«又» con algo ya ocurrido expresa que se repite, a menudo con fastidio: ¿otra vez te has olvidado el móvil?"
+}

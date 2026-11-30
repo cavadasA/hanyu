@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-33",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.2.2",
+  "target_word_id": 920,
+  "prompt": {
+    "question": "¿Qué frase está bien?",
+    "options": [
+      "我每天晚上洗澡。",
+      "我每天晚上洗澡身体。",
+      "我洗澡每天晚上。",
+      "我洗澡在每天晚上。"
+    ],
+    "correct": "我每天晚上洗澡。"
+  },
+  "explanation": "«洗澡» ya incluye su objeto, así que no admite otro: en «洗澡身体» sobra la última palabra. El tiempo va delante del verbo."
+}

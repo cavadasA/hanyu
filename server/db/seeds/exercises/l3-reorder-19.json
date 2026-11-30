@@ -1,0 +1,23 @@
+{
+  "slug": "l3-reorder-19",
+  "type": "reorder",
+  "hsk_level": 3,
+  "unit_code": "2.1.1",
+  "target_word_id": 992,
+  "prompt": {
+    "words": [
+      "中间",
+      "坐在",
+      "我们",
+      "老师"
+    ],
+    "correct_order": [
+      "老师",
+      "坐在",
+      "我们",
+      "中间"
+    ],
+    "translation": "老师坐在我们中间"
+  },
+  "explanation": "«坐在» + lugar: «老师坐在我们中间», el profesor se sienta entre nosotros."
+}

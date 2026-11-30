@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-47",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.4.2",
+  "target_word_id": 836,
+  "prompt": {
+    "question": "¿Qué significa «他叫了我一声»?",
+    "options": [
+      "Me llamó una vez, en voz alta.",
+      "Me llamó por teléfono.",
+      "Me gritó muchas veces.",
+      "No me llamó."
+    ],
+    "correct": "Me llamó una vez, en voz alta."
+  },
+  "explanation": "«声» cuenta sonidos o llamadas en voz alta: «叫了我一声», me llamó una vez."
+}

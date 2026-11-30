@@ -1,0 +1,23 @@
+{
+  "slug": "l3-reorder-28",
+  "type": "reorder",
+  "hsk_level": 3,
+  "unit_code": "2.4.1",
+  "target_word_id": 559,
+  "prompt": {
+    "words": [
+      "住在",
+      "我",
+      "层",
+      "五"
+    ],
+    "correct_order": [
+      "我",
+      "住在",
+      "五",
+      "层"
+    ],
+    "translation": "我住在五层"
+  },
+  "explanation": "«层» cuenta los pisos de un edificio: «我住在五层», vivo en el quinto piso."
+}

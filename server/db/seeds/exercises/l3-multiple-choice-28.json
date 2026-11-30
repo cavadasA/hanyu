@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-28",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.1.1",
+  "target_word_id": 905,
+  "prompt": {
+    "question": "¿Qué significa «西方国家»?",
+    "options": [
+      "los países occidentales",
+      "los países del sur",
+      "los países vecinos",
+      "los países pequeños"
+    ],
+    "correct": "los países occidentales"
+  },
+  "explanation": "«西方» es el oeste y, por extensión, Occidente: «西方国家», países occidentales. «东方» es Oriente."
+}

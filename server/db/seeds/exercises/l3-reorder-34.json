@@ -1,0 +1,23 @@
+{
+  "slug": "l3-reorder-34",
+  "type": "reorder",
+  "hsk_level": 3,
+  "unit_code": "2.5.2",
+  "target_word_id": 287,
+  "prompt": {
+    "words": [
+      "只",
+      "他",
+      "喝",
+      "茶"
+    ],
+    "correct_order": [
+      "他",
+      "只",
+      "喝",
+      "茶"
+    ],
+    "translation": "他只喝茶"
+  },
+  "explanation": "«只» va delante del verbo y limita lo que sigue: «他只喝茶», sólo bebe té."
+}

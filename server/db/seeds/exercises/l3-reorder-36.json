@@ -1,0 +1,23 @@
+{
+  "slug": "l3-reorder-36",
+  "type": "reorder",
+  "hsk_level": 3,
+  "unit_code": "2.5.4",
+  "target_word_id": 1003,
+  "prompt": {
+    "words": [
+      "总是",
+      "我妈妈",
+      "很早",
+      "起床"
+    ],
+    "correct_order": [
+      "我妈妈",
+      "总是",
+      "很早",
+      "起床"
+    ],
+    "translation": "我妈妈总是很早起床"
+  },
+  "explanation": "«总是» va detrás del sujeto y delante de todo lo demás: mi madre siempre se levanta muy temprano."
+}

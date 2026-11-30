@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-29",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.1.1",
+  "target_word_id": 992,
+  "prompt": {
+    "question": "¿Dónde estoy en «我坐在他们两个人中间»?",
+    "options": [
+      "en medio de los dos",
+      "a la izquierda de los dos",
+      "delante de los dos",
+      "lejos de los dos"
+    ],
+    "correct": "en medio de los dos"
+  },
+  "explanation": "«中间» es en medio: «他们两个人中间», entre ellos dos. Va detrás de la referencia, como los demás sustantivos de lugar."
+}

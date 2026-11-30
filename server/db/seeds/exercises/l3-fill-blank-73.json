@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-73",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.7.1",
+  "target_word_id": 694,
+  "prompt": {
+    "sentence": "你想喝茶___咖啡？",
+    "options": [
+      "还是",
+      "或者",
+      "而且",
+      "跟"
+    ],
+    "correct": "还是"
+  },
+  "explanation": "En una pregunta de elección se usa «还是», no «或者»: ¿quieres té o café?"
+}

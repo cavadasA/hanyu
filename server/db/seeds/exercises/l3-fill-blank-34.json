@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-34",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.2.1",
+  "target_word_id": 961,
+  "prompt": {
+    "sentence": "他很___帮助别人。",
+    "options": [
+      "愿意",
+      "该",
+      "得",
+      "必须"
+    ],
+    "correct": "愿意"
+  },
+  "explanation": "«愿意» expresa buena disposición, hacer algo de buen grado: «很愿意帮助别人», le gusta ayudar a los demás."
+}

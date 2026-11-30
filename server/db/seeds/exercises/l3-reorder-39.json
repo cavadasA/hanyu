@@ -1,0 +1,21 @@
+{
+  "slug": "l3-reorder-39",
+  "type": "reorder",
+  "hsk_level": 3,
+  "unit_code": "2.5.5",
+  "target_word_id": 932,
+  "prompt": {
+    "words": [
+      "我一边",
+      "一边做饭",
+      "听音乐"
+    ],
+    "correct_order": [
+      "我一边",
+      "听音乐",
+      "一边做饭"
+    ],
+    "translation": "我一边听音乐一边做饭"
+  },
+  "explanation": "«一边A一边B»: escucho música mientras cocino. Las dos acciones van seguidas, cada una con su «一边»."
+}

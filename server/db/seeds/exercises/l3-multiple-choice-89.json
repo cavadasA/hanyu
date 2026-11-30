@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-89",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.7.2",
+  "target_word_id": 989,
+  "prompt": {
+    "question": "¿Qué significa «只有努力学习，才能考好»?",
+    "options": [
+      "Sólo estudiando mucho se saca buena nota.",
+      "Si estudias un poco, aprobarás.",
+      "Aunque estudies, no aprobarás.",
+      "Estudiar no sirve de nada."
+    ],
+    "correct": "Sólo estudiando mucho se saca buena nota."
+  },
+  "explanation": "«只有…才…» pone una condición única: sólo si… Es más estricta que «只要…就…», basta con…"
+}

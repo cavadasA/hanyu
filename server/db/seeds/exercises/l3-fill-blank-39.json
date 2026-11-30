@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-39",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.3.1",
+  "target_word_id": 974,
+  "prompt": {
+    "sentence": "这件事应该___做？",
+    "options": [
+      "怎样",
+      "什么",
+      "哪儿",
+      "谁"
+    ],
+    "correct": "怎样"
+  },
+  "explanation": "«怎样» delante del verbo pregunta la manera: ¿cómo hay que hacerlo? Funciona como «怎么»."
+}

@@ -1,0 +1,28 @@
+{
+  "slug": "l3-matching-36",
+  "type": "matching",
+  "hsk_level": 3,
+  "unit_code": "2.6.2",
+  "target_word_id": 892,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "向前走",
+        "right": "ir hacia delante"
+      },
+      {
+        "left": "向左看",
+        "right": "mirar a la izquierda"
+      },
+      {
+        "left": "向我走来",
+        "right": "venir hacia mí"
+      },
+      {
+        "left": "向东走",
+        "right": "ir hacia el este"
+      }
+    ]
+  },
+  "explanation": "«向» marca la dirección del movimiento o de la mirada y va siempre delante del verbo."
+}

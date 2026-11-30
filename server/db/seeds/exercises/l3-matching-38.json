@@ -1,0 +1,28 @@
+{
+  "slug": "l3-matching-38",
+  "type": "matching",
+  "hsk_level": 3,
+  "unit_code": "2.6.3",
+  "target_word_id": 884,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "为你高兴",
+        "right": "alegrarse por ti"
+      },
+      {
+        "left": "为了健康",
+        "right": "por la salud"
+      },
+      {
+        "left": "为大家服务",
+        "right": "servir a todos"
+      },
+      {
+        "left": "为什么",
+        "right": "¿por qué?"
+      }
+    ]
+  },
+  "explanation": "El carácter «为» aparece en varias expresiones: por alguien, con un objetivo, al servicio de otros y en la pregunta «为什么»."
+}

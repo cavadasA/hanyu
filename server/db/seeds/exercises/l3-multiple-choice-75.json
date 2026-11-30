@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-75",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.6.2",
+  "target_word_id": 892,
+  "prompt": {
+    "question": "¿Qué diferencia hay entre «向前走» y «往前走»?",
+    "options": [
+      "Casi ninguna: los dos indican hacia dónde se va.",
+      "«向» es pasado y «往», futuro.",
+      "«往» sólo se usa con personas.",
+      "«向» sólo se usa por escrito."
+    ],
+    "correct": "Casi ninguna: los dos indican hacia dónde se va."
+  },
+  "explanation": "Con direcciones, «向» y «往» funcionan igual: «向前走» es «往前走». «向» además va con personas: «向老师问好»."
+}

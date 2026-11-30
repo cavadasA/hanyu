@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-40",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.3.1",
+  "target_word_id": 974,
+  "prompt": {
+    "sentence": "他太累了，___都不想做。",
+    "options": [
+      "什么",
+      "怎样",
+      "为什么",
+      "哪个"
+    ],
+    "correct": "什么"
+  },
+  "explanation": "«什么都不» + verbo es «nada»: está tan cansado que no quiere hacer nada."
+}

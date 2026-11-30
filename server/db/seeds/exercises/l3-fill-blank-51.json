@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-51",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.5.2",
+  "target_word_id": 987,
+  "prompt": {
+    "sentence": "我很想去，___没有时间。",
+    "options": [
+      "只是",
+      "一共",
+      "到处",
+      "一块儿"
+    ],
+    "correct": "只是"
+  },
+  "explanation": "«只是» introduce una pega después de algo positivo: me apetece mucho ir, sólo que no tengo tiempo."
+}

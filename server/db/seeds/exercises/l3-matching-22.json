@@ -1,0 +1,28 @@
+{
+  "slug": "l3-matching-22",
+  "type": "matching",
+  "hsk_level": 3,
+  "unit_code": "2.4.2",
+  "target_word_id": 531,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "一遍",
+        "right": "una vez (entera)"
+      },
+      {
+        "left": "一次",
+        "right": "una vez"
+      },
+      {
+        "left": "一口",
+        "right": "un bocado"
+      },
+      {
+        "left": "一声",
+        "right": "un aviso"
+      }
+    ]
+  },
+  "explanation": "Todos cuentan las veces que se hace una acción: «遍» de principio a fin, «次» simplemente veces, «口» bocados o sorbos y «声» sonidos o avisos."
+}

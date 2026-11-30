@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-67",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.6.3",
+  "target_word_id": 884,
+  "prompt": {
+    "sentence": "妈妈每天___我们做饭。",
+    "options": [
+      "为",
+      "被",
+      "把",
+      "向"
+    ],
+    "correct": "为"
+  },
+  "explanation": "«为» + persona indica para quién se hace algo: mi madre cocina para nosotros todos los días."
+}

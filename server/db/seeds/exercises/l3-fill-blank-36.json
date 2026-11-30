@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-36",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.2.2",
+  "target_word_id": 707,
+  "prompt": {
+    "sentence": "我们明天在图书馆门口___吧。",
+    "options": [
+      "见面",
+      "认识",
+      "结婚",
+      "分开"
+    ],
+    "correct": "见面"
+  },
+  "explanation": "«见面» es quedar o encontrarse con alguien y no lleva objeto detrás. «认识» es conocer a alguien por primera vez."
+}

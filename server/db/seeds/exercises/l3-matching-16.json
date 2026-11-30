@@ -1,0 +1,28 @@
+{
+  "slug": "l3-matching-16",
+  "type": "matching",
+  "hsk_level": 3,
+  "unit_code": "2.3.1",
+  "target_word_id": 974,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "怎样",
+        "right": "cómo; qué tal"
+      },
+      {
+        "left": "怎么办",
+        "right": "¿qué hacemos?"
+      },
+      {
+        "left": "为什么",
+        "right": "por qué"
+      },
+      {
+        "left": "多少",
+        "right": "cuánto"
+      }
+    ]
+  },
+  "explanation": "«怎样» pregunta la manera o la opinión; «怎么办» pide una solución; «为什么», la causa, y «多少», una cantidad."
+}

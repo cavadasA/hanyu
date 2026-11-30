@@ -1,0 +1,25 @@
+{
+  "slug": "l3-reorder-24",
+  "type": "reorder",
+  "hsk_level": 3,
+  "unit_code": "2.3.2",
+  "target_word_id": 972,
+  "prompt": {
+    "words": [
+      "咱们",
+      "吧",
+      "去",
+      "一起",
+      "公园"
+    ],
+    "correct_order": [
+      "咱们",
+      "一起",
+      "去",
+      "公园",
+      "吧"
+    ],
+    "translation": "咱们一起去公园吧"
+  },
+  "explanation": "«咱们» + «一起» + verbo + «吧» forma una propuesta que incluye a quien escucha: vamos juntos al parque."
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-83",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.6.5",
+  "target_word_id": 655,
+  "prompt": {
+    "question": "¿Qué palabra significa «según, basándose en»?",
+    "options": [
+      "根据",
+      "关于",
+      "为了",
+      "向"
+    ],
+    "correct": "根据"
+  },
+  "explanation": "«根据» introduce la base de algo; «关于», el tema; «为了», el objetivo, y «向», la dirección."
+}

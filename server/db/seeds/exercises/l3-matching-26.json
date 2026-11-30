@@ -1,0 +1,28 @@
+{
+  "slug": "l3-matching-26",
+  "type": "matching",
+  "hsk_level": 3,
+  "unit_code": "2.5.2",
+  "target_word_id": 586,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "一共三个人",
+        "right": "tres personas en total"
+      },
+      {
+        "left": "只有三个人",
+        "right": "sólo tres personas"
+      },
+      {
+        "left": "到处都是人",
+        "right": "gente por todas partes"
+      },
+      {
+        "left": "一块儿去",
+        "right": "ir juntos"
+      }
+    ]
+  },
+  "explanation": "Hablando de personas, el adverbio cambia el sentido: el total, un límite, la extensión o la compañía."
+}

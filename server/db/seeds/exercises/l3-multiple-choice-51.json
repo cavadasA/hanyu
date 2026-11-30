@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-51",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.5.1",
+  "target_word_id": 864,
+  "prompt": {
+    "question": "¿Qué significa «这个电影挺好看的»?",
+    "options": [
+      "Esta película está bastante bien.",
+      "Esta película es malísima.",
+      "Esta película es la mejor de todas.",
+      "¿Está bien esta película?"
+    ],
+    "correct": "Esta película está bastante bien."
+  },
+  "explanation": "«挺…的» es coloquial y significa «bastante, muy»: «挺好看的», está bastante bien."
+}

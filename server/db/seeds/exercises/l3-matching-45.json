@@ -1,0 +1,28 @@
+{
+  "slug": "l3-matching-45",
+  "type": "matching",
+  "hsk_level": 3,
+  "unit_code": "2.8.1",
+  "target_word_id": 596,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "你喜欢的话",
+        "right": "si te gusta"
+      },
+      {
+        "left": "你有时间的话",
+        "right": "si tienes tiempo"
+      },
+      {
+        "left": "天气好的话",
+        "right": "si hace buen tiempo"
+      },
+      {
+        "left": "你不忙的话",
+        "right": "si no estás ocupado"
+      }
+    ]
+  },
+  "explanation": "En todas, «的话» va al final de la parte que expresa la condición, como un «si» puesto detrás."
+}

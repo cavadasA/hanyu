@@ -1,0 +1,28 @@
+{
+  "slug": "l3-matching-27",
+  "type": "matching",
+  "hsk_level": 3,
+  "unit_code": "2.5.3",
+  "target_word_id": 554,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "刚",
+        "right": "acabar de"
+      },
+      {
+        "left": "马上",
+        "right": "enseguida"
+      },
+      {
+        "left": "一直",
+        "right": "sin parar, todo el rato"
+      },
+      {
+        "left": "才",
+        "right": "más tarde de lo esperado"
+      }
+    ]
+  },
+  "explanation": "Estos adverbios sitúan la acción en el tiempo: recién pasada, inminente, continua o tardía."
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-79",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "3.2.2",
+  "target_word_id": 739,
+  "prompt": {
+    "sentence": "___来说，南方的冬天不太冷。",
+    "options": [
+      "一般",
+      "一边",
+      "一直",
+      "一共"
+    ],
+    "correct": "一般"
+  },
+  "explanation": "«一般来说» significa «en general»: en general, el invierno en el sur no es muy frío."
+}

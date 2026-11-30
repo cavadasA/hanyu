@@ -1,0 +1,28 @@
+{
+  "slug": "l3-matching-20",
+  "type": "matching",
+  "hsk_level": 3,
+  "unit_code": "2.3.3",
+  "target_word_id": 818,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "这些",
+        "right": "estos"
+      },
+      {
+        "left": "那些",
+        "right": "esos"
+      },
+      {
+        "left": "其他",
+        "right": "los demás"
+      },
+      {
+        "left": "别的",
+        "right": "otro"
+      }
+    ]
+  },
+  "explanation": "«这些» y «那些» señalan un grupo concreto; «其他» y «别的» se refieren a lo que queda fuera de él."
+}

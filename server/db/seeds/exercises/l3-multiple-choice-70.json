@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-70",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.5.8",
+  "target_word_id": 553,
+  "prompt": {
+    "question": "¿Cuál es lo contrario de «必须»?",
+    "options": [
+      "不用",
+      "不行",
+      "不同",
+      "没有"
+    ],
+    "correct": "不用"
+  },
+  "explanation": "«必须» es obligación y «不用», que no hace falta. «不行» rechaza algo y «不同» significa diferente."
+}

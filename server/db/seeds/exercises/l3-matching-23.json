@@ -1,0 +1,28 @@
+{
+  "slug": "l3-matching-23",
+  "type": "matching",
+  "hsk_level": 3,
+  "unit_code": "2.4.2",
+  "target_word_id": 81,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "看一遍",
+        "right": "leerlo entero una vez"
+      },
+      {
+        "left": "去一回",
+        "right": "ir una vez"
+      },
+      {
+        "left": "叫一声",
+        "right": "llamar una vez"
+      },
+      {
+        "left": "尝一口",
+        "right": "probar un bocado"
+      }
+    ]
+  },
+  "explanation": "El clasificador verbal va detrás del verbo y depende de la acción: para comer o beber, «口»; para llamar, «声»."
+}

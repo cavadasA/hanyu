@@ -1,0 +1,28 @@
+{
+  "slug": "l3-matching-46",
+  "type": "matching",
+  "hsk_level": 3,
+  "unit_code": "3.2.2",
+  "target_word_id": 739,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "看来",
+        "right": "por lo visto"
+      },
+      {
+        "left": "看起来",
+        "right": "parece (por cómo se ve)"
+      },
+      {
+        "left": "在我看来",
+        "right": "en mi opinión"
+      },
+      {
+        "left": "一般来说",
+        "right": "en general"
+      }
+    ]
+  },
+  "explanation": "Todas estas expresiones dan una impresión o una opinión; ninguna significa literalmente «mirar»."
+}

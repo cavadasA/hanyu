@@ -1,0 +1,23 @@
+{
+  "slug": "l3-reorder-59",
+  "type": "reorder",
+  "hsk_level": 3,
+  "unit_code": "3.2.2",
+  "target_word_id": 739,
+  "prompt": {
+    "words": [
+      "不一会儿",
+      "他",
+      "睡着了",
+      "就"
+    ],
+    "correct_order": [
+      "不一会儿",
+      "他",
+      "就",
+      "睡着了"
+    ],
+    "translation": "不一会儿他就睡着了"
+  },
+  "explanation": "«不一会儿» abre la frase y «就» va delante del verbo: al poco rato se quedó dormido."
+}

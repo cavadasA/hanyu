@@ -1,0 +1,23 @@
+{
+  "slug": "l3-reorder-35",
+  "type": "reorder",
+  "hsk_level": 3,
+  "unit_code": "2.5.3",
+  "target_word_id": 891,
+  "prompt": {
+    "words": [
+      "去学校",
+      "我",
+      "先",
+      "吃饭，然后"
+    ],
+    "correct_order": [
+      "我",
+      "先",
+      "吃饭，然后",
+      "去学校"
+    ],
+    "translation": "我先吃饭，然后去学校"
+  },
+  "explanation": "«先…然后…» ordena las acciones: primero como y luego voy a la escuela. «先» va delante del primer verbo."
+}

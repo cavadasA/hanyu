@@ -1,0 +1,23 @@
+{
+  "slug": "l3-reorder-44",
+  "type": "reorder",
+  "hsk_level": 3,
+  "unit_code": "2.5.8",
+  "target_word_id": 553,
+  "prompt": {
+    "words": [
+      "不用",
+      "买",
+      "我们",
+      "票"
+    ],
+    "correct_order": [
+      "我们",
+      "不用",
+      "买",
+      "票"
+    ],
+    "translation": "我们不用买票"
+  },
+  "explanation": "«不用» + verbo + objeto: «我们不用买票», no tenemos que comprar entrada."
+}

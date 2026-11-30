@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-70",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.6.5",
+  "target_word_id": 655,
+  "prompt": {
+    "sentence": "___你的要求，我们换了一个房间。",
+    "options": [
+      "根据",
+      "关于",
+      "为了",
+      "向"
+    ],
+    "correct": "根据"
+  },
+  "explanation": "«根据你的要求», según lo que pediste: «根据» introduce aquello en lo que se basa la acción."
+}

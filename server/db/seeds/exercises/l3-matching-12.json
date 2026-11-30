@@ -1,0 +1,28 @@
+{
+  "slug": "l3-matching-12",
+  "type": "matching",
+  "hsk_level": 3,
+  "unit_code": "2.1.1",
+  "target_word_id": 528,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "东北",
+        "right": "noreste"
+      },
+      {
+        "left": "西北",
+        "right": "noroeste"
+      },
+      {
+        "left": "东南",
+        "right": "sureste"
+      },
+      {
+        "left": "西南",
+        "right": "suroeste"
+      }
+    ]
+  },
+  "explanation": "En chino se nombra primero el este o el oeste y luego el norte o el sur: «东北», literalmente «este-norte», es el noreste."
+}

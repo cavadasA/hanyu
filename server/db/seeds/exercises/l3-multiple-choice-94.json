@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-94",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "3.2.2",
+  "target_word_id": 739,
+  "prompt": {
+    "question": "¿Qué significa «不一会儿，他就回来了»?",
+    "options": [
+      "Al poco rato, volvió.",
+      "Tardó mucho en volver.",
+      "No volvió en todo el rato.",
+      "Volverá dentro de un rato."
+    ],
+    "correct": "Al poco rato, volvió."
+  },
+  "explanation": "«不一会儿» significa «al poco rato, enseguida» y suele ir con «就»: al poco rato ya había vuelto."
+}

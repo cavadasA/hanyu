@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-34",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.2.2",
+  "target_word_id": 764,
+  "prompt": {
+    "question": "¿Qué significa «他明天离开这个城市»?",
+    "options": [
+      "Mañana se va de esta ciudad.",
+      "Mañana llega a esta ciudad.",
+      "Mañana visita esta ciudad.",
+      "Mañana se queda en esta ciudad."
+    ],
+    "correct": "Mañana se va de esta ciudad."
+  },
+  "explanation": "«离开» + lugar es irse de un sitio: «离开这个城市», marcharse de esta ciudad. A diferencia de los separables, sí admite objeto."
+}

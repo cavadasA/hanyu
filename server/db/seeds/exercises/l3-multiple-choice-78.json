@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-78",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.6.3",
+  "target_word_id": 885,
+  "prompt": {
+    "question": "¿Dónde suele ir «为了…» en la frase?",
+    "options": [
+      "al principio, antes de la acción",
+      "al final, detrás del verbo",
+      "entre el verbo y el objeto",
+      "sólo en preguntas"
+    ],
+    "correct": "al principio, antes de la acción"
+  },
+  "explanation": "El objetivo con «为了» suele abrir la frase: «为了健康，我每天锻炼». En español «para…» puede ir al final; en chino, normalmente no."
+}

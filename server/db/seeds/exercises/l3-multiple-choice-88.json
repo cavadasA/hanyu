@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-88",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.7.2",
+  "target_word_id": 828,
+  "prompt": {
+    "question": "¿Qué significa «如果明天下雨，我们就不去了»?",
+    "options": [
+      "Si mañana llueve, no iremos.",
+      "Como mañana llueve, no vamos.",
+      "Aunque llueva, iremos.",
+      "Mañana llueve y no vamos."
+    ],
+    "correct": "Si mañana llueve, no iremos."
+  },
+  "explanation": "«如果…就…» presenta una condición y su consecuencia: si llueve, no iremos. «就» va delante del verbo de la segunda parte."
+}

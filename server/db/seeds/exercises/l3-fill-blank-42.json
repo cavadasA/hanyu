@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-42",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.3.2",
+  "target_word_id": 536,
+  "prompt": {
+    "sentence": "你要多想想___，不要只想自己。",
+    "options": [
+      "别人",
+      "别的",
+      "其他",
+      "咱们"
+    ],
+    "correct": "别人"
+  },
+  "explanation": "«别人» se opone a «自己»: piensa en los demás, no sólo en ti."
+}

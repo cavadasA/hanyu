@@ -1,0 +1,28 @@
+{
+  "slug": "l3-matching-28",
+  "type": "matching",
+  "hsk_level": 3,
+  "unit_code": "2.5.4",
+  "target_word_id": 951,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "又",
+        "right": "otra vez (ya ocurrido)"
+      },
+      {
+        "left": "再",
+        "right": "otra vez (futuro)"
+      },
+      {
+        "left": "总是",
+        "right": "siempre"
+      },
+      {
+        "left": "常常",
+        "right": "a menudo"
+      }
+    ]
+  },
+  "explanation": "«又» y «再» significan «otra vez», pero «又» se refiere al pasado y «再», al futuro. «总是» y «常常» hablan de la frecuencia."
+}

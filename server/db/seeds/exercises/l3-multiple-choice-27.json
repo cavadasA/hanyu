@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-27",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.1.1",
+  "target_word_id": 529,
+  "prompt": {
+    "question": "¿Qué significa «北方的冬天很冷»?",
+    "options": [
+      "En el norte, el invierno es muy frío.",
+      "En el sur, el invierno es frío.",
+      "El invierno del norte es corto.",
+      "En invierno la gente va al norte."
+    ],
+    "correct": "En el norte, el invierno es muy frío."
+  },
+  "explanation": "«北方» es el norte, la región: «北方的冬天», el invierno del norte. Con «南方» se habla del sur."
+}

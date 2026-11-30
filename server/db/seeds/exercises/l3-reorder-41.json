@@ -1,0 +1,23 @@
+{
+  "slug": "l3-reorder-41",
+  "type": "reorder",
+  "hsk_level": 3,
+  "unit_code": "2.5.6",
+  "target_word_id": 547,
+  "prompt": {
+    "words": [
+      "我们今天",
+      "完成",
+      "必须",
+      "作业"
+    ],
+    "correct_order": [
+      "我们今天",
+      "必须",
+      "完成",
+      "作业"
+    ],
+    "translation": "我们今天必须完成作业"
+  },
+  "explanation": "«必须» va delante del verbo: «我们今天必须完成作业», hoy tenemos que terminar los deberes sin falta."
+}

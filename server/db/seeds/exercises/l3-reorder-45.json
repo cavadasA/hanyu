@@ -1,0 +1,23 @@
+{
+  "slug": "l3-reorder-45",
+  "type": "reorder",
+  "hsk_level": 3,
+  "unit_code": "2.6.1",
+  "target_word_id": 664,
+  "prompt": {
+    "words": [
+      "我",
+      "关于",
+      "想说几句",
+      "这个问题"
+    ],
+    "correct_order": [
+      "关于",
+      "这个问题",
+      "我",
+      "想说几句"
+    ],
+    "translation": "关于这个问题我想说几句"
+  },
+  "explanation": "«关于» + tema suele abrir la frase: «关于这个问题，我想说几句», sobre este asunto, quiero decir unas palabras."
+}

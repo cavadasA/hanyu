@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-43",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.3.3",
+  "target_word_id": 535,
+  "prompt": {
+    "sentence": "我只喝茶，不喝___饮料。",
+    "options": [
+      "别的",
+      "别人",
+      "这么",
+      "哪儿"
+    ],
+    "correct": "别的"
+  },
+  "explanation": "«别的» + sustantivo es «otro»: sólo bebo té, ninguna otra bebida."
+}

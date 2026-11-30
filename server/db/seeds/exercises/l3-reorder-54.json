@@ -1,0 +1,21 @@
+{
+  "slug": "l3-reorder-54",
+  "type": "reorder",
+  "hsk_level": 3,
+  "unit_code": "2.7.2",
+  "target_word_id": 549,
+  "prompt": {
+    "words": [
+      "她不但",
+      "而且会跳舞",
+      "会唱歌"
+    ],
+    "correct_order": [
+      "她不但",
+      "会唱歌",
+      "而且会跳舞"
+    ],
+    "translation": "她不但会唱歌而且会跳舞"
+  },
+  "explanation": "«不但…而且…» suma dos cosas: no sólo canta, sino que además baila. «而且» abre la segunda parte."
+}

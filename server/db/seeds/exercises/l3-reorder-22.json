@@ -1,0 +1,23 @@
+{
+  "slug": "l3-reorder-22",
+  "type": "reorder",
+  "hsk_level": 3,
+  "unit_code": "2.2.2",
+  "target_word_id": 639,
+  "prompt": {
+    "words": [
+      "分开",
+      "我们",
+      "不要",
+      "吧"
+    ],
+    "correct_order": [
+      "我们",
+      "不要",
+      "分开",
+      "吧"
+    ],
+    "translation": "我们不要分开吧"
+  },
+  "explanation": "«不要» + verbo pide que no se haga algo: «我们不要分开吧», no nos separemos."
+}

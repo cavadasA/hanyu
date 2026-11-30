@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-62",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.5.8",
+  "target_word_id": 553,
+  "prompt": {
+    "sentence": "明天放假，___去学校。",
+    "options": [
+      "不用",
+      "不行",
+      "不同",
+      "别的"
+    ],
+    "correct": "不用"
+  },
+  "explanation": "Si mañana hay vacaciones, no hace falta ir a la escuela: «不用» + verbo."
+}

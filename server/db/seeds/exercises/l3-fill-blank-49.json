@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-49",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.5.1",
+  "target_word_id": 538,
+  "prompt": {
+    "sentence": "今天的作业___简单，我很快就做完了。",
+    "options": [
+      "比较",
+      "一共",
+      "刚",
+      "一直"
+    ],
+    "correct": "比较"
+  },
+  "explanation": "«比较» delante de un adjetivo matiza: «比较简单», bastante sencillo, relativamente fácil."
+}

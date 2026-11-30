@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-92",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.8.1",
+  "target_word_id": 596,
+  "prompt": {
+    "question": "¿Qué frase expresa una condición?",
+    "options": [
+      "明天不下雨的话，我们去爬山。",
+      "明天不下雨，所以我们去爬山。",
+      "明天不下雨了，我们去了爬山。",
+      "明天下雨的时候我们去爬山。"
+    ],
+    "correct": "明天不下雨的话，我们去爬山。"
+  },
+  "explanation": "«…的话» marca una condición: si mañana no llueve, iremos al monte. «所以» daría una consecuencia segura."
+}

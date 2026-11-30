@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-90",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.8.1",
+  "target_word_id": 596,
+  "prompt": {
+    "question": "¿Dónde va «的话»?",
+    "options": [
+      "al final de la condición",
+      "al principio de la frase",
+      "detrás del verbo principal",
+      "al final de la consecuencia"
+    ],
+    "correct": "al final de la condición"
+  },
+  "explanation": "«的话» cierra la parte que expresa la condición: «你有时间的话，…», si tienes tiempo, …"
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-50",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.5.2",
+  "target_word_id": 586,
+  "prompt": {
+    "sentence": "春天来了，公园里___都是花。",
+    "options": [
+      "到处",
+      "一共",
+      "只是",
+      "马上"
+    ],
+    "correct": "到处"
+  },
+  "explanation": "«到处都是…» es «hay… por todas partes»: llega la primavera y el parque está lleno de flores."
+}

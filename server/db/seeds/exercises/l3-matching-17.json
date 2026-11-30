@@ -1,0 +1,28 @@
+{
+  "slug": "l3-matching-17",
+  "type": "matching",
+  "hsk_level": 3,
+  "unit_code": "2.3.2",
+  "target_word_id": 972,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "咱们",
+        "right": "nosotros (contigo)"
+      },
+      {
+        "left": "我们",
+        "right": "nosotros"
+      },
+      {
+        "left": "别人",
+        "right": "los demás"
+      },
+      {
+        "left": "自己",
+        "right": "uno mismo"
+      }
+    ]
+  },
+  "explanation": "«咱们» incluye siempre al oyente; «我们» puede no incluirlo. «别人» son los otros y «自己», uno mismo."
+}

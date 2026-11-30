@@ -1,0 +1,28 @@
+{
+  "slug": "l3-matching-15",
+  "type": "matching",
+  "hsk_level": 3,
+  "unit_code": "2.3.1",
+  "target_word_id": 974,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "什么都吃",
+        "right": "comer de todo"
+      },
+      {
+        "left": "什么都不吃",
+        "right": "no comer nada"
+      },
+      {
+        "left": "哪儿都去",
+        "right": "ir a todas partes"
+      },
+      {
+        "left": "谁都不认识",
+        "right": "no conocer a nadie"
+      }
+    ]
+  },
+  "explanation": "Interrogativo + «都» lo abarca todo; con negación, nada: todo o nada, en todas partes o en ninguna, todo el mundo o nadie."
+}

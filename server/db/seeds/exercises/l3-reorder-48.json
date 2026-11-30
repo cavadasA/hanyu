@@ -1,0 +1,21 @@
+{
+  "slug": "l3-reorder-48",
+  "type": "reorder",
+  "hsk_level": 3,
+  "unit_code": "2.6.3",
+  "target_word_id": 884,
+  "prompt": {
+    "words": [
+      "我们都为",
+      "高兴",
+      "他"
+    ],
+    "correct_order": [
+      "我们都为",
+      "他",
+      "高兴"
+    ],
+    "translation": "我们都为他高兴"
+  },
+  "explanation": "«为» + persona va delante del adjetivo o del verbo: «我们都为他高兴», todos nos alegramos por él."
+}

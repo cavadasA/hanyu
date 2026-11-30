@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-35",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.2.1",
+  "target_word_id": 937,
+  "prompt": {
+    "sentence": "你感冒了，___多喝水。",
+    "options": [
+      "应该",
+      "愿意",
+      "可能",
+      "会"
+    ],
+    "correct": "应该"
+  },
+  "explanation": "«应该» da un consejo o dice lo que es correcto: estás resfriado, deberías beber mucha agua."
+}

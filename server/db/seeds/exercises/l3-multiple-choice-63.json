@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-63",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.5.5",
+  "target_word_id": 932,
+  "prompt": {
+    "question": "¿Qué significa «我们一边吃一边聊吧»?",
+    "options": [
+      "Charlemos mientras comemos.",
+      "Primero comemos y luego charlamos.",
+      "No hablemos mientras comemos.",
+      "Comamos sin hablar."
+    ],
+    "correct": "Charlemos mientras comemos."
+  },
+  "explanation": "Con «一边…一边…» se propone hacer dos cosas a la vez, comer y charlar. «吧» lo convierte en propuesta."
+}

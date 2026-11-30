@@ -1,0 +1,23 @@
+{
+  "slug": "l3-reorder-21",
+  "type": "reorder",
+  "hsk_level": 3,
+  "unit_code": "2.2.2",
+  "target_word_id": 716,
+  "prompt": {
+    "words": [
+      "我想",
+      "结婚",
+      "她",
+      "跟"
+    ],
+    "correct_order": [
+      "我想",
+      "跟",
+      "她",
+      "结婚"
+    ],
+    "translation": "我想跟她结婚"
+  },
+  "explanation": "Con quién se casa uno va delante, con «跟»: «我想跟她结婚», quiero casarme con ella."
+}

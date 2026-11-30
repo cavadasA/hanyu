@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-57",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.5.3",
+  "target_word_id": 648,
+  "prompt": {
+    "question": "¿Qué significa «我刚到家»?",
+    "options": [
+      "Acabo de llegar a casa.",
+      "Estoy a punto de llegar a casa.",
+      "Llevo mucho tiempo en casa.",
+      "No he llegado a casa."
+    ],
+    "correct": "Acabo de llegar a casa."
+  },
+  "explanation": "«刚» + verbo indica que algo acaba de pasar: «刚到家», acabo de llegar a casa."
+}

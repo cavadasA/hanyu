@@ -1,0 +1,21 @@
+{
+  "slug": "l3-reorder-40",
+  "type": "reorder",
+  "hsk_level": 3,
+  "unit_code": "2.5.6",
+  "target_word_id": 933,
+  "prompt": {
+    "words": [
+      "我明天",
+      "会去",
+      "一定"
+    ],
+    "correct_order": [
+      "我明天",
+      "一定",
+      "会去"
+    ],
+    "translation": "我明天一定会去"
+  },
+  "explanation": "«一定» va delante del verbo o de «会»: «我明天一定会去», mañana iré seguro."
+}

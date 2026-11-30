@@ -1,0 +1,23 @@
+{
+  "slug": "l3-reorder-33",
+  "type": "reorder",
+  "hsk_level": 3,
+  "unit_code": "2.5.2",
+  "target_word_id": 934,
+  "prompt": {
+    "words": [
+      "一共",
+      "我们",
+      "五个人",
+      "有"
+    ],
+    "correct_order": [
+      "我们",
+      "一共",
+      "有",
+      "五个人"
+    ],
+    "translation": "我们一共有五个人"
+  },
+  "explanation": "«一共» va delante del verbo y suma el total: «我们一共有五个人», somos cinco en total."
+}

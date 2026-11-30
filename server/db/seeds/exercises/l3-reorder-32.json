@@ -1,0 +1,23 @@
+{
+  "slug": "l3-reorder-32",
+  "type": "reorder",
+  "hsk_level": 3,
+  "unit_code": "2.5.1",
+  "target_word_id": 654,
+  "prompt": {
+    "words": [
+      "她比",
+      "更",
+      "姐姐",
+      "漂亮"
+    ],
+    "correct_order": [
+      "她比",
+      "姐姐",
+      "更",
+      "漂亮"
+    ],
+    "translation": "她比姐姐更漂亮"
+  },
+  "explanation": "En una comparación con «比», «更» va justo delante del adjetivo: «她比姐姐更漂亮», es aún más guapa que su hermana."
+}

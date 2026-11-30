@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-43",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.3.3",
+  "target_word_id": 535,
+  "prompt": {
+    "question": "¿Qué significa «你还要别的吗？»?",
+    "options": [
+      "¿Quieres algo más?",
+      "¿Quieres repetir?",
+      "¿Quieres a otra persona?",
+      "¿No quieres nada?"
+    ],
+    "correct": "¿Quieres algo más?"
+  },
+  "explanation": "«别的», solo, significa «otra cosa»: «还要别的吗？», ¿quieres algo más? Es habitual en tiendas y restaurantes."
+}

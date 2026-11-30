@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-60",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.5.4",
+  "target_word_id": 567,
+  "prompt": {
+    "question": "¿Qué significa «我常常一个人去看电影»?",
+    "options": [
+      "A menudo voy solo al cine.",
+      "Nunca voy al cine.",
+      "Voy al cine con muchos amigos.",
+      "Hoy voy solo al cine."
+    ],
+    "correct": "A menudo voy solo al cine."
+  },
+  "explanation": "«常常» es «a menudo» y va delante del verbo: voy al cine solo con frecuencia."
+}

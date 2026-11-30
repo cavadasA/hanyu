@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-73",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.6.2",
+  "target_word_id": 892,
+  "prompt": {
+    "question": "¿Qué significa «向前看»?",
+    "options": [
+      "Mira hacia delante.",
+      "Mira hacia atrás.",
+      "Mira hacia arriba.",
+      "Mira a tu alrededor."
+    ],
+    "correct": "Mira hacia delante."
+  },
+  "explanation": "«向» + dirección + verbo: «向前看», mirar hacia delante."
+}

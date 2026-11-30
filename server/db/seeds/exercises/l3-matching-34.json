@@ -1,0 +1,28 @@
+{
+  "slug": "l3-matching-34",
+  "type": "matching",
+  "hsk_level": 3,
+  "unit_code": "2.5.8",
+  "target_word_id": 553,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "不用",
+        "right": "no hace falta"
+      },
+      {
+        "left": "不行",
+        "right": "no puede ser"
+      },
+      {
+        "left": "不同",
+        "right": "diferente"
+      },
+      {
+        "left": "必须",
+        "right": "hay que"
+      }
+    ]
+  },
+  "explanation": "«不用» dice que algo no es necesario y «必须», que sí lo es; «不行» rechaza algo y «不同» compara."
+}

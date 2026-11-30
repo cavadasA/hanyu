@@ -1,0 +1,28 @@
+{
+  "slug": "l3-matching-33",
+  "type": "matching",
+  "hsk_level": 3,
+  "unit_code": "2.5.7",
+  "target_word_id": 584,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "当然",
+        "right": "claro, por supuesto"
+      },
+      {
+        "left": "其实",
+        "right": "en realidad"
+      },
+      {
+        "left": "终于",
+        "right": "por fin"
+      },
+      {
+        "left": "才",
+        "right": "no… hasta (tarde)"
+      }
+    ]
+  },
+  "explanation": "Estos adverbios expresan la actitud de quien habla: algo evidente, una verdad inesperada, algo esperado que llega o algo que llega tarde."
+}

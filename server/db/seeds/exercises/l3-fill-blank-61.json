@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-61",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.5.7",
+  "target_word_id": 584,
+  "prompt": {
+    "sentence": "你想去中国吗？——___想！",
+    "options": [
+      "当然",
+      "其实",
+      "终于",
+      "一共"
+    ],
+    "correct": "当然"
+  },
+  "explanation": "«当然» presenta la respuesta como evidente: ¡claro que quiero! «其实» introduciría algo inesperado."
+}

@@ -1,0 +1,28 @@
+{
+  "slug": "l3-matching-11",
+  "type": "matching",
+  "hsk_level": 3,
+  "unit_code": "2.1.1",
+  "target_word_id": 606,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "东方",
+        "right": "Oriente; el este"
+      },
+      {
+        "left": "西方",
+        "right": "Occidente; el oeste"
+      },
+      {
+        "left": "南方",
+        "right": "el sur"
+      },
+      {
+        "left": "北方",
+        "right": "el norte"
+      }
+    ]
+  },
+  "explanation": "«北方» y «南方» nombran las regiones del norte y del sur del país; «东方» y «西方» son, además, Oriente y Occidente."
+}

@@ -1,0 +1,21 @@
+{
+  "slug": "l3-reorder-23",
+  "type": "reorder",
+  "hsk_level": 3,
+  "unit_code": "2.3.1",
+  "target_word_id": 974,
+  "prompt": {
+    "words": [
+      "我哪儿",
+      "不想去",
+      "都"
+    ],
+    "correct_order": [
+      "我哪儿",
+      "都",
+      "不想去"
+    ],
+    "translation": "我哪儿都不想去"
+  },
+  "explanation": "«哪儿都» + negación es «a ningún sitio»: «我哪儿都不想去», no quiero ir a ninguna parte."
+}

@@ -1,0 +1,28 @@
+{
+  "slug": "l3-matching-40",
+  "type": "matching",
+  "hsk_level": 3,
+  "unit_code": "2.6.5",
+  "target_word_id": 655,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "根据",
+        "right": "según"
+      },
+      {
+        "left": "关于",
+        "right": "sobre, acerca de"
+      },
+      {
+        "left": "为了",
+        "right": "para"
+      },
+      {
+        "left": "向",
+        "right": "hacia"
+      }
+    ]
+  },
+  "explanation": "Las cuatro preposiciones van delante del verbo y presentan la base, el tema, el objetivo o la dirección."
+}

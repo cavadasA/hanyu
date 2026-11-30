@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-47",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.4.2",
+  "target_word_id": 836,
+  "prompt": {
+    "sentence": "你走的时候说一___，我送你。",
+    "options": [
+      "声",
+      "遍",
+      "双",
+      "张"
+    ],
+    "correct": "声"
+  },
+  "explanation": "«说一声» es avisar, decirlo una vez: avísame cuando te vayas y te acompaño."
+}

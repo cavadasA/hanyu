@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-60",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.5.6",
+  "target_word_id": 562,
+  "prompt": {
+    "sentence": "我们两个人___高。",
+    "options": [
+      "差不多",
+      "几乎",
+      "必须",
+      "一定"
+    ],
+    "correct": "差不多"
+  },
+  "explanation": "«差不多» + adjetivo es «más o menos igual de…»: los dos somos más o menos igual de altos."
+}

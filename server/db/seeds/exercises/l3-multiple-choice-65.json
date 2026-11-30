@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-65",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.5.6",
+  "target_word_id": 547,
+  "prompt": {
+    "question": "¿Qué significa «你必须早点来»?",
+    "options": [
+      "Tienes que venir pronto sin falta.",
+      "Puedes venir pronto si quieres.",
+      "Quizá vengas pronto.",
+      "No hace falta que vengas pronto."
+    ],
+    "correct": "Tienes que venir pronto sin falta."
+  },
+  "explanation": "«必须» expresa una obligación fuerte: tienes que, sin excusa. Su contrario es «不用», no hace falta."
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-77",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.8.1",
+  "target_word_id": 596,
+  "prompt": {
+    "sentence": "有问题___，可以给我打电话。",
+    "options": [
+      "的话",
+      "还是",
+      "可是",
+      "然后"
+    ],
+    "correct": "的话"
+  },
+  "explanation": "«有问题的话» es «si tienes alguna duda»: «的话» va al final de la condición."
+}

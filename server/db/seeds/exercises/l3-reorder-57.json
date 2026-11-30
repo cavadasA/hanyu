@@ -1,0 +1,21 @@
+{
+  "slug": "l3-reorder-57",
+  "type": "reorder",
+  "hsk_level": 3,
+  "unit_code": "2.8.1",
+  "target_word_id": 596,
+  "prompt": {
+    "words": [
+      "的话",
+      "明天下雪",
+      "我们就不出去了"
+    ],
+    "correct_order": [
+      "明天下雪",
+      "的话",
+      "我们就不出去了"
+    ],
+    "translation": "明天下雪的话我们就不出去了"
+  },
+  "explanation": "«的话» cierra la condición y «就» abre la consecuencia: si mañana nieva, no saldremos."
+}

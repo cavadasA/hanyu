@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-32",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.1.1",
+  "target_word_id": 889,
+  "prompt": {
+    "sentence": "太阳从东边出来，从___边下去。",
+    "options": [
+      "西",
+      "南",
+      "北",
+      "中"
+    ],
+    "correct": "西"
+  },
+  "explanation": "El sol sale por el este y se pone por el oeste: «东» y «西» son opuestos."
+}

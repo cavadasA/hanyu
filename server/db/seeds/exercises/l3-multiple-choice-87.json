@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-87",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.7.1",
+  "target_word_id": 693,
+  "prompt": {
+    "question": "¿Qué diferencia hay entre «或» y «或者»?",
+    "options": [
+      "Significan lo mismo; «或» es más breve y formal.",
+      "«或» sólo va en preguntas.",
+      "«或者» sólo une verbos.",
+      "«或» significa «y»."
+    ],
+    "correct": "Significan lo mismo; «或» es más breve y formal."
+  },
+  "explanation": "«或» es la forma breve, y algo más escrita, de «或者»: los dos significan «o» en afirmaciones."
+}

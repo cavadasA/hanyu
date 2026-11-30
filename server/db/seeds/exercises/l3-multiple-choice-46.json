@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-46",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.4.1",
+  "target_word_id": 638,
+  "prompt": {
+    "question": "¿Qué se cuenta con «封»?",
+    "options": [
+      "cartas y correos",
+      "zapatos",
+      "papeles y mesas",
+      "habitaciones"
+    ],
+    "correct": "cartas y correos"
+  },
+  "explanation": "«封» va con cartas y correos: «一封信», «一封邮件». Los zapatos van con «双» y las mesas, con «张»."
+}

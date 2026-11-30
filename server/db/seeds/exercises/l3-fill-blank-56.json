@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-56",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.5.5",
+  "target_word_id": 932,
+  "prompt": {
+    "sentence": "他一边看报纸，___喝咖啡。",
+    "options": [
+      "一边",
+      "一般",
+      "一共",
+      "一起"
+    ],
+    "correct": "一边"
+  },
+  "explanation": "La segunda acción simultánea también lleva «一边» delante: lee el periódico mientras se toma un café."
+}

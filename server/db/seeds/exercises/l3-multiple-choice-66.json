@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-66",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.5.6",
+  "target_word_id": 675,
+  "prompt": {
+    "question": "¿Qué significa «他好像生病了»?",
+    "options": [
+      "Parece que está enfermo.",
+      "Seguro que está enfermo.",
+      "Ya no está enfermo.",
+      "Se hace el enfermo."
+    ],
+    "correct": "Parece que está enfermo."
+  },
+  "explanation": "«好像» expresa una impresión, parece que: no es seguro, pero lo parece."
+}

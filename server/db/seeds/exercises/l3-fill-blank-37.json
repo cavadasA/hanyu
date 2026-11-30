@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-37",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.2.2",
+  "target_word_id": 716,
+  "prompt": {
+    "sentence": "他们___三年了，有一个孩子。",
+    "options": [
+      "结婚",
+      "见面",
+      "放假",
+      "洗澡"
+    ],
+    "correct": "结婚"
+  },
+  "explanation": "«结婚» + duración + «了»: llevan tres años casados. La duración va detrás del verbo."
+}

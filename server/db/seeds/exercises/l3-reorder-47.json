@@ -1,0 +1,23 @@
+{
+  "slug": "l3-reorder-47",
+  "type": "reorder",
+  "hsk_level": 3,
+  "unit_code": "2.6.2",
+  "target_word_id": 892,
+  "prompt": {
+    "words": [
+      "向",
+      "请",
+      "右",
+      "看"
+    ],
+    "correct_order": [
+      "请",
+      "向",
+      "右",
+      "看"
+    ],
+    "translation": "请向右看"
+  },
+  "explanation": "«请» + «向» + dirección + verbo: «请向右看», miren a la derecha, por favor."
+}

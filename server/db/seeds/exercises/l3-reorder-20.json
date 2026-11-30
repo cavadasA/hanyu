@@ -1,0 +1,23 @@
+{
+  "slug": "l3-reorder-20",
+  "type": "reorder",
+  "hsk_level": 3,
+  "unit_code": "2.2.1",
+  "target_word_id": 924,
+  "prompt": {
+    "words": [
+      "需要",
+      "我",
+      "帮助",
+      "你的"
+    ],
+    "correct_order": [
+      "我",
+      "需要",
+      "你的",
+      "帮助"
+    ],
+    "translation": "我需要你的帮助"
+  },
+  "explanation": "«需要» también va delante de un sustantivo: «我需要你的帮助», necesito tu ayuda."
+}

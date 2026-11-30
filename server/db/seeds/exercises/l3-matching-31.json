@@ -1,0 +1,28 @@
+{
+  "slug": "l3-matching-31",
+  "type": "matching",
+  "hsk_level": 3,
+  "unit_code": "2.5.5",
+  "target_word_id": 932,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "一边",
+        "right": "a la vez, mientras"
+      },
+      {
+        "left": "一般",
+        "right": "normalmente"
+      },
+      {
+        "left": "一共",
+        "right": "en total"
+      },
+      {
+        "left": "一直",
+        "right": "sin parar"
+      }
+    ]
+  },
+  "explanation": "Todas empiezan por «一», pero significan cosas distintas: simultaneidad, costumbre, total y continuidad."
+}

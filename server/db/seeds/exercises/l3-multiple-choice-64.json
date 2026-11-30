@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-64",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.5.6",
+  "target_word_id": 581,
+  "prompt": {
+    "question": "¿Qué significa «他大概八点到»?",
+    "options": [
+      "Llegará más o menos a las ocho.",
+      "Llegará exactamente a las ocho.",
+      "Llegó a las ocho.",
+      "No llegará."
+    ],
+    "correct": "Llegará más o menos a las ocho."
+  },
+  "explanation": "«大概» expresa una estimación, más o menos: «大概八点到», llegará hacia las ocho."
+}

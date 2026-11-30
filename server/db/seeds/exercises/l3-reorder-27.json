@@ -1,0 +1,23 @@
+{
+  "slug": "l3-reorder-27",
+  "type": "reorder",
+  "hsk_level": 3,
+  "unit_code": "2.3.3",
+  "target_word_id": 818,
+  "prompt": {
+    "words": [
+      "其他",
+      "都",
+      "人",
+      "走了"
+    ],
+    "correct_order": [
+      "其他",
+      "人",
+      "都",
+      "走了"
+    ],
+    "translation": "其他人都走了"
+  },
+  "explanation": "«其他人» es el sujeto y «都» lo resume: «其他人都走了», los demás ya se han ido."
+}

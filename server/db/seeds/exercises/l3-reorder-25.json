@@ -1,0 +1,21 @@
+{
+  "slug": "l3-reorder-25",
+  "type": "reorder",
+  "hsk_level": 3,
+  "unit_code": "2.3.2",
+  "target_word_id": 536,
+  "prompt": {
+    "words": [
+      "他经常",
+      "别人",
+      "帮助"
+    ],
+    "correct_order": [
+      "他经常",
+      "帮助",
+      "别人"
+    ],
+    "translation": "他经常帮助别人"
+  },
+  "explanation": "«别人» puede ser objeto, como un pronombre: «他经常帮助别人», ayuda a menudo a los demás."
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-45",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.4.1",
+  "target_word_id": 990,
+  "prompt": {
+    "sentence": "这个商店有很多___水果。",
+    "options": [
+      "种",
+      "双",
+      "辆",
+      "封"
+    ],
+    "correct": "种"
+  },
+  "explanation": "«种» clasifica los tipos o las clases de algo: «很多种水果», muchas clases de fruta."
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-40",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.3.2",
+  "target_word_id": 972,
+  "prompt": {
+    "question": "¿Qué pronombre incluye siempre a la persona con quien hablas?",
+    "options": [
+      "咱们",
+      "我们",
+      "他们",
+      "别人"
+    ],
+    "correct": "咱们"
+  },
+  "explanation": "«咱们» siempre incluye al oyente: tú y yo, nosotros contigo. «我们» puede incluirlo o no."
+}

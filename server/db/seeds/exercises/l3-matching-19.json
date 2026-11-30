@@ -1,0 +1,28 @@
+{
+  "slug": "l3-matching-19",
+  "type": "matching",
+  "hsk_level": 3,
+  "unit_code": "2.3.3",
+  "target_word_id": 535,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "别的东西",
+        "right": "otras cosas"
+      },
+      {
+        "left": "别人",
+        "right": "otras personas"
+      },
+      {
+        "left": "其他问题",
+        "right": "otros problemas"
+      },
+      {
+        "left": "其他人",
+        "right": "los demás"
+      }
+    ]
+  },
+  "explanation": "«别的» y «其他» van delante de un sustantivo para decir «otro»; «别人», solo, se refiere a otras personas."
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-38",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.2.2",
+  "target_word_id": 878,
+  "prompt": {
+    "sentence": "我已经___了今天的作业。",
+    "options": [
+      "完成",
+      "离开",
+      "分开",
+      "见面"
+    ],
+    "correct": "完成"
+  },
+  "explanation": "«完成» es terminar algo que había que hacer, como los deberes: «完成作业». Admite objeto detrás."
+}

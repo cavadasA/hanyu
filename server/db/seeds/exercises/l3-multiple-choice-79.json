@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-79",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.6.3",
+  "target_word_id": 885,
+  "prompt": {
+    "question": "¿Qué frase expresa un objetivo?",
+    "options": [
+      "为了买房子，他努力工作。",
+      "因为买了房子，他很高兴。",
+      "虽然买了房子，他不高兴。",
+      "如果买房子，他会高兴。"
+    ],
+    "correct": "为了买房子，他努力工作。"
+  },
+  "explanation": "«为了» presenta un objetivo: para comprar una casa, trabaja mucho. «因为» da una causa y «如果», una condición."
+}

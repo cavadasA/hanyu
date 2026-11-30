@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-33",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.1.1",
+  "target_word_id": 785,
+  "prompt": {
+    "sentence": "我是北方人，我妻子是___人，她不习惯北方的冬天。",
+    "options": [
+      "南方",
+      "北方",
+      "东方",
+      "中间"
+    ],
+    "correct": "南方"
+  },
+  "explanation": "Lo contrario de «北方» es «南方»: mi mujer es del sur y no se acostumbra al invierno del norte."
+}

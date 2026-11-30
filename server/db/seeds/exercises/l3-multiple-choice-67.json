@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-67",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.5.7",
+  "target_word_id": 817,
+  "prompt": {
+    "question": "¿Qué significa «大家都以为他是中国人，其实他是外国人»?",
+    "options": [
+      "Todos creían que era chino, pero en realidad es extranjero.",
+      "Todos sabían que era extranjero.",
+      "En realidad todos son chinos.",
+      "Él cree que es chino."
+    ],
+    "correct": "Todos creían que era chino, pero en realidad es extranjero."
+  },
+  "explanation": "«其实» introduce lo que de verdad pasa, en contra de lo que se creía: en realidad es extranjero. «以为» es creer algo equivocado."
+}

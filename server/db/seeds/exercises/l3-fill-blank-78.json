@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-78",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "3.2.2",
+  "target_word_id": 739,
+  "prompt": {
+    "sentence": "他今天看___很累。",
+    "options": [
+      "起来",
+      "上来",
+      "过来",
+      "下来"
+    ],
+    "correct": "起来"
+  },
+  "explanation": "«看起来» expresa una impresión: «看起来很累», parece muy cansado."
+}

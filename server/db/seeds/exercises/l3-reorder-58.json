@@ -1,0 +1,21 @@
+{
+  "slug": "l3-reorder-58",
+  "type": "reorder",
+  "hsk_level": 3,
+  "unit_code": "3.2.2",
+  "target_word_id": 739,
+  "prompt": {
+    "words": [
+      "看上去",
+      "很年轻",
+      "他妈妈"
+    ],
+    "correct_order": [
+      "他妈妈",
+      "看上去",
+      "很年轻"
+    ],
+    "translation": "他妈妈看上去很年轻"
+  },
+  "explanation": "«看上去» expresa una impresión por el aspecto: «他妈妈看上去很年轻», su madre parece muy joven."
+}

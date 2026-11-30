@@ -1,0 +1,23 @@
+{
+  "slug": "l3-reorder-29",
+  "type": "reorder",
+  "hsk_level": 3,
+  "unit_code": "2.4.2",
+  "target_word_id": 531,
+  "prompt": {
+    "words": [
+      "一遍",
+      "我",
+      "给你",
+      "说"
+    ],
+    "correct_order": [
+      "我",
+      "给你",
+      "说",
+      "一遍"
+    ],
+    "translation": "我给你说一遍"
+  },
+  "explanation": "La cantidad de veces va detrás del verbo: «我给你说一遍», te lo explico una vez entero."
+}

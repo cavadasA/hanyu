@@ -1,0 +1,23 @@
+{
+  "slug": "l3-reorder-30",
+  "type": "reorder",
+  "hsk_level": 3,
+  "unit_code": "2.4.2",
+  "target_word_id": 104,
+  "prompt": {
+    "words": [
+      "一口",
+      "喝了",
+      "他",
+      "水"
+    ],
+    "correct_order": [
+      "他",
+      "喝了",
+      "一口",
+      "水"
+    ],
+    "translation": "他喝了一口水"
+  },
+  "explanation": "Verbo + «了» + «一口» + objeto: «他喝了一口水», bebió un trago de agua."
+}

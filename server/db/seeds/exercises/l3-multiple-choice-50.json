@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-50",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.5.1",
+  "target_word_id": 654,
+  "prompt": {
+    "question": "¿Qué significa «今天比昨天更冷»?",
+    "options": [
+      "Hoy hace todavía más frío que ayer.",
+      "Hoy hace menos frío que ayer.",
+      "Hoy hace el mismo frío que ayer.",
+      "Ayer hizo más frío que hoy."
+    ],
+    "correct": "Hoy hace todavía más frío que ayer."
+  },
+  "explanation": "«更» intensifica una comparación: «比昨天更冷», aún más frío que ayer. Va delante del adjetivo."
+}

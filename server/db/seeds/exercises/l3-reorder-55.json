@@ -1,0 +1,23 @@
+{
+  "slug": "l3-reorder-55",
+  "type": "reorder",
+  "hsk_level": 3,
+  "unit_code": "2.7.2",
+  "target_word_id": 988,
+  "prompt": {
+    "words": [
+      "我就",
+      "只要",
+      "很高兴",
+      "你来"
+    ],
+    "correct_order": [
+      "只要",
+      "你来",
+      "我就",
+      "很高兴"
+    ],
+    "translation": "只要你来我就很高兴"
+  },
+  "explanation": "«只要…就…»: basta con que vengas para que me alegre. «就» va detrás del sujeto de la segunda parte."
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-69",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.6.4",
+  "target_word_id": 516,
+  "prompt": {
+    "sentence": "请你___这些东西放在桌子上。",
+    "options": [
+      "把",
+      "被",
+      "向",
+      "为"
+    ],
+    "correct": "把"
+  },
+  "explanation": "«把» + objeto + verbo + lugar: pon estas cosas encima de la mesa. El objeto va delante del verbo."
+}

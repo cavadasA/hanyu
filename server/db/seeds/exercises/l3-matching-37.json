@@ -1,0 +1,28 @@
+{
+  "slug": "l3-matching-37",
+  "type": "matching",
+  "hsk_level": 3,
+  "unit_code": "2.6.3",
+  "target_word_id": 885,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "为了",
+        "right": "para (objetivo)"
+      },
+      {
+        "left": "因为",
+        "right": "porque (causa)"
+      },
+      {
+        "left": "为",
+        "right": "por, para (alguien)"
+      },
+      {
+        "left": "所以",
+        "right": "por eso"
+      }
+    ]
+  },
+  "explanation": "«为了» mira al objetivo y «因为», a la causa; «为» + persona dice por quién o para quién se hace algo, y «所以» da la consecuencia."
+}

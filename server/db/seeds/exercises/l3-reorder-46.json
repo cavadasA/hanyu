@@ -1,0 +1,21 @@
+{
+  "slug": "l3-reorder-46",
+  "type": "reorder",
+  "hsk_level": 3,
+  "unit_code": "2.6.2",
+  "target_word_id": 892,
+  "prompt": {
+    "words": [
+      "他向",
+      "笑了笑",
+      "大家"
+    ],
+    "correct_order": [
+      "他向",
+      "大家",
+      "笑了笑"
+    ],
+    "translation": "他向大家笑了笑"
+  },
+  "explanation": "«向» + persona introduce a quién se dirige un gesto: «他向大家笑了笑», sonrió a todos."
+}

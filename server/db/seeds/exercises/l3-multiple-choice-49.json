@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-49",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.4.2",
+  "target_word_id": 104,
+  "prompt": {
+    "question": "¿Qué significa «我吃了一口»?",
+    "options": [
+      "Di un bocado.",
+      "Me lo comí entero.",
+      "Comí con la boca abierta.",
+      "No comí nada."
+    ],
+    "correct": "Di un bocado."
+  },
+  "explanation": "«口» cuenta bocados o sorbos: «吃了一口», di un bocado; «喝一口», un trago."
+}

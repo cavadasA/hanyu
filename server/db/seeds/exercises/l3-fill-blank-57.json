@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-57",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.5.5",
+  "target_word_id": 932,
+  "prompt": {
+    "sentence": "不要___开车一边打电话。",
+    "options": [
+      "一边",
+      "一般",
+      "一直",
+      "一共"
+    ],
+    "correct": "一边"
+  },
+  "explanation": "Con «不要» delante, «一边…一边…» prohíbe hacer las dos cosas a la vez: no hables por teléfono mientras conduces."
+}

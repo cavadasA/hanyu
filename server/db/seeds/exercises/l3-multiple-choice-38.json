@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-38",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.3.1",
+  "target_word_id": 974,
+  "prompt": {
+    "question": "¿Qué significa «谁都喜欢她»?",
+    "options": [
+      "Todo el mundo la quiere.",
+      "¿Quién la quiere?",
+      "Nadie la quiere.",
+      "Ella quiere a todos."
+    ],
+    "correct": "Todo el mundo la quiere."
+  },
+  "explanation": "«谁都» delante del verbo significa «todo el mundo»: «谁都喜欢她», a todos les cae bien."
+}

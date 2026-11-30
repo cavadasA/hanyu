@@ -1,0 +1,25 @@
+{
+  "slug": "l3-reorder-51",
+  "type": "reorder",
+  "hsk_level": 3,
+  "unit_code": "2.6.5",
+  "target_word_id": 655,
+  "prompt": {
+    "words": [
+      "根据",
+      "你的",
+      "选",
+      "兴趣",
+      "吧"
+    ],
+    "correct_order": [
+      "根据",
+      "你的",
+      "兴趣",
+      "选",
+      "吧"
+    ],
+    "translation": "根据你的兴趣选吧"
+  },
+  "explanation": "«根据你的兴趣» es según lo que te interese; el verbo va después: elige según tus intereses."
+}

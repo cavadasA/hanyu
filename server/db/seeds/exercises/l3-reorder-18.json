@@ -1,0 +1,23 @@
+{
+  "slug": "l3-reorder-18",
+  "type": "reorder",
+  "hsk_level": 3,
+  "unit_code": "2.1.1",
+  "target_word_id": 783,
+  "prompt": {
+    "words": [
+      "南边",
+      "学校的",
+      "有",
+      "一个公园"
+    ],
+    "correct_order": [
+      "学校的",
+      "南边",
+      "有",
+      "一个公园"
+    ],
+    "translation": "学校的南边有一个公园"
+  },
+  "explanation": "Lugar + «有» + lo que hay: «学校的南边有一个公园», al sur de la escuela hay un parque."
+}

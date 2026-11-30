@@ -1,0 +1,23 @@
+{
+  "slug": "l3-reorder-53",
+  "type": "reorder",
+  "hsk_level": 3,
+  "unit_code": "2.7.1",
+  "target_word_id": 694,
+  "prompt": {
+    "words": [
+      "或者",
+      "坐地铁去",
+      "我坐",
+      "公交车"
+    ],
+    "correct_order": [
+      "我坐",
+      "公交车",
+      "或者",
+      "坐地铁去"
+    ],
+    "translation": "我坐公交车或者坐地铁去"
+  },
+  "explanation": "«或者» también une dos acciones: voy en autobús o en metro."
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-91",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.8.1",
+  "target_word_id": 596,
+  "prompt": {
+    "question": "¿Qué significa «如果你不喜欢的话，就别买了»?",
+    "options": [
+      "Si no te gusta, no lo compres.",
+      "Como no te gusta, lo compro yo.",
+      "Aunque no te guste, cómpralo.",
+      "No me gusta lo que compras."
+    ],
+    "correct": "Si no te gusta, no lo compres."
+  },
+  "explanation": "«如果…的话» encierra la condición entre las dos palabras; se puede usar una sola o las dos juntas."
+}

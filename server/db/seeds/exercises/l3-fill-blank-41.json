@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-41",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.3.2",
+  "target_word_id": 972,
+  "prompt": {
+    "sentence": "时间不早了，___回家吧。",
+    "options": [
+      "咱们",
+      "别人",
+      "它们",
+      "自己"
+    ],
+    "correct": "咱们"
+  },
+  "explanation": "Para proponer algo que harán juntos quien habla y quien escucha, se usa «咱们»: vámonos a casa."
+}

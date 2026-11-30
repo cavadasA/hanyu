@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-30",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.2.1",
+  "target_word_id": 924,
+  "prompt": {
+    "question": "¿Qué significa «你需要休息»?",
+    "options": [
+      "Necesitas descansar.",
+      "Quieres descansar.",
+      "Puedes descansar.",
+      "Has descansado."
+    ],
+    "correct": "Necesitas descansar."
+  },
+  "explanation": "«需要» + verbo expresa necesidad: «需要休息», necesitas descansar. «想» sería querer y «可以», poder."
+}

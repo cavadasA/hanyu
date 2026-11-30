@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-75",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.7.2",
+  "target_word_id": 822,
+  "prompt": {
+    "sentence": "我们先吃饭，___去看电影。",
+    "options": [
+      "然后",
+      "如果",
+      "可是",
+      "只要"
+    ],
+    "correct": "然后"
+  },
+  "explanation": "«先…然后…» ordena dos acciones: primero cenamos y luego vamos al cine."
+}

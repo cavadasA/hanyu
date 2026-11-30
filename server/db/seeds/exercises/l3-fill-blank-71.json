@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-71",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.6.5",
+  "target_word_id": 655,
+  "prompt": {
+    "sentence": "老师___学生的水平选了这本书。",
+    "options": [
+      "根据",
+      "关于",
+      "被",
+      "把"
+    ],
+    "correct": "根据"
+  },
+  "explanation": "«根据» + criterio + verbo: el profesor eligió este libro según el nivel de los alumnos."
+}

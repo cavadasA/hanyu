@@ -1,0 +1,28 @@
+{
+  "slug": "l3-matching-35",
+  "type": "matching",
+  "hsk_level": 3,
+  "unit_code": "2.5.8",
+  "target_word_id": 553,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "不用去",
+        "right": "no hace falta ir"
+      },
+      {
+        "left": "不能去",
+        "right": "no se puede ir"
+      },
+      {
+        "left": "不想去",
+        "right": "no quiero ir"
+      },
+      {
+        "left": "不会去",
+        "right": "no iré"
+      }
+    ]
+  },
+  "explanation": "La negación cambia según el verbo que acompaña: no es necesario, no es posible, no apetece o no va a pasar."
+}

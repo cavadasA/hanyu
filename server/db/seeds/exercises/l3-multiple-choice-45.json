@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-45",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.4.1",
+  "target_word_id": 758,
+  "prompt": {
+    "question": "¿Cómo dices «un coche»?",
+    "options": [
+      "一辆汽车",
+      "一张汽车",
+      "一双汽车",
+      "一封汽车"
+    ],
+    "correct": "一辆汽车"
+  },
+  "explanation": "«辆» es el clasificador de los vehículos: «一辆汽车», «两辆自行车»."
+}

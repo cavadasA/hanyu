@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-95",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "3.2.2",
+  "target_word_id": 739,
+  "prompt": {
+    "question": "¿Qué significa «这个电影不怎么样»?",
+    "options": [
+      "Esta película no es gran cosa.",
+      "Esta película es buenísima.",
+      "No sé cómo es esta película.",
+      "¿Cómo es esta película?"
+    ],
+    "correct": "Esta película no es gran cosa."
+  },
+  "explanation": "«不怎么样» es una forma suave de decir que algo no es bueno: no es gran cosa."
+}

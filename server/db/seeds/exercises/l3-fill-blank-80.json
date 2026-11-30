@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-80",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "3.2.2",
+  "target_word_id": 739,
+  "prompt": {
+    "sentence": "你的汉语越来___好了！",
+    "options": [
+      "越",
+      "更",
+      "最",
+      "很"
+    ],
+    "correct": "越"
+  },
+  "explanation": "«越来越» + adjetivo expresa un cambio progresivo: tu chino es cada vez mejor."
+}

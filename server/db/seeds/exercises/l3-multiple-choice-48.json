@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-48",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.4.2",
+  "target_word_id": 81,
+  "prompt": {
+    "question": "¿Qué significa «我去过两回»?",
+    "options": [
+      "He ido dos veces.",
+      "Volví dos días.",
+      "He vuelto dos años.",
+      "Iré dos veces."
+    ],
+    "correct": "He ido dos veces."
+  },
+  "explanation": "«回» es otra forma, más coloquial, de contar veces, como «次»: «去过两回», he ido dos veces."
+}

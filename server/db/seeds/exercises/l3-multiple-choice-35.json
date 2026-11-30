@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-35",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.3.1",
+  "target_word_id": 974,
+  "prompt": {
+    "question": "¿Qué significa «你觉得这个办法怎样？»?",
+    "options": [
+      "¿Qué te parece este método?",
+      "¿Cómo se hace este método?",
+      "¿Por qué este método?",
+      "¿Dónde está el método?"
+    ],
+    "correct": "¿Qué te parece este método?"
+  },
+  "explanation": "«怎样», como «怎么样», pide una opinión al final de la pregunta: ¿qué te parece? Es algo más formal."
+}

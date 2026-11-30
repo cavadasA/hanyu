@@ -1,0 +1,23 @@
+{
+  "slug": "l3-reorder-56",
+  "type": "reorder",
+  "hsk_level": 3,
+  "unit_code": "2.8.1",
+  "target_word_id": 596,
+  "prompt": {
+    "words": [
+      "的话",
+      "你明天",
+      "不来",
+      "告诉我"
+    ],
+    "correct_order": [
+      "你明天",
+      "不来",
+      "的话",
+      "告诉我"
+    ],
+    "translation": "你明天不来的话告诉我"
+  },
+  "explanation": "La condición termina con «的话» y después viene lo que hay que hacer: si mañana no vienes, avísame."
+}

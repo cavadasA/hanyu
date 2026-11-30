@@ -1,0 +1,28 @@
+{
+  "slug": "l3-matching-43",
+  "type": "matching",
+  "hsk_level": 3,
+  "unit_code": "2.7.2",
+  "target_word_id": 828,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "如果…就…",
+        "right": "si…"
+      },
+      {
+        "left": "只要…就…",
+        "right": "basta con que…"
+      },
+      {
+        "left": "只有…才…",
+        "right": "sólo si…"
+      },
+      {
+        "left": "不但…而且…",
+        "right": "no sólo… sino también…"
+      }
+    ]
+  },
+  "explanation": "Son conectores de dos partes: condición, condición suficiente, condición única y suma."
+}

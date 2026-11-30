@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-72",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.6.1",
+  "target_word_id": 664,
+  "prompt": {
+    "question": "¿Qué significa «这是一本关于动物的书»?",
+    "options": [
+      "Es un libro sobre animales.",
+      "Es un libro para animales.",
+      "Es el libro de un animal.",
+      "Los animales tienen un libro."
+    ],
+    "correct": "Es un libro sobre animales."
+  },
+  "explanation": "«关于» + tema introduce de qué trata algo: «关于动物的书», un libro sobre animales."
+}

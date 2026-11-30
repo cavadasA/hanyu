@@ -1,0 +1,23 @@
+{
+  "slug": "l3-reorder-31",
+  "type": "reorder",
+  "hsk_level": 3,
+  "unit_code": "2.5.1",
+  "target_word_id": 963,
+  "prompt": {
+    "words": [
+      "了",
+      "越来越",
+      "天气",
+      "冷"
+    ],
+    "correct_order": [
+      "天气",
+      "越来越",
+      "冷",
+      "了"
+    ],
+    "translation": "天气越来越冷了"
+  },
+  "explanation": "«越来越» + adjetivo expresa un cambio progresivo: «天气越来越冷了», cada vez hace más frío."
+}

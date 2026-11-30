@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-32",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.2.2",
+  "target_word_id": 628,
+  "prompt": {
+    "question": "¿Qué significa «我们下个星期放假»?",
+    "options": [
+      "La semana que viene tenemos vacaciones.",
+      "La semana pasada tuvimos vacaciones.",
+      "La semana que viene empiezan las clases.",
+      "No tenemos vacaciones."
+    ],
+    "correct": "La semana que viene tenemos vacaciones."
+  },
+  "explanation": "«放假» es tener vacaciones o un día libre: «下个星期放假». Como es verbo + objeto, no lleva otro objeto detrás."
+}

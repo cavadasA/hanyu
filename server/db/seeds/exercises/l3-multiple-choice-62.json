@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-62",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.5.5",
+  "target_word_id": 932,
+  "prompt": {
+    "question": "¿Qué indica «一边…一边…»?",
+    "options": [
+      "dos acciones al mismo tiempo",
+      "una acción después de otra",
+      "una causa y su consecuencia",
+      "una condición"
+    ],
+    "correct": "dos acciones al mismo tiempo"
+  },
+  "explanation": "«一边A一边B» presenta dos acciones que se hacen a la vez. Para una detrás de otra se usa «先…然后…»."
+}

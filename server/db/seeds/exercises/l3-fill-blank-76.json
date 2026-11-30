@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-76",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.8.1",
+  "target_word_id": 596,
+  "prompt": {
+    "sentence": "你累了___，就休息一会儿吧。",
+    "options": [
+      "的话",
+      "还是",
+      "可是",
+      "而且"
+    ],
+    "correct": "的话"
+  },
+  "explanation": "«…的话» marca la condición: si estás cansado, descansa un rato."
+}

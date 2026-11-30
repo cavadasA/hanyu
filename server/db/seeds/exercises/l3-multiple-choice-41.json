@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-41",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.3.2",
+  "target_word_id": 536,
+  "prompt": {
+    "question": "¿Qué significa «别人都走了，就他还在»?",
+    "options": [
+      "Los demás ya se han ido; sólo queda él.",
+      "Él se ha ido con los demás.",
+      "Se han ido otros y él también.",
+      "No se ha ido nadie."
+    ],
+    "correct": "Los demás ya se han ido; sólo queda él."
+  },
+  "explanation": "«别人» se refiere a todos menos a la persona de la que se habla: los demás se han ido, sólo queda él."
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-58",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.5.6",
+  "target_word_id": 933,
+  "prompt": {
+    "sentence": "明天的会议很重要，你___要来。",
+    "options": [
+      "一定",
+      "大概",
+      "好像",
+      "几乎"
+    ],
+    "correct": "一定"
+  },
+  "explanation": "«一定要» insiste en que algo se haga sin falta: la reunión es importante, tienes que venir."
+}

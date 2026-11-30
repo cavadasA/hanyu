@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-52",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.5.1",
+  "target_word_id": 696,
+  "prompt": {
+    "question": "¿Qué significa «好极了！»?",
+    "options": [
+      "¡Estupendo!",
+      "Bastante bien.",
+      "No está mal.",
+      "Muy mal."
+    ],
+    "correct": "¡Estupendo!"
+  },
+  "explanation": "Adjetivo + «极了» expresa el grado máximo con entusiasmo: «好极了！», ¡estupendo!"
+}

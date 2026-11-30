@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-61",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.5.5",
+  "target_word_id": 932,
+  "prompt": {
+    "question": "¿Cuál dice «escucha música mientras corre»?",
+    "options": [
+      "他一边跑步一边听音乐。",
+      "他一边跑步听音乐。",
+      "他跑步一边听音乐一边。",
+      "一边他跑步一边听音乐。"
+    ],
+    "correct": "他一边跑步一边听音乐。"
+  },
+  "explanation": "«一边…一边…» va delante de cada una de las dos acciones simultáneas: «一边跑步一边听音乐»."
+}

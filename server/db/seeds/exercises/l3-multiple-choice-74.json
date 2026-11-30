@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-74",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.6.2",
+  "target_word_id": 892,
+  "prompt": {
+    "question": "¿Cuál dice «en el semáforo, ve a la izquierda»?",
+    "options": [
+      "到了红绿灯向左走。",
+      "到了红绿灯走向左。",
+      "向左到了红绿灯走。",
+      "到了红绿灯左向走。"
+    ],
+    "correct": "到了红绿灯向左走。"
+  },
+  "explanation": "«向» + dirección va delante del verbo de movimiento: «向左走». El momento, «到了红绿灯», va antes."
+}

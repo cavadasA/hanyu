@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-44",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.3.3",
+  "target_word_id": 818,
+  "prompt": {
+    "sentence": "除了数学，___课我都喜欢。",
+    "options": [
+      "其他",
+      "别人",
+      "这样",
+      "那里"
+    ],
+    "correct": "其他"
+  },
+  "explanation": "«除了…，其他…都…»: menos matemáticas, me gustan todas las demás asignaturas."
+}

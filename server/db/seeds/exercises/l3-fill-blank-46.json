@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-46",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.4.2",
+  "target_word_id": 531,
+  "prompt": {
+    "sentence": "这个课文我读了三___，现在会读了。",
+    "options": [
+      "遍",
+      "双",
+      "张",
+      "辆"
+    ],
+    "correct": "遍"
+  },
+  "explanation": "«遍» cuenta las veces que se hace algo de principio a fin: leí el texto entero tres veces."
+}

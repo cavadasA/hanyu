@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-76",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.6.3",
+  "target_word_id": 885,
+  "prompt": {
+    "question": "¿Qué significa «为了学好汉语，他每天练习两个小时»?",
+    "options": [
+      "Para aprender bien chino, practica dos horas al día.",
+      "Como sabe chino, practica dos horas.",
+      "Aunque practica dos horas, no aprende chino.",
+      "Practica chino porque se lo mandan."
+    ],
+    "correct": "Para aprender bien chino, practica dos horas al día."
+  },
+  "explanation": "«为了» + objetivo abre la frase y dice para qué se hace algo: para aprender bien chino. Lo que se hace va después."
+}

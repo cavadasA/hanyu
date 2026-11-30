@@ -1,0 +1,23 @@
+{
+  "slug": "l3-reorder-37",
+  "type": "reorder",
+  "hsk_level": 3,
+  "unit_code": "2.5.4",
+  "target_word_id": 951,
+  "prompt": {
+    "words": [
+      "又",
+      "他",
+      "生病",
+      "了"
+    ],
+    "correct_order": [
+      "他",
+      "又",
+      "生病",
+      "了"
+    ],
+    "translation": "他又生病了"
+  },
+  "explanation": "«又…了» dice que algo se ha repetido: «他又生病了», se ha vuelto a poner enfermo."
+}

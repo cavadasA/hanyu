@@ -1,0 +1,28 @@
+{
+  "slug": "l3-matching-14",
+  "type": "matching",
+  "hsk_level": 3,
+  "unit_code": "2.2.2",
+  "target_word_id": 628,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "放假",
+        "right": "tener vacaciones"
+      },
+      {
+        "left": "见面",
+        "right": "verse, quedar"
+      },
+      {
+        "left": "结婚",
+        "right": "casarse"
+      },
+      {
+        "left": "洗澡",
+        "right": "ducharse, bañarse"
+      }
+    ]
+  },
+  "explanation": "Los cuatro están formados por verbo + objeto, así que no admiten otro objeto detrás: con quién se casa uno se dice con «跟» delante."
+}

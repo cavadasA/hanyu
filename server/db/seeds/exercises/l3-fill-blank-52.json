@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-52",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.5.3",
+  "target_word_id": 949,
+  "prompt": {
+    "sentence": "雨从早上到现在___在下。",
+    "options": [
+      "一直",
+      "刚",
+      "马上",
+      "先"
+    ],
+    "correct": "一直"
+  },
+  "explanation": "«一直» dice que algo dura sin parar: llueve desde la mañana hasta ahora sin interrupción."
+}

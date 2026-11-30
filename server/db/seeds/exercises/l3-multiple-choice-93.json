@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-93",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "3.2.2",
+  "target_word_id": 739,
+  "prompt": {
+    "question": "¿Qué significa «在我看来，这个办法不错»?",
+    "options": [
+      "En mi opinión, este método no está mal.",
+      "He visto que este método está mal.",
+      "Este método me parece malo.",
+      "Miro el método con atención."
+    ],
+    "correct": "En mi opinión, este método no está mal."
+  },
+  "explanation": "«在…看来» presenta una opinión personal: «在我看来», en mi opinión. No tiene que ver con ver algo."
+}

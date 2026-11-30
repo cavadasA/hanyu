@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-68",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.5.7",
+  "target_word_id": 994,
+  "prompt": {
+    "question": "¿Qué expresa «我终于找到工作了»?",
+    "options": [
+      "alivio: por fin he encontrado trabajo",
+      "sorpresa: no esperaba trabajar",
+      "una obligación de trabajar",
+      "que el trabajo es temporal"
+    ],
+    "correct": "alivio: por fin he encontrado trabajo"
+  },
+  "explanation": "«终于» dice que algo esperado llega por fin, tras esfuerzo o espera: por fin he encontrado trabajo."
+}

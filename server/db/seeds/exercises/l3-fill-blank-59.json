@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-59",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.5.6",
+  "target_word_id": 722,
+  "prompt": {
+    "sentence": "他太忙了，___每天都工作到很晚。",
+    "options": [
+      "几乎",
+      "必须",
+      "马上",
+      "刚"
+    ],
+    "correct": "几乎"
+  },
+  "explanation": "«几乎» significa «casi»: casi todos los días trabaja hasta tarde."
+}

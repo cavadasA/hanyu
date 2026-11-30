@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-74",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.7.2",
+  "target_word_id": 746,
+  "prompt": {
+    "sentence": "这个手机很好看，___太贵了。",
+    "options": [
+      "可是",
+      "如果",
+      "只要",
+      "然后"
+    ],
+    "correct": "可是"
+  },
+  "explanation": "«可是» presenta un contraste, como «但是»: es bonito, pero demasiado caro."
+}

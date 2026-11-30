@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-55",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.5.4",
+  "target_word_id": 1002,
+  "prompt": {
+    "sentence": "他___是第一个到教室。",
+    "options": [
+      "总",
+      "再",
+      "刚",
+      "才"
+    ],
+    "correct": "总"
+  },
+  "explanation": "«总» o «总是» significa «siempre»: siempre es el primero en llegar a clase."
+}

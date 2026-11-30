@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-85",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.7.1",
+  "target_word_id": 694,
+  "prompt": {
+    "question": "¿Qué significa «你今天或者明天来都可以»?",
+    "options": [
+      "Puedes venir hoy o mañana, como quieras.",
+      "Tienes que venir hoy y mañana.",
+      "¿Vienes hoy o mañana?",
+      "No puedes venir ni hoy ni mañana."
+    ],
+    "correct": "Puedes venir hoy o mañana, como quieras."
+  },
+  "explanation": "«或者» ofrece alternativas en una afirmación: hoy o mañana, cualquiera vale. «都可以» lo confirma."
+}

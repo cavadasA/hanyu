@@ -1,0 +1,28 @@
+{
+  "slug": "l3-matching-24",
+  "type": "matching",
+  "hsk_level": 3,
+  "unit_code": "2.5.1",
+  "target_word_id": 860,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "比较好",
+        "right": "bastante bien"
+      },
+      {
+        "left": "挺好的",
+        "right": "muy bien (coloquial)"
+      },
+      {
+        "left": "特别好",
+        "right": "especialmente bien"
+      },
+      {
+        "left": "好极了",
+        "right": "¡estupendo!"
+      }
+    ]
+  },
+  "explanation": "Todos refuerzan «好» con un grado distinto: «比较» matiza, «挺…的» es coloquial, «特别» destaca y «极了» es el máximo."
+}

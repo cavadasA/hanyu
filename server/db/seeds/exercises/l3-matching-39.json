@@ -1,0 +1,28 @@
+{
+  "slug": "l3-matching-39",
+  "type": "matching",
+  "hsk_level": 3,
+  "unit_code": "2.6.4",
+  "target_word_id": 516,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "把门关上",
+        "right": "cierra la puerta"
+      },
+      {
+        "left": "门被关上了",
+        "right": "la puerta ha sido cerrada"
+      },
+      {
+        "left": "把书拿走",
+        "right": "llévate el libro"
+      },
+      {
+        "left": "书被拿走了",
+        "right": "se han llevado el libro"
+      }
+    ]
+  },
+  "explanation": "Con «把», quien actúa es el sujeto; con «被», el sujeto es lo que sufre la acción. En los dos casos el verbo lleva un resultado detrás."
+}

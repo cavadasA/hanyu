@@ -1,0 +1,28 @@
+{
+  "slug": "l3-matching-21",
+  "type": "matching",
+  "hsk_level": 3,
+  "unit_code": "2.4.1",
+  "target_word_id": 852,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "一双鞋",
+        "right": "un par de zapatos"
+      },
+      {
+        "left": "一张纸",
+        "right": "una hoja de papel"
+      },
+      {
+        "left": "一辆车",
+        "right": "un coche"
+      },
+      {
+        "left": "一页书",
+        "right": "una página de un libro"
+      }
+    ]
+  },
+  "explanation": "«双» cuenta pares, «张» cosas planas, «辆» vehículos y «页» páginas."
+}

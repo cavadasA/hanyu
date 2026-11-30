@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-55",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.5.2",
+  "target_word_id": 287,
+  "prompt": {
+    "question": "¿Qué significa «我只有一百块钱»?",
+    "options": [
+      "Sólo tengo cien yuanes.",
+      "Tengo más de cien yuanes.",
+      "Tengo cien yuanes para cada uno.",
+      "No tengo dinero."
+    ],
+    "correct": "Sólo tengo cien yuanes."
+  },
+  "explanation": "«只» limita la cantidad y va delante del verbo: «只有一百块钱», sólo tengo cien yuanes."
+}

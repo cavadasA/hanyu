@@ -1,0 +1,28 @@
+{
+  "slug": "l3-matching-25",
+  "type": "matching",
+  "hsk_level": 3,
+  "unit_code": "2.5.2",
+  "target_word_id": 934,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "一共",
+        "right": "en total"
+      },
+      {
+        "left": "一块儿",
+        "right": "juntos"
+      },
+      {
+        "left": "到处",
+        "right": "por todas partes"
+      },
+      {
+        "left": "只",
+        "right": "sólo"
+      }
+    ]
+  },
+  "explanation": "Los cuatro dicen el alcance de la acción: todo sumado, en compañía, en todos los sitios o nada más que eso."
+}

@@ -1,0 +1,28 @@
+{
+  "slug": "l3-matching-18",
+  "type": "matching",
+  "hsk_level": 3,
+  "unit_code": "2.3.2",
+  "target_word_id": 536,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "别人",
+        "right": "otras personas"
+      },
+      {
+        "left": "别的",
+        "right": "otro (+ cosa)"
+      },
+      {
+        "left": "其他",
+        "right": "los demás, otros"
+      },
+      {
+        "left": "自己",
+        "right": "uno mismo"
+      }
+    ]
+  },
+  "explanation": "«别人» se refiere a personas y funciona solo; «别的» y «其他» acompañan a un sustantivo o lo sustituyen."
+}

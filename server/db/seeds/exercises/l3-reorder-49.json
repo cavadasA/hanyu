@@ -1,0 +1,23 @@
+{
+  "slug": "l3-reorder-49",
+  "type": "reorder",
+  "hsk_level": 3,
+  "unit_code": "2.6.4",
+  "target_word_id": 527,
+  "prompt": {
+    "words": [
+      "被",
+      "哥哥",
+      "吃了",
+      "我的面包"
+    ],
+    "correct_order": [
+      "我的面包",
+      "被",
+      "哥哥",
+      "吃了"
+    ],
+    "translation": "我的面包被哥哥吃了"
+  },
+  "explanation": "Lo que sufre la acción va primero: «我的面包被哥哥吃了», mi hermano se ha comido mi pan."
+}

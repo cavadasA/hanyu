@@ -1,0 +1,28 @@
+{
+  "slug": "l3-matching-44",
+  "type": "matching",
+  "hsk_level": 3,
+  "unit_code": "2.8.1",
+  "target_word_id": 596,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "的话",
+        "right": "si (al final de la condición)"
+      },
+      {
+        "left": "如果",
+        "right": "si (al principio)"
+      },
+      {
+        "left": "就",
+        "right": "entonces (en la consecuencia)"
+      },
+      {
+        "left": "的时候",
+        "right": "cuando"
+      }
+    ]
+  },
+  "explanation": "«如果» abre la condición, «的话» la cierra y «就» presenta la consecuencia. «的时候» marca un momento, no una condición."
+}

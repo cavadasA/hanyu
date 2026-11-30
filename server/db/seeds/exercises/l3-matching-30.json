@@ -1,0 +1,28 @@
+{
+  "slug": "l3-matching-30",
+  "type": "matching",
+  "hsk_level": 3,
+  "unit_code": "2.5.5",
+  "target_word_id": 932,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "一边…一边…",
+        "right": "a la vez"
+      },
+      {
+        "left": "先…然后…",
+        "right": "primero… luego…"
+      },
+      {
+        "left": "又…又…",
+        "right": "y además (dos cualidades)"
+      },
+      {
+        "left": "越来越",
+        "right": "cada vez más"
+      }
+    ]
+  },
+  "explanation": "Son estructuras de dos partes que expresan simultaneidad, orden, suma de cualidades y un cambio progresivo."
+}

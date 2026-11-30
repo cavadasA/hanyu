@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-37",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.3.1",
+  "target_word_id": 974,
+  "prompt": {
+    "question": "¿Qué significa «我想吃一点儿什么»?",
+    "options": [
+      "Me apetece comer algo.",
+      "¿Qué quiero comer?",
+      "No quiero comer nada.",
+      "Como de todo."
+    ],
+    "correct": "Me apetece comer algo."
+  },
+  "explanation": "Sin tono de pregunta, «什么» puede significar «algo»: «吃一点儿什么», comer algo. Es el uso indefinido de los interrogativos."
+}

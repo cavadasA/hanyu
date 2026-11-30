@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-53",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.5.2",
+  "target_word_id": 934,
+  "prompt": {
+    "question": "¿Qué significa «一共多少钱？»?",
+    "options": [
+      "¿Cuánto es en total?",
+      "¿Cuánto cuesta cada uno?",
+      "¿Tienes dinero?",
+      "¿Por qué es tan caro?"
+    ],
+    "correct": "¿Cuánto es en total?"
+  },
+  "explanation": "«一共» suma todo: «一共多少钱？», ¿cuánto es en total? Se usa mucho al pagar."
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-63",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.5.8",
+  "target_word_id": 553,
+  "prompt": {
+    "sentence": "这个问题很简单，你___担心。",
+    "options": [
+      "不用",
+      "不行",
+      "不同",
+      "不但"
+    ],
+    "correct": "不用"
+  },
+  "explanation": "«不用担心» es «no te preocupes, no hace falta»: el problema es sencillo."
+}

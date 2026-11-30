@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-48",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.5.1",
+  "target_word_id": 860,
+  "prompt": {
+    "sentence": "这家饭馆的菜___好吃，我经常来。",
+    "options": [
+      "特别",
+      "一共",
+      "已经",
+      "马上"
+    ],
+    "correct": "特别"
+  },
+  "explanation": "«特别» delante de un adjetivo significa «especialmente, muy»: la comida de aquí está especialmente buena."
+}

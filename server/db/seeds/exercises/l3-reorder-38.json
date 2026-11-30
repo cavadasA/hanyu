@@ -1,0 +1,23 @@
+{
+  "slug": "l3-reorder-38",
+  "type": "reorder",
+  "hsk_level": 3,
+  "unit_code": "2.5.5",
+  "target_word_id": 932,
+  "prompt": {
+    "words": [
+      "一边唱歌",
+      "一边",
+      "孩子们",
+      "跳舞"
+    ],
+    "correct_order": [
+      "孩子们",
+      "一边唱歌",
+      "一边",
+      "跳舞"
+    ],
+    "translation": "孩子们一边唱歌一边跳舞"
+  },
+  "explanation": "Cada «一边» va delante de su acción: los niños cantan y bailan a la vez."
+}

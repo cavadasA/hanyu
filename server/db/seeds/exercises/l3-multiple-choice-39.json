@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-39",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.3.2",
+  "target_word_id": 536,
+  "prompt": {
+    "question": "¿Qué significa «别人的东西不要拿»?",
+    "options": [
+      "No cojas las cosas de los demás.",
+      "No cojas tus cosas.",
+      "No dejes tus cosas a otros.",
+      "Las cosas no se cogen."
+    ],
+    "correct": "No cojas las cosas de los demás."
+  },
+  "explanation": "«别人» son los demás, otras personas: «别人的东西», las cosas de los demás. El objeto se adelanta para destacarlo."
+}

@@ -1,0 +1,21 @@
+{
+  "slug": "l3-reorder-50",
+  "type": "reorder",
+  "hsk_level": 3,
+  "unit_code": "2.6.5",
+  "target_word_id": 655,
+  "prompt": {
+    "words": [
+      "我们根据",
+      "走",
+      "这个地图"
+    ],
+    "correct_order": [
+      "我们根据",
+      "这个地图",
+      "走"
+    ],
+    "translation": "我们根据这个地图走"
+  },
+  "explanation": "«根据» + base va delante del verbo: «我们根据这个地图走», vamos guiándonos por este mapa."
+}

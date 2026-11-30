@@ -1,0 +1,21 @@
+{
+  "slug": "l3-reorder-52",
+  "type": "reorder",
+  "hsk_level": 3,
+  "unit_code": "2.7.1",
+  "target_word_id": 694,
+  "prompt": {
+    "words": [
+      "星期六或者",
+      "都可以",
+      "星期天"
+    ],
+    "correct_order": [
+      "星期六或者",
+      "星期天",
+      "都可以"
+    ],
+    "translation": "星期六或者星期天都可以"
+  },
+  "explanation": "«或者» une las dos alternativas, y «都可以» dice que cualquiera vale: el sábado o el domingo, me da igual."
+}

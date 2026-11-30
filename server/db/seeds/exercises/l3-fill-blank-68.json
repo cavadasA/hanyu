@@ -1,0 +1,18 @@
+{
+  "slug": "l3-fill-blank-68",
+  "type": "fill_blank",
+  "hsk_level": 3,
+  "unit_code": "2.6.4",
+  "target_word_id": 527,
+  "prompt": {
+    "sentence": "我的手机___我妹妹拿走了。",
+    "options": [
+      "被",
+      "把",
+      "向",
+      "为"
+    ],
+    "correct": "被"
+  },
+  "explanation": "El móvil sufre la acción, así que se usa la pasiva: «被» + quien la hace + verbo. Se lo ha llevado mi hermana."
+}

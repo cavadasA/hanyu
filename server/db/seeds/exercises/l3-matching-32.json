@@ -1,0 +1,28 @@
+{
+  "slug": "l3-matching-32",
+  "type": "matching",
+  "hsk_level": 3,
+  "unit_code": "2.5.6",
+  "target_word_id": 581,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "大概",
+        "right": "más o menos"
+      },
+      {
+        "left": "一定",
+        "right": "seguro, sin falta"
+      },
+      {
+        "left": "好像",
+        "right": "parece que"
+      },
+      {
+        "left": "几乎",
+        "right": "casi"
+      }
+    ]
+  },
+  "explanation": "Estos adverbios dicen cuánta seguridad hay: una estimación, una certeza, una impresión o algo que casi ocurre."
+}

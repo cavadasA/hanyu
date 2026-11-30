@@ -1,0 +1,18 @@
+{
+  "slug": "l3-multiple-choice-56",
+  "type": "multiple_choice",
+  "hsk_level": 3,
+  "unit_code": "2.5.3",
+  "target_word_id": 777,
+  "prompt": {
+    "question": "¿Qué significa «我马上来»?",
+    "options": [
+      "Voy enseguida.",
+      "Ya he venido.",
+      "Vendré mañana.",
+      "No vendré."
+    ],
+    "correct": "Voy enseguida."
+  },
+  "explanation": "«马上» significa «enseguida, ahora mismo» y va delante del verbo: «马上来», voy en un momento."
+}
