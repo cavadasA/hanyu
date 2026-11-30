@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-34",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.2.1",
+  "target_word_id": 103,
+  "prompt": {
+    "question": "¿Cómo pides permiso para sentarte aquí?",
+    "options": [
+      "我可以坐这儿吗？",
+      "我会坐这儿吗？",
+      "我想坐这儿吗？",
+      "我要坐这儿吗？"
+    ],
+    "correct": "我可以坐这儿吗？"
+  },
+  "explanation": "Para pedir permiso se usa «可以…吗？»: «我可以坐这儿吗？», ¿puedo sentarme aquí? «会» es saber hacer algo, y «想» o «要», querer."
+}

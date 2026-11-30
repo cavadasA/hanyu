@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-61",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.6.2",
+  "target_word_id": 41,
+  "prompt": {
+    "question": "¿Qué significa «我们不都是老师»?",
+    "options": [
+      "No todos somos profesores.",
+      "Ninguno somos profesores.",
+      "Todos somos profesores.",
+      "No somos profesores."
+    ],
+    "correct": "No todos somos profesores."
+  },
+  "explanation": "«不都» niega el «todos»: no todos somos profesores, algunos sí y otros no. Con «都不», en cambio, no lo sería ninguno."
+}

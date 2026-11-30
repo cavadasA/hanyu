@@ -1,0 +1,23 @@
+{
+  "slug": "l1-reorder-56",
+  "type": "reorder",
+  "hsk_level": 1,
+  "unit_code": "2.9.2",
+  "target_word_id": 108,
+  "prompt": {
+    "words": [
+      "了",
+      "两本书",
+      "我",
+      "买"
+    ],
+    "correct_order": [
+      "我",
+      "买",
+      "了",
+      "两本书"
+    ],
+    "translation": "我买了两本书"
+  },
+  "explanation": "«了» va justo detrás del verbo y antes del objeto con cantidad: «买了两本书», he comprado dos libros."
+}

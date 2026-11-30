@@ -1,0 +1,28 @@
+{
+  "slug": "l1-matching-42",
+  "type": "matching",
+  "hsk_level": 1,
+  "unit_code": "2.9.2",
+  "target_word_id": 108,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "我吃了",
+        "right": "he comido"
+      },
+      {
+        "left": "我没有吃",
+        "right": "no he comido"
+      },
+      {
+        "left": "我要吃",
+        "right": "voy a comer"
+      },
+      {
+        "left": "我在吃",
+        "right": "estoy comiendo"
+      }
+    ]
+  },
+  "explanation": "«了» marca que la acción ya ha ocurrido; «没有» la niega; «要» la anuncia y «在» la presenta en curso."
+}

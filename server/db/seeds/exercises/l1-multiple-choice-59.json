@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-59",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.6.1",
+  "target_word_id": 283,
+  "prompt": {
+    "question": "¿Qué expresa «今天天气真好！»?",
+    "options": [
+      "admiración: ¡qué buen tiempo!",
+      "una pregunta sobre el tiempo",
+      "una queja por el tiempo",
+      "que el tiempo es normal"
+    ],
+    "correct": "admiración: ¡qué buen tiempo!"
+  },
+  "explanation": "«真» delante del adjetivo expresa admiración o sorpresa: «天气真好！», ¡qué buen tiempo hace! Es más expresivo que «很»."
+}

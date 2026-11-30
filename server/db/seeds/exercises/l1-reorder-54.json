@@ -1,0 +1,23 @@
+{
+  "slug": "l1-reorder-54",
+  "type": "reorder",
+  "hsk_level": 1,
+  "unit_code": "2.9.1",
+  "target_word_id": 30,
+  "prompt": {
+    "words": [
+      "的",
+      "这是",
+      "书",
+      "老师"
+    ],
+    "correct_order": [
+      "这是",
+      "老师",
+      "的",
+      "书"
+    ],
+    "translation": "这是老师的书"
+  },
+  "explanation": "Poseedor + «的» + cosa: «老师的书», el libro del profesor."
+}

@@ -1,0 +1,23 @@
+{
+  "slug": "l1-reorder-48",
+  "type": "reorder",
+  "hsk_level": 1,
+  "unit_code": "2.6.6",
+  "target_word_id": 13,
+  "prompt": {
+    "words": [
+      "是",
+      "不",
+      "他",
+      "老师"
+    ],
+    "correct_order": [
+      "他",
+      "不",
+      "是",
+      "老师"
+    ],
+    "translation": "他不是老师"
+  },
+  "explanation": "«是» se niega siempre con «不», nunca con «没有»: «他不是老师», no es profesor."
+}

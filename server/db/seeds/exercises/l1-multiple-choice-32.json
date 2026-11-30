@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-32",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.1.1",
+  "target_word_id": 161,
+  "prompt": {
+    "question": "¿Cuál dice «delante de la escuela hay una tienda»?",
+    "options": [
+      "学校前边有一个商店。",
+      "学校有一个商店前边。",
+      "有一个商店学校前边。",
+      "前边有学校一个商店。"
+    ],
+    "correct": "学校前边有一个商店。"
+  },
+  "explanation": "Para decir qué hay en un sitio: lugar + «有» + lo que hay. El lugar se forma con la referencia y el sustantivo de lugar detrás: «学校前边», delante de la escuela."
+}

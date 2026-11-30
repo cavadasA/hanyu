@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-76",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "7.2",
+  "target_word_id": 269,
+  "prompt": {
+    "sentence": "一年有十二个___。",
+    "options": [
+      "月",
+      "日",
+      "天",
+      "点"
+    ],
+    "correct": "月"
+  },
+  "explanation": "Un año tiene doce meses: «十二个月». Para contar meses se pone «个» delante de «月»."
+}

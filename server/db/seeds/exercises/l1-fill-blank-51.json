@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-51",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.6.1",
+  "target_word_id": 79,
+  "prompt": {
+    "sentence": "今天___冷，你多穿一点儿衣服。",
+    "options": [
+      "有一点儿",
+      "一点儿",
+      "很多",
+      "一些"
+    ],
+    "correct": "有一点儿"
+  },
+  "explanation": "«有一点儿» delante de un adjetivo significa «un poco», con un matiz negativo: «有一点儿冷». «一点儿» solo va detrás: «冷一点儿»."
+}

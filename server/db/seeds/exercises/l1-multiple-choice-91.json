@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-91",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.10",
+  "target_word_id": 218,
+  "prompt": {
+    "question": "Te llaman: «喂，是老师吗？». Eres tú. ¿Qué contestas?",
+    "options": [
+      "是我，你好！",
+      "再见！",
+      "不客气。",
+      "没关系。"
+    ],
+    "correct": "是我，你好！"
+  },
+  "explanation": "Si preguntan por ti al teléfono, se contesta «是我», soy yo. «不客气» y «没关系» responden a «谢谢» y a «对不起»."
+}

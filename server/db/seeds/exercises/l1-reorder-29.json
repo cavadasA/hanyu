@@ -1,0 +1,23 @@
+{
+  "slug": "l1-reorder-29",
+  "type": "reorder",
+  "hsk_level": 1,
+  "unit_code": "2.3.2",
+  "target_word_id": 204,
+  "prompt": {
+    "words": [
+      "他们",
+      "在",
+      "都",
+      "家"
+    ],
+    "correct_order": [
+      "他们",
+      "都",
+      "在",
+      "家"
+    ],
+    "translation": "他们都在家"
+  },
+  "explanation": "Con un sujeto plural como «他们», «都» va detrás del pronombre y delante del verbo: «他们都在家», todos están en casa."
+}

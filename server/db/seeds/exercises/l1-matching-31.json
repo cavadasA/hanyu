@@ -1,0 +1,28 @@
+{
+  "slug": "l1-matching-31",
+  "type": "matching",
+  "hsk_level": 1,
+  "unit_code": "2.6.2",
+  "target_word_id": 41,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "都去",
+        "right": "van todos"
+      },
+      {
+        "left": "都不去",
+        "right": "no va ninguno"
+      },
+      {
+        "left": "不都去",
+        "right": "no van todos"
+      },
+      {
+        "left": "也去",
+        "right": "también va"
+      }
+    ]
+  },
+  "explanation": "El orden de «都» y «不» cambia el sentido: «都不» es ninguno y «不都», no todos. «也» añade a alguien más."
+}

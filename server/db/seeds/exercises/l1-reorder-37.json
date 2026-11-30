@@ -1,0 +1,23 @@
+{
+  "slug": "l1-reorder-37",
+  "type": "reorder",
+  "hsk_level": 1,
+  "unit_code": "2.5.2",
+  "target_word_id": 207,
+  "prompt": {
+    "words": [
+      "休息了",
+      "我",
+      "两天",
+      "在家"
+    ],
+    "correct_order": [
+      "我",
+      "在家",
+      "休息了",
+      "两天"
+    ],
+    "translation": "我在家休息了两天"
+  },
+  "explanation": "El lugar va delante del verbo y la duración, detrás: «我在家休息了两天», descansé dos días en casa."
+}

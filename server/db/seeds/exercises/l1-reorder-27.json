@@ -1,0 +1,23 @@
+{
+  "slug": "l1-reorder-27",
+  "type": "reorder",
+  "hsk_level": 1,
+  "unit_code": "2.3.1",
+  "target_word_id": 84,
+  "prompt": {
+    "words": [
+      "几",
+      "你家",
+      "口人",
+      "有"
+    ],
+    "correct_order": [
+      "你家",
+      "有",
+      "几",
+      "口人"
+    ],
+    "translation": "你家有几口人"
+  },
+  "explanation": "Para preguntar por la familia se usa «几口人»: «你家有几口人？», ¿cuántos sois en casa? «口» es el clasificador para los miembros de la familia."
+}

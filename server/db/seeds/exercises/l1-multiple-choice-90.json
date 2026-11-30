@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-90",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.10",
+  "target_word_id": 218,
+  "prompt": {
+    "question": "Llamas y no sabes si te oyen. ¿Qué dices?",
+    "options": [
+      "喂？喂？",
+      "再见。",
+      "没关系。",
+      "谢谢。"
+    ],
+    "correct": "喂？喂？"
+  },
+  "explanation": "Repetir «喂？» al teléfono es comprobar si la otra persona te oye: ¿oiga?, ¿me oyes?"
+}

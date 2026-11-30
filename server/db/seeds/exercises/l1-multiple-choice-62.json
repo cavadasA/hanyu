@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-62",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.6.2",
+  "target_word_id": 41,
+  "prompt": {
+    "question": "¿Cuál dice «a mi padre y a mi madre les gusta el té»?",
+    "options": [
+      "爸爸妈妈都喜欢喝茶。",
+      "都爸爸妈妈喜欢喝茶。",
+      "爸爸妈妈喜欢都喝茶。",
+      "爸爸妈妈喜欢喝茶都。"
+    ],
+    "correct": "爸爸妈妈都喜欢喝茶。"
+  },
+  "explanation": "«都» resume a los que van delante y se coloca justo antes del verbo: «爸爸妈妈都喜欢…». Nunca abre la frase."
+}

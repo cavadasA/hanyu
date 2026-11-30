@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-94",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "7.2",
+  "target_word_id": 172,
+  "prompt": {
+    "question": "¿Qué día es «星期日»?",
+    "options": [
+      "domingo",
+      "lunes",
+      "sábado",
+      "el día siete"
+    ],
+    "correct": "domingo"
+  },
+  "explanation": "Los días de la semana son «星期» + número, del uno, lunes, al seis, sábado; el domingo es «星期日» o «星期天»."
+}

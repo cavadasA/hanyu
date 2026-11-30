@@ -1,0 +1,28 @@
+{
+  "slug": "l1-matching-16",
+  "type": "matching",
+  "hsk_level": 1,
+  "unit_code": "2.2.1",
+  "target_word_id": 252,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "我会开车",
+        "right": "Sé conducir."
+      },
+      {
+        "left": "我想开车",
+        "right": "Tengo ganas de conducir."
+      },
+      {
+        "left": "我可以开车吗",
+        "right": "¿Puedo conducir?"
+      },
+      {
+        "left": "我要开车",
+        "right": "Voy a conducir."
+      }
+    ]
+  },
+  "explanation": "Sólo cambia el verbo modal, y con él el sentido: habilidad con «会», deseo con «想», permiso con «可以…吗» e intención con «要»."
+}

@@ -1,0 +1,23 @@
+{
+  "slug": "l1-reorder-41",
+  "type": "reorder",
+  "hsk_level": 1,
+  "unit_code": "2.6.2",
+  "target_word_id": 41,
+  "prompt": {
+    "words": [
+      "牛奶",
+      "他们",
+      "都不",
+      "喝"
+    ],
+    "correct_order": [
+      "他们",
+      "都不",
+      "喝",
+      "牛奶"
+    ],
+    "translation": "他们都不喝牛奶"
+  },
+  "explanation": "«都不» delante del verbo niega para todos: «他们都不喝牛奶», ninguno de ellos bebe leche."
+}

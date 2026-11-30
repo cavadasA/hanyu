@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-35",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.2.2",
+  "target_word_id": 175,
+  "prompt": {
+    "sentence": "爸爸早上九点___，下午六点下班。",
+    "options": [
+      "上班",
+      "下班",
+      "上课",
+      "睡觉"
+    ],
+    "correct": "上班"
+  },
+  "explanation": "«上班» es entrar a trabajar y «下班», salir: a las nueve empieza y a las seis termina. «上课» sería para clases, no para un trabajo."
+}

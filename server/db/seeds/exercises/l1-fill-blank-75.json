@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-75",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.10",
+  "target_word_id": 218,
+  "prompt": {
+    "sentence": "___，请问你妈妈在家吗？",
+    "options": [
+      "喂",
+      "呢",
+      "了",
+      "吧"
+    ],
+    "correct": "喂"
+  },
+  "explanation": "Al teléfono, «喂» abre la llamada y «请问» introduce la pregunta con cortesía: ¿está tu madre en casa?"
+}

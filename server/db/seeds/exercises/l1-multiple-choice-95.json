@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-95",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "7.2",
+  "target_word_id": 172,
+  "prompt": {
+    "question": "¿En qué orden se dice una fecha en chino?",
+    "options": [
+      "año, mes, día",
+      "día, mes, año",
+      "mes, día, año",
+      "día, año, mes"
+    ],
+    "correct": "año, mes, día"
+  },
+  "explanation": "Las fechas van de lo grande a lo pequeño: año («年»), mes («月») y día («日» o «号»). Es el orden contrario al español."
+}

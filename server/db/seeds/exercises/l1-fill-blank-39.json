@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-39",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.3.2",
+  "target_word_id": 222,
+  "prompt": {
+    "sentence": "我和妹妹都是学生，___在一个学校学习。",
+    "options": [
+      "我们",
+      "你们",
+      "他们",
+      "它们"
+    ],
+    "correct": "我们"
+  },
+  "explanation": "«我和妹妹» incluye a quien habla, así que el pronombre es «我们», nosotros. «你们» sería vosotros y «他们», ellos."
+}

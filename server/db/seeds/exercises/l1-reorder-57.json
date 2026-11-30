@@ -1,0 +1,21 @@
+{
+  "slug": "l1-reorder-57",
+  "type": "reorder",
+  "hsk_level": 1,
+  "unit_code": "2.9.2",
+  "target_word_id": 108,
+  "prompt": {
+    "words": [
+      "了",
+      "下课",
+      "我们"
+    ],
+    "correct_order": [
+      "我们",
+      "下课",
+      "了"
+    ],
+    "translation": "我们下课了"
+  },
+  "explanation": "«了» al final de la frase anuncia un cambio: «我们下课了», ya hemos terminado la clase."
+}

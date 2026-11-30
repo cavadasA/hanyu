@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-74",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.10",
+  "target_word_id": 218,
+  "prompt": {
+    "sentence": "___，你在哪儿？我在商店前边。",
+    "options": [
+      "喂",
+      "吗",
+      "呢",
+      "吧"
+    ],
+    "correct": "喂"
+  },
+  "explanation": "Al empezar una llamada se dice «喂»: ¿diga? u ¡oye! Va al principio, no al final como «吗» o «呢»."
+}

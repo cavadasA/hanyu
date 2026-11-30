@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-41",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.3.3",
+  "target_word_id": 265,
+  "prompt": {
+    "sentence": "___人喜欢喝茶，有些人喜欢喝水。",
+    "options": [
+      "有些",
+      "这些",
+      "那些",
+      "哪些"
+    ],
+    "correct": "有些"
+  },
+  "explanation": "«有些» significa «algunos» y no señala a nadie en concreto: «有些人…，有些人…», unos… y otros… «这些» y «那些» señalan un grupo concreto."
+}

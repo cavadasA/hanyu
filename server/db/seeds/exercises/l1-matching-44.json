@@ -1,0 +1,28 @@
+{
+  "slug": "l1-matching-44",
+  "type": "matching",
+  "hsk_level": 1,
+  "unit_code": "2.10",
+  "target_word_id": 218,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "喂，你好！",
+        "right": "al empezar una llamada"
+      },
+      {
+        "left": "谢谢！",
+        "right": "al recibir ayuda"
+      },
+      {
+        "left": "对不起！",
+        "right": "al cometer un error"
+      },
+      {
+        "left": "再见！",
+        "right": "al despedirse"
+      }
+    ]
+  },
+  "explanation": "Cada fórmula tiene su momento: «喂» abre una llamada, «谢谢» agradece, «对不起» pide perdón y «再见» cierra."
+}

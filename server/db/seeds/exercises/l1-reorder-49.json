@@ -1,0 +1,23 @@
+{
+  "slug": "l1-reorder-49",
+  "type": "reorder",
+  "hsk_level": 1,
+  "unit_code": "2.7.1",
+  "target_word_id": 271,
+  "prompt": {
+    "words": [
+      "在",
+      "他",
+      "中国",
+      "学习汉语"
+    ],
+    "correct_order": [
+      "他",
+      "在",
+      "中国",
+      "学习汉语"
+    ],
+    "translation": "他在中国学习汉语"
+  },
+  "explanation": "Sujeto + «在» + lugar + verbo: «他在中国学习汉语», estudia chino en China."
+}

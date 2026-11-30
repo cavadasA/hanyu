@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-62",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.6.6",
+  "target_word_id": 13,
+  "prompt": {
+    "sentence": "我昨天___看电视，我去看电影了。",
+    "options": [
+      "没有",
+      "不",
+      "不要",
+      "也"
+    ],
+    "correct": "没有"
+  },
+  "explanation": "Lo que no ocurrió en el pasado se niega con «没有»: «昨天没有看电视», ayer no vi la tele. Con «不» sería una costumbre o una decisión."
+}

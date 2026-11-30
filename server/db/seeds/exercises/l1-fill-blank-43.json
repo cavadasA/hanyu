@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-43",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.4",
+  "target_word_id": 112,
+  "prompt": {
+    "sentence": "这本书一百___五块钱。",
+    "options": [
+      "零",
+      "十",
+      "半",
+      "一"
+    ],
+    "correct": "零"
+  },
+  "explanation": "Entre las centenas y las unidades, si faltan las decenas, se dice «零»: «一百零五», 105. Sin «零» se entendería otro número."
+}

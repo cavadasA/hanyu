@@ -1,0 +1,28 @@
+{
+  "slug": "l1-matching-27",
+  "type": "matching",
+  "hsk_level": 1,
+  "unit_code": "2.5.1",
+  "target_word_id": 85,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "一家饭店",
+        "right": "un restaurante"
+      },
+      {
+        "left": "两块钱",
+        "right": "dos yuanes"
+      },
+      {
+        "left": "三口人",
+        "right": "tres personas (de una familia)"
+      },
+      {
+        "left": "四只狗",
+        "right": "cuatro perros"
+      }
+    ]
+  },
+  "explanation": "Cada clasificador va con su tipo de cosa: «家» con negocios, «块» con dinero, «口» con miembros de la familia y «只» con animales."
+}

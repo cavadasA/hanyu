@@ -1,0 +1,23 @@
+{
+  "slug": "l1-reorder-51",
+  "type": "reorder",
+  "hsk_level": 1,
+  "unit_code": "2.7.2",
+  "target_word_id": 43,
+  "prompt": {
+    "words": [
+      "我",
+      "他对",
+      "谢谢",
+      "说"
+    ],
+    "correct_order": [
+      "他对",
+      "我",
+      "说",
+      "谢谢"
+    ],
+    "translation": "他对我说谢谢"
+  },
+  "explanation": "«对» introduce a quien recibe lo que se dice, delante del verbo: «他对我说谢谢», me dio las gracias."
+}

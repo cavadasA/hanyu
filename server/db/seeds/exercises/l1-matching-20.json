@@ -1,0 +1,28 @@
+{
+  "slug": "l1-matching-20",
+  "type": "matching",
+  "hsk_level": 1,
+  "unit_code": "2.3.1",
+  "target_word_id": 183,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "你去哪儿？",
+        "right": "un lugar"
+      },
+      {
+        "left": "他是谁？",
+        "right": "una persona"
+      },
+      {
+        "left": "现在几点？",
+        "right": "una hora"
+      },
+      {
+        "left": "你想吃什么？",
+        "right": "una cosa"
+      }
+    ]
+  },
+  "explanation": "Cada interrogativo pide un tipo de respuesta: «哪儿» un lugar, «谁» una persona, «几点» una hora y «什么» una cosa. La respuesta ocupa su mismo sitio en la frase."
+}

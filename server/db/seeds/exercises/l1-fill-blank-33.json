@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-33",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.2.1",
+  "target_word_id": 229,
+  "prompt": {
+    "sentence": "现在很晚了，我___回家睡觉。",
+    "options": [
+      "想",
+      "是",
+      "有",
+      "都"
+    ],
+    "correct": "想"
+  },
+  "explanation": "«想» delante de un verbo expresa un deseo: «想回家睡觉», tengo ganas de irme a casa a dormir. Encaja con «现在很晚了», ya es muy tarde."
+}

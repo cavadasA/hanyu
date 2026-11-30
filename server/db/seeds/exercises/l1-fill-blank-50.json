@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-50",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.6.1",
+  "target_word_id": 79,
+  "prompt": {
+    "sentence": "我今天___高兴。",
+    "options": [
+      "很",
+      "是",
+      "在",
+      "的"
+    ],
+    "correct": "很"
+  },
+  "explanation": "Los adjetivos chinos no llevan «是» delante: se dice «我今天很高兴», no «我是高兴». «很» hace de puente entre sujeto y adjetivo."
+}

@@ -1,0 +1,25 @@
+{
+  "slug": "l1-reorder-43",
+  "type": "reorder",
+  "hsk_level": 1,
+  "unit_code": "2.6.3",
+  "target_word_id": 284,
+  "prompt": {
+    "words": [
+      "正在",
+      "她",
+      "写",
+      "汉字",
+      "呢"
+    ],
+    "correct_order": [
+      "她",
+      "正在",
+      "写",
+      "汉字",
+      "呢"
+    ],
+    "translation": "她正在写汉字呢"
+  },
+  "explanation": "La acción en curso se forma con «正在» + verbo + objeto, y «呢» al final la refuerza: está escribiendo caracteres."
+}

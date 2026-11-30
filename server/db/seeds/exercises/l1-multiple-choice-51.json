@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-51",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.5.1",
+  "target_word_id": 85,
+  "prompt": {
+    "question": "¿Cómo dices «una tienda»?",
+    "options": [
+      "一家商店",
+      "一本商店",
+      "一件商店",
+      "一口商店"
+    ],
+    "correct": "一家商店"
+  },
+  "explanation": "«家» sirve de clasificador para tiendas, restaurantes y empresas: «一家商店», «一家饭店». «本» es para libros y «件», para ropa."
+}

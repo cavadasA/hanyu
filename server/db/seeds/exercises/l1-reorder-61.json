@@ -1,0 +1,23 @@
+{
+  "slug": "l1-reorder-61",
+  "type": "reorder",
+  "hsk_level": 1,
+  "unit_code": "7.2",
+  "target_word_id": 269,
+  "prompt": {
+    "words": [
+      "几月",
+      "几号",
+      "今天",
+      "是"
+    ],
+    "correct_order": [
+      "今天",
+      "是",
+      "几月",
+      "几号"
+    ],
+    "translation": "今天是几月几号"
+  },
+  "explanation": "Para preguntar la fecha se pone «几» en el lugar del número: «今天是几月几号？», ¿a qué día estamos?"
+}

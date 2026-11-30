@@ -1,0 +1,28 @@
+{
+  "slug": "l1-matching-26",
+  "type": "matching",
+  "hsk_level": 1,
+  "unit_code": "2.4",
+  "target_word_id": 113,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "二十六",
+        "right": "26"
+      },
+      {
+        "left": "六十二",
+        "right": "62"
+      },
+      {
+        "left": "一百零六",
+        "right": "106"
+      },
+      {
+        "left": "六百",
+        "right": "600"
+      }
+    ]
+  },
+  "explanation": "Los números se leen de la cifra mayor a la menor: «二十六» es dos dieces y seis. Si falta una cifra en medio se dice «零»: «一百零六»."
+}

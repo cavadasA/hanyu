@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-73",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.6.6",
+  "target_word_id": 13,
+  "prompt": {
+    "question": "¿Qué diferencia hay entre «我不去» y «我没有去»?",
+    "options": [
+      "«不去» es no ir (ahora o en el futuro); «没有去», no haber ido.",
+      "Son iguales.",
+      "«不去» es pasado y «没有去», futuro.",
+      "«没有去» es más educado."
+    ],
+    "correct": "«不去» es no ir (ahora o en el futuro); «没有去», no haber ido."
+  },
+  "explanation": "«不» niega una decisión, una costumbre o el futuro: no voy. «没有» niega que algo haya ocurrido: no fui."
+}

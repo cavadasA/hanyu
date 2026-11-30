@@ -1,0 +1,23 @@
+{
+  "slug": "l1-reorder-22",
+  "type": "reorder",
+  "hsk_level": 1,
+  "unit_code": "2.1.1",
+  "target_word_id": 80,
+  "prompt": {
+    "words": [
+      "我吃",
+      "后",
+      "早饭",
+      "去学校"
+    ],
+    "correct_order": [
+      "我吃",
+      "早饭",
+      "后",
+      "去学校"
+    ],
+    "translation": "我吃早饭后去学校"
+  },
+  "explanation": "«后» se coloca detrás de la acción que ocurre primero: «吃早饭后», después de desayunar. Lo que se hace después va al final: «去学校»."
+}

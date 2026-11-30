@@ -1,0 +1,28 @@
+{
+  "slug": "l1-matching-39",
+  "type": "matching",
+  "hsk_level": 1,
+  "unit_code": "2.8.1",
+  "target_word_id": 77,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "我和你",
+        "right": "tú y yo"
+      },
+      {
+        "left": "猫和狗",
+        "right": "gatos y perros"
+      },
+      {
+        "left": "爸爸和妈妈",
+        "right": "papá y mamá"
+      },
+      {
+        "left": "茶和水",
+        "right": "té y agua"
+      }
+    ]
+  },
+  "explanation": "«和» une siempre dos nombres o pronombres; en español equivale a «y». Fíjate en que «我和你» se traduce «tú y yo»."
+}

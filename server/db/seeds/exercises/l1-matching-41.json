@@ -1,0 +1,28 @@
+{
+  "slug": "l1-matching-41",
+  "type": "matching",
+  "hsk_level": 1,
+  "unit_code": "2.9.1",
+  "target_word_id": 30,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "妈妈的书",
+        "right": "el libro de mamá"
+      },
+      {
+        "left": "新的书",
+        "right": "el libro nuevo"
+      },
+      {
+        "left": "我买的书",
+        "right": "el libro que compré"
+      },
+      {
+        "left": "中国的书",
+        "right": "un libro de China"
+      }
+    ]
+  },
+  "explanation": "Todo lo que va delante de «的» describe «书»: de quién es, cómo es, qué se hizo con él o de dónde es."
+}

@@ -1,0 +1,28 @@
+{
+  "slug": "l1-matching-34",
+  "type": "matching",
+  "hsk_level": 1,
+  "unit_code": "2.6.4",
+  "target_word_id": 270,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "再来",
+        "right": "volver a venir"
+      },
+      {
+        "left": "再见",
+        "right": "adiós"
+      },
+      {
+        "left": "再说一下",
+        "right": "repetirlo"
+      },
+      {
+        "left": "再吃一点儿",
+        "right": "comer un poco más"
+      }
+    ]
+  },
+  "explanation": "En todas, «再» indica que algo se repite o continúa, y siempre va delante del verbo."
+}

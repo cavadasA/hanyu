@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-76",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.7.1",
+  "target_word_id": 271,
+  "prompt": {
+    "question": "¿Dónde comen en «我们中午在饭店吃饭»?",
+    "options": [
+      "en un restaurante",
+      "en casa",
+      "en la escuela",
+      "en la oficina"
+    ],
+    "correct": "en un restaurante"
+  },
+  "explanation": "Primero el tiempo, «中午», luego «在» + lugar, «饭店», y al final la acción: a mediodía comemos en un restaurante."
+}

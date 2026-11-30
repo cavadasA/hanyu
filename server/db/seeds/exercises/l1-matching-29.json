@@ -1,0 +1,28 @@
+{
+  "slug": "l1-matching-29",
+  "type": "matching",
+  "hsk_level": 1,
+  "unit_code": "2.5.2",
+  "target_word_id": 199,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "五岁",
+        "right": "cinco años (de edad)"
+      },
+      {
+        "left": "五年",
+        "right": "cinco años (de duración)"
+      },
+      {
+        "left": "五号",
+        "right": "el día cinco"
+      },
+      {
+        "left": "五点",
+        "right": "las cinco"
+      }
+    ]
+  },
+  "explanation": "El mismo número cambia de sentido según la palabra de detrás: «岁» es la edad, «年» la duración, «号» la fecha y «点» la hora."
+}

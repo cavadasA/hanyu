@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-70",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.9.2",
+  "target_word_id": 108,
+  "prompt": {
+    "sentence": "我昨天看___一个电影。",
+    "options": [
+      "了",
+      "的",
+      "吗",
+      "在"
+    ],
+    "correct": "了"
+  },
+  "explanation": "Con una acción terminada y su cantidad, «了» va detrás del verbo: «看了一个电影», vi una película."
+}

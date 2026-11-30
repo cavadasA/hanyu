@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-64",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.7.1",
+  "target_word_id": 271,
+  "prompt": {
+    "sentence": "你___哪儿？——我在学校。",
+    "options": [
+      "在",
+      "去",
+      "是",
+      "有"
+    ],
+    "correct": "在"
+  },
+  "explanation": "La respuesta «我在学校» dice dónde estoy, así que la pregunta es «你在哪儿？», ¿dónde estás? Con «去» se preguntaría adónde vas."
+}

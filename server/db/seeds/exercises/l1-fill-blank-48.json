@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-48",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.5.2",
+  "target_word_id": 148,
+  "prompt": {
+    "sentence": "我在中国住了两___。",
+    "options": [
+      "年",
+      "号",
+      "点",
+      "岁"
+    ],
+    "correct": "年"
+  },
+  "explanation": "Para la duración en años se usa «年» justo detrás del número, sin clasificador: «住了两年», he vivido dos años."
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-45",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.3.3",
+  "target_word_id": 264,
+  "prompt": {
+    "question": "¿Qué significa «有的同学喜欢喝茶，有的喜欢喝水»?",
+    "options": [
+      "Algunos compañeros prefieren té y otros, agua.",
+      "Todos los compañeros beben té y agua.",
+      "Ningún compañero bebe té.",
+      "Mi compañero bebe té y agua."
+    ],
+    "correct": "Algunos compañeros prefieren té y otros, agua."
+  },
+  "explanation": "«有的…有的…» reparte un grupo en partes: unos hacen una cosa y otros, otra. Puede ir delante del sustantivo o sustituirlo, como el segundo «有的»."
+}

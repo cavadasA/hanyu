@@ -1,0 +1,23 @@
+{
+  "slug": "l1-reorder-25",
+  "type": "reorder",
+  "hsk_level": 1,
+  "unit_code": "2.2.2",
+  "target_word_id": 228,
+  "prompt": {
+    "words": [
+      "去",
+      "饭店",
+      "我们下了课",
+      "吃饭"
+    ],
+    "correct_order": [
+      "我们下了课",
+      "去",
+      "饭店",
+      "吃饭"
+    ],
+    "translation": "我们下了课去饭店吃饭"
+  },
+  "explanation": "En «下课», «了» se mete en medio, «下了课», y marca que esa acción acaba antes de la siguiente: después de clase vamos a comer al restaurante."
+}

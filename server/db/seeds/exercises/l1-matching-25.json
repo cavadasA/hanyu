@@ -1,0 +1,28 @@
+{
+  "slug": "l1-matching-25",
+  "type": "matching",
+  "hsk_level": 1,
+  "unit_code": "2.4",
+  "target_word_id": 223,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "十五",
+        "right": "15"
+      },
+      {
+        "left": "五十",
+        "right": "50"
+      },
+      {
+        "left": "五百",
+        "right": "500"
+      },
+      {
+        "left": "五千",
+        "right": "5.000"
+      }
+    ]
+  },
+  "explanation": "El orden de las cifras cambia el valor: «十五» es diez y cinco, y «五十», cinco dieces. «百» y «千» funcionan igual: «五百», «五千»."
+}

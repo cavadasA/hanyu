@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-59",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.6.5",
+  "target_word_id": 67,
+  "prompt": {
+    "sentence": "现在十点了，他___没有起床。",
+    "options": [
+      "还",
+      "再",
+      "很",
+      "太"
+    ],
+    "correct": "还"
+  },
+  "explanation": "«还没有» + verbo significa «todavía no»: son las diez y todavía no se ha levantado."
+}

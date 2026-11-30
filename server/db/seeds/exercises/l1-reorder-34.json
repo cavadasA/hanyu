@@ -1,0 +1,23 @@
+{
+  "slug": "l1-reorder-34",
+  "type": "reorder",
+  "hsk_level": 1,
+  "unit_code": "2.5.1",
+  "target_word_id": 10,
+  "prompt": {
+    "words": [
+      "三本",
+      "我",
+      "买了",
+      "书"
+    ],
+    "correct_order": [
+      "我",
+      "买了",
+      "三本",
+      "书"
+    ],
+    "translation": "我买了三本书"
+  },
+  "explanation": "Número + clasificador + sustantivo: «三本书», tres libros. «本» va con libros y cuadernos."
+}

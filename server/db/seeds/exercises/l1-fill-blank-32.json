@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-32",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.2.1",
+  "target_word_id": 82,
+  "prompt": {
+    "sentence": "我___说汉语，也会写汉字。",
+    "options": [
+      "会",
+      "是",
+      "有",
+      "在"
+    ],
+    "correct": "会"
+  },
+  "explanation": "«会» indica una habilidad aprendida, como un idioma: «我会说汉语», sé hablar chino. Va delante del verbo, igual que en la segunda parte, «也会写汉字»."
+}

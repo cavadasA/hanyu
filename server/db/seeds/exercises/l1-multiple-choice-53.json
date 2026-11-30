@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-53",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.5.1",
+  "target_word_id": 268,
+  "prompt": {
+    "question": "En un cartel pone «十元». ¿Cuánto cuesta?",
+    "options": [
+      "diez yuanes",
+      "un yuan",
+      "cien yuanes",
+      "diez céntimos"
+    ],
+    "correct": "diez yuanes"
+  },
+  "explanation": "«元» es la unidad del dinero chino en la lengua escrita: «十元», diez yuanes. Al hablar se suele decir «十块»."
+}

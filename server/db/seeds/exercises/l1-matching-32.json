@@ -1,0 +1,28 @@
+{
+  "slug": "l1-matching-32",
+  "type": "matching",
+  "hsk_level": 1,
+  "unit_code": "2.6.2",
+  "target_word_id": 41,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "我们都是学生",
+        "right": "Todos somos estudiantes."
+      },
+      {
+        "left": "我们也是学生",
+        "right": "Nosotros también somos estudiantes."
+      },
+      {
+        "left": "我们不是学生",
+        "right": "No somos estudiantes."
+      },
+      {
+        "left": "我们都不是学生",
+        "right": "Ninguno de nosotros es estudiante."
+      }
+    ]
+  },
+  "explanation": "Una sola palabra cambia la frase: «都» abarca a todos, «也» suma al grupo a lo que se dijo antes y «都不» niega para todos."
+}

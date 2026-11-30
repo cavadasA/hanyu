@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-69",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.9.1",
+  "target_word_id": 30,
+  "prompt": {
+    "sentence": "在那儿看书___人是我姐姐。",
+    "options": [
+      "的",
+      "了",
+      "吗",
+      "很"
+    ],
+    "correct": "的"
+  },
+  "explanation": "Toda la descripción «在那儿看书» va delante de «的» y del sustantivo: la persona que está leyendo allí es mi hermana."
+}

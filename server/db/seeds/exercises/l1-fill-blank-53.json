@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-53",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.6.2",
+  "target_word_id": 41,
+  "prompt": {
+    "sentence": "这些菜我___吃了。",
+    "options": [
+      "都",
+      "很",
+      "在",
+      "太"
+    ],
+    "correct": "都"
+  },
+  "explanation": "«都» puede resumir un objeto que va delante: «这些菜我都吃了», me he comido todos estos platos. Va delante del verbo."
+}

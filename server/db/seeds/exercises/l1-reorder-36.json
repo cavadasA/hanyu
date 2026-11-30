@@ -1,0 +1,21 @@
+{
+  "slug": "l1-reorder-36",
+  "type": "reorder",
+  "hsk_level": 1,
+  "unit_code": "2.5.2",
+  "target_word_id": 33,
+  "prompt": {
+    "words": [
+      "我早上",
+      "起床",
+      "七点"
+    ],
+    "correct_order": [
+      "我早上",
+      "七点",
+      "起床"
+    ],
+    "translation": "我早上七点起床"
+  },
+  "explanation": "La hora a la que pasa algo va delante del verbo, no al final como en español: «我早上七点起床», me levanto a las siete."
+}

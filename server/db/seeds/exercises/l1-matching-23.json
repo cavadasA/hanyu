@@ -1,0 +1,28 @@
+{
+  "slug": "l1-matching-23",
+  "type": "matching",
+  "hsk_level": 1,
+  "unit_code": "2.3.3",
+  "target_word_id": 279,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "这个",
+        "right": "este"
+      },
+      {
+        "left": "那个",
+        "right": "ese, aquel"
+      },
+      {
+        "left": "哪个",
+        "right": "¿cuál?"
+      },
+      {
+        "left": "这里",
+        "right": "aquí"
+      }
+    ]
+  },
+  "explanation": "«这» es lo cercano, «那» lo lejano y «哪» pregunta. Con «个» señalan una cosa; con «里», un lugar."
+}

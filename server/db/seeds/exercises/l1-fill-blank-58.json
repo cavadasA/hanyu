@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-58",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.6.5",
+  "target_word_id": 253,
+  "prompt": {
+    "sentence": "你去，我___去。",
+    "options": [
+      "也",
+      "很",
+      "太",
+      "的"
+    ],
+    "correct": "也"
+  },
+  "explanation": "«也» extiende al nuevo sujeto lo que se ha dicho del otro: si tú vas, yo también. Va detrás del sujeto y delante del verbo."
+}

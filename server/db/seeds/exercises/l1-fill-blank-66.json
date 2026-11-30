@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-66",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.8.1",
+  "target_word_id": 77,
+  "prompt": {
+    "sentence": "我爸爸___我妈妈都是医生。",
+    "options": [
+      "和",
+      "也",
+      "都",
+      "很"
+    ],
+    "correct": "和"
+  },
+  "explanation": "«和» une los dos sujetos, «我爸爸» y «我妈妈», y «都» resume que los dos son médicos."
+}

@@ -1,0 +1,28 @@
+{
+  "slug": "l1-matching-36",
+  "type": "matching",
+  "hsk_level": 1,
+  "unit_code": "2.6.5",
+  "target_word_id": 253,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "也",
+        "right": "también"
+      },
+      {
+        "left": "也不",
+        "right": "tampoco"
+      },
+      {
+        "left": "还",
+        "right": "todavía; además"
+      },
+      {
+        "left": "还没有",
+        "right": "todavía no"
+      }
+    ]
+  },
+  "explanation": "Los dos son adverbios y van delante del verbo. «也» compara con otro sujeto; «还» mira lo que continúa en el tiempo o se añade."
+}

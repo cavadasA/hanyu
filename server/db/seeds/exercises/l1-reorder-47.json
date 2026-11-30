@@ -1,0 +1,25 @@
+{
+  "slug": "l1-reorder-47",
+  "type": "reorder",
+  "hsk_level": 1,
+  "unit_code": "2.6.6",
+  "target_word_id": 15,
+  "prompt": {
+    "words": [
+      "不要",
+      "在",
+      "你",
+      "这里",
+      "睡觉"
+    ],
+    "correct_order": [
+      "你",
+      "不要",
+      "在",
+      "这里",
+      "睡觉"
+    ],
+    "translation": "你不要在这里睡觉"
+  },
+  "explanation": "«不要» va delante de todo el grupo verbal, también del lugar: «你不要在这里睡觉», no duermas aquí."
+}

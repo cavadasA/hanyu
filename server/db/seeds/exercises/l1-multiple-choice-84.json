@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-84",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.9.1",
+  "target_word_id": 30,
+  "prompt": {
+    "question": "¿Qué significa «这本书是我的»?",
+    "options": [
+      "Este libro es mío.",
+      "Este es mi libro de lectura.",
+      "Yo soy de este libro.",
+      "Este libro habla de mí."
+    ],
+    "correct": "Este libro es mío."
+  },
+  "explanation": "Al final de la frase, «我的» significa «mío»: el sustantivo se omite porque ya se sabe de qué se habla."
+}

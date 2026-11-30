@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-40",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.3.2",
+  "target_word_id": 205,
+  "prompt": {
+    "sentence": "我家有两只狗，___都很小。",
+    "options": [
+      "它们",
+      "他们",
+      "她们",
+      "我们"
+    ],
+    "correct": "它们"
+  },
+  "explanation": "Para animales o cosas en plural se usa «它们». Los perros son animales, así que «它们都很小». «他们» y «她们» son para personas."
+}

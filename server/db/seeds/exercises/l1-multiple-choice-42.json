@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-42",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.3.2",
+  "target_word_id": 150,
+  "prompt": {
+    "question": "Saludas a un profesor mayor. ¿Qué dices?",
+    "options": [
+      "您好！",
+      "你们好！",
+      "他好！",
+      "它好！"
+    ],
+    "correct": "您好！"
+  },
+  "explanation": "«您» es el «usted» chino: el trato de respeto a una persona mayor o a un profesor. «你们» es plural y «他», tercera persona."
+}

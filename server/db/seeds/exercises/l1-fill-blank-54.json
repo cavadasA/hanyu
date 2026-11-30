@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-54",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.6.3",
+  "target_word_id": 284,
+  "prompt": {
+    "sentence": "你给我打电话的时候，我___上课。",
+    "options": [
+      "正在",
+      "再",
+      "还",
+      "都"
+    ],
+    "correct": "正在"
+  },
+  "explanation": "«…的时候» marca un momento, y «正在» dice qué acción estaba en curso entonces: cuando me llamaste, estaba en clase."
+}

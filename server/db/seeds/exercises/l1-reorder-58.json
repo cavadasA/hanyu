@@ -1,0 +1,23 @@
+{
+  "slug": "l1-reorder-58",
+  "type": "reorder",
+  "hsk_level": 1,
+  "unit_code": "2.9.3",
+  "target_word_id": 114,
+  "prompt": {
+    "words": [
+      "吗",
+      "你",
+      "汉语",
+      "会说"
+    ],
+    "correct_order": [
+      "你",
+      "会说",
+      "汉语",
+      "吗"
+    ],
+    "translation": "你会说汉语吗"
+  },
+  "explanation": "La pregunta de sí o no se forma añadiendo «吗» al final, sin cambiar el orden: «你会说汉语吗？»."
+}

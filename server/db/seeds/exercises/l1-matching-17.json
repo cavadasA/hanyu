@@ -1,0 +1,28 @@
+{
+  "slug": "l1-matching-17",
+  "type": "matching",
+  "hsk_level": 1,
+  "unit_code": "2.2.2",
+  "target_word_id": 197,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "说话",
+        "right": "hablar"
+      },
+      {
+        "left": "睡觉",
+        "right": "dormir"
+      },
+      {
+        "left": "看病",
+        "right": "ir al médico"
+      },
+      {
+        "left": "上班",
+        "right": "ir a trabajar"
+      }
+    ]
+  },
+  "explanation": "Los cuatro están formados por verbo + objeto. Por eso «了» o la duración pueden meterse en medio, como en «上了两个小时课»."
+}

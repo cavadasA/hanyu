@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-87",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.9.2",
+  "target_word_id": 108,
+  "prompt": {
+    "question": "¿Cómo se niega «我买了书»?",
+    "options": [
+      "我没有买书。",
+      "我不买了书。",
+      "我没有买了书。",
+      "我买了没有书。"
+    ],
+    "correct": "我没有买书。"
+  },
+  "explanation": "La negación de una acción terminada es «没有» + verbo, y «了» desaparece: «我没有买书»."
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-44",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.3.2",
+  "target_word_id": 206,
+  "prompt": {
+    "question": "Hablas de dos chicas. ¿Qué pronombre escribes?",
+    "options": [
+      "她们",
+      "他们",
+      "它们",
+      "我们"
+    ],
+    "correct": "她们"
+  },
+  "explanation": "Por escrito, «她们» es para un grupo sólo de mujeres; si hay algún hombre se usa «他们», y para animales o cosas, «它们». Los tres se pronuncian igual."
+}

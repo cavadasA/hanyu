@@ -1,0 +1,28 @@
+{
+  "slug": "l1-matching-22",
+  "type": "matching",
+  "hsk_level": 1,
+  "unit_code": "2.3.2",
+  "target_word_id": 146,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "你",
+        "right": "tú"
+      },
+      {
+        "left": "您",
+        "right": "usted"
+      },
+      {
+        "left": "大家",
+        "right": "todos"
+      },
+      {
+        "left": "她",
+        "right": "ella"
+      }
+    ]
+  },
+  "explanation": "«你» es el trato normal y «您», el de respeto. «大家» se dirige a todo el grupo y «她» habla de una mujer."
+}

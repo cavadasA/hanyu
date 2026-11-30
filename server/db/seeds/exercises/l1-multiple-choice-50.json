@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-50",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.4",
+  "target_word_id": 7,
+  "prompt": {
+    "question": "¿Cuánto tiempo es «一个半小时»?",
+    "options": [
+      "hora y media",
+      "media hora",
+      "una hora",
+      "hora y cuarto"
+    ],
+    "correct": "hora y media"
+  },
+  "explanation": "«半» detrás del clasificador añade la mitad: «一个半小时», hora y media. Delante, «半个小时», sería media hora."
+}

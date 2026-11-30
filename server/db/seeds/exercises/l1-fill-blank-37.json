@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-37",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.3.1",
+  "target_word_id": 181,
+  "prompt": {
+    "sentence": "那个人是___？——他是我的老师。",
+    "options": [
+      "谁",
+      "什么",
+      "哪儿",
+      "几"
+    ],
+    "correct": "谁"
+  },
+  "explanation": "La respuesta es una persona, «我的老师», así que la pregunta lleva «谁», quién. «什么» pregunta por cosas y «哪儿», por lugares."
+}

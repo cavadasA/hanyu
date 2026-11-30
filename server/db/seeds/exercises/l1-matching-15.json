@@ -1,0 +1,28 @@
+{
+  "slug": "l1-matching-15",
+  "type": "matching",
+  "hsk_level": 1,
+  "unit_code": "2.2.1",
+  "target_word_id": 82,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "会",
+        "right": "saber (habilidad aprendida)"
+      },
+      {
+        "left": "能",
+        "right": "poder (es posible)"
+      },
+      {
+        "left": "想",
+        "right": "querer, tener ganas"
+      },
+      {
+        "left": "可以",
+        "right": "poder (permiso)"
+      }
+    ]
+  },
+  "explanation": "Los cuatro van delante de otro verbo, pero no significan lo mismo: «会» es saber hacer, «能» que algo es posible, «想» desear y «可以» tener permiso."
+}

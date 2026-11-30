@@ -1,0 +1,25 @@
+{
+  "slug": "l1-reorder-23",
+  "type": "reorder",
+  "hsk_level": 1,
+  "unit_code": "2.2.1",
+  "target_word_id": 103,
+  "prompt": {
+    "words": [
+      "可以",
+      "吗",
+      "我",
+      "看看",
+      "你的书"
+    ],
+    "correct_order": [
+      "我",
+      "可以",
+      "看看",
+      "你的书",
+      "吗"
+    ],
+    "translation": "我可以看看你的书吗"
+  },
+  "explanation": "Para pedir permiso: sujeto + «可以» + verbo + «吗？». «看看», con el verbo repetido, suaviza la petición: ¿puedo echar un vistazo a tu libro?"
+}

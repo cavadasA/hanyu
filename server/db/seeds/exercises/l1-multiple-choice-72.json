@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-72",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.6.6",
+  "target_word_id": 13,
+  "prompt": {
+    "question": "¿Cuál dice «no me gusta la leche»?",
+    "options": [
+      "我不喜欢喝牛奶。",
+      "我没有喜欢喝牛奶。",
+      "我喜欢喝不牛奶。",
+      "不我喜欢喝牛奶。"
+    ],
+    "correct": "我不喜欢喝牛奶。"
+  },
+  "explanation": "Gustos y costumbres se niegan con «不», delante del verbo: «我不喜欢…». «没有» es para lo que no ha pasado."
+}

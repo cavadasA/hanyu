@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-41",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.3.1",
+  "target_word_id": 132,
+  "prompt": {
+    "question": "¿Qué significa «你是哪国人？»?",
+    "options": [
+      "¿De qué país eres?",
+      "¿Dónde vives?",
+      "¿Cuándo vienes?",
+      "¿Quién eres?"
+    ],
+    "correct": "¿De qué país eres?"
+  },
+  "explanation": "«哪» delante de un sustantivo pregunta cuál: «哪国人», persona de qué país. Se responde poniendo el país en su lugar: «我是中国人»."
+}

@@ -1,0 +1,23 @@
+{
+  "slug": "l1-reorder-45",
+  "type": "reorder",
+  "hsk_level": 1,
+  "unit_code": "2.6.5",
+  "target_word_id": 253,
+  "prompt": {
+    "words": [
+      "也",
+      "我妈妈",
+      "喜欢",
+      "喝茶"
+    ],
+    "correct_order": [
+      "我妈妈",
+      "也",
+      "喜欢",
+      "喝茶"
+    ],
+    "translation": "我妈妈也喜欢喝茶"
+  },
+  "explanation": "«也» va detrás del sujeto y delante del verbo: «我妈妈也喜欢喝茶», a mi madre también le gusta el té."
+}

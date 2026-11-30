@@ -1,0 +1,28 @@
+{
+  "slug": "l1-matching-19",
+  "type": "matching",
+  "hsk_level": 1,
+  "unit_code": "2.3.1",
+  "target_word_id": 46,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "多少钱",
+        "right": "¿cuánto cuesta?"
+      },
+      {
+        "left": "几点",
+        "right": "¿qué hora es?"
+      },
+      {
+        "left": "几岁",
+        "right": "¿cuántos años (un niño)?"
+      },
+      {
+        "left": "哪国人",
+        "right": "¿de qué país?"
+      }
+    ]
+  },
+  "explanation": "«多少» pregunta cantidades grandes o sin límite, como un precio; «几» espera un número pequeño, como la hora o la edad de un niño; «哪» pide elegir, como un país."
+}

@@ -1,0 +1,28 @@
+{
+  "slug": "l1-matching-24",
+  "type": "matching",
+  "hsk_level": 1,
+  "unit_code": "2.3.3",
+  "target_word_id": 134,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "这些书",
+        "right": "estos libros"
+      },
+      {
+        "left": "那个人",
+        "right": "aquella persona"
+      },
+      {
+        "left": "那儿",
+        "right": "allí"
+      },
+      {
+        "left": "那些学生",
+        "right": "esos estudiantes"
+      }
+    ]
+  },
+  "explanation": "«这» y «那» señalan; detrás, «个» indica una sola cosa y «些», varias. «那儿», en cambio, señala un sitio."
+}

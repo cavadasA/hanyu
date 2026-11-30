@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-63",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.6.3",
+  "target_word_id": 284,
+  "prompt": {
+    "question": "¿Qué significa «妈妈正在做饭呢»?",
+    "options": [
+      "Mamá está cocinando ahora mismo.",
+      "Mamá ya ha cocinado.",
+      "Mamá va a cocinar.",
+      "Mamá cocina todos los días."
+    ],
+    "correct": "Mamá está cocinando ahora mismo."
+  },
+  "explanation": "«正在…呢» indica una acción en curso justo ahora: «正在做饭呢», está cocinando. Con «了», «做饭了», diría que ya está hecho."
+}

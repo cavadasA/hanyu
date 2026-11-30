@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-60",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.6.6",
+  "target_word_id": 13,
+  "prompt": {
+    "sentence": "明天我___去上班，我想在家休息。",
+    "options": [
+      "不",
+      "没有",
+      "也",
+      "都"
+    ],
+    "correct": "不"
+  },
+  "explanation": "Para el futuro o una decisión se niega con «不»: «明天我不去上班». «没有» sólo niega lo que ya debería haber pasado."
+}

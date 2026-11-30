@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-46",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.5.1",
+  "target_word_id": 87,
+  "prompt": {
+    "sentence": "这___衣服很漂亮，多少钱？",
+    "options": [
+      "件",
+      "本",
+      "只",
+      "口"
+    ],
+    "correct": "件"
+  },
+  "explanation": "Las prendas de ropa se cuentan con «件»: «这件衣服». Con «这» o «那», el clasificador también es obligatorio."
+}

@@ -1,0 +1,23 @@
+{
+  "slug": "l1-reorder-50",
+  "type": "reorder",
+  "hsk_level": 1,
+  "unit_code": "2.7.1",
+  "target_word_id": 271,
+  "prompt": {
+    "words": [
+      "在",
+      "我们明天",
+      "见吧",
+      "书店"
+    ],
+    "correct_order": [
+      "我们明天",
+      "在",
+      "书店",
+      "见吧"
+    ],
+    "translation": "我们明天在书店见吧"
+  },
+  "explanation": "El tiempo va antes que el lugar, y los dos antes del verbo: «我们明天在书店见吧», nos vemos mañana en la librería."
+}

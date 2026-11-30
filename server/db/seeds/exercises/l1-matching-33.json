@@ -1,0 +1,28 @@
+{
+  "slug": "l1-matching-33",
+  "type": "matching",
+  "hsk_level": 1,
+  "unit_code": "2.6.3",
+  "target_word_id": 284,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "他在睡觉",
+        "right": "Está durmiendo."
+      },
+      {
+        "left": "他睡觉了",
+        "right": "Ya se ha ido a dormir."
+      },
+      {
+        "left": "他要睡觉",
+        "right": "Va a dormir."
+      },
+      {
+        "left": "他想睡觉",
+        "right": "Tiene ganas de dormir."
+      }
+    ]
+  },
+  "explanation": "La misma acción cambia con una palabra: «在» la presenta en curso, «了» ya ocurrida, «要» futura y «想», deseada."
+}

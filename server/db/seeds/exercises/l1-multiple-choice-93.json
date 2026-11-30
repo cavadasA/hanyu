@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-93",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "7.2",
+  "target_word_id": 269,
+  "prompt": {
+    "question": "¿Qué significa «两个月»?",
+    "options": [
+      "dos meses",
+      "febrero",
+      "el día dos",
+      "dos semanas"
+    ],
+    "correct": "dos meses"
+  },
+  "explanation": "Con clasificador, «两个月» cuenta duración: dos meses. Sin él, «二月» es el nombre del mes: febrero."
+}

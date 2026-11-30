@@ -1,0 +1,23 @@
+{
+  "slug": "l1-reorder-33",
+  "type": "reorder",
+  "hsk_level": 1,
+  "unit_code": "2.4",
+  "target_word_id": 198,
+  "prompt": {
+    "words": [
+      "四个",
+      "中国朋友",
+      "我",
+      "有"
+    ],
+    "correct_order": [
+      "我",
+      "有",
+      "四个",
+      "中国朋友"
+    ],
+    "translation": "我有四个中国朋友"
+  },
+  "explanation": "Número + clasificador + lo que se cuenta: «四个中国朋友». «中国» va delante de «朋友» porque lo describe."
+}

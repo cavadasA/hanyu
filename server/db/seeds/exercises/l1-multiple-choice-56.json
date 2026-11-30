@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-56",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.5.2",
+  "target_word_id": 207,
+  "prompt": {
+    "question": "¿Cuánto tiempo es «三天»?",
+    "options": [
+      "tres días",
+      "el día tres",
+      "tres semanas",
+      "tres horas"
+    ],
+    "correct": "tres días"
+  },
+  "explanation": "«三天» cuenta días de duración: tres días. «三号» sería una fecha, el día tres. «天» no necesita clasificador."
+}

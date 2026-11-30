@@ -1,0 +1,25 @@
+{
+  "slug": "l1-reorder-60",
+  "type": "reorder",
+  "hsk_level": 1,
+  "unit_code": "2.10",
+  "target_word_id": 218,
+  "prompt": {
+    "words": [
+      "这是",
+      "喂，",
+      "吗",
+      "请问",
+      "商店"
+    ],
+    "correct_order": [
+      "喂，",
+      "请问",
+      "这是",
+      "商店",
+      "吗"
+    ],
+    "translation": "喂，请问这是商店吗"
+  },
+  "explanation": "Al teléfono: «喂» + «请问» + pregunta. «请问» pide permiso para preguntar: perdone, ¿es la tienda?"
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-38",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.3.1",
+  "target_word_id": 84,
+  "prompt": {
+    "question": "Preguntas la edad a un niño pequeño. ¿Qué dices?",
+    "options": [
+      "你几岁了？",
+      "你几了岁？",
+      "你岁几了？",
+      "几你岁了？"
+    ],
+    "correct": "你几岁了？"
+  },
+  "explanation": "A los niños pequeños se les pregunta la edad con «几岁», porque se espera un número pequeño. «几» va delante de «岁», como iría el número."
+}

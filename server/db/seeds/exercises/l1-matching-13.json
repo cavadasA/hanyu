@@ -1,0 +1,28 @@
+{
+  "slug": "l1-matching-13",
+  "type": "matching",
+  "hsk_level": 1,
+  "unit_code": "2.1.1",
+  "target_word_id": 174,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "上边",
+        "right": "encima"
+      },
+      {
+        "left": "下边",
+        "right": "debajo"
+      },
+      {
+        "left": "前边",
+        "right": "delante"
+      },
+      {
+        "left": "后边",
+        "right": "detrás"
+      }
+    ]
+  },
+  "explanation": "Los sustantivos de lugar se forman con una posición y «边»: arriba, abajo, delante y detrás. Van detrás de la cosa que sirve de referencia: «桌子上边»."
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-77",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "7.2",
+  "target_word_id": 172,
+  "prompt": {
+    "sentence": "今天是星期六，明天是星期___。",
+    "options": [
+      "日",
+      "月",
+      "年",
+      "点"
+    ],
+    "correct": "日"
+  },
+  "explanation": "Después del sábado, «星期六», viene el domingo: «星期日». También se dice «星期天»."
+}

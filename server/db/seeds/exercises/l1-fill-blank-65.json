@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-65",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.7.2",
+  "target_word_id": 43,
+  "prompt": {
+    "sentence": "她___我很好，我很喜欢她。",
+    "options": [
+      "对",
+      "在",
+      "是",
+      "有"
+    ],
+    "correct": "对"
+  },
+  "explanation": "«对» + persona + adjetivo dice cómo se porta alguien con otro: «她对我很好», es muy buena conmigo."
+}

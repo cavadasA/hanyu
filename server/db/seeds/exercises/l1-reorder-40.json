@@ -1,0 +1,23 @@
+{
+  "slug": "l1-reorder-40",
+  "type": "reorder",
+  "hsk_level": 1,
+  "unit_code": "2.6.2",
+  "target_word_id": 41,
+  "prompt": {
+    "words": [
+      "这些书",
+      "是",
+      "都",
+      "你的"
+    ],
+    "correct_order": [
+      "这些书",
+      "都",
+      "是",
+      "你的"
+    ],
+    "translation": "这些书都是你的"
+  },
+  "explanation": "«都» va detrás del sujeto plural y delante del verbo: «这些书都是你的», todos estos libros son tuyos."
+}

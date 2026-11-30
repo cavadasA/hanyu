@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-83",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.9.1",
+  "target_word_id": 30,
+  "prompt": {
+    "question": "¿Cuál dice «la manzana grande»?",
+    "options": [
+      "大的苹果",
+      "苹果的大",
+      "的大苹果",
+      "苹果大的"
+    ],
+    "correct": "大的苹果"
+  },
+  "explanation": "El adjetivo va delante del sustantivo, unido con «的»: «大的苹果». Con adjetivos de una sílaba también se puede decir «大苹果»."
+}

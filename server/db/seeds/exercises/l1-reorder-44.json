@@ -1,0 +1,23 @@
+{
+  "slug": "l1-reorder-44",
+  "type": "reorder",
+  "hsk_level": 1,
+  "unit_code": "2.6.4",
+  "target_word_id": 270,
+  "prompt": {
+    "words": [
+      "再",
+      "请",
+      "喝",
+      "一点儿水"
+    ],
+    "correct_order": [
+      "请",
+      "再",
+      "喝",
+      "一点儿水"
+    ],
+    "translation": "请再喝一点儿水"
+  },
+  "explanation": "En una invitación: «请» + «再» + verbo + cantidad: «请再喝一点儿水», bebe un poco más de agua, por favor."
+}

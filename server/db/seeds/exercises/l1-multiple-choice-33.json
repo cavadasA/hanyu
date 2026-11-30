@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-33",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.2.1",
+  "target_word_id": 145,
+  "prompt": {
+    "question": "¿Qué significa «我今天不能去学校»?",
+    "options": [
+      "Hoy no puedo ir a la escuela.",
+      "Hoy no sé ir a la escuela.",
+      "Hoy no quiero ir a la escuela.",
+      "Hoy no tengo que ir a la escuela."
+    ],
+    "correct": "Hoy no puedo ir a la escuela."
+  },
+  "explanation": "«能» dice que algo es posible por las circunstancias: «不能去», no puedo ir, por ejemplo porque estoy enfermo. «不想» sería no querer y «不会», no saber."
+}

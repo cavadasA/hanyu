@@ -1,0 +1,28 @@
+{
+  "slug": "l1-matching-14",
+  "type": "matching",
+  "hsk_level": 1,
+  "unit_code": "2.1.1",
+  "target_word_id": 212,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "里边",
+        "right": "dentro"
+      },
+      {
+        "left": "外边",
+        "right": "fuera"
+      },
+      {
+        "left": "学校里",
+        "right": "en la escuela"
+      },
+      {
+        "left": "家外边",
+        "right": "fuera de casa"
+      }
+    ]
+  },
+  "explanation": "«里» y «外» se oponen: dentro y fuera. Pueden ir solos detrás de un sustantivo, como en «学校里», o con «边», como en «外边»."
+}

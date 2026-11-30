@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-68",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.6.5",
+  "target_word_id": 67,
+  "prompt": {
+    "question": "¿Qué significa «他还在睡觉»?",
+    "options": [
+      "Todavía está durmiendo.",
+      "También está durmiendo.",
+      "Ya no duerme.",
+      "Vuelve a dormir."
+    ],
+    "correct": "Todavía está durmiendo."
+  },
+  "explanation": "«还» delante del verbo puede significar «todavía»: «还在睡觉», sigue durmiendo. «也» sería «también»."
+}

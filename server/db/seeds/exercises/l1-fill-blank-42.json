@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-42",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.3.3",
+  "target_word_id": 136,
+  "prompt": {
+    "sentence": "你看，___有一个商店，我们去看看吧。",
+    "options": [
+      "那里",
+      "那个",
+      "哪里",
+      "那些"
+    ],
+    "correct": "那里"
+  },
+  "explanation": "Para señalar un lugar lejano se usa «那里» o «那儿», allí. «那个» y «那些» señalan cosas, y «哪里» pregunta dónde."
+}

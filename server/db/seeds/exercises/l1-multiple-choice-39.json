@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-39",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.3.1",
+  "target_word_id": 183,
+  "prompt": {
+    "question": "¿Qué significa «你叫什么名字？»?",
+    "options": [
+      "¿Cómo te llamas?",
+      "¿Dónde vives?",
+      "¿Quién eres?",
+      "¿Qué quieres?"
+    ],
+    "correct": "¿Cómo te llamas?"
+  },
+  "explanation": "«什么» pregunta qué cosa y se coloca donde iría la respuesta: a «我叫…» le corresponde «你叫什么名字？», literalmente «¿te llamas qué nombre?»."
+}

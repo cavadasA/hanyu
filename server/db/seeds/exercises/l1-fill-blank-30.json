@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-30",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.1.1",
+  "target_word_id": 174,
+  "prompt": {
+    "sentence": "你的手机在桌子___。",
+    "options": [
+      "上",
+      "在",
+      "有",
+      "的"
+    ],
+    "correct": "上"
+  },
+  "explanation": "Después de «在» + cosa hace falta un sustantivo de lugar que diga dónde exactamente: «在桌子上», encima de la mesa. «在桌子» a secas no se dice."
+}

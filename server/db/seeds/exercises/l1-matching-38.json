@@ -1,0 +1,28 @@
+{
+  "slug": "l1-matching-38",
+  "type": "matching",
+  "hsk_level": 1,
+  "unit_code": "2.7.2",
+  "target_word_id": 43,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "对我很好",
+        "right": "es muy bueno conmigo"
+      },
+      {
+        "left": "对他说",
+        "right": "decirle a él"
+      },
+      {
+        "left": "和他说话",
+        "right": "hablar con él"
+      },
+      {
+        "left": "我和你",
+        "right": "tú y yo"
+      }
+    ]
+  },
+  "explanation": "«对» marca hacia quién se dirige algo; «和» une a dos personas o dice con quién se hace algo."
+}

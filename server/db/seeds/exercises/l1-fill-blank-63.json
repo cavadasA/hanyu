@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-63",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.7.1",
+  "target_word_id": 271,
+  "prompt": {
+    "sentence": "我妈妈___商店买东西。",
+    "options": [
+      "在",
+      "是",
+      "有",
+      "和"
+    ],
+    "correct": "在"
+  },
+  "explanation": "«在商店买东西», comprar en la tienda: «在» + lugar va delante del verbo. «是» y «有» no introducen lugares."
+}

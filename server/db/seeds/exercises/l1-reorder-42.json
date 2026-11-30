@@ -1,0 +1,23 @@
+{
+  "slug": "l1-reorder-42",
+  "type": "reorder",
+  "hsk_level": 1,
+  "unit_code": "2.6.3",
+  "target_word_id": 284,
+  "prompt": {
+    "words": [
+      "正在",
+      "我们",
+      "吃饭",
+      "呢"
+    ],
+    "correct_order": [
+      "我们",
+      "正在",
+      "吃饭",
+      "呢"
+    ],
+    "translation": "我们正在吃饭呢"
+  },
+  "explanation": "«正在» va delante del verbo y «呢» cierra la frase: «我们正在吃饭呢», estamos comiendo."
+}

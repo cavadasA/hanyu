@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-82",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.9.1",
+  "target_word_id": 30,
+  "prompt": {
+    "question": "¿Qué significa «我妈妈的车»?",
+    "options": [
+      "el coche de mi madre",
+      "mi madre y su coche",
+      "mi coche y el de mi madre",
+      "mi madre en coche"
+    ],
+    "correct": "el coche de mi madre"
+  },
+  "explanation": "«的» une el poseedor y lo poseído, con el poseedor delante: «我妈妈的车», el coche de mi madre."
+}

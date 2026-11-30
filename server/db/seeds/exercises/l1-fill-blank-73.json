@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-73",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.9.3",
+  "target_word_id": 144,
+  "prompt": {
+    "sentence": "我很好，你___？",
+    "options": [
+      "呢",
+      "吗",
+      "吧",
+      "了"
+    ],
+    "correct": "呢"
+  },
+  "explanation": "«呢» detrás de un pronombre devuelve la pregunta: «你呢？», ¿y tú? «吗» necesitaría una frase completa."
+}

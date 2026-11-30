@@ -1,0 +1,23 @@
+{
+  "slug": "l1-reorder-39",
+  "type": "reorder",
+  "hsk_level": 1,
+  "unit_code": "2.6.1",
+  "target_word_id": 203,
+  "prompt": {
+    "words": [
+      "了",
+      "太",
+      "这件衣服",
+      "贵"
+    ],
+    "correct_order": [
+      "这件衣服",
+      "太",
+      "贵",
+      "了"
+    ],
+    "translation": "这件衣服太贵了"
+  },
+  "explanation": "«太» delante del adjetivo y «了» al final: «太贵了», demasiado caro. Los dos van juntos."
+}

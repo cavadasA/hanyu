@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-89",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.10",
+  "target_word_id": 218,
+  "prompt": {
+    "question": "En la calle alguien te grita «喂，你的书！». ¿Para qué usa «喂»?",
+    "options": [
+      "para llamar tu atención",
+      "para despedirse",
+      "para darte las gracias",
+      "para pedirte perdón"
+    ],
+    "correct": "para llamar tu atención"
+  },
+  "explanation": "Además de al teléfono, «喂» sirve para llamar la atención: ¡oye! En persona puede sonar brusco; con desconocidos es mejor «你好»."
+}

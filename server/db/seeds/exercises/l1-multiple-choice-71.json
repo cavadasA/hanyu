@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-71",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.6.6",
+  "target_word_id": 15,
+  "prompt": {
+    "question": "¿Qué significa «不要说话»?",
+    "options": [
+      "No hables.",
+      "No sé hablar.",
+      "No he hablado.",
+      "No quiere hablar."
+    ],
+    "correct": "No hables."
+  },
+  "explanation": "«不要» + verbo es una prohibición o un consejo: «不要说话», no hables. Es la forma más común de decir «no hagas…»."
+}

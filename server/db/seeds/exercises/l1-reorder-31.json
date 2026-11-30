@@ -1,0 +1,23 @@
+{
+  "slug": "l1-reorder-31",
+  "type": "reorder",
+  "hsk_level": 1,
+  "unit_code": "2.3.3",
+  "target_word_id": 140,
+  "prompt": {
+    "words": [
+      "在",
+      "你的",
+      "那儿",
+      "书"
+    ],
+    "correct_order": [
+      "你的",
+      "书",
+      "在",
+      "那儿"
+    ],
+    "translation": "你的书在那儿"
+  },
+  "explanation": "Para decir dónde está algo: cosa + «在» + lugar. «那儿» es «allí»: «你的书在那儿», tu libro está allí."
+}

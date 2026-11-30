@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-57",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.6.1",
+  "target_word_id": 79,
+  "prompt": {
+    "question": "¿Qué significa «这个苹果很好吃»?",
+    "options": [
+      "Esta manzana está buena.",
+      "Esta manzana está demasiado buena.",
+      "Esta manzana no está buena.",
+      "¿Está buena esta manzana?"
+    ],
+    "correct": "Esta manzana está buena."
+  },
+  "explanation": "Delante de un adjetivo, «很» casi no añade fuerza: «很好吃» es simplemente «está buena». Sin «很», la frase sonaría a comparación."
+}

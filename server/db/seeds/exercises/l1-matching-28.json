@@ -1,0 +1,28 @@
+{
+  "slug": "l1-matching-28",
+  "type": "matching",
+  "hsk_level": 1,
+  "unit_code": "2.5.1",
+  "target_word_id": 104,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "本",
+        "right": "libros"
+      },
+      {
+        "left": "只",
+        "right": "animales"
+      },
+      {
+        "left": "家",
+        "right": "tiendas y restaurantes"
+      },
+      {
+        "left": "口",
+        "right": "miembros de la familia"
+      }
+    ]
+  },
+  "explanation": "Los clasificadores agrupan las cosas por su tipo. Entre el número y el sustantivo siempre hay uno, aunque en español no exista."
+}

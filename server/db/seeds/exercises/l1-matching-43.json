@@ -1,0 +1,28 @@
+{
+  "slug": "l1-matching-43",
+  "type": "matching",
+  "hsk_level": 1,
+  "unit_code": "2.10",
+  "target_word_id": 218,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "喂",
+        "right": "¿diga? / ¡oye!"
+      },
+      {
+        "left": "请问",
+        "right": "perdone, ¿puedo preguntar?"
+      },
+      {
+        "left": "再见",
+        "right": "adiós"
+      },
+      {
+        "left": "是我",
+        "right": "soy yo"
+      }
+    ]
+  },
+  "explanation": "Son las piezas de una llamada: «喂» para empezar, «请问» para preguntar con cortesía, «是我» para presentarse y «再见» para colgar."
+}

@@ -1,0 +1,23 @@
+{
+  "slug": "l1-reorder-46",
+  "type": "reorder",
+  "hsk_level": 1,
+  "unit_code": "2.6.5",
+  "target_word_id": 67,
+  "prompt": {
+    "words": [
+      "没有",
+      "还",
+      "我",
+      "吃饭"
+    ],
+    "correct_order": [
+      "我",
+      "还",
+      "没有",
+      "吃饭"
+    ],
+    "translation": "我还没有吃饭"
+  },
+  "explanation": "«还» va delante de «没有»: «我还没有吃饭», todavía no he comido."
+}

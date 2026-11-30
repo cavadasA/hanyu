@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-46",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.3.3",
+  "target_word_id": 142,
+  "prompt": {
+    "question": "Señalas unas manzanas que están lejos. ¿Qué dices?",
+    "options": [
+      "那些苹果",
+      "这些苹果",
+      "那个苹果",
+      "哪些苹果"
+    ],
+    "correct": "那些苹果"
+  },
+  "explanation": "«那» es lo lejano y «些» marca plural: «那些苹果», esas manzanas de allí. «这些» serían estas de aquí y «哪些», ¿cuáles?"
+}

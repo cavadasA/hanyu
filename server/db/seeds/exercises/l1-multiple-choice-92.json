@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-92",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "7.2",
+  "target_word_id": 269,
+  "prompt": {
+    "question": "¿Qué mes es «十二月»?",
+    "options": [
+      "diciembre",
+      "febrero",
+      "el día doce",
+      "doce meses"
+    ],
+    "correct": "diciembre"
+  },
+  "explanation": "Los meses se forman con número + «月»: «十二月», diciembre. «十二个月», con clasificador, serían doce meses de duración."
+}

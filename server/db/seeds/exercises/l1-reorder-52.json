@@ -1,0 +1,23 @@
+{
+  "slug": "l1-reorder-52",
+  "type": "reorder",
+  "hsk_level": 1,
+  "unit_code": "2.8.1",
+  "target_word_id": 77,
+  "prompt": {
+    "words": [
+      "你",
+      "我和",
+      "朋友",
+      "是"
+    ],
+    "correct_order": [
+      "我和",
+      "你",
+      "是",
+      "朋友"
+    ],
+    "translation": "我和你是朋友"
+  },
+  "explanation": "«和» une a las dos personas del sujeto: «我和你», tú y yo. Lo que se dice de ellas va después: «是朋友»."
+}

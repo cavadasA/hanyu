@@ -1,0 +1,21 @@
+{
+  "slug": "l1-reorder-30",
+  "type": "reorder",
+  "hsk_level": 1,
+  "unit_code": "2.3.3",
+  "target_word_id": 281,
+  "prompt": {
+    "words": [
+      "是谁的",
+      "这个",
+      "手机"
+    ],
+    "correct_order": [
+      "这个",
+      "手机",
+      "是谁的"
+    ],
+    "translation": "这个手机是谁的"
+  },
+  "explanation": "«这个» + sustantivo es el sujeto, y «谁的» pregunta de quién es: «这个手机是谁的？», ¿de quién es este móvil?"
+}

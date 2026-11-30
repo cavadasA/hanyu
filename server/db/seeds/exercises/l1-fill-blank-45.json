@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-45",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.5.1",
+  "target_word_id": 287,
+  "prompt": {
+    "sentence": "我家有一___猫和两只狗。",
+    "options": [
+      "只",
+      "本",
+      "件",
+      "家"
+    ],
+    "correct": "只"
+  },
+  "explanation": "«只» es el clasificador de muchos animales: «一只猫», «两只狗». «本» es para libros, «件» para ropa y «家» para tiendas."
+}

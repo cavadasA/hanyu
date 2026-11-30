@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-55",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.6.3",
+  "target_word_id": 271,
+  "prompt": {
+    "sentence": "他___睡觉，你不要打电话。",
+    "options": [
+      "在",
+      "是",
+      "有",
+      "了"
+    ],
+    "correct": "在"
+  },
+  "explanation": "«在» delante del verbo, igual que «正在», indica que la acción está en curso: «他在睡觉», está durmiendo. Por eso no conviene llamar."
+}

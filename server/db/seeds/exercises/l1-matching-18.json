@@ -1,0 +1,28 @@
+{
+  "slug": "l1-matching-18",
+  "type": "matching",
+  "hsk_level": 1,
+  "unit_code": "2.2.2",
+  "target_word_id": 177,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "上课",
+        "right": "empezar la clase"
+      },
+      {
+        "left": "下课",
+        "right": "terminar la clase"
+      },
+      {
+        "left": "上班",
+        "right": "entrar a trabajar"
+      },
+      {
+        "left": "下班",
+        "right": "salir del trabajo"
+      }
+    ]
+  },
+  "explanation": "«上» es empezar y «下» terminar; delante de «课» hablan de clases, y en «上班» y «下班», del trabajo."
+}

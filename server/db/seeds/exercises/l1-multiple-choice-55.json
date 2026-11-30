@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-55",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.5.2",
+  "target_word_id": 71,
+  "prompt": {
+    "question": "¿Qué fecha es «五月一号»?",
+    "options": [
+      "el uno de mayo",
+      "el cinco de enero",
+      "el quince de mayo",
+      "mayo del año uno"
+    ],
+    "correct": "el uno de mayo"
+  },
+  "explanation": "Las fechas van de lo grande a lo pequeño: primero el mes y luego el día. «五月» es mayo y «一号», el día uno."
+}

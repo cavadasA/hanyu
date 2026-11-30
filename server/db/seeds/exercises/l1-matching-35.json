@@ -1,0 +1,28 @@
+{
+  "slug": "l1-matching-35",
+  "type": "matching",
+  "hsk_level": 1,
+  "unit_code": "2.6.5",
+  "target_word_id": 67,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "我也去",
+        "right": "yo también voy"
+      },
+      {
+        "left": "我也不去",
+        "right": "yo tampoco voy"
+      },
+      {
+        "left": "我还没有去",
+        "right": "todavía no he ido"
+      },
+      {
+        "left": "我还要去",
+        "right": "quiero volver a ir"
+      }
+    ]
+  },
+  "explanation": "«也» suma a alguien a lo dicho, «también» o «tampoco»; «还» habla de lo que sigue o se añade, «todavía» o «además»."
+}

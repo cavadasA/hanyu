@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-74",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.7.1",
+  "target_word_id": 271,
+  "prompt": {
+    "question": "¿Cuál dice «trabajo en un hospital»?",
+    "options": [
+      "我在医院工作。",
+      "我工作在医院。",
+      "在我医院工作。",
+      "我医院在工作。"
+    ],
+    "correct": "我在医院工作。"
+  },
+  "explanation": "«在» + lugar va delante del verbo: «我在医院工作». Ponerlo detrás, como en español, es el error más típico."
+}

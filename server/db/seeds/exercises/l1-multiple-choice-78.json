@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-78",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.7.2",
+  "target_word_id": 77,
+  "prompt": {
+    "question": "¿Qué significa «我和朋友去看电影»?",
+    "options": [
+      "Voy al cine con un amigo.",
+      "Mi amigo va al cine sin mí.",
+      "Veo una película sobre un amigo.",
+      "Mi amigo y yo no vamos al cine."
+    ],
+    "correct": "Voy al cine con un amigo."
+  },
+  "explanation": "«和» + persona, delante del verbo, dice con quién se hace algo: «我和朋友去», voy con un amigo."
+}

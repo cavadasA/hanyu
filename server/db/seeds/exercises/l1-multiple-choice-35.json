@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-35",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.2.1",
+  "target_word_id": 252,
+  "prompt": {
+    "question": "¿Qué significa «明天我要上班»?",
+    "options": [
+      "Mañana tengo que ir a trabajar.",
+      "Ayer fui a trabajar.",
+      "Mañana no trabajo.",
+      "Me gusta trabajar."
+    ],
+    "correct": "Mañana tengo que ir a trabajar."
+  },
+  "explanation": "«要» delante de otro verbo expresa intención o algo que hay que hacer: «我要上班», tengo que ir a trabajar. «明天» sitúa la frase en el futuro."
+}

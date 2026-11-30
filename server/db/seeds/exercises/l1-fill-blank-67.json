@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-67",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.8.1",
+  "target_word_id": 77,
+  "prompt": {
+    "sentence": "我想买一个苹果___两个面包。",
+    "options": [
+      "和",
+      "也",
+      "还",
+      "都"
+    ],
+    "correct": "和"
+  },
+  "explanation": "«和» une las dos cosas que se compran: una manzana y dos panes. «也» y «还» van delante de verbos, no entre nombres."
+}

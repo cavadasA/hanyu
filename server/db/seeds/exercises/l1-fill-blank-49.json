@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-49",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.6.1",
+  "target_word_id": 53,
+  "prompt": {
+    "sentence": "这个电影___好看，你也去看看吧。",
+    "options": [
+      "非常",
+      "不要",
+      "还",
+      "都"
+    ],
+    "correct": "非常"
+  },
+  "explanation": "«非常» intensifica mucho: «非常好看», buenísima. Por eso la recomiendo. «都» y «还» no expresan grado."
+}

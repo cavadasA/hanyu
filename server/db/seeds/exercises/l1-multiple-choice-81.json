@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-81",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.8.1",
+  "target_word_id": 77,
+  "prompt": {
+    "question": "En una lista de tres cosas, ¿dónde va «和»?",
+    "options": [
+      "entre las dos últimas: 书、电脑和手机",
+      "entre todas: 书和电脑和手机",
+      "al principio: 和书电脑手机",
+      "al final: 书电脑手机和"
+    ],
+    "correct": "entre las dos últimas: 书、电脑和手机"
+  },
+  "explanation": "En una lista, «和» va sólo entre los dos últimos elementos, como «y» en español: «书、电脑和手机»."
+}

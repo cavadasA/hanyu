@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-65",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.6.4",
+  "target_word_id": 270,
+  "prompt": {
+    "question": "No has entendido lo que te han dicho. ¿Qué pides?",
+    "options": [
+      "请再说一下。",
+      "请说了一下。",
+      "请不说一下。",
+      "请说再一下。"
+    ],
+    "correct": "请再说一下。"
+  },
+  "explanation": "«再» delante del verbo pide repetir algo: «再说一下», dilo otra vez. Siempre va delante del verbo, nunca detrás."
+}

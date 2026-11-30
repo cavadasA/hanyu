@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-64",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.6.3",
+  "target_word_id": 284,
+  "prompt": {
+    "question": "Te llaman y estás viendo la tele. ¿Qué dices?",
+    "options": [
+      "我正在看电视呢。",
+      "我看了电视。",
+      "我要看电视。",
+      "我会看电视。"
+    ],
+    "correct": "我正在看电视呢。"
+  },
+  "explanation": "Para decir qué haces en este momento: «正在» + verbo + «呢». «看了» sería pasado y «要看», futuro."
+}

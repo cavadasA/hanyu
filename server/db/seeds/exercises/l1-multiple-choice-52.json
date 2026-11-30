@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-52",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.5.1",
+  "target_word_id": 105,
+  "prompt": {
+    "question": "¿Qué significa «五块钱»?",
+    "options": [
+      "cinco yuanes",
+      "cinco céntimos",
+      "cinco monedas",
+      "quince yuanes"
+    ],
+    "correct": "cinco yuanes"
+  },
+  "explanation": "«块» es la forma hablada de contar yuanes: «五块钱», cinco yuanes. Por escrito, en los precios, se usa «元»."
+}

@@ -1,0 +1,25 @@
+{
+  "slug": "l1-reorder-38",
+  "type": "reorder",
+  "hsk_level": 1,
+  "unit_code": "2.6.1",
+  "target_word_id": 53,
+  "prompt": {
+    "words": [
+      "非常",
+      "这家",
+      "饭店",
+      "好吃",
+      "的菜"
+    ],
+    "correct_order": [
+      "这家",
+      "饭店",
+      "的菜",
+      "非常",
+      "好吃"
+    ],
+    "translation": "这家饭店的菜非常好吃"
+  },
+  "explanation": "El adverbio de grado va justo delante del adjetivo: «非常好吃». Todo lo que va delante, «这家饭店的菜», es el sujeto."
+}

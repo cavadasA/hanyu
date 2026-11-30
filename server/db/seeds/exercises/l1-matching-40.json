@@ -1,0 +1,28 @@
+{
+  "slug": "l1-matching-40",
+  "type": "matching",
+  "hsk_level": 1,
+  "unit_code": "2.9.1",
+  "target_word_id": 30,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "我的",
+        "right": "mío, mi"
+      },
+      {
+        "left": "你的",
+        "right": "tuyo, tu"
+      },
+      {
+        "left": "他的",
+        "right": "suyo (de él)"
+      },
+      {
+        "left": "我们的",
+        "right": "nuestro"
+      }
+    ]
+  },
+  "explanation": "Pronombre + «的» forma los posesivos: «我的» es «mío» o «mi», según vaya solo o delante del sustantivo."
+}

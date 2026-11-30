@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-38",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.3.1",
+  "target_word_id": 141,
+  "prompt": {
+    "sentence": "你家在___？——我家在学校后边。",
+    "options": [
+      "哪儿",
+      "谁",
+      "几",
+      "怎么样"
+    ],
+    "correct": "哪儿"
+  },
+  "explanation": "La respuesta es un lugar, «学校后边», así que se pregunta con «哪儿», dónde. Va en el mismo sitio que la respuesta, detrás de «在»."
+}

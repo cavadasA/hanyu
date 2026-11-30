@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-61",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.6.6",
+  "target_word_id": 15,
+  "prompt": {
+    "sentence": "这个水很冷，你___喝。",
+    "options": [
+      "不要",
+      "没有",
+      "不客气",
+      "没关系"
+    ],
+    "correct": "不要"
+  },
+  "explanation": "«不要» + verbo da un consejo o una prohibición: el agua está muy fría, no la bebas."
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-58",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.6.1",
+  "target_word_id": 203,
+  "prompt": {
+    "question": "¿Qué frase es una queja?",
+    "options": [
+      "这个太贵了！",
+      "这个很贵。",
+      "这个非常好。",
+      "这个真好看！"
+    ],
+    "correct": "这个太贵了！"
+  },
+  "explanation": "«太…了» expresa exceso, demasiado, y suele ser una queja: «太贵了！», ¡es demasiado caro! «真» y «非常» pueden servir para elogiar."
+}

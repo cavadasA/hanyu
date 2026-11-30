@@ -1,0 +1,28 @@
+{
+  "slug": "l1-matching-37",
+  "type": "matching",
+  "hsk_level": 1,
+  "unit_code": "2.6.6",
+  "target_word_id": 13,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "不去",
+        "right": "no ir (decisión)"
+      },
+      {
+        "left": "没有去",
+        "right": "no haber ido"
+      },
+      {
+        "left": "不要去",
+        "right": "no vayas"
+      },
+      {
+        "left": "不是",
+        "right": "no ser"
+      }
+    ]
+  },
+  "explanation": "«不» niega decisiones, costumbres y el verbo «是»; «没有», lo que no ha pasado; «不要», da una orden negativa."
+}

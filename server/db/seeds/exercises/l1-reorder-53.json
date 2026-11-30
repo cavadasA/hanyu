@@ -1,0 +1,23 @@
+{
+  "slug": "l1-reorder-53",
+  "type": "reorder",
+  "hsk_level": 1,
+  "unit_code": "2.8.1",
+  "target_word_id": 77,
+  "prompt": {
+    "words": [
+      "喜欢吃",
+      "饺子",
+      "包子和",
+      "我"
+    ],
+    "correct_order": [
+      "我",
+      "喜欢吃",
+      "包子和",
+      "饺子"
+    ],
+    "translation": "我喜欢吃包子和饺子"
+  },
+  "explanation": "Los dos sustantivos unidos por «和» van juntos detrás del verbo: «喜欢吃包子和饺子», me gustan los bollos y los jiaozi."
+}

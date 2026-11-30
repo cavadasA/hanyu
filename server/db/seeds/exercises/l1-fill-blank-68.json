@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-68",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.9.1",
+  "target_word_id": 30,
+  "prompt": {
+    "sentence": "这是我哥哥___电脑。",
+    "options": [
+      "的",
+      "了",
+      "吗",
+      "是"
+    ],
+    "correct": "的"
+  },
+  "explanation": "«的» une a «我哥哥» con lo que tiene: «我哥哥的电脑», el ordenador de mi hermano."
+}

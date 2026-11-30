@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-79",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.8.1",
+  "target_word_id": 77,
+  "prompt": {
+    "question": "¿Cómo dices «tengo un perro y un gato»?",
+    "options": [
+      "我有一只狗和一只猫。",
+      "我有一只狗，和有一只猫。",
+      "我和有一只狗一只猫。",
+      "我有和一只狗一只猫。"
+    ],
+    "correct": "我有一只狗和一只猫。"
+  },
+  "explanation": "«和» se pone entre los dos sustantivos que une: «一只狗和一只猫». No une verbos ni frases."
+}

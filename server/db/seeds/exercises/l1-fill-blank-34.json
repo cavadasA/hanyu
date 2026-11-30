@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-34",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.2.2",
+  "target_word_id": 177,
+  "prompt": {
+    "sentence": "我们八点___课，十二点下课。",
+    "options": [
+      "上",
+      "下",
+      "在",
+      "是"
+    ],
+    "correct": "上"
+  },
+  "explanation": "«上课» es empezar o tener clase y «下课», terminarla: a las ocho entramos y a las doce salimos. Los dos son verbo + objeto."
+}

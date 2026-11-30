@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-47",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.5.2",
+  "target_word_id": 55,
+  "prompt": {
+    "sentence": "现在八点二十___。",
+    "options": [
+      "分",
+      "天",
+      "年",
+      "岁"
+    ],
+    "correct": "分"
+  },
+  "explanation": "Los minutos se dicen con «分» detrás del número: «八点二十分», las ocho y veinte."
+}

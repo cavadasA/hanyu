@@ -1,0 +1,28 @@
+{
+  "slug": "l1-matching-30",
+  "type": "matching",
+  "hsk_level": 1,
+  "unit_code": "2.6.1",
+  "target_word_id": 283,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "很好",
+        "right": "bien"
+      },
+      {
+        "left": "非常好",
+        "right": "muy bien"
+      },
+      {
+        "left": "真好",
+        "right": "¡qué bien!"
+      },
+      {
+        "left": "太好了",
+        "right": "¡genial!"
+      }
+    ]
+  },
+  "explanation": "Los cuatro intensifican «好»: «很» es neutro, «非常» refuerza, «真» expresa admiración y «太…了», en tono positivo, entusiasmo."
+}

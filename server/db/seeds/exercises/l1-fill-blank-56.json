@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-56",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.6.4",
+  "target_word_id": 270,
+  "prompt": {
+    "sentence": "今天太晚了，我们明天___做吧。",
+    "options": [
+      "再",
+      "在",
+      "也",
+      "都"
+    ],
+    "correct": "再"
+  },
+  "explanation": "«再» deja una acción para más adelante: «明天再做», ya lo haremos mañana. «在», que suena igual, indica lugar o acción en curso."
+}

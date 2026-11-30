@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-69",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.6.5",
+  "target_word_id": 253,
+  "prompt": {
+    "question": "¿Cómo dices «yo tampoco voy»?",
+    "options": [
+      "我也不去。",
+      "我不也去。",
+      "也我不去。",
+      "我不去也。"
+    ],
+    "correct": "我也不去。"
+  },
+  "explanation": "«也» va delante de la negación: «也不去», tampoco voy. En chino no hay una palabra aparte para «tampoco»: es «也» + «不»."
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-36",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.2.2",
+  "target_word_id": 195,
+  "prompt": {
+    "sentence": "现在十二点了，你去___吧。",
+    "options": [
+      "睡觉",
+      "起床",
+      "上班",
+      "下课"
+    ],
+    "correct": "睡觉"
+  },
+  "explanation": "A las doce de la noche lo lógico es irse a dormir: «去睡觉吧». «起床» es levantarse y «上班», ir a trabajar."
+}

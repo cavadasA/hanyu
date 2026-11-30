@@ -1,0 +1,23 @@
+{
+  "slug": "l1-reorder-55",
+  "type": "reorder",
+  "hsk_level": 1,
+  "unit_code": "2.9.1",
+  "target_word_id": 30,
+  "prompt": {
+    "words": [
+      "我",
+      "做的",
+      "饭",
+      "这是"
+    ],
+    "correct_order": [
+      "这是",
+      "我",
+      "做的",
+      "饭"
+    ],
+    "translation": "这是我做的饭"
+  },
+  "explanation": "Una acción también puede describir un sustantivo con «的»: «我做的饭», la comida que he hecho yo."
+}

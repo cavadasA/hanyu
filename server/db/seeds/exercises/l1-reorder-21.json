@@ -1,0 +1,23 @@
+{
+  "slug": "l1-reorder-21",
+  "type": "reorder",
+  "hsk_level": 1,
+  "unit_code": "2.1.1",
+  "target_word_id": 110,
+  "prompt": {
+    "words": [
+      "里",
+      "有",
+      "房间",
+      "三个人"
+    ],
+    "correct_order": [
+      "房间",
+      "里",
+      "有",
+      "三个人"
+    ],
+    "translation": "房间里有三个人"
+  },
+  "explanation": "Lugar + «有» + lo que hay: «房间里有三个人», hay tres personas en la habitación. «里» va detrás de «房间» y significa «dentro de»."
+}

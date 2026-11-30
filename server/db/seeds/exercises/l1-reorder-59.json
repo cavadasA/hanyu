@@ -1,0 +1,21 @@
+{
+  "slug": "l1-reorder-59",
+  "type": "reorder",
+  "hsk_level": 1,
+  "unit_code": "2.10",
+  "target_word_id": 218,
+  "prompt": {
+    "words": [
+      "在家吗",
+      "喂，",
+      "你妈妈"
+    ],
+    "correct_order": [
+      "喂，",
+      "你妈妈",
+      "在家吗"
+    ],
+    "translation": "喂，你妈妈在家吗"
+  },
+  "explanation": "«喂» abre la llamada y va siempre al principio; después viene la pregunta normal: ¿está tu madre en casa?"
+}

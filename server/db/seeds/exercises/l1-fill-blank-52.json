@@ -1,0 +1,18 @@
+{
+  "slug": "l1-fill-blank-52",
+  "type": "fill_blank",
+  "hsk_level": 1,
+  "unit_code": "2.6.2",
+  "target_word_id": 41,
+  "prompt": {
+    "sentence": "我和我朋友___是中国人。",
+    "options": [
+      "都",
+      "很",
+      "太",
+      "非常"
+    ],
+    "correct": "都"
+  },
+  "explanation": "Con un sujeto plural, «都» dice que lo que sigue vale para todos: «我和我朋友都是中国人», los dos somos chinos."
+}

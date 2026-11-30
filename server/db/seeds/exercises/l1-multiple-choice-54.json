@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-54",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.5.2",
+  "target_word_id": 33,
+  "prompt": {
+    "question": "¿Qué hora es «十点十分»?",
+    "options": [
+      "las diez y diez",
+      "las diez menos diez",
+      "las diez y media",
+      "las once y diez"
+    ],
+    "correct": "las diez y diez"
+  },
+  "explanation": "Las horas se dicen con «点» y los minutos con «分»: «十点十分», las diez y diez. Primero la hora y luego los minutos."
+}

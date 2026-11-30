@@ -1,0 +1,23 @@
+{
+  "slug": "l1-reorder-28",
+  "type": "reorder",
+  "hsk_level": 1,
+  "unit_code": "2.3.2",
+  "target_word_id": 149,
+  "prompt": {
+    "words": [
+      "你们的",
+      "这是",
+      "吗",
+      "老师"
+    ],
+    "correct_order": [
+      "这是",
+      "你们的",
+      "老师",
+      "吗"
+    ],
+    "translation": "这是你们的老师吗"
+  },
+  "explanation": "«的» une el pronombre con lo que posee: «你们的老师», vuestro profesor. «吗» al final convierte la frase en pregunta sin cambiar el orden."
+}

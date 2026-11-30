@@ -1,0 +1,23 @@
+{
+  "slug": "l1-reorder-26",
+  "type": "reorder",
+  "hsk_level": 1,
+  "unit_code": "2.2.2",
+  "target_word_id": 100,
+  "prompt": {
+    "words": [
+      "看病",
+      "去",
+      "医院",
+      "我妈妈"
+    ],
+    "correct_order": [
+      "我妈妈",
+      "去",
+      "医院",
+      "看病"
+    ],
+    "translation": "我妈妈去医院看病"
+  },
+  "explanation": "Con dos verbos seguidos, el primero dice adónde se va y el segundo, para qué: «去医院看病», ir al hospital a que la vea el médico."
+}

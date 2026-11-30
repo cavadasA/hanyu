@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-36",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.2.2",
+  "target_word_id": 182,
+  "prompt": {
+    "question": "¿Qué frase está bien?",
+    "options": [
+      "他生病了，今天没有来上课。",
+      "他生病他了，今天没有来上课。",
+      "他了生病，今天没有来上课。",
+      "他生病了病，今天没有来上课。"
+    ],
+    "correct": "他生病了，今天没有来上课。"
+  },
+  "explanation": "«生病» es ponerse enfermo; con «了» al final cuenta que ya ha pasado: «他生病了». Por eso hoy no ha venido a clase."
+}

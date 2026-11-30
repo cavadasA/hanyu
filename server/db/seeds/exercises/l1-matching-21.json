@@ -1,0 +1,28 @@
+{
+  "slug": "l1-matching-21",
+  "type": "matching",
+  "hsk_level": 1,
+  "unit_code": "2.3.2",
+  "target_word_id": 221,
+  "prompt": {
+    "pairs": [
+      {
+        "left": "我们",
+        "right": "nosotros"
+      },
+      {
+        "left": "你们",
+        "right": "vosotros"
+      },
+      {
+        "left": "他们",
+        "right": "ellos"
+      },
+      {
+        "left": "它们",
+        "right": "ellos (animales o cosas)"
+      }
+    ]
+  },
+  "explanation": "El plural de los pronombres se forma añadiendo «们»: «我» → «我们». Para animales y cosas se usa «它们»."
+}

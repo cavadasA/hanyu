@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-40",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.3.1",
+  "target_word_id": 277,
+  "prompt": {
+    "question": "¿Cómo preguntas «¿qué tal el tiempo hoy?»?",
+    "options": [
+      "今天天气怎么样？",
+      "今天怎么样天气？",
+      "怎么样今天天气？",
+      "今天天气怎么？"
+    ],
+    "correct": "今天天气怎么样？"
+  },
+  "explanation": "«怎么样» pregunta por la opinión o el estado y va al final: «天气怎么样？», ¿qué tal el tiempo? «怎么» solo pregunta cómo se hace algo."
+}

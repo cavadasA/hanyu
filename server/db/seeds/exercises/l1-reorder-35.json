@@ -1,0 +1,23 @@
+{
+  "slug": "l1-reorder-35",
+  "type": "reorder",
+  "hsk_level": 1,
+  "unit_code": "2.5.1",
+  "target_word_id": 58,
+  "prompt": {
+    "words": [
+      "个",
+      "这",
+      "苹果",
+      "很好吃"
+    ],
+    "correct_order": [
+      "这",
+      "个",
+      "苹果",
+      "很好吃"
+    ],
+    "translation": "这个苹果很好吃"
+  },
+  "explanation": "Con «这» o «那» también hace falta clasificador: «这个苹果», esta manzana. «个» es el clasificador general."
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "l1-multiple-choice-75",
+  "type": "multiple_choice",
+  "hsk_level": 1,
+  "unit_code": "2.7.1",
+  "target_word_id": 271,
+  "prompt": {
+    "question": "¿Qué significa «我在家»?",
+    "options": [
+      "Estoy en casa.",
+      "Voy a casa.",
+      "Tengo casa.",
+      "Vuelvo a casa."
+    ],
+    "correct": "Estoy en casa."
+  },
+  "explanation": "«在» también es un verbo: estar en un sitio. «我在家», estoy en casa. Para ir se usa «去» y para volver, «回»."
+}
