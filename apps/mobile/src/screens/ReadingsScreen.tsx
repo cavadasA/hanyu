@@ -1,7 +1,9 @@
 import { useRouter } from 'expo-router';
+import { useEffect, useRef } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import { COMPREHENSIBLE_MAX, COMPREHENSIBLE_MIN, type HskLevel, type ReadingFormat } from '@hanyu/data';
 import { bilingualLabel } from '../lib/bilingual';
+import { getData } from '../lib/data';
 import { READING_TOPICS, type ReadingTopic } from '@hanyu/domain';
 import { useReadings } from '../readings/useReadings';
 import { tokens } from '../theme/tokens';
@@ -31,6 +33,24 @@ export function ReadingsScreen() {
   const { colors } = useTheme();
   const readings = useReadings(undefined, 2);
   const busy = readings.loading;
+  const picked = useRef(false);
+
+  // La lista abre en el nivel de la persona; antes, siempre en HSK 2. Si elige
+  // otro antes de que lleguen los ajustes, manda su elección.
+  useEffect(() => {
+    let active = true;
+    void Promise.resolve(getData().settings?.getSettings?.())
+      .then(settings => {
+        const level = (settings as { current_level?: number } | null)?.current_level;
+        if (active && !picked.current && LEVELS.includes(level as HskLevel)) readings.setLevel(level as HskLevel);
+      })
+      .catch(() => undefined);
+    return () => {
+      active = false;
+    };
+    // Sólo al abrir la lista.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <Screen>
@@ -47,7 +67,10 @@ export function ReadingsScreen() {
             accessibilityLabel={`HSK ${level}`}
             accessibilityState={{ selected: readings.level === level, disabled: busy }}
             disabled={busy}
-            onPress={() => readings.setLevel(level)}
+            onPress={() => {
+              picked.current = true;
+              readings.setLevel(level);
+            }}
             style={[
               styles.segment,
               {
@@ -95,7 +118,7 @@ export function ReadingsScreen() {
           key={reading.id}
           accessibilityRole="button"
           accessibilityLabel={bilingualLabel(reading.title, reading.title_es)}
-          onPress={() => router.push(`/practice/readings/${reading.id}`)}
+          onPress={() => router.push(`/reading/${reading.id}`)}
         >
           <Card>
             <Text style={[styles.cardTitle, { color: colors.text }]}>{reading.title}</Text>

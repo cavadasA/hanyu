@@ -2,6 +2,7 @@ import { fireEvent, render, waitFor } from '@testing-library/react-native';
 import { ReadingsScreen } from './ReadingsScreen';
 
 const mockGetReadings = jest.fn();
+const mockGetSettings = jest.fn();
 const mockPush = jest.fn();
 
 jest.mock('expo-router', () => ({
@@ -13,13 +14,39 @@ jest.mock('../lib/data', () => ({
     readings: {
       getReadings: (...args: unknown[]) => mockGetReadings(...args),
     },
+    settings: {
+      getSettings: (...args: unknown[]) => mockGetSettings(...args),
+    },
   }),
 }));
 
 describe('ReadingsScreen', () => {
   beforeEach(() => {
     mockGetReadings.mockReset();
+    mockGetSettings.mockReset();
+    mockGetSettings.mockResolvedValue({ current_level: 2 });
     mockPush.mockReset();
+  });
+
+  // Se abría siempre en HSK 2, también para quien empieza en HSK 1.
+  it('abre en el nivel actual de la persona', async () => {
+    mockGetSettings.mockResolvedValue({ current_level: 1 });
+    mockGetReadings.mockResolvedValue([]);
+
+    const view = await render(<ReadingsScreen />);
+
+    await waitFor(() => expect(mockGetReadings).toHaveBeenLastCalledWith(expect.objectContaining({ level: 1 })));
+    expect(view.getByLabelText('HSK 1').props.accessibilityState).toEqual(expect.objectContaining({ selected: true }));
+  });
+
+  it('si los ajustes no cargan, se queda en HSK 2', async () => {
+    mockGetSettings.mockRejectedValue(new Error('Failed to fetch'));
+    mockGetReadings.mockResolvedValue([]);
+
+    const view = await render(<ReadingsScreen />);
+
+    await waitFor(() => expect(mockGetReadings).toHaveBeenCalled());
+    expect(view.getByLabelText('HSK 2').props.accessibilityState).toEqual(expect.objectContaining({ selected: true }));
   });
 
   it('filters the catalog and opens an existing reading', async () => {
@@ -43,7 +70,7 @@ describe('ReadingsScreen', () => {
 
     await waitFor(() => expect(view.getByText('Ordering tea')).toBeTruthy());
     await fireEvent.press(view.getByRole('button', { name: 'Ordering tea' }));
-    expect(mockPush).toHaveBeenLastCalledWith('/practice/readings/reading-1');
+    expect(mockPush).toHaveBeenLastCalledWith('/reading/reading-1');
 
     await fireEvent.press(view.getByRole('button', { name: 'HSK 2' }));
     await fireEvent.press(view.getByRole('button', { name: 'compras' }));
