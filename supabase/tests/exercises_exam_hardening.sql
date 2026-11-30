@@ -56,7 +56,10 @@ select ok(
 );
 
 select ok(
-  (select count(*) from public.generated_exercises where target_word_id is not null) = 90,
+  -- Antes comparaba con 90, el tamaño del banco de entonces: lo que importa es
+  -- que ninguno se quede sin palabra, crezca lo que crezca el banco.
+  (select count(*) from public.generated_exercises where target_word_id is null) = 0
+    and (select count(*) from public.generated_exercises) > 0,
   'los ejercicios sembrados tienen una palabra objetivo'
 );
 

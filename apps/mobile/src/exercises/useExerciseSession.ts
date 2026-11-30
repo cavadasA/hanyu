@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { emptyAnswer, isAnswerComplete, orderExercises, type ExerciseAnswer } from '@hanyu/domain';
 import {
+  EXERCISE_SESSION_LENGTH,
   toUserMessage,
   type Exercise,
   type ExerciseCheckResult,
@@ -20,6 +21,8 @@ export interface ExerciseSessionSummary {
   total: number;
   correct: number;
   incorrect: number;
+  /** Palabras de los ejercicios fallados, para «Repasar los fallos». */
+  failedWordIds: number[];
 }
 
 export interface ExerciseSession {
@@ -36,7 +39,8 @@ export interface ExerciseSession {
   hintPending: boolean;
   summary: ExerciseSessionSummary | null;
   error: string | null;
-  load(targetWordIds?: number[]): Promise<void>;
+  /** Con `autoStart`, la sesión empieza en cuanto llega, sin portada. */
+  load(targetWordIds?: number[], options?: { autoStart?: boolean }): Promise<void>;
   start(): void;
   setDraft(value: ExerciseAnswer): void;
   markHintUsed(): Promise<void>;
@@ -69,19 +73,25 @@ export function useExerciseSession(api?: ExerciseApi): ExerciseSession {
   const checking = useRef(false);
   const exercise = exercises[index] ?? null;
 
-  const load = useCallback(async (targetWordIds: number[] = []) => {
+  const load = useCallback(async (targetWordIds: number[] = [], options: { autoStart?: boolean } = {}) => {
     setStatus('loading');
     setError(null);
 
     try {
-      const nextSession = await resolvedApi.buildExerciseSession(null, 8, targetWordIds);
+      const nextSession = await resolvedApi.buildExerciseSession(null, EXERCISE_SESSION_LENGTH, targetWordIds);
       const nextExercises = orderExercises(uniqueExercises(nextSession.exercises));
       setUnit({ ...nextSession, exercises: nextExercises, length: nextExercises.length });
       setExercises(nextExercises);
       setIndex(0);
-      setDraft(emptyAnswer('fill_blank'));
       setResult(null);
       setHintUsed(false);
+      if (options.autoStart && nextExercises.length > 0) {
+        setDraft(emptyAnswer(nextExercises[0].type));
+        setSummary({ total: nextExercises.length, correct: 0, incorrect: 0, failedWordIds: [] });
+        setStatus('answering');
+        return;
+      }
+      setDraft(emptyAnswer('fill_blank'));
       setSummary(null);
       setStatus('ready');
     } catch (caught) {
@@ -96,7 +106,7 @@ export function useExerciseSession(api?: ExerciseApi): ExerciseSession {
     setDraft(emptyAnswer(exercises[0].type));
     setResult(null);
     setHintUsed(false);
-    setSummary({ total: exercises.length, correct: 0, incorrect: 0 });
+    setSummary({ total: exercises.length, correct: 0, incorrect: 0, failedWordIds: [] });
     setError(null);
     setStatus('answering');
   }, [exercises]);
@@ -123,6 +133,10 @@ export function useExerciseSession(api?: ExerciseApi): ExerciseSession {
         ...current,
         correct: current.correct + (checkResult.correct ? 1 : 0),
         incorrect: current.incorrect + (checkResult.correct ? 0 : 1),
+        failedWordIds: !checkResult.correct && typeof exercise.target_word_id === 'number'
+          && !current.failedWordIds.includes(exercise.target_word_id)
+          ? [...current.failedWordIds, exercise.target_word_id]
+          : current.failedWordIds,
       } : current);
       setStatus('checked');
     } catch (caught) {

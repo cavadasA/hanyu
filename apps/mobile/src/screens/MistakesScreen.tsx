@@ -36,7 +36,7 @@ export function MistakesScreen() {
 
   function practise() {
     router.push({
-      pathname: '/practice/exercises',
+      pathname: '/exercises',
       params: { mistakes: mistakes.map((mistake) => String(mistake.target_id)).join(',') },
     });
   }

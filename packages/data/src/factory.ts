@@ -32,6 +32,7 @@ import {
 } from './repositories/flashcards';
 import {
   buildExerciseSession,
+  EXERCISE_SESSION_LENGTH,
   checkExercise,
   generateExercise,
   getExerciseHistory,
@@ -284,7 +285,7 @@ export function createHanyuData(config: HanyuDataConfig) {
       getFlashcardStats: () => getFlashcardStats(client),
     },
     exercises: {
-      buildExerciseSession: (unitCode?: string | null, length = 8, targetWordIds: number[] = []) =>
+      buildExerciseSession: (unitCode?: string | null, length = EXERCISE_SESSION_LENGTH, targetWordIds: number[] = []) =>
         buildExerciseSession(unitCode, length, client, targetWordIds),
       generateExercise: (type: ExerciseType, level: HskLevel) =>
         generateExercise(type, level, client),

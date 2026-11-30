@@ -144,10 +144,17 @@ export interface Exercise {
   slug?: string;
   unit_code?: string;
   target_word_id?: number | null;
+  /**
+   * De dónde sale en la sesión: la unidad activa, una palabra fallada hace
+   * poco, otra unidad del nivel o un nivel inferior (relleno hasta 5).
+   */
+  source?: ExerciseSource;
   prompt: ExercisePrompt;
   solution: ExerciseSolution;
   explanation: string | null;
 }
+
+export type ExerciseSource = 'unit' | 'mistake' | 'level' | 'review';
 
 export interface ExerciseSession {
   unit_code: string | null;

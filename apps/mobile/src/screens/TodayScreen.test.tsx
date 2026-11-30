@@ -171,8 +171,9 @@ describe('TodayScreen', () => {
 
     await renderToday();
 
+    // La sesión va a pantalla completa y empieza sin portada.
     await fireEvent.press(screen.getByText('Empezar ejercicios'));
-    expect(mockPush).toHaveBeenLastCalledWith('/practice/exercises', { withAnchor: true });
+    expect(mockPush).toHaveBeenLastCalledWith('/exercises');
 
     await fireEvent.press(screen.getByText('Empezar lectura'));
     expect(mockPush).toHaveBeenLastCalledWith(

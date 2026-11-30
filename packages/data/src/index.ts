@@ -4,6 +4,7 @@ export { createHanyuData } from './factory';
 export type { HanyuData } from './factory';
 export { resolveGloss } from './gloss';
 export { toUserMessage } from './errors';
+export { EXERCISE_SESSION_LENGTH } from './repositories/exercises';
 export { isValidExamDate } from './repositories/settings';
 export { getLearningReport } from './repositories/stats';
 export type { AssessOutcome, GradeOutcome, PronunciationAssessment, WritingItem } from './repositories/expression';
@@ -27,6 +28,7 @@ export type {
   ExerciseAnswer,
   ExerciseCheckResult,
   ExerciseSession,
+  ExerciseSource,
   ExercisePrompt,
   ExerciseSolution,
   ExerciseType,

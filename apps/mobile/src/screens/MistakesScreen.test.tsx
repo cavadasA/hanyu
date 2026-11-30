@@ -56,7 +56,7 @@ describe('MistakesScreen', () => {
     await fireEvent.press(screen.getByText('Practicar'));
 
     expect(mockPush).toHaveBeenCalledWith({
-      pathname: '/practice/exercises',
+      pathname: '/exercises',
       params: { mistakes: '42' },
     });
   });

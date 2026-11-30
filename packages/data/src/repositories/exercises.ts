@@ -5,6 +5,7 @@ import type {
   ExerciseAnswer,
   ExerciseCheckResult,
   ExerciseSession,
+  ExerciseSource,
   ExercisePrompt,
   ExerciseType,
   HskLevel,
@@ -63,6 +64,14 @@ function toExercisePrompt(type: ExerciseType, payload: any): ExercisePrompt {
  * respuesta viajaba por accidente. Ahora viaja a propósito, en `solution`,
  * porque los ejercicios tienen que poder resolverse sin conexión.
  */
+/**
+ * Ejercicios por sesión, y a la vez la meta diaria del bloque de Hoy: una
+ * sesión entera completa el bloque.
+ */
+export const EXERCISE_SESSION_LENGTH = 5;
+
+const EXERCISE_SOURCES: unknown[] = ['unit', 'mistake', 'level', 'review'];
+
 function normalizeExercise(payload: any): Exercise {
   const type = String(payload.type || 'fill_blank') as ExerciseType;
 
@@ -72,6 +81,7 @@ function normalizeExercise(payload: any): Exercise {
     hsk_level: Number(payload.hsk_level) as HskLevel,
     ...(payload.slug ? { slug: String(payload.slug) } : {}),
     ...(payload.unit_code ? { unit_code: String(payload.unit_code) } : {}),
+    ...(EXERCISE_SOURCES.includes(payload.source) ? { source: payload.source as ExerciseSource } : {}),
     target_word_id: payload.target_word_id == null ? null : Number(payload.target_word_id),
     prompt: toExercisePrompt(type, payload),
     solution: toSolution(type, payload, payload.answer ?? null),
@@ -90,6 +100,7 @@ function normalizeGeneratedExerciseRow(row: any) {
     slug: row.slug ?? prompt.slug,
     unit_code: row.unit_code ?? prompt.unit_code,
     target_word_id: row.target_word_id,
+    source: row.source,
     answer: parseJsonField(row.answer, row.answer),
     explanation: prompt.explanation ?? null,
   });
@@ -180,7 +191,7 @@ async function incrementExerciseDone(client: HanyuClient, userId: string) {
 
 export async function buildExerciseSession(
   unitCode: string | null | undefined,
-  length: number = 8,
+  length: number = EXERCISE_SESSION_LENGTH,
   client: HanyuClient,
   targetWordIds: number[] = [],
 ): Promise<ExerciseSession> {

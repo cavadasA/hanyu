@@ -40,7 +40,7 @@ import { ProgressRing } from '../ui/ProgressRing';
 import { Screen } from '../ui/Screen';
 import { StatusBarChart } from '../ui/StatusBarChart';
 import { reasonToText, unavailableToText } from '../lib/planCopy';
-import { studyModeHref } from '../lib/useRequestedStudyMode';
+import { openPlanStep, openReading, planStepProgress, STEP_LABELS } from '../today/planSteps';
 
 type IconName = React.ComponentProps<typeof Ionicons>['name'];
 
@@ -115,14 +115,6 @@ const STEP_ICONS: Record<PlanStep['kind'], IconName> = {
   exam: 'timer',
 };
 
-const STEP_LABELS: Record<PlanStep['kind'], string> = {
-  reviews: 'Repasos',
-  relearning: 'Reaprendizaje',
-  new_items: 'Palabras nuevas',
-  reading: 'Lectura',
-  exercises: 'Ejercicios',
-  exam: 'Simulacro',
-};
 
 /**
  * «Tu examen de HSK 3: 15 de mayo de 2027»; sin fecha, una invitación; como
@@ -187,14 +179,7 @@ function planStepTask(
 ): TodayTask {
   const payload = step.payload ?? {};
   const count = typeof payload.count === 'number' ? payload.count : null;
-  const completed = typeof payload.completed === 'number' ? payload.completed : null;
-  const dailyLimit = typeof payload.target === 'number' ? payload.target : null;
-  // En repasos, target es el límite diario (200): «Repasadas 3 de 200» dejaba la
-  // barra casi vacía con 14 pendientes. Lo de hoy es lo hecho más lo pendiente,
-  // sin pasar del límite.
-  const target = step.kind === 'reviews' && dailyLimit !== null && completed !== null && count !== null
-    ? Math.min(dailyLimit, completed + count)
-    : dailyLimit;
+  const progress = planStepProgress(step);
   const grammarOnly = payload.grammar_only === true;
   const label = STEP_LABELS[step.kind];
   const primary = grammarOnly
@@ -211,13 +196,8 @@ function planStepTask(
   const unitProgress = typeof payload.unit_progress === 'string' ? payload.unit_progress : undefined;
   const pace = step.kind === 'new_items' ? paceText(payload.pace) : null;
   const why = [...(step.why?.map(reasonToText) ?? []), ...(pace ? [pace] : [])];
-  const unitProgressMatch = unitProgress?.match(/^(\d+)\/(\d+)$/);
-  const unitCompleted = unitProgressMatch ? Number(unitProgressMatch[1]) : null;
-  const unitTarget = unitProgressMatch ? Number(unitProgressMatch[2]) : null;
-  const progressCompleted = completed ?? unitCompleted;
-  const progressTarget = target ?? unitTarget;
-  const progressSub = step.kind === 'reviews' && completed !== null && target !== null
-    ? `Repasadas ${completed} de ${target} hoy`
+  const progressSub = step.kind === 'reviews' && progress !== null && typeof payload.completed === 'number'
+    ? `Repasadas ${progress.completed} de ${progress.target} hoy`
     : '';
 
   return {
@@ -233,12 +213,8 @@ function planStepTask(
     unitTitle,
     unitTitleEs,
     unitProgress,
-    width: progressCompleted !== null && progressTarget !== null
-      ? fraction(progressCompleted, progressTarget)
-      : '0%',
-    done: progressCompleted !== null && progressTarget !== null
-      ? isDone(progressCompleted, progressTarget)
-      : false,
+    width: progress !== null ? fraction(progress.completed, progress.target) : '0%',
+    done: progress !== null ? isDone(progress.completed, progress.target) : false,
     status: step.status,
     cta: step.status === 'ready'
       ? grammarOnly ? 'Abrir gramática' : START_LABELS[step.kind]
@@ -423,7 +399,7 @@ export default function TodayScreen() {
           done: isDone(today.exercises.completed, today.exercises.target),
           status: 'ready',
           cta: 'Empezar ejercicios',
-          go: () => openInTab('/practice/exercises', router),
+          go: () => router.push('/exercises'),
         },
         {
           key: 'reading',
@@ -435,51 +411,16 @@ export default function TodayScreen() {
           done: isDone(today.reading.completed, today.reading.target),
           status: 'ready',
           cta: 'Empezar lectura',
-          go: () => openReading(today.reading.next?.slug),
+          go: () => openReading(router, today.reading.next?.slug),
         },
       ]
     : [];
-
-  // «Empezar lectura» abre la lectura que propone el plan (H22), con el pinyin
-  // visible si es una lectura con ayuda (P7). Sin lectura concreta, la lista.
-  function openReading(slug: string | undefined, assisted = false) {
-    if (!slug) {
-      openInTab('/practice/readings', router);
-      return;
-    }
-    // El lector va a pantalla completa, fuera de las pestañas.
-    router.push({
-      pathname: '/reading/[id]',
-      params: assisted ? { id: slug, pinyin: '1' } : { id: slug },
-    });
-  }
 
   const planSteps = Array.isArray((today as (TodayPayload & { steps?: unknown }) | null)?.steps)
     ? (today as TodayPayload).steps
     : null;
   const tasks: TodayTask[] = today && planSteps
-    ? planSteps.map((step) => planStepTask(step, () => {
-        const payload = step.payload ?? {};
-        if (step.kind === 'new_items' && typeof payload.grammar_id === 'number') {
-          openInTab({
-            pathname: '/library/grammar/[id]',
-            params: {
-              id: String(payload.grammar_id),
-              level: String(typeof payload.unit_level === 'number' ? payload.unit_level : today.profile.current_level),
-            },
-          }, router);
-        } else if (step.kind === 'exercises') {
-          openInTab('/practice/exercises', router);
-        } else if (step.kind === 'exam') {
-          // El simulacro vive fuera de las pestañas (P4): ruta raíz /exam.
-          router.push('/exam/next');
-        } else if (step.kind === 'reading') {
-          openReading(typeof payload.id === 'string' ? payload.id : undefined, payload.assisted === true);
-        } else {
-          // Reviews abre en el modo del paso: «Start learning» abría en modo Review.
-          router.push(studyModeHref(step.kind === 'new_items' ? 'learn' : 'review'));
-        }
-      }))
+    ? planSteps.map((step) => planStepTask(step, () => openPlanStep(step, router, today.profile.current_level)))
     : legacyTasks;
 
   // El simulacro es opcional y dura casi una hora: nunca se destaca como lo siguiente.

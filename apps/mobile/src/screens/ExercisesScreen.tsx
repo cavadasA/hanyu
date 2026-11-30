@@ -1,10 +1,10 @@
-import { useEffect } from 'react';
+import { useCallback, useState } from 'react';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
-import { useLocalSearchParams, useRouter } from 'expo-router';
-import { diagnose } from '@hanyu/domain';
-import { ExerciseRenderer } from '../exercises/ExerciseRenderer';
-import { useExerciseSession } from '../exercises/useExerciseSession';
-import { useStudyGoal } from '../lib/useStudyGoal';
+import { Redirect, useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
+import { toUserMessage, type ExerciseSession as ExerciseSessionData } from '@hanyu/data';
+import { getData } from '../lib/data';
+import { isPlanStepDone, planStepProgress } from '../today/planSteps';
 import { tokens } from '../theme/tokens';
 import { useTheme } from '../theme/ThemeProvider';
 import { Button } from '../ui/Button';
@@ -12,39 +12,63 @@ import { Card } from '../ui/Card';
 import { ErrorBanner } from '../ui/ErrorBanner';
 import { Screen } from '../ui/Screen';
 
+/** «3 de la unidad y 2 de repaso», o null si todos son de la unidad. */
+function composition(session: ExerciseSessionData): string | null {
+  const fromUnit = session.exercises.filter((exercise) => (exercise.source ?? 'unit') === 'unit').length;
+  const others = session.exercises.length - fromUnit;
+  if (others === 0 || fromUnit === 0) return null;
+  return `${fromUnit} de la unidad y ${others} de repaso`;
+}
 
-
+/**
+ * La portada de Ejercicios en Práctica: qué unidad toca, cómo va el día y un
+ * botón que abre la sesión a pantalla completa. No guarda ninguna sesión: al
+ * volver a la pestaña se recarga, y nunca se queda en «Terminado».
+ */
 export function ExercisesScreen() {
   const { colors } = useTheme();
-  const goal = useStudyGoal();
-  const params = useLocalSearchParams<{ mistakes?: string | string[] }>();
-  const session = useExerciseSession();
-
   const router = useRouter();
-  const busy = session.status === 'loading' || session.status === 'checking';
-  const canCheck = session.status === 'answering' && session.complete;
-  const isSessionActive =
-    session.status === 'answering' || session.status === 'checking' || session.status === 'checked';
-  const hasExercise = Boolean(session.exercise) && isSessionActive;
-  const isLast = session.index === session.exercises.length - 1;
-  const mistakesParam = Array.isArray(params.mistakes) ? params.mistakes[0] : params.mistakes;
-  const mistakeKey = mistakesParam ?? '';
+  const params = useLocalSearchParams<{ mistakes?: string | string[] }>();
+  const mistakes = String([params.mistakes].flat()[0] ?? '');
+  const [preview, setPreview] = useState<ExerciseSessionData | null>(null);
+  const [today, setToday] = useState<{ completed: number; target: number; done: boolean } | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    const targetWordIds = mistakeKey
-      .split(',')
-      .map(Number)
-      .filter((id) => Number.isInteger(id) && id > 0);
-    void session.load(targetWordIds);
-  }, [mistakeKey, session.load]);
+  const load = useCallback(() => {
+    let alive = true;
+    setLoading(true);
+    setError(null);
+    const data = getData();
+    Promise.all([
+      data.exercises.buildExerciseSession(null),
+      data.today.getToday().catch(() => null),
+    ])
+      .then(([session, payload]) => {
+        if (!alive) return;
+        setPreview(session);
+        const step = payload?.steps?.find((entry) => entry.kind === 'exercises');
+        const progress = step ? planStepProgress(step) : null;
+        setToday(step && progress ? { ...progress, done: isPlanStepDone(step) } : null);
+      })
+      .catch((caught) => {
+        if (alive) setError(toUserMessage(caught));
+      })
+      .finally(() => {
+        if (alive) setLoading(false);
+      });
+    return () => {
+      alive = false;
+    };
+  }, []);
 
-  function retrySession() {
-    const targetWordIds = mistakeKey
-      .split(',')
-      .map(Number)
-      .filter((id) => Number.isInteger(id) && id > 0);
-    void session.load(targetWordIds);
-  }
+  useFocusEffect(load);
+
+  // El cuaderno de errores y los enlaces viejos con ?mistakes= van directos a la sesión.
+  if (mistakes) return <Redirect href={{ pathname: '/exercises', params: { mistakes } }} />;
+
+  const count = preview?.exercises.length ?? 0;
+  const mix = preview ? composition(preview) : null;
 
   return (
     <Screen>
@@ -53,98 +77,45 @@ export function ExercisesScreen() {
         <Text style={[styles.title, { color: colors.text }]}>Ejercicios</Text>
       </View>
 
-      {session.error ? <ErrorBanner message={session.error} onRetry={retrySession} /> : null}
-      {session.status === 'loading' && !session.unit ? <ActivityIndicator /> : null}
+      {error ? <ErrorBanner message={error} onRetry={load} /> : null}
+      {loading && !preview ? <ActivityIndicator /> : null}
 
-      {session.status === 'ready' && session.unit ? (
+      {preview ? (
         <Card>
-          <Text style={[styles.unitLabel, { color: colors.textMuted }]}>Unidad activa</Text>
-          <Text style={[styles.unitTitle, { color: colors.text }]}>{session.unit.unit_title}</Text>
-          {session.unit.unit_title_es ? (
-            <Text style={[styles.unitMeta, { color: colors.text }]}>{session.unit.unit_title_es}</Text>
+          <Text style={[styles.label, { color: colors.textMuted }]}>Unidad activa</Text>
+          <Text style={[styles.unitTitle, { color: colors.text }]}>{preview.unit_title}</Text>
+          {preview.unit_title_es ? (
+            <Text style={[styles.meta, { color: colors.text }]}>{preview.unit_title_es}</Text>
           ) : null}
-          {session.unit.review_fallback ? (
-            <Text style={[styles.unitMeta, { color: colors.textMuted }]}>
-              {`Todavía no tiene ejercicios propios: repaso general de HSK ${session.unit.hsk_level}`}
+          {preview.review_fallback ? (
+            <Text style={[styles.meta, { color: colors.textMuted }]}>
+              {`Todavía no tiene ejercicios propios: repaso general de HSK ${preview.hsk_level}`}
             </Text>
           ) : null}
-          <Text style={[styles.unitMeta, { color: colors.textMuted }]}>
-            {`${session.exercises.length} ${session.exercises.length === 1 ? 'ejercicio' : 'ejercicios'}, de reconocer a producir`}
+          <Text style={[styles.meta, { color: colors.textMuted }]}>
+            {count === 0
+              ? 'Todavía no hay ejercicios para esta unidad.'
+              : `${count} ${count === 1 ? 'ejercicio' : 'ejercicios'}${mix ? `: ${mix}` : ''}`}
           </Text>
-          <Button
-            label="Empezar"
-            onPress={session.start}
-            disabled={session.exercises.length === 0 || busy}
-          />
-        </Card>
-      ) : null}
-
-
-      {/* Para quien sólo aprende, el simulacro sigue en Práctica, pero no aquí. */}
-      {!isSessionActive && goal !== 'learn' ? (
-        <Card>
-          <Text style={[styles.unitLabel, { color: colors.textMuted }]}>Simulacro</Text>
-          <Text style={[styles.unitMeta, { color: colors.textMuted }]}>
-            El examen HSK 1, 2 o 3 entero con el formato 3.0, con tiempo y sin ayudas.
-          </Text>
-          <Button label="Simulacro completo" onPress={() => router.push('/exam/next')} disabled={busy} />
-        </Card>
-      ) : null}
-
-      {hasExercise && session.exercise ? (
-        <Card>
-          <View style={styles.progressRow}>
-            <Text style={[styles.progress, { color: colors.textMuted }]}>{session.progress}</Text>
-          </View>
-          <ExerciseRenderer
-            exercise={session.exercise}
-            value={session.draft}
-            disabled={session.status !== 'answering'}
-            revealed={Boolean(session.result)}
-            onChange={session.setDraft}
-            onHintUsed={session.markHintUsed}
-          />
-          {session.status === 'checking' ? <ActivityIndicator /> : null}
-
-          {session.result ? (
-            <View style={styles.result}>
-              <Text style={[styles.resultTitle, { color: colors.text }]}>
-                {session.result.hint_used && session.result.answer_correct
-                  ? 'Correcto con ayuda'
-                  : session.result.correct ? 'Correcto' : 'No del todo'}
+          {today ? (
+            today.done ? (
+              <View style={styles.doneRow}>
+                <Ionicons name="checkmark-circle" size={16} color={colors.success} />
+                <Text style={[styles.doneText, { color: colors.success }]}>Ejercicios de hoy completados</Text>
+              </View>
+            ) : (
+              <Text style={[styles.meta, { color: colors.textMuted }]}>
+                {`Hoy llevas ${today.completed} de ${today.target}`}
               </Text>
-              {session.result.explanation ? (
-                <Text style={[styles.explanation, { color: colors.textMuted }]}>
-                  {session.result.explanation}
-                </Text>
-              ) : null}
-              {!session.result.correct && !session.result.answer_correct ? (
-                <Text style={[styles.explanation, { color: colors.textMuted }]}>
-                  {diagnose(session.result.detail)}
-                </Text>
-              ) : null}
-              {isLast ? <Text style={[styles.detail, { color: colors.text }]}>Terminado</Text> : null}
-            </View>
+            )
           ) : null}
-
-          {session.result ? (
-            <Button label={isLast ? 'Ver resumen' : 'Siguiente'} onPress={session.next} />
-          ) : (
+          <View style={styles.action}>
             <Button
-              label={session.status === 'checking' ? 'Comprobando...' : 'Comprobar'}
-              onPress={session.check}
-              disabled={!canCheck || session.status === 'checking' || session.hintPending}
+              label={today?.done ? 'Otra ronda' : 'Empezar'}
+              onPress={() => router.push('/exercises')}
+              disabled={count === 0}
             />
-          )}
-        </Card>
-      ) : null}
-
-      {session.status === 'complete' && session.summary ? (
-        <Card>
-          <Text style={[styles.resultTitle, { color: colors.text }]}>Terminado</Text>
-          <Text style={[styles.summary, { color: colors.textMuted }]}>
-            {`${session.summary.correct}/${session.summary.total} correctos`}
-          </Text>
+          </View>
         </Card>
       ) : null}
     </Screen>
@@ -152,56 +123,12 @@ export function ExercisesScreen() {
 }
 
 const styles = StyleSheet.create({
-  eyebrow: {
-    fontSize: tokens.fontSize.sm,
-    fontWeight: '700',
-    textTransform: 'uppercase',
-  },
-  title: {
-    fontSize: tokens.fontSize.xl,
-    fontWeight: '800',
-    marginTop: tokens.spacing.xs,
-  },
-  unitLabel: {
-    fontSize: tokens.fontSize.sm,
-    fontWeight: '700',
-    textTransform: 'uppercase',
-  },
-  unitTitle: {
-    fontSize: tokens.fontSize.lg,
-    fontWeight: '800',
-    marginTop: tokens.spacing.xs,
-  },
-  unitMeta: {
-    fontSize: tokens.fontSize.sm,
-    marginTop: tokens.spacing.sm,
-  },
-  progressRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-  progress: {
-    fontSize: tokens.fontSize.sm,
-    fontWeight: '700',
-  },
-  result: {
-    gap: tokens.spacing.xs,
-  },
-  resultTitle: {
-    fontSize: tokens.fontSize.lg,
-    fontWeight: '800',
-  },
-  explanation: {
-    fontSize: tokens.fontSize.sm,
-    lineHeight: 20,
-  },
-  detail: {
-    fontSize: tokens.fontSize.sm,
-    fontWeight: '700',
-  },
-  summary: {
-    fontSize: tokens.fontSize.md,
-    marginTop: tokens.spacing.sm,
-  },
+  eyebrow: { fontSize: tokens.fontSize.sm, fontWeight: '700', textTransform: 'uppercase' },
+  title: { fontSize: tokens.fontSize.xl, fontWeight: '800', marginTop: tokens.spacing.xs },
+  label: { fontSize: tokens.fontSize.sm, fontWeight: '700', textTransform: 'uppercase' },
+  unitTitle: { fontSize: tokens.fontSize.lg, fontWeight: '800', marginTop: tokens.spacing.xs },
+  meta: { fontSize: tokens.fontSize.sm, marginTop: tokens.spacing.sm },
+  doneRow: { flexDirection: 'row', alignItems: 'center', gap: tokens.spacing.xs, marginTop: tokens.spacing.sm },
+  doneText: { fontSize: tokens.fontSize.sm, fontWeight: '700' },
+  action: { marginTop: tokens.spacing.md },
 });

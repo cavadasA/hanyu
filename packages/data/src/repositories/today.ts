@@ -3,11 +3,12 @@ import { buildDailyPlan, type LearnerModel, type LevelMastery, type LevelProgres
 import type { HskLevel } from '../types';
 import { getLevelMastery, paceFor, promoteIfReady } from './level';
 import { getReadingPlannerInput } from './readings';
+import { EXERCISE_SESSION_LENGTH } from './exercises';
 import { getSettings } from './settings';
 import { callRpcVariants, createRepositoryError, getRequiredUserId, toDateString } from './shared';
 
-/** Ejercicios al día que cuentan como bloque completado en Hoy. */
-const EXERCISES_TARGET = 5;
+/** Ejercicios al día que cuentan como bloque completado en Hoy: una sesión. */
+const EXERCISES_TARGET = EXERCISE_SESSION_LENGTH;
 
 // El planificador necesita el catálogo entero para puntuarlo, pero la respuesta
 // de Today solo publica la ficha de la siguiente lectura. Se proyecta a las

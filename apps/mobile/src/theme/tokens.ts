@@ -13,6 +13,8 @@ const light = {
   onAccentMuted: '#fcf3f2',
   // Fondo suave del bermellón: la frase que suena, un control activo.
   vermilionSoft: '#fbedea',
+  // Fondo suave del verde: la corrección de un ejercicio acertado.
+  successSoft: '#e6f4ee',
 };
 
 const dark = {
@@ -29,6 +31,7 @@ const dark = {
   // Texto secundario sobre el bermellón: 6,35:1.
   onAccentMuted: '#1d1d2d',
   vermilionSoft: '#3b2226',
+  successSoft: '#123328',
 };
 
 export type ThemeColors = typeof light;
