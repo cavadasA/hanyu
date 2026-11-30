@@ -19,6 +19,11 @@ on:
         type: boolean
         required: false
         default: false
+      run_seed:
+        description: 'Volver a ejecutar supabase/seed.sql entero (idempotente)'
+        type: boolean
+        required: false
+        default: false
 
 concurrency:
   group: supabase-deploy
@@ -40,6 +45,9 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          # Hace falta el commit anterior para saber si seed.sql ha cambiado.
+          fetch-depth: 0
 
       - name: Setup Supabase CLI
         uses: supabase/setup-cli@v1
@@ -81,6 +89,30 @@ jobs:
         if: ${{ github.event.inputs.reset_database != 'true' }}
         run: |
           supabase db push --include-seed --password "$SUPABASE_DB_PASSWORD"
+
+      # --include-seed sólo ejecuta el seed la primera vez: si después cambia, la
+      # CLI se limita a actualizar su hash («hash update») sin volver a cargarlo.
+      # Así se quedaron fuera de producción los 616 ejercicios nuevos del banco
+      # (1-dic-2026). El seed es idempotente, así que se vuelve a ejecutar entero
+      # cuando cambia en el push, o a mano con run_seed.
+      - name: Re-run seed when it changed
+        if: ${{ github.event.inputs.reset_database != 'true' }}
+        env:
+          BEFORE: ${{ github.event.before }}
+          RUN_SEED: ${{ github.event.inputs.run_seed }}
+        run: |
+          if [ "$RUN_SEED" = "true" ] \
+            || { [ -n "$BEFORE" ] && ! git cat-file -e "$BEFORE" 2>/dev/null; } \
+            || { [ -n "$BEFORE" ] && ! git diff --quiet "$BEFORE" HEAD -- supabase/seed.sql; }; then
+            echo "seed.sql ha cambiado: se vuelve a ejecutar"
+            # `supabase link` deja la URL del pooler (la misma que usa db push).
+            # `db query` no vale: no admite varias sentencias en una llamada.
+            test -s supabase/.temp/pooler-url || { echo "::error::Falta supabase/.temp/pooler-url"; exit 1; }
+            PGPASSWORD="$SUPABASE_DB_PASSWORD" psql "$(cat supabase/.temp/pooler-url)" \
+              -v ON_ERROR_STOP=1 -q -f supabase/seed.sql > /dev/null
+          else
+            echo "seed.sql no ha cambiado"
+          fi
 
       - name: Deploy Edge Function - generate-exercise
         run: |
