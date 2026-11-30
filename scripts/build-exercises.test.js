@@ -3,7 +3,13 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { loadExercises, validateBank } from './build-exercises.js';
 import { defaultSeedDir, syllabusLevels } from './lib/corpus-levels.js';
-import { exerciseCoversUnit, MIN_EXERCISES_PER_UNIT, unitsWithoutExercises } from './lib/unit-exercises.js';
+import {
+  exerciseCoversUnit,
+  MIN_EXERCISES_PER_PATTERN_UNIT,
+  MIN_EXERCISES_PER_UNIT,
+  patternUnitsBelowMinimum,
+  unitsWithoutExercises,
+} from './lib/unit-exercises.js';
 
 describe('banco de ejercicios', () => {
   it('carga un fichero por ejercicio con slug único', () => {
@@ -53,6 +59,28 @@ describe('banco de ejercicios', () => {
       const shallow = unitsWithoutExercises(units, exercises, level, MIN_EXERCISES_PER_UNIT);
       expect(shallow.map((unit) => unit.code), `HSK ${level}`).toEqual([]);
     }
+  });
+
+  // Las unidades sin palabras (sólo patrones) sólo cuentan por unit_code. Si ya tienen
+  // ejercicios, al menos los de una sesión entera, 5; si no, la sesión se rellena
+  // con otras unidades del nivel.
+  it('cada unidad sin palabras que ya tiene ejercicios tiene al menos cinco', () => {
+    const units = JSON.parse(readFileSync(join(defaultSeedDir, 'units.json'), 'utf8'));
+    const exercises = loadExercises();
+    expect(MIN_EXERCISES_PER_PATTERN_UNIT).toBe(5);
+    for (const level of syllabusLevels()) {
+      const short = patternUnitsBelowMinimum(units, exercises, level).map((entry) => `${entry.code} (${entry.count})`);
+      expect(short, `HSK ${level}`).toEqual([]);
+    }
+  });
+
+  it('una unidad de patrones sólo cuenta los ejercicios de su nivel con su código', () => {
+    const units = [{ code: '4.1', hsk_level: 1, word_ids: [] }, { code: '5.1', hsk_level: 1, word_ids: [] }];
+    const exercises = [
+      ...Array.from({ length: 4 }, () => ({ hsk_level: 1, unit_code: '4.1' })),
+      { hsk_level: 2, unit_code: '4.1' },
+    ];
+    expect(patternUnitsBelowMinimum(units, exercises, 1)).toEqual([{ code: '4.1', count: 4 }]);
   });
 
   // Una unidad con doce ejercicios del mismo tipo cansa igual que una con uno: al

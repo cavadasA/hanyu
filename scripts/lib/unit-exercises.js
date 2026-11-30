@@ -35,3 +35,20 @@ export function unitsWithoutExercises(units, exercises, level, minimum = 1) {
     .filter(unit => unit.hsk_level === level && unit.word_ids?.length > 0)
     .filter(unit => exercises.filter(exercise => exerciseCoversUnit(exercise, unit)).length < minimum);
 }
+
+/**
+ * Las unidades sin palabras (sólo patrones) sólo reciben ejercicios por su unit_code.
+ * Las que ya tienen alguno necesitan al menos los de una sesión entera.
+ */
+export const MIN_EXERCISES_PER_PATTERN_UNIT = 5;
+
+/** Unidades del nivel sin palabras, con algún ejercicio propio pero menos del mínimo. */
+export function patternUnitsBelowMinimum(units, exercises, level, minimum = MIN_EXERCISES_PER_PATTERN_UNIT) {
+  return units
+    .filter(unit => unit.hsk_level === level && !(unit.word_ids?.length > 0))
+    .map(unit => ({
+      code: unit.code,
+      count: exercises.filter(exercise => exercise.hsk_level === level && exercise.unit_code === unit.code).length,
+    }))
+    .filter(entry => entry.count > 0 && entry.count < minimum);
+}
