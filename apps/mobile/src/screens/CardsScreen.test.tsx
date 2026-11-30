@@ -723,4 +723,29 @@ describe('CardsScreen', () => {
       expect(screen.getByText('1/1')).toBeTruthy();
     });
   });
+
+  describe('qué dicen los botones al valorar', () => {
+    it('en una tarjeta nueva, «Otra vez», «Difícil» y «Bien» vuelven en la sesión; «Fácil» no', async () => {
+      mockLoadQueue.mockResolvedValue([card('c1', '你好')]);
+
+      await renderCards();
+      await fireEvent.press(screen.getByText('Empezar sesión'));
+      await fireEvent.press(screen.getByText('Mostrar respuesta'));
+
+      expect(screen.getAllByText('al final de la sesión')).toHaveLength(3);
+      expect(screen.getByText('4 min')).toBeTruthy();
+    });
+
+    it('en la práctica libre sólo «Otra vez» vuelve, y no se enseñan intervalos', async () => {
+      mockLoadQueue.mockImplementation(async (_s: string, _d: string | null, mode?: string) =>
+        mode === 'practice' ? [card('c1', '你好')] : []);
+
+      await renderCards();
+      await fireEvent.press(screen.getByText('Práctica libre'));
+      await fireEvent.press(screen.getByText('Mostrar respuesta'));
+
+      expect(screen.getAllByText('al final de la sesión')).toHaveLength(1);
+      expect(screen.queryByText(/\d min/)).toBeNull();
+    });
+  });
 });

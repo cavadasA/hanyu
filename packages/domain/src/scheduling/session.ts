@@ -1,4 +1,4 @@
-import type { SchedulingState } from './schedule';
+import { applyReview, type Grade, type SchedulingState } from './schedule';
 
 /**
  * Tope de apariciones de una misma tarjeta dentro de una sesión.
@@ -41,4 +41,23 @@ export function shouldRequeueInSession({
     return false;
   }
   return shown < max;
+}
+
+/**
+ * Para cada valoración posible, si la tarjeta volvería en esta misma sesión.
+ *
+ * Los botones enseñan el intervalo de FSRS («6 min»), pero la sesión no mira el
+ * reloj: lo que sigue en aprendizaje vuelve al final de la cola aunque falten
+ * minutos. Con esto la pantalla puede decir lo que va a pasar de verdad.
+ */
+export function previewSessionRequeue(
+  state: SchedulingState,
+  now: Date,
+  params: Parameters<typeof applyReview>[3],
+  shown: number,
+  max: number = MAX_SESSION_SHOWINGS,
+): Record<Grade, boolean> {
+  const returns = (grade: Grade) =>
+    shouldRequeueInSession({ state: applyReview(state, grade, now, params).state, shown, max });
+  return { again: returns('again'), hard: returns('hard'), good: returns('good'), easy: returns('easy') };
 }

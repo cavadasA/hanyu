@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { schedulingParams } from './params';
 import { applyReview, emptyState, type SchedulingState } from './schedule';
-import { MAX_SESSION_SHOWINGS, shouldRequeueInSession } from './session';
+import { MAX_SESSION_SHOWINGS, previewSessionRequeue, shouldRequeueInSession } from './session';
 
 const params = schedulingParams({});
 const now = new Date('2026-09-06T10:00:00.000Z');
@@ -61,5 +61,44 @@ describe('shouldRequeueInSession', () => {
     const state = rate(emptyState(now), 'good');
     expect(shouldRequeueInSession({ state, shown: 1, max: 1 })).toBe(false);
     expect(shouldRequeueInSession({ state, shown: 1, max: 2 })).toBe(true);
+  });
+});
+
+describe('previewSessionRequeue', () => {
+  it('una tarjeta nueva vuelve en la sesión salvo con «Fácil», que la gradúa', () => {
+    expect(previewSessionRequeue(emptyState(now), now, params, 1)).toEqual({
+      again: true,
+      hard: true,
+      good: true,
+      easy: false,
+    });
+  });
+
+  it('una tarjeta en repaso sólo vuelve si se falla', () => {
+    const review = rate(emptyState(now), 'easy');
+    const later = new Date('2026-09-20T10:00:00.000Z');
+    expect(previewSessionRequeue(review, later, params, 1)).toEqual({
+      again: true,
+      hard: false,
+      good: false,
+      easy: false,
+    });
+  });
+
+  it('coincide con lo que decide la sesión al valorar', () => {
+    const learning = rate(emptyState(now), 'hard');
+    const preview = previewSessionRequeue(learning, now, params, 2);
+    for (const grade of ['again', 'hard', 'good', 'easy'] as const) {
+      expect(preview[grade]).toBe(shouldRequeueInSession({ state: rate(learning, grade), shown: 2 }));
+    }
+  });
+
+  it('con el tope de apariciones alcanzado, ya no vuelve nada', () => {
+    expect(Object.values(previewSessionRequeue(emptyState(now), now, params, MAX_SESSION_SHOWINGS))).toEqual([
+      false,
+      false,
+      false,
+      false,
+    ]);
   });
 });

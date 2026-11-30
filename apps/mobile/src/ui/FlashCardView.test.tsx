@@ -43,6 +43,24 @@ const baseCard: DueCard = {
 };
 
 describe('FlashCardView', () => {
+  it('las valoraciones que vuelven en la sesión lo dicen en vez de prometer un intervalo', async () => {
+    await render(
+      <FlashCardView
+        card={baseCard}
+        mode="review"
+        revealed
+        onRate={jest.fn()}
+        intervals={{ again: 1, hard: 6, good: 10, easy: 3 * 24 * 60 }}
+        returnsInSession={{ again: true, hard: true, good: false, easy: false }}
+      />,
+    );
+
+    expect(screen.getAllByText('al final de la sesión')).toHaveLength(2);
+    expect(screen.queryByText('6 min')).toBeNull();
+    expect(screen.getByText('10 min')).toBeTruthy();
+    expect(screen.getByText('3 d')).toBeTruthy();
+  });
+
   it('muestra la forma tradicional, el clasificador y la frase de origen al revelar', async () => {
     const card = {
       ...baseCard,

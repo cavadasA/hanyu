@@ -37,6 +37,11 @@ interface FlashCardViewProps {
   onReveal?: () => void;
   onRate?: (grade: Grade, timeMs?: number) => void | Promise<void>;
   intervals?: Record<Grade, number>;
+  /**
+   * Valoraciones con las que la tarjeta vuelve en esta misma sesión. Esas no
+   * enseñan el intervalo de FSRS («6 min»): la sesión no espera a que pase.
+   */
+  returnsInSession?: Partial<Record<Grade, boolean>>;
   ratingDisabled?: boolean;
   pendingGrade?: Grade | null;
   /** Called while a swipe pan is active (true on grant, false on release/terminate). */
@@ -108,6 +113,7 @@ export function FlashCardView({
   onReveal,
   onRate,
   intervals,
+  returnsInSession,
   ratingDisabled = false,
   pendingGrade = null,
   onPanActiveChange,
@@ -441,7 +447,13 @@ export function FlashCardView({
               <View key={rating.label} style={styles.rating}>
                 <Button
                   label={rating.label}
-                  sublabel={intervals ? formatInterval(intervals[rating.grade]) : undefined}
+                  sublabel={
+                    returnsInSession?.[rating.grade]
+                      ? 'al final de la sesión'
+                      : intervals
+                        ? formatInterval(intervals[rating.grade])
+                        : undefined
+                  }
                   variant={rating.variant}
                   onPress={() => onRate?.(rating.grade)}
                   disabled={ratingDisabled}

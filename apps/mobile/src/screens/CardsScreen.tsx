@@ -23,6 +23,7 @@ import {
 import {
   cardPhase,
   previewIntervals,
+  previewSessionRequeue,
   schedulingParams,
   shouldRequeueInSession,
   type Grade,
@@ -161,6 +162,18 @@ export default function CardsScreen() {
     () => currentCard ? previewIntervals(currentCard.scheduling, previewNow, scheduling) : undefined,
     [currentCard, previewNow, scheduling],
   );
+
+  // Lo que decide rate() al valorar, calculado antes para que los botones no
+  // prometan un intervalo que la sesión no va a esperar.
+  const currentReturns = useMemo(() => {
+    if (!currentCard) return undefined;
+    const shown = activeCards.reduce((count, entry) => (entry.id === currentCard.id ? count + 1 : count), 0);
+    if (sessionMode === 'practice') {
+      return { again: shown < 2 };
+    }
+    if (!updatesSchedule(sessionMode)) return undefined;
+    return previewSessionRequeue(currentCard.scheduling, previewNow, scheduling, shown);
+  }, [activeCards, currentCard, previewNow, scheduling, sessionMode]);
 
   const loadSeq = useRef(0);
 
@@ -941,6 +954,7 @@ export default function CardsScreen() {
                 skill={skill}
                 allowHints={sessionMode !== 'exam'}
                 intervals={updatesSchedule(sessionMode) ? currentIntervals : undefined}
+                returnsInSession={currentReturns}
                 revealed={revealed}
                 onReveal={() => setRevealed(true)}
                 onRate={rate}
