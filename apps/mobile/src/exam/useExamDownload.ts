@@ -6,6 +6,9 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 type Downloader = (url: string) => Promise<string>;
 
+/** Descargas simultáneas: bastantes para no esperar, pocas para no ahogar la red. */
+export const PARALLEL_DOWNLOADS = 3;
+
 async function downloadToDocuments(url: string): Promise<string> {
   const { Directory, File, Paths } = require('expo-file-system') as typeof import('expo-file-system');
   const dir = new Directory(Paths.document, 'exam-media');
@@ -27,19 +30,23 @@ export function useExamDownload(urls: string[] | null, { download = downloadToDo
     if (!urls) return;
     let cancelled = false;
     setFailed(false);
-    (async () => {
-      for (const url of urls) {
-        if (cancelled) return;
-        if (localRef.current[url]) continue;
+    // Varias a la vez: de una en una, un simulacro con 40 ficheros se hacía
+    // eterno. Si una falla, no se piden más y se ofrece reintentar.
+    const pending = urls.filter(url => !localRef.current[url]);
+    let stopped = false;
+    const worker = async () => {
+      while (!cancelled && !stopped && pending.length > 0) {
+        const url = pending.shift()!;
         try {
           const uri = await download(url);
           if (!cancelled) setLocal(previous => ({ ...previous, [url]: uri }));
         } catch {
+          stopped = true;
           if (!cancelled) setFailed(true);
-          return;
         }
       }
-    })();
+    };
+    void Promise.all(Array.from({ length: Math.min(PARALLEL_DOWNLOADS, pending.length) }, worker));
     return () => {
       cancelled = true;
     };
@@ -52,6 +59,8 @@ export function useExamDownload(urls: string[] | null, { download = downloadToDo
   const progress = total === 0 ? (urls ? 1 : 0) : done / total;
 
   return {
+    done,
+    total,
     progress,
     ready: urls !== null && done === total,
     failed,

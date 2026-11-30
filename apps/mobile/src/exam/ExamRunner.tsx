@@ -6,7 +6,8 @@
 // Quien acaba antes puede cerrar la hoja de respuestas, 阅读 o 书写 (como en el examen por
 // ordenador); 听力 no, porque va al ritmo del audio. El tiempo sobrante no pasa a la siguiente.
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Alert, AppState, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, AppState, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { answersByIndex, type ExamAttempt, type ServedExamForm } from '@hanyu/data';
 import { getData } from '../lib/data';
@@ -282,7 +283,16 @@ export function ExamRunner({ formCode, level }: { formCode: string | null; level
     });
   }, [form]);
 
-  if (phase === 'loading') return <Screen><Text style={{ color: colors.textMuted }}>Cargando el simulacro…</Text></Screen>;
+  if (phase === 'loading') {
+    return (
+      <Screen scroll={false}>
+        <View style={styles.center}>
+          <ActivityIndicator color={colors.vermilion} />
+          <Text style={{ color: colors.textMuted }}>Preparando el simulacro…</Text>
+        </View>
+      </Screen>
+    );
+  }
   const switchLevel = (next: number) => router.replace(`/exam/next?level=${next}`);
   if (phase === 'empty') {
     return (
@@ -314,13 +324,7 @@ export function ExamRunner({ formCode, level }: { formCode: string | null; level
           {form.repeated ? (
             <Text style={{ color: colors.textMuted }}>Ya hiciste esta forma: el resultado no contará como estimación de nivel.</Text>
           ) : null}
-          <Text style={{ color: colors.text }}>Descarga: {Math.round(download.progress * 100)} %</Text>
-          {download.failed ? (
-            <>
-              <Text style={{ color: colors.vermilion }}>La descarga no ha terminado. Sin ella no se puede empezar.</Text>
-              <Button label="Reintentar descarga" variant="outline" onPress={download.retry} />
-            </>
-          ) : null}
+          <DownloadCard download={download} />
           {saved ? (
             <>
               <Text style={{ color: colors.text }}>
@@ -426,7 +430,62 @@ export function ExamRunner({ formCode, level }: { formCode: string | null; level
   );
 }
 
+/**
+ * El audio y las imágenes se bajan antes de empezar: sin ellos no se puede.
+ * Barra, cuántos van y, si falla, por qué y cómo seguir.
+ */
+function DownloadCard({ download }: { download: ReturnType<typeof useExamDownload> }) {
+  const { colors } = useTheme();
+  const percent = Math.round(download.progress * 100);
+  const title = download.ready
+    ? 'Listo para empezar'
+    : download.failed ? 'La descarga se ha cortado' : 'Descargando el audio y las imágenes';
+  return (
+    <View
+      style={[styles.download, { borderColor: download.failed ? colors.vermilion : colors.border, backgroundColor: colors.surface }]}
+      accessibilityLabel={`${title}. ${download.done} de ${download.total} ficheros`}
+    >
+      <View style={styles.downloadHead}>
+        {download.ready ? (
+          <Ionicons name="checkmark-circle" size={20} color={colors.success} />
+        ) : download.failed ? (
+          <Ionicons name="alert-circle" size={20} color={colors.vermilion} />
+        ) : (
+          <ActivityIndicator size="small" color={colors.vermilion} />
+        )}
+        <Text style={[styles.downloadTitle, { color: colors.text }]}>{title}</Text>
+      </View>
+      {download.ready ? null : (
+        <>
+          <View
+            style={[styles.downloadTrack, { backgroundColor: colors.border }]}
+            accessibilityRole="progressbar"
+            accessibilityValue={{ min: 0, max: 100, now: percent }}
+          >
+            <View style={[styles.downloadFill, { width: `${percent}%`, backgroundColor: download.failed ? colors.vermilion : colors.success }]} />
+          </View>
+          <Text style={{ color: colors.textMuted }}>
+            {`${download.done} de ${download.total} ficheros · ${percent} %`}
+          </Text>
+        </>
+      )}
+      {download.failed ? (
+        <>
+          <Text style={{ color: colors.text }}>Sin el audio completo no se puede empezar: comprueba la conexión.</Text>
+          <Button label="Reintentar la descarga" variant="outline" onPress={download.retry} />
+        </>
+      ) : null}
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
+  center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12 },
+  download: { borderWidth: 1, borderRadius: 16, padding: 16, gap: 10 },
+  downloadHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  downloadTitle: { fontSize: 16, fontWeight: '700' },
+  downloadTrack: { height: 8, borderRadius: 999, overflow: 'hidden' },
+  downloadFill: { height: '100%', borderRadius: 999 },
   gap: { gap: 16 },
   topLink: { alignSelf: 'flex-start', paddingVertical: 4 },
   topLinkText: { fontSize: 16, fontWeight: '700' },
