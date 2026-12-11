@@ -39,6 +39,15 @@ export function daysBetween(from: Date, isoDate: string): number | null {
   return Math.round((target - start) / DAY_MS);
 }
 
+/** «Quedan 9 días para tu examen de HSK 2.», o null si no hay examen por delante. */
+export function examCountdownText(examDays: number | null, examLevel?: number | null): string | null {
+  if (examDays === null || examDays < 0) return null;
+  const exam = examLevel ? `tu examen de HSK ${examLevel}` : 'tu examen';
+  if (examDays === 0) return `Hoy es ${exam}. ¡Suerte!`;
+  if (examDays === 1) return `Mañana es ${exam}.`;
+  return `Quedan ${examDays} días para ${exam}.`;
+}
+
 function plural(count: number, one: string, many: string): string {
   return `${count} ${count === 1 ? one : many}`;
 }
@@ -60,12 +69,8 @@ export function reminderText(
   }
 
   const examDays = context.examDate ? daysBetween(date, context.examDate) : null;
-  if (examDays !== null && examDays >= 0) {
-    const exam = context.examLevel ? `tu examen de HSK ${context.examLevel}` : 'tu examen';
-    if (examDays === 0) lines.push(`Hoy es ${exam}. ¡Suerte!`);
-    else if (examDays === 1) lines.push(`Mañana es ${exam}.`);
-    else lines.push(`Quedan ${examDays} días para ${exam}.`);
-  }
+  const countdown = examCountdownText(examDays, context.examLevel);
+  if (countdown) lines.push(countdown);
 
   if (lines.length === 0) lines.push('Unos minutos bastan para seguir avanzando.');
 

@@ -24,6 +24,7 @@ import {
 import { LEVEL_UP_WORD_RATIO } from '@hanyu/domain';
 import { getData } from '../lib/data';
 import { syncReminders } from '../reminders/reminders';
+import { ExamCountdown } from '../today/ExamCountdown';
 import {
   clearReviewSession,
   loadReviewSession,
@@ -457,6 +458,7 @@ export default function TodayScreen() {
           >
             {dateLabel()}
           </Text>
+          <ExamCountdown refresh={today} />
         </View>
         {today ? (
           <Badge label={`HSK ${today.profile.current_level ?? 1}`} />
