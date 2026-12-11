@@ -15,7 +15,7 @@ export function PracticeHomeScreen() {
   const exam = (
     <HubTile
       icon="timer-outline"
-      title="Simulacro"
+      title="Simulacro HSK"
       description="El examen HSK 1, 2 o 3 entero con el formato 3.0, con tiempo"
       actionLabel="Hacer un simulacro"
       onPress={() => router.push('/exam/next')}

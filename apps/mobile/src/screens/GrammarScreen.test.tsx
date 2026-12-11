@@ -8,6 +8,7 @@ const mockGetGrammarStudyState = jest.fn();
 const mockMarkGrammarStudied = jest.fn();
 const mockGetGrammarReadings = jest.fn();
 const mockPush = jest.fn();
+const mockGetSettings = jest.fn();
 let mockParams: Record<string, string> = {};
 
 jest.mock('expo-router', () => ({
@@ -24,6 +25,7 @@ jest.mock('../lib/data', () => ({
       markGrammarStudied: (...args: unknown[]) => mockMarkGrammarStudied(...args),
       getGrammarReadings: (...args: unknown[]) => mockGetGrammarReadings(...args),
     },
+    settings: { getSettings: () => mockGetSettings() },
   }),
 }));
 
@@ -38,6 +40,31 @@ describe('Grammar screens', () => {
     mockGetGrammarStudyState.mockResolvedValue(false);
     mockGetGrammarReadings.mockReset();
     mockGetGrammarReadings.mockResolvedValue([]);
+    mockGetSettings.mockReset().mockResolvedValue(null);
+  });
+
+  // UX-08: la lista abría siempre en HSK 1, aunque se estudiara HSK 2 o 3.
+  it('la lista abre en el nivel de estudio', async () => {
+    mockGetSettings.mockResolvedValue({ current_level: 2 });
+    mockGetGrammar.mockResolvedValue([]);
+
+    const view = await render(<GrammarScreen />);
+
+    await waitFor(() => expect(mockGetGrammar).toHaveBeenLastCalledWith(2));
+    expect(view.getByRole('button', { name: 'HSK 2' })).toBeSelected();
+  });
+
+  it('si se elige otro nivel antes de que lleguen los ajustes, manda la elección', async () => {
+    let settle: (value: unknown) => void = () => {};
+    mockGetSettings.mockReturnValue(new Promise((resolve) => { settle = resolve; }));
+    mockGetGrammar.mockResolvedValue([]);
+
+    const view = await render(<GrammarScreen />);
+    await fireEvent.press(view.getByRole('button', { name: 'HSK 3' }));
+    settle({ current_level: 2 });
+
+    await waitFor(() => expect(mockGetGrammar).toHaveBeenLastCalledWith(3));
+    expect(view.getByRole('button', { name: 'HSK 3' })).toBeSelected();
   });
 
   it('filters grammar points and navigates with the selected level', async () => {

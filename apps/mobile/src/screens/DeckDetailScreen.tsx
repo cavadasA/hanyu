@@ -170,7 +170,7 @@ export function DeckDetailScreen() {
           <Button
             label="Repasar este mazo"
             variant="primary"
-            onPress={() => router.push('/cards?deckId=' + id)}
+            onPress={() => router.push({ pathname: '/cards', params: { deckId: id, deckName: deck.name } })}
           />
 
           {wordsToShow.length === 0 ? (

@@ -21,6 +21,7 @@ const mockLogTime = jest.fn();
 const mockGetDashboard = jest.fn();
 const mockRecordEvent = jest.fn();
 const mockPush = jest.fn();
+const mockSetParams = jest.fn();
 const mockPreviewIntervals = jest.fn((..._args: unknown[]) => ({
   again: 1,
   hard: 2,
@@ -81,7 +82,7 @@ jest.mock('expo-router', () => {
     useFocusEffect: (callback: () => void | (() => void)) => {
       React.useEffect(callback, [callback]);
     },
-    useRouter: () => ({ push: mockPush }),
+    useRouter: () => ({ push: mockPush, setParams: mockSetParams }),
     useLocalSearchParams: () => mockSearchParams,
   };
 });
@@ -148,6 +149,7 @@ describe('CardsScreen', () => {
     mockLogTime.mockReset();
     mockRecordEvent.mockReset();
     mockPush.mockReset();
+    mockSetParams.mockReset();
     mockPreviewIntervals.mockReset().mockReturnValue({ again: 1, hard: 2, good: 3, easy: 4 });
     mockRequestRetention = 0.9;
     mockSearchParams = { deckId: 'd1' };
@@ -589,7 +591,7 @@ describe('CardsScreen', () => {
     mockLoadQueue.mockResolvedValue([card('c1', '你好')]);
 
     await renderCards();
-    await fireEvent.press(screen.getByText('Examen'));
+    await fireEvent.press(screen.getByText('Con tiempo'));
     await fireEvent.press(screen.getByText('Empezar sesión'));
 
     expect(screen.queryByText('Ver una pista')).toBeNull();
@@ -599,7 +601,7 @@ describe('CardsScreen', () => {
     mockLoadQueue.mockResolvedValue([card('c1', '你好')]);
 
     await renderCards();
-    await fireEvent.press(screen.getByText('Examen'));
+    await fireEvent.press(screen.getByText('Con tiempo'));
     await fireEvent.press(screen.getByText('Empezar sesión'));
     await fireEvent.press(screen.getByText('Mostrar respuesta'));
     await fireEvent.press(screen.getByText('Bien'));
@@ -628,8 +630,8 @@ describe('CardsScreen', () => {
     expect(screen.getByText('Recordar: significado → escribe hanzi y pinyin')).toBeTruthy();
 
     // Change to Exam mode
-    await fireEvent.press(screen.getByText('Examen'));
-    expect(screen.getByText('Evaluación con tiempo y sin pistas para medir lo que recuerdas')).toBeTruthy();
+    await fireEvent.press(screen.getByText('Con tiempo'));
+    expect(screen.getByText('Tarjetas con tiempo y sin pistas para medir lo que recuerdas. No es el simulacro HSK: ese está en Práctica.')).toBeTruthy();
 
     // Change to Listening skill
     await fireEvent.press(screen.getByRole('button', { name: 'Escuchar' }));
@@ -873,6 +875,33 @@ describe('CardsScreen', () => {
 
       expect(alert).not.toHaveBeenCalled();
       expect(screen.getByText('Empezar sesión')).toBeTruthy();
+    });
+  });
+
+  // UX-05: «Repasar este mazo» filtraba la cola sin decirlo: el recuento parecía
+  // el del día y no había cómo quitar el filtro ni volver al mazo sin terminar.
+  describe('estudiar un mazo', () => {
+    it('dice qué mazo se estudia, deja pasar a todos y volver al mazo', async () => {
+      mockSearchParams = { deckId: 'd1', deckName: 'HSK 1' };
+      mockLoadQueue.mockResolvedValue([card('c1', '你好')]);
+
+      await renderCards();
+
+      expect(screen.getByText('Solo el mazo «HSK 1»')).toBeTruthy();
+      await fireEvent.press(screen.getByText('Todos los mazos'));
+      expect(mockSetParams).toHaveBeenCalledWith({ deckId: undefined, deckName: undefined });
+
+      await fireEvent.press(screen.getByText('Volver al mazo'));
+      expect(mockPush).toHaveBeenCalledWith('/library/decks/d1', { withAnchor: true });
+    });
+
+    it('sin mazo no enseña ningún filtro', async () => {
+      mockSearchParams = {};
+      mockLoadQueue.mockResolvedValue([card('c1', '你好')]);
+
+      await renderCards();
+
+      expect(screen.queryByText('Todos los mazos')).toBeNull();
     });
   });
 });

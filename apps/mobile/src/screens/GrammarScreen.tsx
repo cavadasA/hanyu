@@ -40,6 +40,22 @@ export function GrammarScreen() {
     void load(level);
   }, [level]);
 
+  // La lista abre en el nivel de estudio, como Lecturas; antes, siempre en HSK 1.
+  // Si se elige otro antes de que lleguen los ajustes, manda la elección.
+  const picked = useRef(false);
+  useEffect(() => {
+    let active = true;
+    void Promise.resolve(getData().settings?.getSettings?.())
+      .then((settings) => {
+        const current = (settings as { current_level?: number } | null)?.current_level;
+        if (active && !picked.current && LEVELS.includes(current as HskLevel)) setLevel(current as HskLevel);
+      })
+      .catch(() => undefined);
+    return () => {
+      active = false;
+    };
+  }, []);
+
   return (
     <Screen>
       <View>
@@ -54,7 +70,10 @@ export function GrammarScreen() {
             accessibilityRole="button"
             accessibilityLabel={`HSK ${value}`}
             accessibilityState={{ selected: level === value }}
-            onPress={() => setLevel(value)}
+            onPress={() => {
+              picked.current = true;
+              setLevel(value);
+            }}
             style={[
               styles.filter,
               {

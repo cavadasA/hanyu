@@ -20,7 +20,7 @@ describe('content tab navigation', () => {
     const buttons = practice.getAllByRole('button');
 
     expect(buttons[0].props.accessibilityLabel).toBe('Hacer un simulacro');
-    expect(practice.getByText('Simulacro')).toBeTruthy();
+    expect(practice.getByText('Simulacro HSK')).toBeTruthy();
     expect(practice.queryByText(/HSK 2/)).toBeNull();
     await fireEvent.press(practice.getByRole('button', { name: 'Hacer un simulacro' }));
     expect(mockPush).toHaveBeenLastCalledWith('/exam/next');

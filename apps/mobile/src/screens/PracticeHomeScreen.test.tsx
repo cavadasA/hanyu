@@ -9,7 +9,7 @@ jest.mock('../lib/data', () => ({
 
 jest.mock('expo-router', () => ({ useRouter: () => ({ push: jest.fn() }) }));
 
-const TITLES = /^(Simulacro|Ejercicios|Lecturas|Cuaderno de errores|Expresión)$/;
+const TITLES = /^(Simulacro HSK|Ejercicios|Lecturas|Cuaderno de errores|Expresión)$/;
 
 async function titles() {
   await act(async () => {
@@ -23,13 +23,13 @@ async function titles() {
 describe('PracticeHomeScreen', () => {
   it('con objetivo de examen, el simulacro va primero', async () => {
     mockGetSettings.mockResolvedValue({ goal: 'exam' });
-    expect((await titles())[0]).toBe('Simulacro');
+    expect((await titles())[0]).toBe('Simulacro HSK');
   });
 
   it('para quien sólo aprende, el simulacro va al final', async () => {
     mockGetSettings.mockResolvedValue({ goal: 'learn' });
     const order = await titles();
     expect(order[0]).toBe('Ejercicios');
-    expect(order[order.length - 1]).toBe('Simulacro');
+    expect(order[order.length - 1]).toBe('Simulacro HSK');
   });
 });

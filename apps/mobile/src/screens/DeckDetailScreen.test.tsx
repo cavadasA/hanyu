@@ -81,7 +81,8 @@ describe('DeckDetailScreen', () => {
 
     expect(screen.getByText('你好')).toBeTruthy();
     await fireEvent.press(screen.getByText('Repasar este mazo'));
-    expect(mockPush).toHaveBeenCalledWith('/cards?deckId=d1');
+    // UX-05: Repasos enseña el nombre del mazo que filtra la cola.
+    expect(mockPush).toHaveBeenCalledWith({ pathname: '/cards', params: { deckId: 'd1', deckName: deck.name } });
   });
 
   it('removes a word from the deck', async () => {

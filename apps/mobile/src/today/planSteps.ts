@@ -11,7 +11,7 @@ export const STEP_LABELS: Record<PlanStep['kind'], string> = {
   new_items: 'Palabras nuevas',
   reading: 'Lectura',
   exercises: 'Ejercicios',
-  exam: 'Simulacro',
+  exam: 'Simulacro HSK',
 };
 
 /**

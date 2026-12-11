@@ -131,13 +131,52 @@ describe('TodayScreen', () => {
     expect(screen.queryByText('Tienes un simulacro a medias')).toBeNull();
   });
 
-  it('«Ver analítica» abre Progreso dentro de Tú', async () => {
+  // UX-09: «Ver analítica» llevaba a la misma pantalla que «Tu progreso» en Tú.
+  it('«Ver progreso» abre Progreso dentro de Tú', async () => {
     mockGetToday.mockResolvedValue(payload);
     mockGetDashboard.mockResolvedValue(dashboard);
     await renderToday();
 
-    await fireEvent.press(screen.getByText('Ver analítica'));
+    await fireEvent.press(screen.getByText('Ver progreso'));
     expect(mockPush).toHaveBeenLastCalledWith('/you/progress', { withAnchor: true });
+  });
+
+  // UX-09: la primera acción quedaba debajo de la racha y de filas sin botón.
+  describe('siguiente paso', () => {
+    const steps = [
+      { kind: 'reviews', status: 'unavailable', payload: {} },
+      { kind: 'new_items', status: 'ready', payload: { count: 10, unit_title: '方位名词', unit_level: 1 } },
+      { kind: 'exercises', status: 'ready', payload: { completed: 0, target: 5 } },
+    ];
+
+    it('va arriba, antes de la racha y del plan, con su acción', async () => {
+      mockGetToday.mockResolvedValue({ ...payload, steps });
+      mockGetDashboard.mockResolvedValue(dashboard);
+      await renderToday();
+
+      const text = screen.getAllByText(/./).map((node) => String(node.props.children)).join('\n');
+      expect(text.indexOf('Siguiente paso')).toBeGreaterThan(-1);
+      expect(text.indexOf('Siguiente paso')).toBeLessThan(text.indexOf('de racha'));
+      expect(text.indexOf('Siguiente paso')).toBeLessThan(text.indexOf('Tu plan de hoy'));
+      // La acción está una sola vez: en el plan, ese paso ya no repite el botón.
+      expect(screen.getAllByText('Empezar a aprender')).toHaveLength(1);
+
+      await fireEvent.press(screen.getByText('Empezar a aprender'));
+      expect(mockPush).toHaveBeenLastCalledWith({ pathname: '/cards', params: { mode: 'learn', start: '1', at: expect.any(String) } });
+    });
+
+    it('con una sesión a medias, lo siguiente es retomarla y no se propone otro paso', async () => {
+      mockGetToday.mockResolvedValue({ ...payload, steps });
+      mockGetDashboard.mockResolvedValue(dashboard);
+      await saveReviewSession({
+        session_id: 's1', deck_id: null, card_ids: ['a', 'b'], index: 1, mode: 'learn', skill: 'recognition',
+        started_at: Date.now(), reviewed: 1, stats: { reviewed: 1, correct: 1, again: 0 },
+      });
+      await renderToday();
+
+      expect(screen.getByText('Continuar')).toBeTruthy();
+      expect(screen.queryByText('Siguiente paso')).toBeNull();
+    });
   });
 
   // Expresión no salía en Hoy: ahora es un bloque opcional, fuera de la racha.
@@ -417,7 +456,8 @@ describe('TodayScreen', () => {
 
   // P4: «Empezar examen» abría Repasos en modo Repasar; ahora el paso es el
   // simulacro, sin exigir fecha, y no se destaca como lo siguiente por hacer.
-  // Plan 15: se llama «Simulacro», sin nivel fijo, y sólo sale si el plan lo trae.
+  // Plan 15: sin nivel fijo, y sólo sale si el plan lo trae. UX-08: «Simulacro HSK»,
+  // para no confundirlo con el modo con tiempo de Repasos.
   it('el paso de examen abre el simulacro, con o sin fecha, sin destacarse', async () => {
     mockGetToday.mockResolvedValue({
       ...payload,
@@ -427,8 +467,8 @@ describe('TodayScreen', () => {
 
     await renderToday();
 
-    expect(screen.getByText('Simulacro')).toBeTruthy();
-    expect(screen.queryByText(/Simulacro HSK/)).toBeNull();
+    expect(screen.getByText('Simulacro HSK')).toBeTruthy();
+    expect(screen.queryByText(/Simulacro HSK \d/)).toBeNull();
     expect(screen.getByText('Cuando quieras: te dice dónde estás')).toBeTruthy();
     await fireEvent.press(screen.getByText('Hacer un simulacro'));
     expect(mockPush).toHaveBeenLastCalledWith('/exam/next');
@@ -467,7 +507,7 @@ describe('TodayScreen', () => {
 
     await renderToday();
 
-    expect(screen.queryByText('Simulacro')).toBeNull();
+    expect(screen.queryByText('Simulacro HSK')).toBeNull();
     expect(screen.queryByText('Hacer un simulacro')).toBeNull();
   });
 

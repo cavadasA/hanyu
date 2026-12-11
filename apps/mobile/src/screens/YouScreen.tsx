@@ -335,7 +335,7 @@ export default function YouScreen() {
           <View style={styles.panelSection}>
             <Text style={[styles.sectionTitle, { color: colors.vermilion }]}>TU OBJETIVO</Text>
             <OptionRow
-              label="Nivel actual"
+              label="Nivel de estudio"
               value={String(settings.current_level)}
               options={LEVELS}
               onChange={(level) => confirmLevel(Number(level))}
@@ -354,7 +354,7 @@ export default function YouScreen() {
               <>
                 <View style={[styles.divider, { backgroundColor: colors.border }]} />
                 <OptionRow
-                  label="Nivel del examen"
+                  label="Examen objetivo"
                   value={String(settings.exam_level ?? settings.current_level)}
                   options={LEVELS}
                   labels={EXAM_LEVEL_LABELS}
@@ -532,7 +532,7 @@ export default function YouScreen() {
 
       <View style={styles.progressLink}>
         <Text style={[styles.sectionTitle, { color: colors.vermilion }]}>PROGRESO</Text>
-        <Button label="Tu progreso" variant="outline" onPress={() => router.push('/you/progress')} />
+        <Button label="Ver progreso" variant="outline" onPress={() => router.push('/you/progress')} />
       </View>
 
       <View style={styles.actionRow}>

@@ -176,6 +176,16 @@ const START_LABELS: Record<PlanStep['kind'], string> = {
   exam: 'Hacer un simulacro',
 };
 
+/** Qué es cada paso, en una línea, para la tarjeta «Siguiente paso». El detalle
+ * (unidad, progreso) sigue en el plan, debajo. */
+const NEXT_STEP_HINTS: Record<string, string> = {
+  reviews: 'Las tarjetas que tocan hoy, unos minutos.',
+  relearning: 'Las palabras que se te escaparon, antes de que se olviden.',
+  new_items: 'Palabras nuevas con audio, pinyin y trazos.',
+  exercises: 'Una ronda corta de ejercicios de tu unidad.',
+  reading: 'Un texto graduado a tu nivel.',
+};
+
 function planStepTask(
   step: PlanStep,
   go: () => void,
@@ -431,6 +441,12 @@ export default function TodayScreen() {
 
   // El simulacro es opcional y dura casi una hora: nunca se destaca como lo siguiente.
   const nextPendingKey = tasks.find((task) => task.status === 'ready' && !task.done && task.key !== 'exam')?.key;
+  // UX-09: lo siguiente va arriba, antes de la racha y del plan. Un simulacro o una
+  // sesión de repaso a medias ya son lo siguiente (sus avisos van arriba): entonces
+  // no se propone otro paso que compita con ellos.
+  const nextTask = allDone || examInProgress || sessionSnapshot
+    ? undefined
+    : tasks.find((task) => task.key === nextPendingKey);
 
   return (
     <Screen
@@ -498,6 +514,15 @@ export default function TodayScreen() {
               void clearReviewSession().then(() => setSessionSnapshot(null));
             }}
           />
+
+          {nextTask ? (
+            <Card style={styles.nextStep}>
+              <Text style={[styles.nextStepLabel, { color: colors.vermilion }]}>Siguiente paso</Text>
+              <Text style={[styles.sectionTitle, { color: colors.text }]}>{nextTask.primary}</Text>
+              <Text style={[styles.taskSub, { color: colors.textMuted }]}>{NEXT_STEP_HINTS[nextTask.key] ?? ''}</Text>
+              <Button label={nextTask.cta ?? 'Empezar'} onPress={nextTask.go ?? (() => undefined)} />
+            </Card>
+          ) : null}
 
           <Reveal index={0}>
             <View style={[styles.hero, { backgroundColor: colors.vermilion }]}>
@@ -640,12 +665,15 @@ export default function TodayScreen() {
                             />
                           </View>
 
-                          <Button
-                            label={task.done ? 'Hecho' : task.cta ?? 'Empezar'}
-                            variant={task.done ? 'outline' : task.key === nextPendingKey ? 'primary' : 'outline'}
-                            onPress={task.go ?? (() => undefined)}
-                            disabled={task.done}
-                          />
+                          {/* El paso de «Siguiente paso» ya tiene su botón arriba. */}
+                          {task.key === nextTask?.key ? null : (
+                            <Button
+                              label={task.done ? 'Hecho' : task.cta ?? 'Empezar'}
+                              variant={task.done ? 'outline' : task.key === nextPendingKey ? 'primary' : 'outline'}
+                              onPress={task.go ?? (() => undefined)}
+                              disabled={task.done}
+                            />
+                          )}
                         </>
                       ) : null}
                     </View>
@@ -677,7 +705,7 @@ export default function TodayScreen() {
               <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
                 <Text style={[styles.sectionTitle, { color: colors.text }]}>Progreso real</Text>
                 <Button
-                  label="Ver analítica"
+                  label="Ver progreso"
                   variant="outline"
                   onPress={() => openInTab('/you/progress', router)}
                 />
@@ -760,6 +788,8 @@ const styles = StyleSheet.create({
   progressTrack: { height: 6, borderRadius: 999, overflow: 'hidden' },
   progressFill: { height: '100%', borderRadius: 999 },
 
+  nextStep: { gap: tokens.spacing.sm },
+  nextStepLabel: { fontSize: tokens.fontSize.xs, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 0.6 },
   completedCard: {
     paddingVertical: tokens.spacing.xl,
     gap: tokens.spacing.lg,

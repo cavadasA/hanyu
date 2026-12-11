@@ -62,7 +62,8 @@ const STUDY_MODES: StudyMode[] = ['learn', 'review', 'exam'];
 const STUDY_MODE_LABELS: Record<StudyMode, string> = {
   learn: 'Aprender',
   review: 'Repasar',
-  exam: 'Examen',
+  // «Examen» se confundía con el simulacro HSK de Práctica (UX-08).
+  exam: 'Con tiempo',
   practice: 'Práctica libre',
 };
 // Cuántas nuevas da «Aprender más» cuando ya se ha llegado al tope del día.
@@ -86,7 +87,7 @@ const SKILL_OPTIONS: SegmentedOption<ReviewSkill>[] = SKILLS.map((value) => ({
 const STUDY_MODE_DESCRIPTIONS: Record<StudyMode, string> = {
   learn: 'Presenta palabras nuevas con audio, pinyin y guía de trazos',
   review: 'Repasa lo pendiente con repetición espaciada (FSRS)',
-  exam: 'Evaluación con tiempo y sin pistas para medir lo que recuerdas',
+  exam: 'Tarjetas con tiempo y sin pistas para medir lo que recuerdas. No es el simulacro HSK: ese está en Práctica.',
   practice: 'Lo que ya has estudiado, sin cambiar tu calendario de repasos',
 };
 
@@ -116,8 +117,9 @@ export default function CardsScreen() {
   const { colors } = useTheme();
   const { service, ready, requestRetention, sync } = useOfflineReview();
   const router = useRouter();
-  const { deckId, mode: requestedMode, start, resume, at } = useLocalSearchParams<{
+  const { deckId, deckName, mode: requestedMode, start, resume, at } = useLocalSearchParams<{
     deckId?: string;
+    deckName?: string;
     mode?: string;
     start?: string;
     resume?: string;
@@ -884,6 +886,27 @@ export default function CardsScreen() {
           ) : null}
         </View>
 
+        {focusedDeckId ? (
+          // UX-05: la cola es la de un mazo, y no la del día; se dice antes de empezar.
+          <Card style={styles.deckScope}>
+            <Text style={[styles.deckScopeText, { color: colors.text }]}>
+              {deckName ? `Solo el mazo «${deckName}»` : 'Solo un mazo'}
+            </Text>
+            <View style={styles.deckScopeActions}>
+              <Button
+                label="Volver al mazo"
+                variant="outline"
+                onPress={() => openInTab(`/library/decks/${focusedDeckId}`, router)}
+              />
+              <Button
+                label="Todos los mazos"
+                variant="secondary"
+                onPress={() => router.setParams({ deckId: undefined, deckName: undefined })}
+              />
+            </View>
+          </Card>
+        ) : null}
+
         {error ? (
           <ErrorBanner message={error} onRetry={() => void load()} />
         ) : null}
@@ -1171,7 +1194,7 @@ function NothingQueued({
       <>
         <EmptyState
           title="Aún no hay tarjetas que evaluar"
-          body="El examen usa las palabras que ya has estudiado. Empieza por Aprender."
+          body="Este modo usa las palabras que ya has estudiado. Empieza por Aprender."
         />
         <Button label="Aprender palabras nuevas" variant="primary" onPress={onGoToLearn} disabled={loading} />
       </>
@@ -1190,6 +1213,9 @@ function NothingQueued({
 }
 
 const styles = StyleSheet.create({
+  deckScope: { gap: tokens.spacing.sm },
+  deckScopeText: { fontSize: tokens.fontSize.md, fontWeight: '700' },
+  deckScopeActions: { flexDirection: 'row', flexWrap: 'wrap', gap: tokens.spacing.sm },
   header: {
     flexDirection: 'row',
     alignItems: 'center',

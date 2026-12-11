@@ -130,9 +130,11 @@ describe('YouScreen', () => {
   });
 
   // Plan 16: sólo los niveles con contenido, y cambiar de nivel trae su mazo.
-  it('«Nivel actual» ofrece HSK 1, 2 y 3', async () => {
+  it('«Nivel de estudio» ofrece HSK 1, 2 y 3', async () => {
     mockGetSettings.mockResolvedValue(settings);
     await renderYou();
+    // UX-08: el nivel de estudio y el del examen se llaman distinto en todas partes.
+    expect(screen.getByText('Nivel de estudio')).toBeTruthy();
     expect(screen.getByRole('button', { name: '1' })).toBeTruthy();
     expect(screen.getByRole('button', { name: '3' })).toBeTruthy();
     expect(screen.queryByRole('button', { name: '4' })).toBeNull();
@@ -166,7 +168,7 @@ describe('YouScreen', () => {
       await renderYou();
       expect(screen.getByText('TU OBJETIVO')).toBeTruthy();
       expect(screen.getByRole('button', { name: 'Aprender' })).toBeTruthy();
-      expect(screen.queryByText('Nivel del examen')).toBeNull();
+      expect(screen.queryByText('Examen objetivo')).toBeNull();
       expect(screen.queryByLabelText('Fecha del examen')).toBeNull();
     });
 
@@ -204,7 +206,7 @@ describe('YouScreen', () => {
       await fireEvent.press(screen.getByRole('button', { name: 'Examen HSK' }));
 
       expect(mockUpdateSettings).toHaveBeenCalledWith({ goal: 'exam', exam_level: 2 });
-      expect(screen.getByText('Nivel del examen')).toBeTruthy();
+      expect(screen.getByText('Examen objetivo')).toBeTruthy();
       expect(screen.getByLabelText('Fecha del examen')).toBeTruthy();
     });
 
@@ -418,11 +420,12 @@ describe('YouScreen', () => {
   });
 
   // P3: Progreso no tenía pestaña ni botón de volver; ahora vive dentro de Tú.
-  it('«Tu progreso» abre Progreso dentro de Tú', async () => {
+  // UX-09: el mismo nombre que en Hoy.
+  it('«Ver progreso» abre Progreso dentro de Tú', async () => {
     mockGetSettings.mockResolvedValue(settings);
     await renderYou();
 
-    await fireEvent.press(screen.getByText('Tu progreso'));
+    await fireEvent.press(screen.getByText('Ver progreso'));
     expect(mockPush).toHaveBeenLastCalledWith('/you/progress');
   });
 
