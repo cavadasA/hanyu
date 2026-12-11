@@ -1,0 +1,111 @@
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { ToneDrillScreen } from './ToneDrillScreen';
+
+const mockGetSettings = jest.fn();
+const mockGetWords = jest.fn();
+const mockSpeak = jest.fn();
+const mockBack = jest.fn();
+
+jest.mock('../lib/data', () => ({
+  getData: () => ({
+    settings: { getSettings: (...args: unknown[]) => mockGetSettings(...args) },
+    words: { getWords: (...args: unknown[]) => mockGetWords(...args) },
+  }),
+}));
+
+jest.mock('../audio/useSpeech', () => ({
+  useSpeech: () => ({ speak: mockSpeak, stop: jest.fn() }),
+}));
+
+jest.mock('expo-router', () => ({
+  useRouter: () => ({ back: mockBack, canGoBack: () => true, replace: jest.fn() }),
+}));
+
+function word(id: number, hanzi: string, pinyin: string, meaning_es: string) {
+  return { id, hanzi, pinyin, meaning_es, meaning_en: '' };
+}
+
+async function renderDrill() {
+  await act(async () => {
+    render(<ToneDrillScreen />);
+  });
+}
+
+describe('ToneDrillScreen', () => {
+  beforeEach(() => {
+    mockGetSettings.mockReset().mockResolvedValue({ current_level: 2 });
+    mockSpeak.mockReset();
+    mockBack.mockReset();
+    // Sólo 茶 (2) y 地图 (4-2) sirven: 你好 es 3-3 y 爸爸 lleva tono neutro.
+    mockGetWords.mockReset().mockImplementation(({ page }: { page: number }) =>
+      Promise.resolve({
+        items:
+          page === 1
+            ? [word(1, '茶', 'chá', 'té'), word(2, '地图', 'dìtú', 'mapa'), word(3, '你好', 'nǐhǎo', 'hola'), word(4, '爸爸', 'bàba', 'papá')]
+            : [],
+      }),
+    );
+  });
+
+  it('pide palabras del nivel actual y del anterior', async () => {
+    await renderDrill();
+    await waitFor(() => expect(screen.getByText('¿Qué tono oyes?')).toBeTruthy());
+    const levels = mockGetWords.mock.calls.map(([params]) => params.level);
+    expect(new Set(levels)).toEqual(new Set([2, 1]));
+  });
+
+  it('hace sonar la palabra sin enseñarla y corrige el tono', async () => {
+    await renderDrill();
+    await waitFor(() => expect(screen.getByText('¿Qué tono oyes?')).toBeTruthy());
+    expect(mockSpeak).toHaveBeenCalledWith('茶', 0.7);
+    expect(screen.queryByText('茶')).toBeNull();
+
+    await fireEvent.press(screen.getByLabelText('3.er tono, baja'));
+    await fireEvent.press(screen.getByText('Comprobar'));
+
+    expect(screen.getByText('Era 2.º tono')).toBeTruthy();
+    expect(screen.getByText('茶')).toBeTruthy();
+    expect(screen.getByText('chá')).toBeTruthy();
+  });
+
+  it('en las parejas pide un tono por sílaba y al final dice qué se confunde', async () => {
+    await renderDrill();
+    await waitFor(() => expect(screen.getByText('¿Qué tono oyes?')).toBeTruthy());
+
+    await fireEvent.press(screen.getByLabelText('2.º tono, sube'));
+    await fireEvent.press(screen.getByText('Comprobar'));
+    expect(screen.getByText('¡Bien!')).toBeTruthy();
+    await fireEvent.press(screen.getByText('Siguiente'));
+
+    expect(screen.getByText('¿Qué tonos oyes? Uno por sílaba.')).toBeTruthy();
+    expect(mockSpeak).toHaveBeenLastCalledWith('地图', 0.7);
+    // Comprobar sigue desactivado hasta elegir las dos sílabas.
+    await fireEvent.press(screen.getByLabelText('4.º tono, cae, sílaba 1'));
+    await fireEvent.press(screen.getByText('Comprobar'));
+    expect(screen.queryByText('Ver resultado')).toBeNull();
+
+    await fireEvent.press(screen.getByLabelText('3.er tono, baja, sílaba 2'));
+    await fireEvent.press(screen.getByText('Comprobar'));
+    expect(screen.getByText('Era 4.º tono + 2.º tono')).toBeTruthy();
+    await fireEvent.press(screen.getByText('Ver resultado'));
+
+    expect(screen.getByText('1 de 2')).toBeTruthy();
+    expect(screen.getByText('Suena el 2.º tono y eliges el 3.er tono.')).toBeTruthy();
+    expect(screen.getByLabelText('2.º tono: 1 de 2')).toBeTruthy();
+  });
+
+  it('las sílabas de referencia suenan al tocarlas', async () => {
+    await renderDrill();
+    await waitFor(() => expect(screen.getByText('¿Qué tono oyes?')).toBeTruthy());
+    await fireEvent.press(screen.getByLabelText('Escuchar mǎ, 3.er tono'));
+    expect(mockSpeak).toHaveBeenLastCalledWith('马', 0.6);
+  });
+
+  it('sin palabras válidas lo dice en vez de quedarse en blanco', async () => {
+    mockGetWords.mockResolvedValue({ items: [word(3, '你好', 'nǐhǎo', 'hola')] });
+    await renderDrill();
+    await waitFor(() =>
+      expect(screen.getByText('No hay palabras para entrenar los tonos en tu nivel.')).toBeTruthy(),
+    );
+  });
+});

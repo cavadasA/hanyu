@@ -1,0 +1,448 @@
+import { useCallback, useEffect, useState } from 'react';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useRouter } from 'expo-router';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Ionicons } from '@expo/vector-icons';
+import { toUserMessage } from '@hanyu/data';
+import {
+  buildToneSession,
+  gradeTones,
+  summarizeToneSession,
+  TONES,
+  type Tone,
+  type ToneAnswer,
+  type ToneItem,
+  type ToneWord,
+} from '@hanyu/domain';
+import { useSpeech } from '../audio/useSpeech';
+import { getData } from '../lib/data';
+import { tokens } from '../theme/tokens';
+import { useTheme } from '../theme/ThemeProvider';
+import { Button } from '../ui/Button';
+import { ErrorBanner } from '../ui/ErrorBanner';
+
+export const TONE_ROUND_SIZE = 10;
+
+export const TONE_INFO: Record<Tone, { mark: string; ordinal: string; contour: string; tip: string }> = {
+  1: {
+    mark: 'ā',
+    ordinal: '1.er tono',
+    contour: 'alto y plano',
+    tip: 'El 1.er tono se queda arriba y no se mueve, como una nota sostenida.',
+  },
+  2: {
+    mark: 'á',
+    ordinal: '2.º tono',
+    contour: 'sube',
+    tip: 'El 2.º tono sube, como cuando preguntas «¿qué?» con sorpresa.',
+  },
+  3: {
+    mark: 'ǎ',
+    ordinal: '3.er tono',
+    contour: 'baja',
+    tip: 'El 3.er tono baja hasta el fondo de la voz; hablando rápido casi nunca vuelve a subir.',
+  },
+  4: {
+    mark: 'à',
+    ordinal: '4.º tono',
+    contour: 'cae',
+    tip: 'El 4.º tono cae rápido y con fuerza, como una orden: «¡ya!».',
+  },
+};
+
+/** 妈 麻 马 骂: la misma sílaba con los cuatro tonos, para oír la diferencia. */
+const REFERENCE: readonly { tone: Tone; hanzi: string; pinyin: string }[] = [
+  { tone: 1, hanzi: '妈', pinyin: 'mā' },
+  { tone: 2, hanzi: '麻', pinyin: 'má' },
+  { tone: 3, hanzi: '马', pinyin: 'mǎ' },
+  { tone: 4, hanzi: '骂', pinyin: 'mà' },
+];
+
+const OFFERED_LEVELS = [1, 2, 3];
+
+/** Palabras del nivel actual y del anterior, de las más frecuentes. */
+async function loadToneWords(): Promise<ToneWord[]> {
+  const data = getData();
+  const settings = await data.settings.getSettings().catch(() => null);
+  const raw = Number((settings as { current_level?: number } | null)?.current_level);
+  const level = OFFERED_LEVELS.includes(raw) ? raw : 1;
+  const levels = level > 1 ? [level, level - 1] : [level];
+  const pages = await Promise.all(
+    levels.flatMap((hsk) => [1, 2].map((page) => data.words.getWords({ level: hsk as 1 | 2 | 3, page, page_size: 50 }))),
+  );
+  return pages.flatMap((page) =>
+    (page.items ?? []).map((word) => ({
+      id: word.id,
+      hanzi: word.hanzi,
+      pinyin: word.pinyin,
+      meaning: word.meaning_es || word.meaning_en || '',
+    })),
+  );
+}
+
+type Phase = 'loading' | 'error' | 'empty' | 'question' | 'feedback' | 'done';
+
+export function ToneDrillScreen() {
+  const { colors } = useTheme();
+  const router = useRouter();
+  const insets = useSafeAreaInsets();
+  const { speak } = useSpeech();
+
+  const [phase, setPhase] = useState<Phase>('loading');
+  const [error, setError] = useState('');
+  const [items, setItems] = useState<ToneItem[]>([]);
+  const [index, setIndex] = useState(0);
+  const [picked, setPicked] = useState<(Tone | null)[]>([]);
+  const [answers, setAnswers] = useState<ToneAnswer[]>([]);
+
+  const item = items[index];
+
+  const start = useCallback(async () => {
+    setPhase('loading');
+    setError('');
+    try {
+      const session = buildToneSession(await loadToneWords(), { size: TONE_ROUND_SIZE });
+      setItems(session);
+      setIndex(0);
+      setAnswers([]);
+      setPicked(session[0] ? session[0].tones.map(() => null) : []);
+      setPhase(session.length ? 'question' : 'empty');
+    } catch (caught) {
+      setError(toUserMessage(caught));
+      setPhase('error');
+    }
+  }, []);
+
+  useEffect(() => {
+    void start();
+  }, [start]);
+
+  // Cada palabra suena sola al aparecer: el ejercicio es oír, no leer.
+  useEffect(() => {
+    if (phase === 'question' && item) void speak(item.hanzi, 0.7);
+  }, [phase, item, speak]);
+
+  function close() {
+    if (router.canGoBack()) router.back();
+    else router.replace('/practice');
+  }
+
+  function pick(slot: number, tone: Tone) {
+    setPicked((current) => current.map((value, i) => (i === slot ? tone : value)));
+  }
+
+  function check() {
+    if (!item || picked.some((tone) => tone === null)) return;
+    setAnswers((current) => [...current, { expected: item.tones, given: picked as Tone[] }]);
+    setPhase('feedback');
+  }
+
+  function next() {
+    const nextIndex = index + 1;
+    if (nextIndex >= items.length) {
+      setPhase('done');
+      return;
+    }
+    setIndex(nextIndex);
+    setPicked(items[nextIndex].tones.map(() => null));
+    setPhase('question');
+  }
+
+  const total = items.length;
+  const answered = answers.length;
+  const inRound = phase === 'question' || phase === 'feedback';
+  const last = answers[answers.length - 1];
+  const grade = phase === 'feedback' && item && last ? gradeTones(item.tones, last.given) : null;
+
+  return (
+    <View style={[styles.root, { backgroundColor: colors.bg, paddingTop: insets.top }]}>
+      <View style={styles.header}>
+        <Pressable accessibilityRole="button" accessibilityLabel="Cerrar el entrenador de tonos" hitSlop={12} onPress={close}>
+          <Ionicons name="close" size={26} color={colors.textMuted} />
+        </Pressable>
+        {inRound ? (
+          <>
+            <View
+              style={[styles.track, { backgroundColor: colors.border }]}
+              accessibilityRole="progressbar"
+              accessibilityValue={{ min: 0, max: total, now: answered }}
+            >
+              <View
+                style={[
+                  styles.fill,
+                  { backgroundColor: colors.vermilion, width: `${total ? Math.round((answered / total) * 100) : 0}%` },
+                ]}
+              />
+            </View>
+            <Text style={[styles.counter, { color: colors.textMuted }]}>{`${Math.min(index + 1, total)}/${total}`}</Text>
+          </>
+        ) : (
+          <Text style={[styles.title, { color: colors.text }]}>Tonos</Text>
+        )}
+      </View>
+
+      {phase === 'loading' ? (
+        <View style={styles.center}>
+          <ActivityIndicator color={colors.vermilion} />
+          <Text style={[styles.muted, { color: colors.textMuted }]}>Preparando la ronda…</Text>
+        </View>
+      ) : null}
+
+      {phase === 'error' ? (
+        <View style={styles.body}>
+          <ErrorBanner message={error} onRetry={() => void start()} />
+        </View>
+      ) : null}
+
+      {phase === 'empty' ? (
+        <View style={styles.center}>
+          <Text style={[styles.muted, { color: colors.textMuted }]}>No hay palabras para entrenar los tonos en tu nivel.</Text>
+          <Button label="Volver" variant="outline" onPress={close} />
+        </View>
+      ) : null}
+
+      {inRound && item ? (
+        <ScrollView contentContainerStyle={styles.body}>
+          <Reference speak={speak} />
+
+          <Text style={[styles.prompt, { color: colors.text }]}>
+            {item.tones.length === 1 ? '¿Qué tono oyes?' : '¿Qué tonos oyes? Uno por sílaba.'}
+          </Text>
+
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Escuchar otra vez"
+            onPress={() => void speak(item.hanzi, 0.7)}
+            style={[styles.listen, { backgroundColor: colors.vermilionSoft, borderColor: colors.vermilion }]}
+          >
+            <Ionicons name="volume-high" size={40} color={colors.vermilion} />
+            <Text style={[styles.listenLabel, { color: colors.vermilion }]}>Escuchar otra vez</Text>
+          </Pressable>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Escuchar despacio"
+            onPress={() => void speak(item.hanzi, 0.4)}
+            hitSlop={8}
+          >
+            <Text style={[styles.slow, { color: colors.textMuted }]}>Más despacio</Text>
+          </Pressable>
+
+          {item.tones.map((expected, slot) => (
+            <View key={slot} style={styles.slot}>
+              {item.tones.length > 1 ? (
+                <Text style={[styles.slotLabel, { color: colors.textMuted }]}>{`Sílaba ${slot + 1}`}</Text>
+              ) : null}
+              <View style={styles.toneRow}>
+                {TONES.map((tone) => {
+                  const selected = picked[slot] === tone;
+                  const reveal = phase === 'feedback';
+                  const isAnswer = reveal && tone === expected;
+                  const isWrongPick = reveal && selected && tone !== expected;
+                  const borderColor = isAnswer
+                    ? colors.success
+                    : isWrongPick
+                      ? colors.vermilion
+                      : selected
+                        ? colors.text
+                        : colors.border;
+                  const backgroundColor = isAnswer
+                    ? colors.successSoft
+                    : isWrongPick
+                      ? colors.vermilionSoft
+                      : selected
+                        ? colors.surface
+                        : colors.bg;
+                  return (
+                    <Pressable
+                      key={tone}
+                      accessibilityRole="button"
+                      accessibilityLabel={`${TONE_INFO[tone].ordinal}, ${TONE_INFO[tone].contour}${item.tones.length > 1 ? `, sílaba ${slot + 1}` : ''}`}
+                      accessibilityState={{ selected, disabled: reveal }}
+                      disabled={reveal}
+                      onPress={() => pick(slot, tone)}
+                      style={[styles.tone, { borderColor, backgroundColor, borderWidth: selected || isAnswer ? 2 : 1 }]}
+                    >
+                      <Text style={[styles.toneMark, { color: colors.text }]}>{TONE_INFO[tone].mark}</Text>
+                      <Text style={[styles.toneHint, { color: colors.textMuted }]}>{TONE_INFO[tone].contour}</Text>
+                    </Pressable>
+                  );
+                })}
+              </View>
+            </View>
+          ))}
+
+          {phase === 'question' ? (
+            <Button
+              label="Comprobar"
+              onPress={check}
+              disabled={picked.some((tone) => tone === null)}
+            />
+          ) : null}
+
+          {phase === 'feedback' && grade ? (
+            <View
+              style={[
+                styles.feedback,
+                {
+                  backgroundColor: grade.correct ? colors.successSoft : colors.vermilionSoft,
+                  borderColor: grade.correct ? colors.success : colors.vermilion,
+                },
+              ]}
+            >
+              <Text style={[styles.verdict, { color: grade.correct ? colors.success : colors.vermilion }]}>
+                {grade.correct ? '¡Bien!' : `Era ${item.tones.map((tone) => TONE_INFO[tone].ordinal).join(' + ')}`}
+              </Text>
+              <Text style={[styles.hanzi, { color: colors.text }]}>{item.hanzi}</Text>
+              <Text style={[styles.pinyin, { color: colors.text }]}>{item.pinyin}</Text>
+              {item.meaning ? <Text style={[styles.muted, { color: colors.textMuted }]}>{item.meaning}</Text> : null}
+              <Button label={index + 1 >= total ? 'Ver resultado' : 'Siguiente'} onPress={next} />
+            </View>
+          ) : null}
+        </ScrollView>
+      ) : null}
+
+      {phase === 'done' ? <ToneSummaryView answers={answers} onAgain={() => void start()} onClose={close} /> : null}
+    </View>
+  );
+}
+
+function Reference({ speak }: { speak: (text: string, rate?: number) => Promise<void> | void }) {
+  const { colors } = useTheme();
+  return (
+    <View style={styles.reference}>
+      {REFERENCE.map((entry) => (
+        <Pressable
+          key={entry.tone}
+          accessibilityRole="button"
+          accessibilityLabel={`Escuchar ${entry.pinyin}, ${TONE_INFO[entry.tone].ordinal}`}
+          onPress={() => void speak(entry.hanzi, 0.6)}
+          style={[styles.referenceChip, { borderColor: colors.border, backgroundColor: colors.surface }]}
+        >
+          <Text style={[styles.referenceText, { color: colors.text }]}>{entry.pinyin}</Text>
+        </Pressable>
+      ))}
+    </View>
+  );
+}
+
+function ToneSummaryView({
+  answers,
+  onAgain,
+  onClose,
+}: {
+  answers: ToneAnswer[];
+  onAgain: () => void;
+  onClose: () => void;
+}) {
+  const { colors } = useTheme();
+  const summary = summarizeToneSession(answers);
+  const top = summary.confusions[0];
+
+  return (
+    <ScrollView contentContainerStyle={styles.body}>
+      <Text style={[styles.score, { color: colors.text }]}>{`${summary.correct} de ${summary.total}`}</Text>
+      <Text style={[styles.muted, { color: colors.textMuted }]}>palabras con todos los tonos bien</Text>
+
+      <View style={[styles.card, { borderColor: colors.border, backgroundColor: colors.surface }]}>
+        {TONES.map((tone) => {
+          const { right, total } = summary.byTone[tone];
+          const width = total ? Math.round((right / total) * 100) : 0;
+          return (
+            <View key={tone} style={styles.barRow} accessibilityLabel={`${TONE_INFO[tone].ordinal}: ${right} de ${total}`}>
+              <Text style={[styles.barLabel, { color: colors.text }]}>{TONE_INFO[tone].ordinal}</Text>
+              <View style={[styles.barTrack, { backgroundColor: colors.border }]}>
+                <View
+                  style={[
+                    styles.fill,
+                    { width: `${width}%`, backgroundColor: width === 100 ? colors.success : colors.vermilion },
+                  ]}
+                />
+              </View>
+              <Text style={[styles.barValue, { color: colors.textMuted }]}>{total ? `${right}/${total}` : '—'}</Text>
+            </View>
+          );
+        })}
+      </View>
+
+      {top ? (
+        <View style={[styles.card, { borderColor: colors.border, backgroundColor: colors.surface }]}>
+          <Text style={[styles.cardTitle, { color: colors.text }]}>Lo que más confundes</Text>
+          <Text style={[styles.cardText, { color: colors.text }]}>
+            {`Suena el ${TONE_INFO[top.heard].ordinal} y eliges el ${TONE_INFO[top.chose].ordinal}`}
+            {top.count > 1 ? ` (${top.count} veces).` : '.'}
+          </Text>
+          {summary.weakest ? (
+            <Text style={[styles.cardText, { color: colors.textMuted }]}>{TONE_INFO[summary.weakest].tip}</Text>
+          ) : null}
+        </View>
+      ) : (
+        <Text style={[styles.cardText, { color: colors.success }]}>Ningún tono confundido en esta ronda.</Text>
+      )}
+
+      <Button label="Otra ronda" onPress={onAgain} />
+      <Button label="Volver a Práctica" variant="outline" onPress={onClose} />
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  root: { flex: 1 },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: tokens.spacing.md,
+    paddingHorizontal: tokens.spacing.lg,
+    paddingVertical: tokens.spacing.md,
+  },
+  title: { fontSize: tokens.fontSize.lg, fontWeight: '700' },
+  track: { flex: 1, height: 8, borderRadius: tokens.radius.pill, overflow: 'hidden' },
+  fill: { height: '100%', borderRadius: tokens.radius.pill },
+  counter: { fontSize: tokens.fontSize.sm, fontWeight: '700', minWidth: 40, textAlign: 'right' },
+  center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: tokens.spacing.md, padding: tokens.spacing.lg },
+  muted: { fontSize: tokens.fontSize.sm, textAlign: 'center' },
+  body: { padding: tokens.spacing.lg, gap: tokens.spacing.md },
+  reference: { flexDirection: 'row', justifyContent: 'center', gap: tokens.spacing.sm },
+  referenceChip: {
+    borderWidth: 1,
+    borderRadius: tokens.radius.pill,
+    paddingHorizontal: tokens.spacing.md,
+    paddingVertical: tokens.spacing.xs,
+  },
+  referenceText: { fontSize: tokens.fontSize.md },
+  prompt: { fontSize: tokens.fontSize.lg, fontWeight: '700', textAlign: 'center', marginTop: tokens.spacing.sm },
+  listen: {
+    alignSelf: 'center',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: tokens.spacing.xs,
+    width: 150,
+    height: 150,
+    borderRadius: 75,
+    borderWidth: 2,
+  },
+  listenLabel: { fontSize: tokens.fontSize.xs, fontWeight: '700' },
+  slow: { fontSize: tokens.fontSize.sm, textAlign: 'center', textDecorationLine: 'underline' },
+  slot: { gap: tokens.spacing.xs },
+  slotLabel: { fontSize: tokens.fontSize.xs, fontWeight: '700', textTransform: 'uppercase' },
+  toneRow: { flexDirection: 'row', gap: tokens.spacing.sm },
+  tone: {
+    flex: 1,
+    alignItems: 'center',
+    paddingVertical: tokens.spacing.md,
+    borderRadius: tokens.radius.md,
+  },
+  toneMark: { fontSize: tokens.fontSize.xl, fontWeight: '600' },
+  toneHint: { fontSize: tokens.fontSize.xs },
+  feedback: { borderWidth: 1, borderRadius: tokens.radius.lg, padding: tokens.spacing.lg, gap: tokens.spacing.sm, alignItems: 'center' },
+  verdict: { fontSize: tokens.fontSize.lg, fontWeight: '700' },
+  hanzi: { fontSize: tokens.fontSize.hanzi },
+  pinyin: { fontSize: tokens.fontSize.lg },
+  score: { fontSize: 48, fontWeight: '800', textAlign: 'center', marginTop: tokens.spacing.lg },
+  card: { borderWidth: 1, borderRadius: tokens.radius.lg, padding: tokens.spacing.lg, gap: tokens.spacing.sm },
+  cardTitle: { fontSize: tokens.fontSize.md, fontWeight: '700' },
+  cardText: { fontSize: tokens.fontSize.md, lineHeight: 22 },
+  barRow: { flexDirection: 'row', alignItems: 'center', gap: tokens.spacing.sm },
+  barLabel: { width: 72, fontSize: tokens.fontSize.sm },
+  barTrack: { flex: 1, height: 8, borderRadius: tokens.radius.pill, overflow: 'hidden' },
+  barValue: { width: 40, textAlign: 'right', fontSize: tokens.fontSize.sm },
+});

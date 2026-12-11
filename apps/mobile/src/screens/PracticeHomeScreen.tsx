@@ -58,6 +58,14 @@ export function PracticeHomeScreen() {
       />
 
       <HubTile
+        icon="musical-notes-outline"
+        title="Tonos"
+        description="Escucha una palabra y di qué tonos tiene; al final, qué tonos confundes"
+        actionLabel="Entrenar los tonos"
+        onPress={() => router.push('/practice/tones')}
+      />
+
+      <HubTile
         icon="mic-outline"
         title="Expresión"
         description="Escribir caracteres, pronunciar y responder en situaciones"
