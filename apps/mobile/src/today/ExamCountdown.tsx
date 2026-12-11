@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { StyleSheet, Text } from 'react-native';
+import { Pressable, StyleSheet, Text } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { getData } from '../lib/data';
 import { daysBetween, examCountdownText } from '../reminders/plan';
 import { tokens } from '../theme/tokens';
@@ -9,8 +10,9 @@ import { useTheme } from '../theme/ThemeProvider';
  * Bajo la fecha de Hoy, para quien estudia para el examen: cuántos días quedan.
  * La fecha la pone la persona en Tú → Plan de estudio; sin examen, no se ve nada.
  * `refresh` cambia cada vez que Hoy recarga, para releer el objetivo al volver de Tú.
+ * Con `onPress` es un enlace (en Hoy, al plan de estudio, donde se cambia la fecha).
  */
-export function ExamCountdown({ now, refresh }: { now?: Date; refresh?: unknown } = {}) {
+export function ExamCountdown({ now, refresh, onPress }: { now?: Date; refresh?: unknown; onPress?: () => void } = {}) {
   const { colors } = useTheme();
   const [text, setText] = useState<string | null>(null);
 
@@ -36,7 +38,22 @@ export function ExamCountdown({ now, refresh }: { now?: Date; refresh?: unknown 
   }, [now, refresh]);
 
   if (!text) return null;
-  return <Text style={[styles.line, { color: colors.vermilion }]}>{text}</Text>;
+  if (!onPress) return <Text style={[styles.line, { color: colors.vermilion }]}>{text}</Text>;
+  // La flecha va dentro del texto: así fluye con él y no le quita ancho.
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`${text} Abrir el plan de estudio`}
+      hitSlop={6}
+      onPress={onPress}
+      style={({ pressed }) => (pressed ? { opacity: 0.6 } : null)}
+    >
+      <Text style={[styles.line, { color: colors.vermilion }]}>
+        {`${text} `}
+        <Ionicons name="chevron-forward" size={13} color={colors.vermilion} />
+      </Text>
+    </Pressable>
+  );
 }
 
 const styles = StyleSheet.create({

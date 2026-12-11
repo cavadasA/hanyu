@@ -35,7 +35,6 @@ import { useOfflineReview } from '../offline/OfflineReviewProvider';
 import { tokens } from '../theme/tokens';
 import { useTheme } from '../theme/ThemeProvider';
 import { ActiveSessionBanner } from '../ui/ActiveSessionBanner';
-import { Badge } from '../ui/Badge';
 import { Button } from '../ui/Button';
 import { Card } from '../ui/Card';
 import { ErrorBanner } from '../ui/ErrorBanner';
@@ -460,30 +459,41 @@ export default function TodayScreen() {
         />
       }
     >
-      <View style={styles.header}>
-        <View style={styles.headerText}>
-          {/* En español la fecha es larga («Miércoles, 30 de septiembre»): encoge en vez de empujar la etiqueta de nivel fuera de la pantalla. */}
-          <Text
-            style={[styles.heading, { color: colors.text }]}
-            numberOfLines={1}
-            adjustsFontSizeToFit
-            minimumFontScale={0.7}
-          >
-            {dateLabel()}
-          </Text>
-          <ExamCountdown refresh={today} />
+      <View style={styles.headerBlock}>
+        <View style={styles.header}>
+          <View style={styles.headerText}>
+            {/* En español la fecha es larga («Miércoles, 30 de septiembre»): encoge en vez de empujar la etiqueta de nivel fuera de la pantalla. */}
+            <Text
+              style={[styles.heading, { color: colors.text }]}
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              minimumFontScale={0.7}
+            >
+              {dateLabel()}
+            </Text>
+          </View>
+          {today ? (
+            // El nivel y la fecha del examen se cambian en el plan de estudio.
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={`Plan de estudio: HSK ${today.profile.current_level ?? 1}`}
+              hitSlop={8}
+              onPress={() => openInTab('/you/plan', router)}
+              style={({ pressed }) => [
+                styles.levelLink,
+                { borderColor: colors.vermilion + '55', backgroundColor: colors.vermilion + '12' },
+                pressed ? { opacity: 0.6 } : null,
+              ]}
+            >
+              <Text style={[styles.levelLinkLabel, { color: colors.vermilion }]}>
+                {`HSK ${today.profile.current_level ?? 1}`}
+              </Text>
+              <Ionicons testID="level-link-chevron" name="chevron-forward" size={14} color={colors.vermilion} />
+            </Pressable>
+          ) : null}
         </View>
-        {today ? (
-          // El nivel y la fecha del examen se cambian en el plan de estudio.
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={`Plan de estudio: HSK ${today.profile.current_level ?? 1}`}
-            hitSlop={8}
-            onPress={() => openInTab('/you/plan', router)}
-          >
-            <Badge label={`HSK ${today.profile.current_level ?? 1}`} />
-          </Pressable>
-        ) : null}
+        {/* A todo el ancho, bajo la fecha y el nivel: al lado de la etiqueta no cabía en una línea. */}
+        <ExamCountdown refresh={today} onPress={() => openInTab('/you/plan', router)} />
       </View>
 
       {error ? <ErrorBanner message={error} onRetry={load} /> : null}
@@ -745,7 +755,19 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     gap: tokens.spacing.md,
   },
+  headerBlock: { gap: tokens.spacing.xs },
   headerText: { flex: 1, gap: tokens.spacing.xs },
+  levelLink: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 2,
+    borderWidth: 1,
+    borderRadius: tokens.radius.pill,
+    paddingVertical: tokens.spacing.xs,
+    paddingLeft: tokens.spacing.md,
+    paddingRight: tokens.spacing.sm,
+  },
+  levelLinkLabel: { fontSize: tokens.fontSize.xs, fontWeight: '700' },
   heading: { fontSize: tokens.fontSize.xl, fontWeight: '700' },
 
   hero: {

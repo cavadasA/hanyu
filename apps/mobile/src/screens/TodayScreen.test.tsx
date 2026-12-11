@@ -8,6 +8,7 @@ const mockGetToday = jest.fn();
 const mockAcknowledgeLevelUp = jest.fn();
 const mockGetDashboard = jest.fn();
 const mockPush = jest.fn();
+const mockGetSettings = jest.fn();
 // El último callback de foco, para simular que se vuelve a Hoy desde otra pestaña.
 const mockFocus: { current: null | (() => void | (() => void)) } = { current: null };
 
@@ -16,6 +17,7 @@ jest.mock('../lib/data', () => ({
     today: { getToday: () => mockGetToday() },
     stats: { getDashboard: () => mockGetDashboard() },
     level: { acknowledgeLevelUp: () => mockAcknowledgeLevelUp() },
+    settings: { getSettings: () => mockGetSettings() },
   }),
 }));
 
@@ -72,6 +74,7 @@ describe('TodayScreen', () => {
     mockGetToday.mockReset();
     mockGetDashboard.mockReset();
     mockPush.mockReset();
+    mockGetSettings.mockReset().mockResolvedValue({ goal: 'learn' });
     await clearReviewSession();
     await clearAllExamProgress();
   });
@@ -148,6 +151,24 @@ describe('TodayScreen', () => {
     await renderToday();
 
     await fireEvent.press(screen.getByRole('button', { name: /Plan de estudio/ }));
+    expect(mockPush).toHaveBeenLastCalledWith('/you/plan', { withAnchor: true });
+  });
+
+  // La etiqueta parecía un rótulo: ahora lleva una flecha y la cuenta atrás también abre el plan.
+  it('la etiqueta de nivel se ve como un enlace', async () => {
+    mockGetToday.mockResolvedValue(payload);
+    mockGetDashboard.mockResolvedValue(dashboard);
+    await renderToday();
+    expect(screen.getByTestId('level-link-chevron')).toBeTruthy();
+  });
+
+  it('la cuenta atrás del examen abre el plan de estudio', async () => {
+    mockGetToday.mockResolvedValue(payload);
+    mockGetDashboard.mockResolvedValue(dashboard);
+    mockGetSettings.mockResolvedValue({ goal: 'exam', exam_level: 2, exam_date: '2099-01-01' });
+    await renderToday();
+
+    await fireEvent.press(screen.getByRole('button', { name: /para tu examen de HSK 2/ }));
     expect(mockPush).toHaveBeenLastCalledWith('/you/plan', { withAnchor: true });
   });
 

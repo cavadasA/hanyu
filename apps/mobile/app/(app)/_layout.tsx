@@ -5,6 +5,7 @@ import { useSession } from '../../src/session/SessionProvider';
 import { entryRedirect } from '../../src/onboarding/entry';
 import { tokens } from '../../src/theme/tokens';
 import { useTheme } from '../../src/theme/ThemeProvider';
+import { tabStackOptions } from '../../src/navigation/tabStacks';
 
 type IconName = keyof typeof Ionicons.glyphMap;
 
@@ -76,6 +77,7 @@ export default function AppLayout() {
           name={name}
           options={{
             title: title(name),
+            ...tabStackOptions(name),
             tabBarIcon: ({ focused, color, size }) => (
               <Ionicons
                 name={focused ? ICONS[name].active : ICONS[name].inactive}
