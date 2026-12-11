@@ -10,10 +10,14 @@ const WEEKS = 12;
 const DAY_LABELS = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
 const OPACITY: Record<ActivityLevel, number> = { 0: 0, 1: 0.3, 2: 0.55, 3: 0.8, 4: 1 };
 
-/** AAAA-MM-DD del día local (el mismo día que usa el dashboard). */
-export function localDate(now: Date = new Date()): string {
-  const pad = (value: number) => String(value).padStart(2, '0');
-  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+/**
+ * AAAA-MM-DD del día con que el servidor guarda la actividad: `user_stats.date`
+ * se escribe en UTC, así que «hoy» también se cuenta en UTC. Con el día local,
+ * entre medianoche y la 1:00 (o las 2:00 en verano) en España la casilla de hoy
+ * salía vacía y la actividad caía en la de ayer.
+ */
+export function statsDate(now: Date = new Date()): string {
+  return now.toISOString().slice(0, 10);
 }
 
 function plural(count: number, one: string, many: string): string {
@@ -52,7 +56,7 @@ export function ActivityCard({ now }: { now?: Date } = {}) {
 
   if (!days) return null;
 
-  const grid = activityGrid(days, localDate(now), WEEKS);
+  const grid = activityGrid(days, statsDate(now), WEEKS);
 
   return (
     <Card style={styles.card}>

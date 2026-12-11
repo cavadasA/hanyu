@@ -1,5 +1,5 @@
 import { act, render, screen, waitFor } from '@testing-library/react-native';
-import { ActivityCard, localDate } from './ActivityCard';
+import { ActivityCard, statsDate } from './ActivityCard';
 
 const mockGetDashboard = jest.fn();
 
@@ -19,8 +19,9 @@ async function renderCard() {
 describe('ActivityCard', () => {
   beforeEach(() => mockGetDashboard.mockReset());
 
-  it('usa el día local', () => {
-    expect(localDate(new Date(2026, 0, 5, 23, 59))).toBe('2026-01-05');
+  it('cuenta los días en UTC, como los guarda el servidor', () => {
+    // En España ya es 6 de enero (00:59 o 01:59), pero el servidor aún apunta en el 5.
+    expect(statsDate(new Date(Date.UTC(2026, 0, 5, 23, 59)))).toBe('2026-01-05');
   });
 
   it('enseña las 12 semanas, los días con estudio y la semana frente a la anterior', async () => {
