@@ -5,6 +5,7 @@ import type {
   Coverage,
   Evaluation,
   EvaluationDetail,
+  ForecastDay,
   PlanStep,
   SchedulingPhase,
   SchedulingState,
@@ -15,6 +16,7 @@ export type {
   ExerciseSolution,
   Evaluation,
   EvaluationDetail,
+  ForecastDay,
   PlanStep,
   SchedulingPhase,
   SchedulingState,
@@ -476,6 +478,8 @@ export interface FlashcardStats {
   due: number;
   by_status: Partial<Record<CardStatus, number>>;
   by_level: Record<string, number>;
+  /** Repasos que vencen cada uno de los próximos 7 días (hoy incluye lo atrasado). */
+  forecast?: ForecastDay[];
 }
 
 export interface StreakPayload {

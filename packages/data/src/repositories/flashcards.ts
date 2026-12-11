@@ -1,5 +1,5 @@
 import type { HanyuClient } from '../client';
-import { cardPhase, emptyState, schedulingParams } from '@hanyu/domain';
+import { cardPhase, emptyState, reviewForecast, schedulingParams } from '@hanyu/domain';
 import type {
   RevertReviewResult,
   RevertOutcome,
@@ -466,12 +466,17 @@ export async function getFlashcardStats(client: HanyuClient) {
     }
   }
 
+  const scheduled = ((dueResult.data || []) as any[]).filter(
+    (row) => row.fsrs_state !== 'new' && row.next_review_at !== null,
+  );
   return {
     total: totalResult.count || 0,
-    due: ((dueResult.data || []) as any[]).filter(
-      (row) => row.fsrs_state !== 'new' && row.next_review_at !== null && row.next_review_at <= nowIso,
-    ).length,
+    due: scheduled.filter((row) => row.next_review_at <= nowIso).length,
     by_status: byStatus,
     by_level: byLevel,
+    forecast: reviewForecast(
+      scheduled.map((row) => String(row.next_review_at)),
+      now,
+    ),
   };
 }

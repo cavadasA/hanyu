@@ -39,3 +39,4 @@ export { orderCommunicativeTasks } from './expression/order-tasks';
 export { HINT_AFTER_MISTAKES, STROKE_TOLERANCE, quizHint, quizStroke, startWritingQuiz, strokeMatches, writingGrade, type QuizStep, type WritingQuizState } from './expression/stroke-quiz';
 export * from './tones/drill';
 export * from './analytics/activity';
+export * from './analytics/forecast';
