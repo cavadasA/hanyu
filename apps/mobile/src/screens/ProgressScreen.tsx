@@ -33,6 +33,7 @@ import { ExamReadinessCard } from '../exam/ExamReadinessCard';
 import { useExamAttemptsByLevel } from '../exam/useExamAttemptsByLevel';
 import { LevelProgressCard } from '../level/LevelProgressCard';
 import { ActivityCard } from '../progress/ActivityCard';
+import { ToneProgressCard } from '../tones/ToneProgressCard';
 import { getData } from '../lib/data';
 import { tokens } from '../theme/tokens';
 import { useTheme } from '../theme/ThemeProvider';
@@ -268,6 +269,7 @@ export function ProgressScreen({ underHeader = false }: { underHeader?: boolean 
         <ExamReadinessCard />
 
         <ActivityCard />
+        <ToneProgressCard />
 
         {/* BLOQUE 1: MEMORIA */}
         <Card style={styles.sectionCard}>

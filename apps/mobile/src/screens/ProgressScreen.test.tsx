@@ -8,6 +8,16 @@ const mockGetReport = jest.fn();
 const mockListExamAttempts = jest.fn(async (_level: number): Promise<unknown[]> => []);
 const mockGetOverview = jest.fn();
 
+jest.mock('expo-router', () => {
+  const React = jest.requireActual('react');
+  return {
+    useFocusEffect: (callback: () => void | (() => void)) => {
+      React.useEffect(callback, [callback]);
+    },
+    useRouter: () => ({ push: jest.fn() }),
+  };
+});
+
 jest.mock('../lib/data', () => ({
   getData: () => ({
     stats: {
