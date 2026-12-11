@@ -410,7 +410,7 @@ function ToneSummaryView({
       ) : null}
 
       <Button label="Otra ronda" onPress={onAgain} />
-      <Button label="Volver a Práctica" variant="outline" onPress={onClose} />
+      <Button label="Terminar" variant="outline" onPress={onClose} />
     </ScrollView>
   );
 }
