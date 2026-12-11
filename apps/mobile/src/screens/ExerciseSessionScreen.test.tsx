@@ -182,7 +182,9 @@ describe('ExerciseSessionScreen', () => {
     await waitFor(() => expect(screen.getByText('Ejercicios de hoy completados')).toBeTruthy());
     expect(screen.queryByText(/[Ss]imulacro/)).toBeNull();
     await fireEvent.press(screen.getByText('Seguir con: Lectura'));
-    expect(mockPush).toHaveBeenCalledWith({ pathname: '/reading/[id]', params: { id: 'casa-03' } });
+    // La lectura ocupa el sitio de la sesión: volver lleva a Hoy, no a la ronda acabada.
+    expect(mockReplace).toHaveBeenCalledWith({ pathname: '/reading/[id]', params: { id: 'casa-03' } });
+    expect(mockPush).not.toHaveBeenCalled();
   });
 
   it('con fallos ofrece repasarlos, y «Otra ronda» prepara una sesión nueva', async () => {
@@ -213,7 +215,7 @@ describe('ExerciseSessionScreen', () => {
     await fireEvent.press(await screen.findByText('Ver el resultado'));
 
     await fireEvent.press(screen.getByText('Volver a Hoy'));
-    expect(mockDismissTo).toHaveBeenCalledWith('/today');
+    expect(mockDismissTo.mock.calls.at(-1)?.[0]).toBe('/today');
   });
 
   // UX-03: con otro paso pendiente, «Volver a Hoy» deshacía el historial y, si se
@@ -231,7 +233,7 @@ describe('ExerciseSessionScreen', () => {
     await fireEvent.press(await screen.findByText('Ver el resultado'));
     await fireEvent.press(await screen.findByText('Volver a Hoy'));
 
-    expect(mockDismissTo).toHaveBeenCalledWith('/today');
+    expect(mockDismissTo.mock.calls.at(-1)?.[0]).toBe('/today');
     expect(mockBack).not.toHaveBeenCalled();
   });
 

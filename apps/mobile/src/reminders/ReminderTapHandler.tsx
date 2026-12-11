@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { AppState } from 'react-native';
 import * as Notifications from 'expo-notifications';
 import { useRouter } from 'expo-router';
+import { openTabFromActivity } from '../navigation/leaveActivity';
 import { refreshReminders } from './reminders';
 
 /**
@@ -23,7 +24,8 @@ export function ReminderTapHandler() {
     });
     const subscription = Notifications.addNotificationResponseReceivedListener((response) => {
       const url = response.notification.request.content.data?.url;
-      router.push(typeof url === 'string' && url.startsWith('/') ? (url as '/today') : '/today');
+      // Con una actividad abierta, un push apilaba otra copia de las pestañas encima.
+      openTabFromActivity(router, typeof url === 'string' && url.startsWith('/') ? (url as '/today') : '/today');
     });
     const appState = AppState.addEventListener('change', (state) => {
       if (state === 'background') void refreshReminders();

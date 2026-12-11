@@ -249,7 +249,7 @@ function Summary({
         {next ? (
           <Button
             label={`Seguir con: ${STEP_LABELS[next.kind]}`}
-            onPress={() => openPlanStep(next, router, today?.level)}
+            onPress={() => openPlanStep(next, router, today?.level, { fromActivity: true })}
           />
         ) : (
           <Button label="Volver a Hoy" onPress={onGoToday} />

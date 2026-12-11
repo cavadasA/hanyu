@@ -1,5 +1,6 @@
-import type { useRouter } from 'expo-router';
+import type { Href, useRouter } from 'expo-router';
 import type { PlanStep } from '@hanyu/data';
+import { openTabFromActivity } from '../navigation/leaveActivity';
 import { openInTab } from '../navigation/openInTab';
 import { startStudyHref } from '../lib/useRequestedStudyMode';
 
@@ -52,41 +53,62 @@ export function nextPendingStep(steps: PlanStep[], except: PlanStep['kind'][] = 
   ) ?? null;
 }
 
+/**
+ * Dónde se abre un paso. Desde Hoy, las pestañas se abren con push y las actividades
+ * se apilan encima. Desde otra actividad («Seguir con…» al acabar los ejercicios),
+ * la actividad se cierra: las pestañas se abren en las que ya hay debajo, y otra
+ * actividad ocupa su sitio, para que volver lleve a donde se empezó.
+ */
+function opener(router: Router, fromActivity: boolean) {
+  return {
+    tab: (href: Href) => (fromActivity ? openTabFromActivity(router, href, { withAnchor: true }) : openInTab(href, router)),
+    activity: (href: Href) => (fromActivity ? router.replace(href) : router.push(href)),
+  };
+}
+
 /** «Empezar lectura» abre la lectura del plan (H22), con pinyin si es con ayuda (P7). */
-export function openReading(router: Router, slug: string | undefined, assisted = false): void {
+export function openReading(router: Router, slug: string | undefined, assisted = false, fromActivity = false): void {
+  const open = opener(router, fromActivity);
   if (!slug) {
-    openInTab('/practice/readings', router);
+    open.tab('/practice/readings');
     return;
   }
   // El lector va a pantalla completa, fuera de las pestañas.
-  router.push({
+  open.activity({
     pathname: '/reading/[id]',
     params: assisted ? { id: slug, pinyin: '1' } : { id: slug },
   });
 }
 
 /** Abre la pantalla de un paso del plan de Hoy. */
-export function openPlanStep(step: PlanStep, router: Router, currentLevel: number | null | undefined): void {
+export function openPlanStep(
+  step: PlanStep,
+  router: Router,
+  currentLevel: number | null | undefined,
+  options: { fromActivity?: boolean } = {},
+): void {
+  const fromActivity = options.fromActivity === true;
+  const open = opener(router, fromActivity);
   const payload = step.payload ?? {};
   if (step.kind === 'new_items' && typeof payload.grammar_id === 'number') {
-    openInTab({
+    open.tab({
       pathname: '/library/grammar/[id]',
       params: {
         id: String(payload.grammar_id),
         level: String(typeof payload.unit_level === 'number' ? payload.unit_level : currentLevel ?? 1),
       },
-    }, router);
+    });
   } else if (step.kind === 'exercises') {
     // La sesión va a pantalla completa y empieza sin portada.
-    router.push('/exercises');
+    open.activity('/exercises');
   } else if (step.kind === 'exam') {
     // El simulacro vive fuera de las pestañas (P4): ruta raíz /exam.
-    router.push('/exam/next');
+    open.activity('/exam/next');
   } else if (step.kind === 'reading') {
-    openReading(router, typeof payload.id === 'string' ? payload.id : undefined, payload.assisted === true);
+    openReading(router, typeof payload.id === 'string' ? payload.id : undefined, payload.assisted === true, fromActivity);
   } else {
     // Repasos empieza la sesión del paso en un toque: «Empezar a aprender» abría
     // antes el selector, con un segundo «Empezar sesión».
-    router.push(startStudyHref(step.kind === 'new_items' ? 'learn' : 'review'));
+    open.tab(startStudyHref(step.kind === 'new_items' ? 'learn' : 'review'));
   }
 }

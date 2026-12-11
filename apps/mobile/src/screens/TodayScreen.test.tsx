@@ -162,7 +162,7 @@ describe('TodayScreen', () => {
       expect(screen.getAllByText('Empezar a aprender')).toHaveLength(1);
 
       await fireEvent.press(screen.getByText('Empezar a aprender'));
-      expect(mockPush).toHaveBeenLastCalledWith({ pathname: '/cards', params: { mode: 'learn', start: '1', at: expect.any(String) } });
+      expect(mockPush).toHaveBeenLastCalledWith({ pathname: '/cards', params: { mode: 'learn', start: '1', at: expect.any(String) } }, { withAnchor: true });
     });
 
     it('con una sesión a medias, lo siguiente es retomarla y no se propone otro paso', async () => {
@@ -320,10 +320,10 @@ describe('TodayScreen', () => {
     await renderToday();
 
     await fireEvent.press(screen.getByText('Empezar a aprender'));
-    expect(mockPush).toHaveBeenLastCalledWith({ pathname: '/cards', params: { mode: 'learn', start: '1', at: expect.any(String) } });
+    expect(mockPush).toHaveBeenLastCalledWith({ pathname: '/cards', params: { mode: 'learn', start: '1', at: expect.any(String) } }, { withAnchor: true });
 
     await fireEvent.press(screen.getByText('Empezar repasos'));
-    expect(mockPush).toHaveBeenLastCalledWith({ pathname: '/cards', params: { mode: 'review', start: '1', at: expect.any(String) } });
+    expect(mockPush).toHaveBeenLastCalledWith({ pathname: '/cards', params: { mode: 'review', start: '1', at: expect.any(String) } }, { withAnchor: true });
   });
 
   it('muestra el progreso de repasos del plan diario', async () => {
