@@ -1,4 +1,3 @@
-import { Slot } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { SessionProvider } from '../src/session/SessionProvider';
@@ -6,6 +5,7 @@ import { OfflineReviewProvider } from '../src/offline/OfflineReviewProvider';
 import { ThemeProvider } from '../src/theme/ThemeProvider';
 import { AppErrorBoundary } from '../src/ui/AppErrorBoundary';
 import { ReminderTapHandler } from '../src/reminders/ReminderTapHandler';
+import { RootStack } from '../src/navigation/RootStack';
 
 export default function RootLayout() {
   return (
@@ -16,7 +16,7 @@ export default function RootLayout() {
             <ThemeProvider>
               <StatusBar style="auto" />
               <ReminderTapHandler />
-              <Slot />
+              <RootStack />
             </ThemeProvider>
           </OfflineReviewProvider>
         </SessionProvider>

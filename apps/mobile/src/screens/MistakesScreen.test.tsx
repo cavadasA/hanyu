@@ -12,9 +12,18 @@ jest.mock('../lib/data', () => ({
   }),
 }));
 
-jest.mock('expo-router', () => ({
-  useRouter: () => ({ push: mockPush }),
-}));
+let mockFocus: (() => void) | null = null;
+
+jest.mock('expo-router', () => {
+  const { useEffect } = require('react');
+  return {
+    useRouter: () => ({ push: mockPush }),
+    useFocusEffect: (effect: () => void) => {
+      mockFocus = effect;
+      useEffect(effect, [effect]);
+    },
+  };
+});
 
 async function renderMistakes() {
   await act(async () => {
@@ -26,6 +35,21 @@ describe('MistakesScreen', () => {
   beforeEach(() => {
     mockGetMistakes.mockReset();
     mockPush.mockReset();
+    mockFocus = null;
+  });
+
+  // Con la raíz en pila, el cuaderno sigue montado durante la ronda: al volver
+  // tiene que quitar lo que se acaba de acertar.
+  it('al volver de una ronda vuelve a pedir los errores', async () => {
+    mockGetMistakes.mockResolvedValue([]);
+    await renderMistakes();
+    const before = mockGetMistakes.mock.calls.length;
+
+    await act(async () => {
+      mockFocus?.();
+    });
+
+    expect(mockGetMistakes).toHaveBeenCalledTimes(before + 1);
   });
 
   it('lista lo fallado y cuántas veces', async () => {

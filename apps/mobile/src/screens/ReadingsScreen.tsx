@@ -4,6 +4,7 @@ import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-nati
 import { COMPREHENSIBLE_MAX, COMPREHENSIBLE_MIN, type HskLevel, type ReadingFormat } from '@hanyu/data';
 import { bilingualLabel } from '../lib/bilingual';
 import { getData } from '../lib/data';
+import { useOnReturn } from '../lib/useOnReturn';
 import { READING_TOPICS, type ReadingTopic } from '@hanyu/domain';
 import { useReadings } from '../readings/useReadings';
 import { tokens } from '../theme/tokens';
@@ -34,6 +35,8 @@ export function ReadingsScreen() {
   const readings = useReadings(undefined, 2);
   const busy = readings.loading;
   const picked = useRef(false);
+  // Al volver del lector, el progreso de cada lectura ha podido cambiar.
+  useOnReturn(() => void readings.reload());
 
   // La lista abre en el nivel de la persona; antes, siempre en HSK 2. Si elige
   // otro antes de que lleguen los ajustes, manda su elección.

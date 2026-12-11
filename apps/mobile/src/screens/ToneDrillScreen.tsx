@@ -16,6 +16,7 @@ import {
 } from '@hanyu/domain';
 import { useSpeech } from '../audio/useSpeech';
 import { getData } from '../lib/data';
+import { closeActivity } from '../navigation/leaveActivity';
 import { tokens } from '../theme/tokens';
 import { useTheme } from '../theme/ThemeProvider';
 import { Button } from '../ui/Button';
@@ -171,8 +172,7 @@ export function ToneDrillScreen() {
   }, [phase, item, speak]);
 
   function close() {
-    if (router.canGoBack()) router.back();
-    else router.replace('/practice');
+    closeActivity(router, '/practice');
   }
 
   function pick(slot: number, tone: Tone) {

@@ -4,10 +4,20 @@ import { ReadingsScreen } from './ReadingsScreen';
 const mockGetReadings = jest.fn();
 const mockGetSettings = jest.fn();
 const mockPush = jest.fn();
+let mockFocus: (() => void) | null = null;
 
-jest.mock('expo-router', () => ({
-  useRouter: () => ({ push: mockPush }),
-}));
+jest.mock('expo-router', () => {
+  const { useEffect } = require('react');
+  return {
+    useRouter: () => ({ push: mockPush }),
+    // Como el de verdad: se ejecuta al enfocarse la pantalla; el test lo repite
+    // para simular la vuelta desde el lector.
+    useFocusEffect: (effect: () => void) => {
+      mockFocus = effect;
+      useEffect(effect, [effect]);
+    },
+  };
+});
 
 jest.mock('../lib/data', () => ({
   getData: () => ({
@@ -26,6 +36,21 @@ describe('ReadingsScreen', () => {
     mockGetSettings.mockReset();
     mockGetSettings.mockResolvedValue({ current_level: 2 });
     mockPush.mockReset();
+    mockFocus = null;
+  });
+
+  // Con la raíz en pila, la lista sigue montada mientras se lee: al volver del
+  // lector tiene que pedir otra vez el progreso («Leída», «Por la frase N»).
+  it('al volver del lector vuelve a pedir las lecturas', async () => {
+    mockGetSettings.mockResolvedValue({ current_level: 2 });
+    mockGetReadings.mockResolvedValue([]);
+    await render(<ReadingsScreen />);
+    await waitFor(() => expect(mockGetReadings).toHaveBeenCalled());
+    const before = mockGetReadings.mock.calls.length;
+
+    mockFocus?.();
+
+    await waitFor(() => expect(mockGetReadings).toHaveBeenCalledTimes(before + 1));
   });
 
   // Se abría siempre en HSK 2, también para quien empieza en HSK 1.

@@ -1,4 +1,5 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { Alert } from 'react-native';
 import type { ExerciseKind } from '@hanyu/domain';
 
 const mockBuildExerciseSession = jest.fn();
@@ -7,6 +8,8 @@ const mockGetToday = jest.fn();
 const mockPush = jest.fn();
 const mockReplace = jest.fn();
 const mockBack = jest.fn();
+const mockDismissTo = jest.fn();
+let mockConfirm: { when: boolean; ask: (leave: () => void) => void } | null = null;
 let mockParams: Record<string, string> = {};
 
 jest.mock('../lib/data', () => ({
@@ -21,7 +24,15 @@ jest.mock('../lib/data', () => ({
 
 jest.mock('expo-router', () => ({
   useLocalSearchParams: () => mockParams,
-  useRouter: () => ({ push: mockPush, replace: mockReplace, back: mockBack, canGoBack: () => true }),
+  useRouter: () => ({ push: mockPush, replace: mockReplace, back: mockBack, dismissTo: mockDismissTo, canGoBack: () => true }),
+}));
+
+// La confirmación al salir la hace la pila (useConfirmLeave, con sus pruebas); aquí
+// se mira cuándo la pide la pantalla y qué pregunta.
+jest.mock('../navigation/useConfirmLeave', () => ({
+  useConfirmLeave: (when: boolean, ask: (leave: () => void) => void) => {
+    mockConfirm = { when, ask };
+  },
 }));
 
 jest.mock('react-native-safe-area-context', () => ({
@@ -85,6 +96,8 @@ describe('ExerciseSessionScreen', () => {
     mockPush.mockReset();
     mockReplace.mockReset();
     mockBack.mockReset();
+    mockDismissTo.mockReset();
+    mockConfirm = null;
   });
 
   it('empieza sin portada, pide 5 y ordena de discriminación a producción', async () => {
@@ -200,7 +213,54 @@ describe('ExerciseSessionScreen', () => {
     await fireEvent.press(await screen.findByText('Ver el resultado'));
 
     await fireEvent.press(screen.getByText('Volver a Hoy'));
-    expect(mockReplace).toHaveBeenCalledWith('/today');
+    expect(mockDismissTo).toHaveBeenCalledWith('/today');
+  });
+
+  // UX-03: con otro paso pendiente, «Volver a Hoy» deshacía el historial y, si se
+  // había entrado desde Práctica, llevaba a Práctica.
+  it('con otro paso pendiente, «Volver a Hoy» también lleva a Hoy y no atrás', async () => {
+    mockBuildExerciseSession.mockResolvedValue({ unit_title: '离合词', exercises: [exercise('e1', 'multiple_choice')], length: 1 });
+    mockCheckExercise.mockResolvedValue(right);
+    mockGetToday.mockResolvedValue({
+      profile: { current_level: 2 },
+      steps: [{ kind: 'reading', status: 'ready', payload: { id: 'casa-03', completed: 0, target: 1 } }],
+    });
+
+    await renderSession();
+    await answer('A');
+    await fireEvent.press(await screen.findByText('Ver el resultado'));
+    await fireEvent.press(await screen.findByText('Volver a Hoy'));
+
+    expect(mockDismissTo).toHaveBeenCalledWith('/today');
+    expect(mockBack).not.toHaveBeenCalled();
+  });
+
+  // UX-07: la ✕ salía sin avisar y se perdía la ronda.
+  it('a mitad de ronda, salir pide confirmación; al empezar o al terminar, no', async () => {
+    const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
+    mockBuildExerciseSession.mockResolvedValue({
+      unit_title: '离合词', exercises: [exercise('e1', 'multiple_choice'), exercise('e2', 'multiple_choice')], length: 2,
+    });
+    mockCheckExercise.mockResolvedValue(right);
+
+    await renderSession();
+    expect(mockConfirm?.when).toBe(false);
+
+    await answer('A');
+    expect(mockConfirm?.when).toBe(true);
+
+    const leave = jest.fn();
+    mockConfirm?.ask(leave);
+    const buttons = alert.mock.calls[0][2] as { text: string; onPress?: () => void }[];
+    expect(buttons.map((button) => button.text)).toEqual(['Seguir con la ronda', 'Salir']);
+    buttons[1].onPress?.();
+    expect(leave).toHaveBeenCalled();
+
+    await fireEvent.press(screen.getByText('Continuar'));
+    await answer('A');
+    await fireEvent.press(await screen.findByText('Ver el resultado'));
+    expect(mockConfirm?.when).toBe(false);
+    alert.mockRestore();
   });
 
   it('el cuaderno de errores pide esas palabras', async () => {

@@ -3,6 +3,7 @@ import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { toUserMessage, type Mistake } from '@hanyu/data';
 import { getData } from '../lib/data';
+import { useOnReturn } from '../lib/useOnReturn';
 import { tokens } from '../theme/tokens';
 import { useTheme } from '../theme/ThemeProvider';
 import { Button } from '../ui/Button';
@@ -33,6 +34,8 @@ export function MistakesScreen() {
   useEffect(() => {
     void load();
   }, [load]);
+  // Al volver de una ronda, lo acertado ya no está pendiente.
+  useOnReturn(() => void load());
 
   function practise() {
     router.push({

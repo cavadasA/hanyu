@@ -1,13 +1,15 @@
 import { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import type { PlanStep } from '@hanyu/data';
-import { diagnose } from '@hanyu/domain';
+import { diagnose, emptyAnswer } from '@hanyu/domain';
 import { ExerciseRenderer } from '../exercises/ExerciseRenderer';
 import { useExerciseSession, type ExerciseSession } from '../exercises/useExerciseSession';
 import { getData } from '../lib/data';
+import { closeActivity, goToToday } from '../navigation/leaveActivity';
+import { useConfirmLeave } from '../navigation/useConfirmLeave';
 import { tokens } from '../theme/tokens';
 import { useTheme } from '../theme/ThemeProvider';
 import { Button } from '../ui/Button';
@@ -43,14 +45,25 @@ export function ExerciseSessionScreen() {
 
   useEffect(start, [start]);
 
+  // Vuelve a donde se estaba (Hoy, la portada de Ejercicios, el cuaderno de errores).
   function close() {
-    if (router.canGoBack()) router.back();
-    else router.replace('/today');
+    closeActivity(router, '/practice/exercises');
   }
 
   const total = session.exercises.length;
   const answered = session.index + (session.result ? 1 : 0);
   const inSession = session.status === 'answering' || session.status === 'checking' || session.status === 'checked';
+  // La ronda no se guarda: salir con algo respondido o escrito la pierde, así que se
+  // pregunta (con la ✕, el gesto o Atrás). Sin nada hecho, se sale al momento.
+  const draftTouched = session.exercise
+    ? JSON.stringify(session.draft) !== JSON.stringify(emptyAnswer(session.exercise.type))
+    : false;
+  useConfirmLeave(inSession && (answered > 0 || draftTouched), (leave) =>
+    Alert.alert('¿Salir de los ejercicios?', 'Esta ronda no se guarda: si sales, tendrás que empezar otra.', [
+      { text: 'Seguir con la ronda', style: 'cancel' },
+      { text: 'Salir', style: 'destructive', onPress: leave },
+    ]),
+  );
 
   return (
     <View style={[styles.root, { backgroundColor: colors.bg, paddingTop: insets.top }]}>
@@ -117,7 +130,7 @@ export function ExerciseSessionScreen() {
           session={session}
           onAgain={start}
           onReviewMistakes={(ids) => router.replace({ pathname: '/exercises', params: { mistakes: ids.join(',') } })}
-          onClose={close}
+          onGoToday={() => goToToday(router)}
           bottomInset={insets.bottom}
         />
       ) : null}
@@ -183,13 +196,13 @@ function Summary({
   session,
   onAgain,
   onReviewMistakes,
-  onClose,
+  onGoToday,
   bottomInset,
 }: {
   session: ExerciseSession;
   onAgain(): void;
   onReviewMistakes(wordIds: number[]): void;
-  onClose(): void;
+  onGoToday(): void;
   bottomInset: number;
 }) {
   const { colors } = useTheme();
@@ -239,7 +252,7 @@ function Summary({
             onPress={() => openPlanStep(next, router, today?.level)}
           />
         ) : (
-          <Button label="Volver a Hoy" onPress={() => router.replace('/today')} />
+          <Button label="Volver a Hoy" onPress={onGoToday} />
         )}
         {failed.length > 0 ? (
           <Button
@@ -249,7 +262,7 @@ function Summary({
           />
         ) : null}
         <Button label="Otra ronda" variant="outline" onPress={onAgain} />
-        {next ? <Button label="Volver a Hoy" variant="secondary" onPress={onClose} /> : null}
+        {next ? <Button label="Volver a Hoy" variant="secondary" onPress={onGoToday} /> : null}
       </View>
     </ScrollView>
   );

@@ -5,12 +5,14 @@
 // Es el modo Exam: sin ayudas, con tiempo y sin tocar ninguna tarjeta.
 // Quien acaba antes puede cerrar la hoja de respuestas, 阅读 o 书写 (como en el examen por
 // ordenador); 听力 no, porque va al ritmo del audio. El tiempo sobrante no pasa a la siguiente.
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, Alert, AppState, Pressable, StyleSheet, Text, View } from 'react-native';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ActivityIndicator, Alert, AppState, BackHandler, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import { answersByIndex, type ExamAttempt, type ServedExamForm } from '@hanyu/data';
+import { answersByIndex, toUserMessage, type ExamAttempt, type ServedExamForm } from '@hanyu/data';
 import { getData } from '../lib/data';
+import { closeActivity } from '../navigation/leaveActivity';
+import { ErrorBanner } from '../ui/ErrorBanner';
 import { useSession } from '../session/SessionProvider';
 import { Button } from '../ui/Button';
 import { Screen } from '../ui/Screen';
@@ -102,6 +104,9 @@ export function ExamRunner({ formCode, level }: { formCode: string | null; level
   const [picks, setPicks] = useState<Picks>({});
   const [attempt, setAttempt] = useState<ExamAttempt | null>(null);
   const [error, setError] = useState<string | null>(null);
+  // Qué falló, para que «Reintentar» repita eso: cargar la forma o entregar.
+  const [failed, setFailed] = useState<'load' | 'submit' | null>(null);
+  const [loadAttempt, setLoadAttempt] = useState(0);
   // Un dedo sobre el lienzo de 书写 2: la página no se desplaza hasta que se levanta.
   const [drawing, setDrawing] = useState(false);
   // Un intento a medias de esta forma, guardado antes de que la app se cerrara.
@@ -124,13 +129,14 @@ export function ExamRunner({ formCode, level }: { formCode: string | null; level
       })
       .catch(reason => {
         if (cancelled) return;
-        setError(reason instanceof Error ? reason.message : String(reason));
+        setError(toUserMessage(reason));
+        setFailed('load');
         setPhase('error');
       });
     return () => {
       cancelled = true;
     };
-  }, [formCode, level, userId]);
+  }, [formCode, level, userId, loadAttempt]);
 
   const running = phase === 'listening' || phase === 'answer_sheet' || phase === 'reading' || phase === 'writing';
   useEffect(() => {
@@ -184,7 +190,9 @@ export function ExamRunner({ formCode, level }: { formCode: string | null; level
       setAttempt(graded);
       setPhase('result');
     } catch (reason) {
-      setError(reason instanceof Error ? reason.message : String(reason));
+      // Lo respondido sigue guardado en el dispositivo: se puede reintentar la entrega.
+      setError(toUserMessage(reason));
+      setFailed('submit');
       setPhase('error');
     }
   }, [form, picks, startedAt, userId]);
@@ -252,9 +260,9 @@ export function ExamRunner({ formCode, level }: { formCode: string | null; level
     ]);
   };
 
-  // P4: el simulacro va a pantalla completa, fuera de las pestañas, y la raíz de
-  // la app no guarda historial: salir es volver a Práctica.
-  const leave = () => router.replace('/practice');
+  // P4: el simulacro va a pantalla completa, fuera de las pestañas. Salir vuelve a
+  // donde se estaba (Hoy o Práctica); desde un enlace directo, a Práctica.
+  const leave = () => closeActivity(router, '/practice');
 
   // Función normal y no useCallback, como finishEarly.
   const confirmExit = () => {
@@ -274,6 +282,30 @@ export function ExamRunner({ formCode, level }: { formCode: string | null; level
         },
       ],
     );
+  };
+
+  // Atrás de Android, durante el examen, pregunta como «Salir del simulacro». En iOS
+  // el gesto está desactivado en la pila de la raíz.
+  const confirmExitRef = useRef(confirmExit);
+  confirmExitRef.current = confirmExit;
+  useEffect(() => {
+    if (!running) return;
+    const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
+      confirmExitRef.current();
+      return true;
+    });
+    return () => subscription.remove();
+  }, [running]);
+
+  const retry = () => {
+    setError(null);
+    if (failed === 'submit') {
+      void submit();
+    } else {
+      setPhase('loading');
+      setLoadAttempt(attempt => attempt + 1);
+    }
+    setFailed(null);
   };
 
   const onPick = useCallback((slug: string, index: number, value: number | string | null) => {
@@ -298,13 +330,30 @@ export function ExamRunner({ formCode, level }: { formCode: string | null; level
     return (
       <Screen>
         <View style={styles.gap}>
+          <Pressable accessibilityRole="button" accessibilityLabel="Volver" onPress={leave} style={styles.topLink}>
+            <Text style={[styles.topLinkText, { color: colors.vermilion }]}>Volver</Text>
+          </Pressable>
           <LevelSwitch level={level} onChange={switchLevel} />
           <Text style={{ color: colors.text }}>{`Todavía no hay ninguna forma del simulacro de HSK ${level} publicada.`}</Text>
         </View>
       </Screen>
     );
   }
-  if (phase === 'error' || !form) return <Screen><Text style={{ color: colors.vermilion }}>{error ?? 'No se pudo cargar el simulacro.'}</Text></Screen>;
+  if (phase === 'error' || !form) {
+    return (
+      <Screen>
+        <View style={styles.gap}>
+          <Pressable accessibilityRole="button" accessibilityLabel="Volver" onPress={leave} style={styles.topLink}>
+            <Text style={[styles.topLinkText, { color: colors.vermilion }]}>Volver</Text>
+          </Pressable>
+          <Text style={[styles.title, { color: colors.text }]}>
+            {failed === 'submit' ? 'No se pudo entregar el simulacro' : 'No se pudo cargar el simulacro'}
+          </Text>
+          <ErrorBanner message={error ?? 'Algo ha fallado. Inténtalo de nuevo.'} onRetry={retry} />
+        </View>
+      </Screen>
+    );
+  }
   if (phase === 'result' && attempt) return <Screen><ExamResult attempt={attempt} onClose={leave} /></Screen>;
   if (phase === 'submitting') return <Screen><Text style={{ color: colors.textMuted }}>Entregando…</Text></Screen>;
 

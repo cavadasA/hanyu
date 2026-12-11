@@ -15,6 +15,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Path } from 'react-native-svg';
 import { toUserMessage, type ReadingDetail, type ReadingProgress, type ReadingResult } from '@hanyu/data';
 import { getData } from '../lib/data';
+import { closeActivity } from '../navigation/leaveActivity';
 import { useSpeech } from '../audio/useSpeech';
 import { useSentencePlayer } from '../readings/useSentencePlayer';
 import { ReadingQuestions } from '../readings/ReadingQuestions';
@@ -231,8 +232,7 @@ export function ReadingDetailScreen() {
   }
 
   function goBack() {
-    if (router.canGoBack()) router.back();
-    else router.replace('/practice/readings');
+    closeActivity(router, '/practice/readings');
   }
 
   const header = (

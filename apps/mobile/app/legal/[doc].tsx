@@ -6,7 +6,8 @@ import { tokens } from '../../src/theme/tokens';
 import { useTheme } from '../../src/theme/ThemeProvider';
 import { Screen } from '../../src/ui/Screen';
 
-// La raíz de la app es un Slot, sin historial: «Volver» va a la pantalla de origen.
+// «Volver» desapila la pantalla legal: el registro sigue montado debajo, con lo que
+// se había escrito. Sin historial (un enlace directo), va a la pantalla de origen.
 const RETURN_TO = { you: '/you', 'sign-up': '/sign-up' } as const;
 
 // Fuera de (app) y de (auth): se lee con o sin sesión (desde Tú y desde el registro).
@@ -22,7 +23,7 @@ export default function LegalRoute() {
     <Screen>
       <Pressable
         accessibilityRole="button"
-        onPress={() => router.replace(back)}
+        onPress={() => (router.canGoBack() ? router.back() : router.replace(back))}
         style={styles.back}
       >
         <Text style={[styles.backText, { color: colors.vermilion }]}>Volver</Text>

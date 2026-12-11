@@ -1,4 +1,4 @@
-import { Alert } from 'react-native';
+import { Alert, BackHandler } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { ExamRunner } from './ExamRunner';
@@ -20,7 +20,11 @@ jest.mock('../lib/data', () => ({
   }),
 }));
 const mockReplace = jest.fn();
-jest.mock('expo-router', () => ({ useRouter: () => ({ back: jest.fn(), push: jest.fn(), replace: mockReplace }) }));
+const mockBack = jest.fn();
+let mockCanGoBack = true;
+jest.mock('expo-router', () => ({
+  useRouter: () => ({ back: mockBack, canGoBack: () => mockCanGoBack, push: jest.fn(), replace: mockReplace }),
+}));
 jest.mock('./useExamDownload', () => ({ useExamDownload: () => mockDownload }));
 jest.mock('../theme/ThemeProvider', () => ({
   useTheme: () => ({ colors: { surface: '#fff', text: '#111', textMuted: '#666', border: '#ddd', vermilion: '#c93624', onAccent: '#fff', background: '#fafafa' } }),
@@ -82,6 +86,8 @@ beforeEach(async () => {
   mockRateCard.mockReset();
   mockReview.mockReset();
   mockReplace.mockReset();
+  mockBack.mockReset();
+  mockCanGoBack = true;
   mockDownload = { progress: 1, ready: true, failed: false, localUri: (url: string) => `file:///${url}`, retry: jest.fn() };
 });
 afterEach(() => {
@@ -222,12 +228,43 @@ describe('ExamRunner', () => {
 
   // P4: el simulacro va a pantalla completa, sin pestañas. Sólo se sale con
   // «Salir del simulacro», que confirma y deja elegir si se guarda.
+  // UX-03: salir llevaba siempre a Práctica, aunque se hubiera abierto desde Hoy.
   describe('salir del simulacro', () => {
-    it('antes de empezar, «Volver» vuelve a Práctica sin preguntar', async () => {
+    it('antes de empezar, «Volver» vuelve a donde se estaba sin preguntar', async () => {
       await render(<ExamRunner formCode={null} level={2} />);
       await waitFor(() => expect(screen.getByLabelText('Volver')).toBeTruthy());
       await fireEvent.press(screen.getByLabelText('Volver'));
-      expect(mockReplace).toHaveBeenCalledWith('/practice');
+      expect(mockBack).toHaveBeenCalled();
+      expect(mockReplace).not.toHaveBeenCalled();
+    });
+
+    it('abierto por un enlace directo, «Volver» lleva a Práctica', async () => {
+      mockCanGoBack = false;
+      await render(<ExamRunner formCode={null} level={2} />);
+      await waitFor(() => expect(screen.getByLabelText('Volver')).toBeTruthy());
+      await fireEvent.press(screen.getByLabelText('Volver'));
+      expect(mockReplace).toHaveBeenCalledWith('/practice', { withAnchor: true });
+    });
+
+    it('Atrás de Android durante el examen pregunta en vez de salir', async () => {
+      const handlers: Parameters<typeof BackHandler.addEventListener>[1][] = [];
+      const listen = jest.spyOn(BackHandler, 'addEventListener').mockImplementation((_event, handler) => {
+        handlers.push(handler);
+        return { remove: () => handlers.splice(handlers.indexOf(handler), 1) };
+      });
+      const alert = jest.spyOn(Alert, 'alert');
+      await start();
+
+      let handled: boolean | null | undefined = false;
+      await act(async () => {
+        handled = handlers[handlers.length - 1]?.({} as never);
+      });
+
+      expect(handled).toBe(true);
+      expect(alert.mock.calls[0][0]).toBe('¿Salir del simulacro?');
+      expect(mockBack).not.toHaveBeenCalled();
+      alert.mockRestore();
+      listen.mockRestore();
     });
 
     async function exitDuringListening(choice: string) {
@@ -249,22 +286,22 @@ describe('ExamRunner', () => {
 
     it('«Guardar y salir» sale a Práctica y deja el simulacro para reanudarlo', async () => {
       await exitDuringListening('Guardar y salir');
-      expect(mockReplace).toHaveBeenCalledWith('/practice');
+      expect(mockBack).toHaveBeenCalled();
       expect((await loadExamProgress('u1', 2, 'A'))?.picks['a-l1']?.[0]).toBe(2);
     });
 
     it('«Salir sin guardar» lo descarta', async () => {
       await exitDuringListening('Salir sin guardar');
-      expect(mockReplace).toHaveBeenCalledWith('/practice');
+      await waitFor(() => expect(mockBack).toHaveBeenCalled());
       await waitFor(async () => expect(await loadExamProgress('u1', 2, 'A')).toBeNull());
     });
 
-    it('«Cerrar» en el resultado vuelve a Práctica', async () => {
+    it('«Cerrar» en el resultado vuelve a donde se estaba', async () => {
       await start();
       await advance(35_000 + (3 + 25 + 10) * 60_000);
       await waitFor(() => expect(screen.getByLabelText('Cerrar')).toBeTruthy());
       await fireEvent.press(screen.getByLabelText('Cerrar'));
-      expect(mockReplace).toHaveBeenCalledWith('/practice');
+      expect(mockBack).toHaveBeenCalled();
     });
   });
 
@@ -476,5 +513,23 @@ describe('ExamRunner en otros niveles', () => {
     await waitFor(() => expect(screen.getByText('Todavía no hay ninguna forma del simulacro de HSK 3 publicada.')).toBeTruthy());
     await fireEvent.press(screen.getByLabelText('Simulacro HSK 2'));
     expect(mockReplace).toHaveBeenCalledWith('/exam/next?level=2');
+    // UX-04: la pantalla vacía no tenía salida.
+    await fireEvent.press(screen.getByLabelText('Volver'));
+    expect(mockBack).toHaveBeenCalled();
+  });
+
+  // UX-04: un fallo de red dejaba el mensaje técnico en inglés como único contenido,
+  // sin reintentar ni salir, en una pantalla sin pestañas.
+  it('si falla la carga, lo explica sin jerga y deja reintentar o volver', async () => {
+    mockGetExamForm.mockRejectedValueOnce(new Error('fetch failed: UnexpectedException: Could not connect to the server.'));
+    await render(<ExamRunner formCode={null} level={2} />);
+
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Reintentar' })).toBeTruthy());
+    expect(screen.queryByText(/fetch failed|UnexpectedException/)).toBeNull();
+    expect(screen.getByLabelText('Volver')).toBeTruthy();
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Reintentar' }));
+    await waitFor(() => expect(screen.getByLabelText('Empezar')).toBeTruthy());
+    expect(mockGetExamForm).toHaveBeenCalledTimes(2);
   });
 });
