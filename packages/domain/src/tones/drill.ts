@@ -119,8 +119,9 @@ export function buildToneSession(
     size - focused.length,
     random,
   );
-  // Sueltas antes que parejas, como en una ronda normal.
-  return [...focused, ...rest].sort((a, b) => a.tones.length - b.tones.length);
+  // Barajadas antes de poner las sueltas delante: si no, las del tono del foco
+  // saldrían siempre primero y bastaría con pulsar ese tono hasta que cambie.
+  return shuffle([...focused, ...rest], random).sort((a, b) => a.tones.length - b.tones.length);
 }
 
 function pickMix(

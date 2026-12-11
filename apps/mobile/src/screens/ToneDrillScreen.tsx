@@ -217,7 +217,7 @@ export function ToneDrillScreen() {
 
       {phase === 'error' ? (
         <View style={styles.body}>
-          <ErrorBanner message={error} onRetry={() => void start()} />
+          <ErrorBanner message={error} onRetry={() => void start(initialFocus)} />
         </View>
       ) : null}
 

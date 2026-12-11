@@ -116,6 +116,17 @@ describe('buildToneSession', () => {
       expect(session.filter((item) => item.tones.includes(4))).toHaveLength(6);
     }
   });
+
+  it('con foco, el orden no delata el tono: las del foco no salen siempre primero', () => {
+    const fourth = Array.from({ length: 8 }, (_, i) => word(String.fromCharCode(0x5100 + i), 'mà'));
+    const second = Array.from({ length: 8 }, (_, i) => word(String.fromCharCode(0x5200 + i), 'chá'));
+    const firstSixAllFocus = [1, 2, 3, 4, 5, 6, 7, 8].map((seed) =>
+      buildToneSession([...fourth, ...second], { size: 10, random: seeded(seed), focus: 4 })
+        .slice(0, 6)
+        .every((item) => item.tones[0] === 4),
+    );
+    expect(firstSixAllFocus.some((all) => !all)).toBe(true);
+  });
 });
 
 describe('gradeTones', () => {

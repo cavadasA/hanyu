@@ -58,6 +58,20 @@ describe('ToneDrillScreen', () => {
     await waitFor(() => expect(screen.getByText('Ronda del 4.º tono')).toBeTruthy());
   });
 
+  it('si la carga falla, «Reintentar» mantiene el tono pedido', async () => {
+    mockParams.focus = '4';
+    const words = mockGetWords.getMockImplementation()!;
+    mockGetWords.mockImplementation(() => Promise.reject(new Error('sin red')));
+    await renderDrill();
+    await waitFor(() => expect(screen.getByText('Reintentar')).toBeTruthy());
+
+    mockGetWords.mockImplementation(words);
+    await act(async () => {
+      fireEvent.press(screen.getByText('Reintentar'));
+    });
+    await waitFor(() => expect(screen.getByText('Ronda del 4.º tono')).toBeTruthy());
+  });
+
   it('pide palabras del nivel actual y del anterior', async () => {
     await renderDrill();
     await waitFor(() => expect(screen.getByText('¿Qué tono oyes?')).toBeTruthy());
