@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Notifications from 'expo-notifications';
-import { disableReminders, enableReminders, loadReminderPrefs, syncReminders } from './reminders';
+import { disableReminders, enableReminders, loadReminderPrefs, sendTestReminder, syncReminders } from './reminders';
 
 const mockGetSettings = jest.fn();
 
@@ -32,6 +32,19 @@ describe('recordatorio diario', () => {
     expect(await enableReminders('21:30', NOW)).toBe('denied');
     expect(await loadReminderPrefs()).toEqual({ enabled: false, time: '21:30' });
     expect(notifications.scheduleNotificationAsync).not.toHaveBeenCalled();
+  });
+
+  it('el aviso de prueba sale en segundos con el texto de hoy, sólo con permiso', async () => {
+    expect(await sendTestReminder(NOW)).toBe(false);
+    expect(notifications.scheduleNotificationAsync).not.toHaveBeenCalled();
+
+    notifications.getPermissionsAsync.mockResolvedValue(permission(true));
+    await syncReminders({ doneToday: true, streak: 4, due: 9 }, NOW);
+    expect(await sendTestReminder(NOW)).toBe(true);
+    const [{ content, trigger }] = notifications.scheduleNotificationAsync.mock.calls[0];
+    expect(content.title).toBe('Llevas 4 días de racha');
+    expect(content.body).toContain('Tienes 9 tarjetas por repasar.');
+    expect(trigger).toEqual({ type: 'timeInterval', seconds: 5 });
   });
 
   it('con permiso, programa los avisos de la semana con lo último que supo Hoy', async () => {

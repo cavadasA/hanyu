@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Notifications from 'expo-notifications';
 import { getData } from '../lib/data';
-import { planReminders, REMINDER_TIMES, type ReminderContext, type ReminderTime } from './plan';
+import { planReminders, REMINDER_TIMES, reminderText, type ReminderContext, type ReminderTime } from './plan';
 
 /**
  * Recordatorio diario con avisos locales (sin servidor ni push remoto).
@@ -91,6 +91,27 @@ export async function enableReminders(time: ReminderTime, now: Date = new Date()
   await saveReminderPrefs({ enabled: true, time });
   await syncReminders(undefined, now);
   return 'enabled';
+}
+
+/**
+ * Un aviso de prueba dentro de unos segundos, con el texto que tendría hoy, para ver
+ * cómo llega sin esperar a la hora elegida. Devuelve si se pudo programar.
+ */
+export async function sendTestReminder(now: Date = new Date()): Promise<boolean> {
+  try {
+    const permission = await Notifications.getPermissionsAsync();
+    if (!permission.granted) return false;
+    const known =
+      (JSON.parse((await AsyncStorage.getItem(CONTEXT_KEY)) ?? 'null') as ReminderContext | null) ?? EMPTY_CONTEXT;
+    const { title, body } = reminderText({ ...known, doneToday: false, ...(await examContext()) }, 0, now);
+    await Notifications.scheduleNotificationAsync({
+      content: { title, body, data: { url: '/today' } },
+      trigger: { type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL, seconds: 5 },
+    });
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 export async function disableReminders(): Promise<void> {

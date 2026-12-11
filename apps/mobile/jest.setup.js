@@ -20,7 +20,8 @@ jest.mock('expo-audio', () => ({
 
 // Avisos locales (recordatorio diario): el módulo nativo no existe bajo jest.
 jest.mock('expo-notifications', () => ({
-  SchedulableTriggerInputTypes: { DATE: 'date', DAILY: 'daily' },
+  SchedulableTriggerInputTypes: { DATE: 'date', DAILY: 'daily', TIME_INTERVAL: 'timeInterval' },
+  setNotificationHandler: jest.fn(),
   getPermissionsAsync: jest.fn().mockResolvedValue({ granted: false }),
   requestPermissionsAsync: jest.fn().mockResolvedValue({ granted: false }),
   scheduleNotificationAsync: jest.fn().mockResolvedValue('id'),

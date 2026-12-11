@@ -4,7 +4,7 @@ import { tokens } from '../theme/tokens';
 import { useTheme } from '../theme/ThemeProvider';
 import { OptionRow } from '../ui/OptionRow';
 import { REMINDER_TIMES, type ReminderTime } from './plan';
-import { disableReminders, enableReminders, loadReminderPrefs } from './reminders';
+import { disableReminders, enableReminders, loadReminderPrefs, sendTestReminder } from './reminders';
 
 type Choice = 'off' | ReminderTime;
 
@@ -17,6 +17,7 @@ export function ReminderRow() {
   const [choice, setChoice] = useState<Choice | null>(null);
   const [busy, setBusy] = useState(false);
   const [denied, setDenied] = useState(false);
+  const [tested, setTested] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -31,6 +32,7 @@ export function ReminderRow() {
   async function change(next: Choice) {
     setBusy(true);
     setDenied(false);
+    setTested(false);
     try {
       if (next === 'off') {
         await disableReminders();
@@ -71,6 +73,17 @@ export function ReminderRow() {
             : 'Si ya has hecho la sesión del día, ese día no te avisa.'}
         </Text>
       )}
+      {choice !== 'off' && !denied ? (
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => void sendTestReminder().then(setTested)}
+          hitSlop={8}
+        >
+          <Text style={[styles.note, styles.link, { color: colors.vermilion }]}>
+            {tested ? 'Te llegará en unos segundos.' : 'Probar el aviso'}
+          </Text>
+        </Pressable>
+      ) : null}
     </View>
   );
 }
@@ -78,4 +91,5 @@ export function ReminderRow() {
 const styles = StyleSheet.create({
   root: { gap: tokens.spacing.xs },
   note: { fontSize: tokens.fontSize.xs, lineHeight: 18 },
+  link: { fontWeight: '600' },
 });
