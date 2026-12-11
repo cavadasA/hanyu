@@ -173,7 +173,9 @@ export function DeckDetailScreen() {
             onPress={() => router.push({ pathname: '/cards', params: { deckId: id, deckName: deck.name } })}
           />
 
-          {wordsToShow.length === 0 ? (
+          {words === null && !error ? (
+            <ActivityIndicator accessibilityLabel="Cargando las palabras del mazo" />
+          ) : wordsToShow.length === 0 ? (
             <EmptyState
               title="Todavía no hay palabras"
               body="Añade palabras desde la Biblioteca para completar este mazo."

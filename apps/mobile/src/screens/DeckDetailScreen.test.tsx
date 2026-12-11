@@ -85,6 +85,27 @@ describe('DeckDetailScreen', () => {
     expect(mockPush).toHaveBeenCalledWith({ pathname: '/cards', params: { deckId: 'd1', deckName: deck.name } });
   });
 
+  // Mientras llegaban las palabras, un mazo de 300 decía «Todavía no hay palabras».
+  it('mientras cargan las palabras dice que cargan, no que el mazo está vacío', async () => {
+    mockGetDecks.mockResolvedValue([deck]);
+    mockGetDeckCards.mockReturnValue(new Promise(() => {}));
+
+    await renderDetail();
+
+    expect(await screen.findByText('Repasar este mazo')).toBeTruthy();
+    expect(screen.queryByText('Todavía no hay palabras')).toBeNull();
+    expect(screen.getByLabelText('Cargando las palabras del mazo')).toBeTruthy();
+  });
+
+  it('con el mazo vacío sí lo dice', async () => {
+    mockGetDecks.mockResolvedValue([deck]);
+    mockGetDeckCards.mockResolvedValue([]);
+
+    await renderDetail();
+
+    expect(await screen.findByText('Todavía no hay palabras')).toBeTruthy();
+  });
+
   it('removes a word from the deck', async () => {
     mockGetDecks.mockResolvedValue([deck]);
     mockGetDeckCards.mockResolvedValue([word]);

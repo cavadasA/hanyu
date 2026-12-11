@@ -249,6 +249,15 @@ export class OfflineReviewService {
     return result.card;
   }
 
+  /**
+   * Tarjetas de la caché local, con lo calificado en este dispositivo ya
+   * proyectado. Al retomar una sesión, las que ya se calificaron en ella no
+   * vuelven en la cola del servidor (en Aprender ya no son nuevas).
+   */
+  async loadCachedCards(ids: string[]): Promise<VersionedCard[]> {
+    return this.store.getProjectedCards(ids);
+  }
+
   async pendingCount(): Promise<number> {
     return this.store.pendingCount();
   }

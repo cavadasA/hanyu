@@ -17,6 +17,7 @@ const mockReviewCard = jest.fn();
 const mockRateCard = jest.fn();
 const mockUndoRating = jest.fn();
 const mockLoadQueue = jest.fn();
+const mockLoadCachedCards = jest.fn();
 const mockLogTime = jest.fn();
 const mockGetDashboard = jest.fn();
 const mockRecordEvent = jest.fn();
@@ -36,6 +37,7 @@ const mockOfflineService = {
       : mode && mode !== 'review'
         ? mockLoadQueue(skill ?? 'recognition', deckId, mode)
         : mockLoadQueue(skill ?? 'recognition', deckId),
+  loadCachedCards: (ids: string[]) => mockLoadCachedCards(ids),
   lastDeckSize: null as number | null,
   lastQueueError: null as string | null,
   rateCard: (card: unknown, grade: string, timeMs: number | null) =>
@@ -146,6 +148,8 @@ describe('CardsScreen', () => {
     mockRateCard.mockReset();
     mockUndoRating.mockReset();
     mockLoadQueue.mockReset();
+    mockLoadCachedCards.mockReset();
+    mockLoadCachedCards.mockResolvedValue([]);
     mockLogTime.mockReset();
     mockRecordEvent.mockReset();
     mockPush.mockReset();
@@ -811,6 +815,43 @@ describe('CardsScreen', () => {
       await act(async () => {});
       expect(screen.queryByText('Empezar sesión')).toBeNull();
       expect(screen.getByText('1/1')).toBeTruthy();
+    });
+
+    // En Aprender, «Bien» deja la tarjeta para el final de la sesión. Al retomar,
+    // la cola de Aprender ya no la traía (ya no es nueva) y la sesión perdía esa
+    // vuelta: el aviso decía 10 tarjetas y la sesión tenía 9.
+    it('conserva las tarjetas que la sesión dejó para el final, aunque ya no sean nuevas', async () => {
+      await saveReviewSession({
+        session_id: 'saved-learn',
+        deck_id: null,
+        card_ids: ['c1', 'c2', 'c1'],
+        index: 1,
+        mode: 'learn',
+        skill: 'recognition',
+        started_at: Date.now(),
+        reviewed: 1,
+        stats: { reviewed: 1, correct: 1, again: 0 },
+      });
+      mockSearchParams = { resume: '1', at: '1' };
+      mockLoadQueue.mockResolvedValue([card('c2', '谢谢')]);
+      mockLoadCachedCards.mockResolvedValue([card('c1', '你好')]);
+
+      await renderCards();
+
+      await waitFor(() => expect(screen.getByText('谢谢')).toBeTruthy());
+      expect(screen.getByText('2/3')).toBeTruthy();
+      expect(mockLoadCachedCards).toHaveBeenCalledWith(['c1']);
+    });
+
+    it('si solo quedan tarjetas ya calificadas, tampoco se retoma', async () => {
+      await saveListeningLesson();
+      mockLoadQueue.mockResolvedValue([]);
+      mockLoadCachedCards.mockResolvedValue([card('c1', '你好')]);
+
+      await renderCards();
+      await fireEvent.press(screen.getByText('Continuar'));
+
+      await waitFor(() => expect(screen.getByText(/ya no se puede retomar/)).toBeTruthy());
     });
 
     it('si ya no se puede retomar, lo dice en vez de borrarla en silencio', async () => {

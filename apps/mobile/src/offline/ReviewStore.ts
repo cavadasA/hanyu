@@ -36,6 +36,8 @@ export interface ReviewStore {
   /** Updates the FSRS parameters used when projecting pending events. */
   setParams(params: FSRSParameters): void;
   getDueProjectedCards(now: string, limit: number): Promise<VersionedCard[]>;
+  /** The cached projection of these cards, in the given order; unknown ids are skipped. */
+  getProjectedCards(ids: string[]): Promise<VersionedCard[]>;
   enqueueAndProject(event: ReviewEvent, projected: VersionedCard): Promise<void>;
   listPending(): Promise<QueuedReviewEvent[]>;
   acknowledge(reviewId: string, serverCard: VersionedCard): Promise<void>;
@@ -220,6 +222,16 @@ export class ReviewStoreImpl implements ReviewStore {
       .filter(c => c.scheduling.due <= now);
     due.sort((a, b) => a.scheduling.due.localeCompare(b.scheduling.due));
     return due.slice(0, limit);
+  }
+
+  async getProjectedCards(ids: string[]): Promise<VersionedCard[]> {
+    if (ids.length === 0) return [];
+    const rows = await this.db.getAllAsync<Pick<CachedCardRow, 'card_id' | 'projected_json'>>(
+      `SELECT card_id, projected_json FROM cached_cards WHERE card_id IN (${ids.map(() => '?').join(', ')})`,
+      ids,
+    );
+    const byId = new Map(rows.map((row) => [row.card_id, JSON.parse(row.projected_json) as VersionedCard]));
+    return ids.map((id) => byId.get(id)).filter((card): card is VersionedCard => Boolean(card));
   }
 
   async enqueueAndProject(event: ReviewEvent, projected: VersionedCard): Promise<void> {

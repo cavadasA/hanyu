@@ -31,6 +31,7 @@ function makeFakeStore(overrides: Partial<ReviewStore> = {}): jest.Mocked<Review
   return {
     cacheCards: jest.fn().mockResolvedValue(undefined),
     getDueProjectedCards: jest.fn().mockResolvedValue([]),
+    getProjectedCards: jest.fn().mockResolvedValue([]),
     enqueueAndProject: jest.fn().mockResolvedValue(undefined),
     listPending: jest.fn().mockResolvedValue([]),
     acknowledge: jest.fn().mockResolvedValue(undefined),
@@ -617,6 +618,14 @@ describe('delegation methods', () => {
     const service = makeService({ store });
     await service.close();
     expect(store.close).toHaveBeenCalledTimes(1);
+  });
+
+  test('loadCachedCards reads the cached projection of the given ids', async () => {
+    const card = makeCard({ id: 'card-9' });
+    const store = makeFakeStore({ getProjectedCards: jest.fn().mockResolvedValue([card]) });
+    const service = makeService({ store });
+    await expect(service.loadCachedCards(['card-9'])).resolves.toEqual([card]);
+    expect(store.getProjectedCards).toHaveBeenCalledWith(['card-9']);
   });
 
   test('destroy delegates to store.destroy', async () => {

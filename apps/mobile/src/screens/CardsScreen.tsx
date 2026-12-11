@@ -479,7 +479,12 @@ export default function CardsScreen() {
         snapshot.deck_id,
         savedStudyModeOf(snapshot),
       );
-      resumeSession(snapshot, available);
+      // Lo ya calificado en esta sesión no vuelve en la cola (en Aprender ya no
+      // es nuevo), pero la sesión lo dejó para el final: se lee de la caché.
+      const queued = new Set(available.map((entry) => entry.id));
+      const missing = [...new Set(ratedInSession(snapshot))].filter((id) => !queued.has(id));
+      const cached = missing.length > 0 ? await service.loadCachedCards(missing) : [];
+      resumeSession(snapshot, [...available, ...cached]);
     } catch (caught) {
       setError(toUserMessage(caught));
     } finally {
@@ -491,11 +496,13 @@ export default function CardsScreen() {
   function resumeSession(snapshot: ReviewSessionSnapshot, available: VersionedCard[]) {
     // Sólo lo que sigue pendiente: lo hecho en otro dispositivo ya no está en la cola.
     const byId = new Map(available.map((entry) => [entry.id, entry]));
-    const queue = snapshot.card_ids
-      .map((id) => byId.get(id))
-      .filter((entry): entry is VersionedCard => Boolean(entry));
+    const kept = snapshot.card_ids
+      .map((id, position) => ({ entry: byId.get(id), position }))
+      .filter((item): item is { entry: VersionedCard; position: number } => Boolean(item.entry));
+    const queue = kept.map((item) => item.entry);
+    const pending = kept.some((item) => item.position >= snapshot.index);
 
-    if (queue.length === 0) {
+    if (!pending) {
       void clearReviewSession();
       setResumable(null);
       setNotice('Esa sesión ya no se puede retomar: sus tarjetas ya no están pendientes, quizá porque las terminaste en otro dispositivo.');
@@ -507,13 +514,12 @@ export default function CardsScreen() {
     setNotice('');
     setSessionOverride(null);
 
-    const savedNextCardId = snapshot.card_ids[snapshot.index];
-    const nextIndex = savedNextCardId
-      ? queue.findIndex((entry) => entry.id === savedNextCardId)
-      : -1;
+    // Se sigue por la misma posición. Buscar la siguiente por su id fallaba si
+    // esa tarjeta ya había salido antes en la sesión.
+    const nextIndex = kept.filter((item) => item.position < snapshot.index).length;
 
     setActiveCards(queue);
-    setIndex(nextIndex >= 0 ? nextIndex : 0);
+    setIndex(nextIndex);
     setReviewed(snapshot.reviewed);
     setStats(snapshot.stats);
     const savedStudyMode = savedStudyModeOf(snapshot);
@@ -1141,6 +1147,11 @@ function savedStudyModeOf(snapshot: ReviewSessionSnapshot): StudyMode {
   return snapshot.mode === 'learn' || snapshot.mode === 'review' || snapshot.mode === 'exam'
     ? snapshot.mode
     : 'review';
+}
+
+/** Las tarjetas que la sesión ya calificó: las que van antes de su posición. */
+function ratedInSession(snapshot: ReviewSessionSnapshot): string[] {
+  return snapshot.card_ids.slice(0, snapshot.index);
 }
 
 function savedSkillOf(snapshot: ReviewSessionSnapshot): ReviewSkill {

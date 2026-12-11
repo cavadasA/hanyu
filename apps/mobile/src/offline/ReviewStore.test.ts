@@ -306,6 +306,31 @@ describe('cacheCards', () => {
   });
 });
 
+describe('getProjectedCards', () => {
+  // Al retomar una sesión, las tarjetas que ya se calificaron en ella no vuelven
+  // en la cola del servidor: se leen de la caché, con lo calificado proyectado.
+  test('returns the cached projection of the given ids, in their order, skipping unknown ones', async () => {
+    const { store } = await createStore();
+    const first = makeCard({ id: 'card-a' });
+    const second = makeCard({ id: 'card-b' });
+    await store.cacheCards([first, second]);
+    await store.enqueueAndProject(makeEvent(first.id, 'good'), {
+      ...first,
+      scheduling: { ...first.scheduling, reps: 1 },
+    });
+
+    const cards = await store.getProjectedCards(['card-b', 'missing', 'card-a']);
+
+    expect(cards.map((card) => card.id)).toEqual(['card-b', 'card-a']);
+    expect(cards[1].scheduling.reps).toBe(1);
+  });
+
+  test('returns nothing for an empty list', async () => {
+    const { store } = await createStore();
+    await expect(store.getProjectedCards([])).resolves.toEqual([]);
+  });
+});
+
 describe('reading cache', () => {
   test('persists and reads a cached reading in the user-scoped SQLite store', async () => {
     const { store } = await createStore();
