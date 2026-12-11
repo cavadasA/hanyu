@@ -100,11 +100,11 @@ export function ToneDrillScreen() {
   const item = items[index];
   const scroll = useRef<ScrollView>(null);
 
-  const start = useCallback(async () => {
+  const start = useCallback(async (focus?: Tone) => {
     setPhase('loading');
     setError('');
     try {
-      const session = buildToneSession(await loadToneWords(), { size: TONE_ROUND_SIZE });
+      const session = buildToneSession(await loadToneWords(), { size: TONE_ROUND_SIZE, focus });
       setItems(session);
       setIndex(0);
       setAnswers([]);
@@ -314,7 +314,13 @@ export function ToneDrillScreen() {
       ) : null}
 
       {phase === 'done' ? (
-        <ToneSummaryView answers={answers} history={history} onAgain={() => void start()} onClose={close} />
+        <ToneSummaryView
+          answers={answers}
+          history={history}
+          onAgain={() => void start()}
+          onFocus={(tone) => void start(tone)}
+          onClose={close}
+        />
       ) : null}
     </View>
   );
@@ -350,16 +356,19 @@ function ToneSummaryView({
   answers,
   history,
   onAgain,
+  onFocus,
   onClose,
 }: {
   answers: ToneAnswer[];
   history: ToneHistory | null;
   onAgain: () => void;
+  onFocus: (tone: Tone) => void;
   onClose: () => void;
 }) {
   const { colors } = useTheme();
   const summary = summarizeToneSession(answers);
   const top = summary.confusions[0];
+  const weakest = summary.weakest;
 
   return (
     <ScrollView contentContainerStyle={[styles.body, { paddingBottom: tokens.spacing.xxl }]}>
@@ -409,7 +418,14 @@ function ToneSummaryView({
         </View>
       ) : null}
 
-      <Button label="Otra ronda" onPress={onAgain} />
+      {weakest ? (
+        <>
+          <Button label={`Entrenar el ${TONE_INFO[weakest].ordinal}`} onPress={() => onFocus(weakest)} />
+          <Button label="Otra ronda" variant="outline" onPress={onAgain} />
+        </>
+      ) : (
+        <Button label="Otra ronda" onPress={onAgain} />
+      )}
       <Button label="Terminar" variant="outline" onPress={onClose} />
     </ScrollView>
   );

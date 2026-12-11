@@ -94,6 +94,11 @@ describe('ToneDrillScreen', () => {
     expect(screen.getByText('1 de 2')).toBeTruthy();
     expect(screen.getByText('Suena el 2.º tono y eliges el 3.er tono.')).toBeTruthy();
     expect(screen.getByLabelText('2.º tono: 1 de 2')).toBeTruthy();
+
+    // El tono más flojo tiene su propia ronda.
+    await fireEvent.press(screen.getByText('Entrenar el 2.º tono'));
+    await waitFor(() => expect(screen.getByText('¿Qué tono oyes?')).toBeTruthy());
+    expect(screen.getByText('1/2')).toBeTruthy();
   });
 
   it('guarda cada ronda y, desde la segunda, enseña el acumulado por tono', async () => {

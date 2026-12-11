@@ -81,6 +81,8 @@ function shuffle<T>(items: readonly T[], random: () => number): T[] {
 export interface ToneSessionOptions {
   size?: number;
   random?: () => number;
+  /** Tono a entrenar: entran primero las palabras que lo tienen y el resto completa la ronda. */
+  focus?: Tone;
 }
 
 /**
@@ -89,7 +91,7 @@ export interface ToneSessionOptions {
  */
 export function buildToneSession(
   words: readonly ToneWord[],
-  { size = 10, random = Math.random }: ToneSessionOptions = {},
+  { size = 10, random = Math.random, focus }: ToneSessionOptions = {},
 ): ToneItem[] {
   const seen = new Set<string>();
   const singles: ToneItem[] = [];
@@ -104,6 +106,26 @@ export function buildToneSession(
     (tones.length === 1 ? singles : pairs).push({ ...word, hanzi, tones });
   }
 
+  if (!focus) return pickMix(singles, pairs, size, random);
+
+  const has = (item: ToneItem) => item.tones.includes(focus);
+  const focused = pickMix(singles.filter(has), pairs.filter(has), size, random);
+  const rest = pickMix(
+    singles.filter((item) => !has(item)),
+    pairs.filter((item) => !has(item)),
+    size - focused.length,
+    random,
+  );
+  // Sueltas antes que parejas, como en una ronda normal.
+  return [...focused, ...rest].sort((a, b) => a.tones.length - b.tones.length);
+}
+
+function pickMix(
+  singles: readonly ToneItem[],
+  pairs: readonly ToneItem[],
+  size: number,
+  random: () => number,
+): ToneItem[] {
   const wantSingles = Math.round(size * 0.4);
   const pickedSingles = shuffle(singles, random).slice(0, wantSingles);
   const pickedPairs = shuffle(pairs, random).slice(0, size - pickedSingles.length);
@@ -179,15 +201,19 @@ export function summarizeToneSession(answers: readonly ToneAnswer[]): ToneSummar
     (a, b) => b.count - a.count || a.heard - b.heard || a.chose - b.chose,
   );
 
+  // El de menor acierto; si empatan, el que más veces se ha fallado.
   let weakest: Tone | null = null;
   let weakestRate = 1;
+  let weakestMisses = 0;
   for (const tone of TONES) {
     const { right, total } = byTone[tone];
     if (total === 0) continue;
     const rate = right / total;
-    if (rate < weakestRate) {
+    const misses = total - right;
+    if (rate < weakestRate || (weakest !== null && rate === weakestRate && misses > weakestMisses)) {
       weakest = tone;
       weakestRate = rate;
+      weakestMisses = misses;
     }
   }
 

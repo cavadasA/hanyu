@@ -96,6 +96,23 @@ describe('buildToneSession', () => {
     const onlySingles = [word('茶', 'chá'), word('猫', 'māo'), word('狗', 'gǒu')];
     expect(buildToneSession(onlySingles, { size: 10, random: seeded(1) })).toHaveLength(3);
   });
+
+  it('con un tono de foco, mete todas las palabras que lo tienen y completa con el resto', () => {
+    const session = buildToneSession(pool, { size: 10, random: seeded(5), focus: 3 });
+    expect(session).toHaveLength(10);
+    const hanzi = session.map((item) => item.hanzi);
+    expect(hanzi).toEqual(expect.arrayContaining(['狗', '米', '老师']));
+    const lengths = session.map((item) => item.tones.length);
+    expect(lengths).toEqual([...lengths].sort((a, b) => a - b));
+  });
+
+  it('si hay de sobra con el tono de foco, la ronda es sólo de ese tono', () => {
+    for (const seed of [1, 2, 3, 4]) {
+      const session = buildToneSession(pool, { size: 3, random: seeded(seed), focus: 4 });
+      expect(session).toHaveLength(3);
+      for (const item of session) expect(item.tones).toContain(4);
+    }
+  });
 });
 
 describe('gradeTones', () => {
@@ -120,6 +137,17 @@ describe('summarizeToneSession', () => {
     expect(summary.confusions[0]).toEqual({ heard: 3, chose: 2, count: 2 });
     expect(summary.byTone[3]).toEqual({ right: 1, total: 3 });
     expect(summary.weakest).toBe(3);
+  });
+
+  it('si dos tonos empatan en acierto, el más flojo es el que más se ha fallado', () => {
+    const summary = summarizeToneSession([
+      { expected: [3], given: [4] },
+      { expected: [4], given: [3] },
+      { expected: [4, 1], given: [3, 1] },
+    ]);
+    expect(summary.byTone[3]).toEqual({ right: 0, total: 1 });
+    expect(summary.byTone[4]).toEqual({ right: 0, total: 2 });
+    expect(summary.weakest).toBe(4);
   });
 
   it('sin fallos no hay tono más flojo', () => {
