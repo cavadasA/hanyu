@@ -47,6 +47,9 @@ describe('ToneProgressCard', () => {
     expect(screen.getByLabelText('3.er tono: 25 %')).toBeTruthy();
     expect(screen.getByLabelText('4.º tono: sin datos')).toBeTruthy();
     expect(screen.getByText('El que más te cuesta: el 3.er tono.')).toBeTruthy();
+
+    fireEvent.press(screen.getByText('Entrenar el 3.er tono'));
+    expect(mockPush).toHaveBeenCalledWith({ pathname: '/tones', params: { focus: '3' } });
   });
 
   it('si todo está al 100 % no hay tono más flojo', () => {

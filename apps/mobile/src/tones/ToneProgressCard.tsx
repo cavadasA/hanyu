@@ -89,7 +89,13 @@ export function ToneProgressCard() {
           ) : null}
         </>
       )}
-      <Button label="Entrenar los tonos" variant="outline" onPress={() => router.push('/tones')} />
+      <Button
+        label={weakest ? `Entrenar el ${ORDINAL[weakest]}` : 'Entrenar los tonos'}
+        variant="outline"
+        onPress={() =>
+          router.push(weakest ? { pathname: '/tones', params: { focus: String(weakest) } } : '/tones')
+        }
+      />
     </Card>
   );
 }

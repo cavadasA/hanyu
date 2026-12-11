@@ -6,6 +6,7 @@ const mockGetSettings = jest.fn();
 const mockGetWords = jest.fn();
 const mockSpeak = jest.fn();
 const mockBack = jest.fn();
+const mockParams: { focus?: string } = {};
 
 jest.mock('../lib/data', () => ({
   getData: () => ({
@@ -20,6 +21,7 @@ jest.mock('../audio/useSpeech', () => ({
 
 jest.mock('expo-router', () => ({
   useRouter: () => ({ back: mockBack, canGoBack: () => true, replace: jest.fn() }),
+  useLocalSearchParams: () => mockParams,
 }));
 
 function word(id: number, hanzi: string, pinyin: string, meaning_es: string) {
@@ -38,6 +40,7 @@ describe('ToneDrillScreen', () => {
     mockGetSettings.mockReset().mockResolvedValue({ current_level: 2 });
     mockSpeak.mockReset();
     mockBack.mockReset();
+    delete mockParams.focus;
     // Sólo 茶 (2) y 地图 (4-2) sirven: 你好 es 3-3 y 爸爸 lleva tono neutro.
     mockGetWords.mockReset().mockImplementation(({ page }: { page: number }) =>
       Promise.resolve({
@@ -47,6 +50,12 @@ describe('ToneDrillScreen', () => {
             : [],
       }),
     );
+  });
+
+  it('con ?focus=4 empieza directamente la ronda de ese tono', async () => {
+    mockParams.focus = '4';
+    await renderDrill();
+    await waitFor(() => expect(screen.getByText('Ronda del 4.º tono')).toBeTruthy());
   });
 
   it('pide palabras del nivel actual y del anterior', async () => {

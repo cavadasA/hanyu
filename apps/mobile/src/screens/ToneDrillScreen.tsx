@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { toUserMessage } from '@hanyu/data';
@@ -83,9 +83,16 @@ async function loadToneWords(): Promise<ToneWord[]> {
 
 type Phase = 'loading' | 'error' | 'empty' | 'question' | 'feedback' | 'done';
 
+/** `/tones?focus=3` abre directamente la ronda centrada en ese tono. */
+function parseFocus(param: string | string[] | undefined): Tone | undefined {
+  const tone = Number(Array.isArray(param) ? param[0] : param);
+  return tone === 1 || tone === 2 || tone === 3 || tone === 4 ? tone : undefined;
+}
+
 export function ToneDrillScreen() {
   const { colors } = useTheme();
   const router = useRouter();
+  const initialFocus = parseFocus(useLocalSearchParams<{ focus?: string }>().focus);
   const insets = useSafeAreaInsets();
   const { speak } = useSpeech();
 
@@ -123,8 +130,8 @@ export function ToneDrillScreen() {
   }, [begin]);
 
   useEffect(() => {
-    void start();
-  }, [start]);
+    void start(initialFocus);
+  }, [start, initialFocus]);
 
   /** Las palabras de la ronda que no salieron del todo bien. */
   const missed = items.filter((it, i) => answers[i] && !gradeTones(it.tones, answers[i].given).correct);
