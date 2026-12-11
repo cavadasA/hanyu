@@ -20,7 +20,7 @@ import { tokens } from '../theme/tokens';
 import { useTheme } from '../theme/ThemeProvider';
 import { Button } from '../ui/Button';
 import { ErrorBanner } from '../ui/ErrorBanner';
-import { recordToneRound, type ToneHistory } from '../tones/toneHistory';
+import { recordToneRound, roundsText, type ToneHistory } from '../tones/toneHistory';
 
 export const TONE_ROUND_SIZE = 10;
 
@@ -138,7 +138,10 @@ export function ToneDrillScreen() {
     setPhase(session.length ? 'question' : 'empty');
   }, []);
 
+  // La última ronda pedida (con o sin foco): es la que repite «Reintentar» si falla la carga.
+  const requested = useRef<Tone | undefined>(initialFocus);
   const start = useCallback(async (focus?: Tone) => {
+    requested.current = focus;
     setPhase('loading');
     setError('');
     try {
@@ -237,7 +240,7 @@ export function ToneDrillScreen() {
 
       {phase === 'error' ? (
         <View style={styles.body}>
-          <ErrorBanner message={error} onRetry={() => void start(initialFocus)} />
+          <ErrorBanner message={error} onRetry={() => void start(requested.current)} />
         </View>
       ) : null}
 
@@ -457,7 +460,7 @@ function ToneSummaryView({
 
       {history && history.rounds > 1 ? (
         <View style={[styles.card, { borderColor: colors.border, backgroundColor: colors.surface }]}>
-          <Text style={[styles.cardTitle, { color: colors.text }]}>{`En tus ${history.rounds} rondas`}</Text>
+          <Text style={[styles.cardTitle, { color: colors.text }]}>{roundsText(history.rounds, 'En')}</Text>
           <Text style={[styles.cardText, { color: colors.text }]}>{historyLine(history)}</Text>
         </View>
       ) : null}

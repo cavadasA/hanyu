@@ -7,7 +7,14 @@ import { TONES, type Tone, type ToneSummary } from '@hanyu/domain';
  */
 
 const KEY = 'hanyu.tones.history.v1';
-const MAX_ROUNDS = 100;
+/** Rondas que se guardan: el acierto es el de las últimas. */
+export const MAX_ROUNDS = 100;
+
+/** «En tus 12 rondas», o «en tus últimas 100 rondas» cuando ya hay más de las que se guardan. */
+export function roundsText(rounds: number, preposition: 'En' | 'en'): string {
+  if (rounds === 1) return `${preposition} tu ronda`;
+  return `${preposition} tus ${rounds >= MAX_ROUNDS ? 'últimas ' : ''}${rounds} rondas`;
+}
 
 export interface ToneRound {
   at: string;

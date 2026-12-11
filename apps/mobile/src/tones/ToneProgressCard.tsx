@@ -6,7 +6,7 @@ import { tokens } from '../theme/tokens';
 import { useTheme } from '../theme/ThemeProvider';
 import { Button } from '../ui/Button';
 import { Card } from '../ui/Card';
-import { loadToneRounds, toneHistory, type ToneHistory } from './toneHistory';
+import { loadToneRounds, roundsText, toneHistory, type ToneHistory } from './toneHistory';
 
 const ORDINAL: Record<Tone, string> = { 1: '1.er tono', 2: '2.º tono', 3: '3.er tono', 4: '4.º tono' };
 
@@ -54,7 +54,7 @@ export function ToneProgressCard() {
       ) : (
         <>
           <Text style={[styles.caption, { color: colors.textMuted }]}>
-            {`Acierto en ${history.rounds === 1 ? 'tu ronda' : `tus ${history.rounds} rondas`} del entrenador`}
+            {`Acierto ${roundsText(history.rounds, 'en')} del entrenador`}
           </Text>
           {TONES.map((tone) => {
             const rate = history.rate[tone];

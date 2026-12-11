@@ -1,9 +1,15 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { loadToneRounds, recordToneRound, toneHistory } from './toneHistory';
+import { loadToneRounds, recordToneRound, roundsText, toneHistory } from './toneHistory';
 
 const empty = { right: 0, total: 0 };
 
 describe('histórico de tonos', () => {
+  it('pasadas las 100 rondas guardadas, dice que son las últimas', () => {
+    expect(roundsText(1, 'En')).toBe('En tu ronda');
+    expect(roundsText(12, 'en')).toBe('en tus 12 rondas');
+    expect(roundsText(100, 'en')).toBe('en tus últimas 100 rondas');
+  });
+
   beforeEach(async () => {
     await AsyncStorage.clear();
   });
