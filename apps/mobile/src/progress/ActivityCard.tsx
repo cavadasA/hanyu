@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
+import { useFocusEffect } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 import { activityGrid, type ActivityDay, type ActivityGrid, type ActivityLevel } from '@hanyu/domain';
 import { getData } from '../lib/data';
@@ -38,21 +39,24 @@ export function ActivityCard({ now }: { now?: Date } = {}) {
   const { colors } = useTheme();
   const [days, setDays] = useState<ActivityDay[] | null>(null);
 
-  useEffect(() => {
-    let cancelled = false;
-    Promise.resolve()
-      .then(() => getData().stats.getDashboard())
-      .then((dashboard) => {
-        const heatmap = ((dashboard as { heatmap?: ActivityDay[] } | null)?.heatmap ?? []) as ActivityDay[];
-        if (!cancelled) setDays(heatmap);
-      })
-      .catch(() => {
-        if (!cancelled) setDays(null);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+  // Al volver a Progreso (la pestaña sigue montada) se recarga, como las otras tarjetas.
+  useFocusEffect(
+    useCallback(() => {
+      let cancelled = false;
+      Promise.resolve()
+        .then(() => getData().stats.getDashboard())
+        .then((dashboard) => {
+          const heatmap = ((dashboard as { heatmap?: ActivityDay[] } | null)?.heatmap ?? []) as ActivityDay[];
+          if (!cancelled) setDays(heatmap);
+        })
+        .catch(() => {
+          if (!cancelled) setDays(null);
+        });
+      return () => {
+        cancelled = true;
+      };
+    }, []),
+  );
 
   if (!days) return null;
 

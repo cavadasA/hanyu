@@ -7,6 +7,11 @@ jest.mock('../lib/data', () => ({
   getData: () => ({ stats: { getDashboard: () => mockGetDashboard() } }),
 }));
 
+jest.mock('expo-router', () => {
+  const React = jest.requireActual('react');
+  return { useFocusEffect: (callback: () => void) => React.useEffect(callback, [callback]) };
+});
+
 // Jueves 10 de diciembre de 2026, por la tarde.
 const NOW = new Date(2026, 11, 10, 18, 30);
 

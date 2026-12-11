@@ -61,16 +61,32 @@ const REFERENCE: readonly { tone: Tone; hanzi: string; pinyin: string }[] = [
 
 const OFFERED_LEVELS = [1, 2, 3];
 
-/** Palabras del nivel actual y del anterior, de las más frecuentes. */
+/** Tope de páginas de 50 por nivel (HSK 3 tiene unas 300 palabras nuevas). */
+const MAX_PAGES = 12;
+
+/** Todas las palabras del nivel actual y del anterior. */
 async function loadToneWords(): Promise<ToneWord[]> {
   const data = getData();
   const settings = await data.settings.getSettings().catch(() => null);
   const raw = Number((settings as { current_level?: number } | null)?.current_level);
   const level = OFFERED_LEVELS.includes(raw) ? raw : 1;
   const levels = level > 1 ? [level, level - 1] : [level];
-  const pages = await Promise.all(
-    levels.flatMap((hsk) => [1, 2].map((page) => data.words.getWords({ level: hsk as 1 | 2 | 3, page, page_size: 50 }))),
-  );
+  // El servidor ordena por frecuencia de menor a mayor: las primeras páginas eran las
+  // palabras menos frecuentes. Se carga el nivel entero (la ronda ya baraja).
+  const pages = (
+    await Promise.all(
+      levels.map(async (hsk) => {
+        const first = await data.words.getWords({ level: hsk as 1 | 2 | 3, page: 1, page_size: 50 });
+        const count = Math.min(MAX_PAGES, Math.ceil((first.total ?? 0) / 50));
+        const rest = await Promise.all(
+          Array.from({ length: Math.max(0, count - 1) }, (_, index) =>
+            data.words.getWords({ level: hsk as 1 | 2 | 3, page: index + 2, page_size: 50 }),
+          ),
+        );
+        return [first, ...rest];
+      }),
+    )
+  ).flat();
   return pages.flatMap((page) =>
     (page.items ?? []).map((word) => ({
       id: word.id,

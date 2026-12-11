@@ -52,6 +52,18 @@ describe('ToneDrillScreen', () => {
     );
   });
 
+  it('carga el nivel entero, no sólo las primeras páginas', async () => {
+    const words = mockGetWords.getMockImplementation()!;
+    mockGetWords.mockImplementation((params: { page: number }) =>
+      Promise.resolve(words(params)).then((page: object) => ({ ...page, total: 120 })),
+    );
+    render(<ToneDrillScreen />);
+    // Nivel actual y anterior, 120 palabras cada uno: tres páginas de 50 por nivel.
+    await waitFor(() => expect(mockGetWords).toHaveBeenCalledTimes(6));
+    const pages = mockGetWords.mock.calls.map(([params]) => (params as { page: number }).page).sort();
+    expect(pages).toEqual([1, 1, 2, 2, 3, 3]);
+  });
+
   it('con ?focus=4 empieza directamente la ronda de ese tono', async () => {
     mockParams.focus = '4';
     await renderDrill();
