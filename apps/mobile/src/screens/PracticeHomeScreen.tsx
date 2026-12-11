@@ -62,7 +62,7 @@ export function PracticeHomeScreen() {
         title="Tonos"
         description="Escucha una palabra y di qué tonos tiene; al final, qué tonos confundes"
         actionLabel="Entrenar los tonos"
-        onPress={() => router.push('/practice/tones')}
+        onPress={() => router.push('/tones')}
       />
 
       <HubTile

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -98,6 +98,7 @@ export function ToneDrillScreen() {
   const [history, setHistory] = useState<ToneHistory | null>(null);
 
   const item = items[index];
+  const scroll = useRef<ScrollView>(null);
 
   const start = useCallback(async () => {
     setPhase('loading');
@@ -119,6 +120,12 @@ export function ToneDrillScreen() {
   useEffect(() => {
     void start();
   }, [start]);
+
+  // Al corregir, la vista baja hasta la palabra y «Siguiente».
+  useEffect(() => {
+    if (phase === 'feedback') setTimeout(() => scroll.current?.scrollToEnd({ animated: true }), 50);
+    if (phase === 'question') scroll.current?.scrollTo({ y: 0, animated: false });
+  }, [phase, index]);
 
   // Cada palabra suena sola al aparecer: el ejercicio es oír, no leer.
   useEffect(() => {
@@ -207,7 +214,7 @@ export function ToneDrillScreen() {
       ) : null}
 
       {inRound && item ? (
-        <ScrollView contentContainerStyle={styles.body}>
+        <ScrollView ref={scroll} contentContainerStyle={[styles.body, { paddingBottom: insets.bottom + tokens.spacing.lg }]}>
           <Reference speak={speak} />
 
           <Text style={[styles.prompt, { color: colors.text }]}>
@@ -221,7 +228,7 @@ export function ToneDrillScreen() {
             style={[styles.listen, { backgroundColor: colors.vermilionSoft, borderColor: colors.vermilion }]}
           >
             <Ionicons name="volume-high" size={40} color={colors.vermilion} />
-            <Text style={[styles.listenLabel, { color: colors.vermilion }]}>Escuchar otra vez</Text>
+            <Text style={[styles.listenLabel, { color: colors.vermilion }]}>Otra vez</Text>
           </Pressable>
           <Pressable
             accessibilityRole="button"
@@ -355,7 +362,7 @@ function ToneSummaryView({
   const top = summary.confusions[0];
 
   return (
-    <ScrollView contentContainerStyle={styles.body}>
+    <ScrollView contentContainerStyle={[styles.body, { paddingBottom: tokens.spacing.xxl }]}>
       <Text style={[styles.score, { color: colors.text }]}>{`${summary.correct} de ${summary.total}`}</Text>
       <Text style={[styles.muted, { color: colors.textMuted }]}>palabras con todos los tonos bien</Text>
 
@@ -438,9 +445,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: tokens.spacing.xs,
-    width: 150,
-    height: 150,
-    borderRadius: 75,
+    width: 120,
+    height: 120,
+    borderRadius: 60,
     borderWidth: 2,
   },
   listenLabel: { fontSize: tokens.fontSize.xs, fontWeight: '700' },

@@ -672,7 +672,7 @@ export default function TodayScreen() {
               <Text style={[styles.taskSub, { color: colors.textMuted }]}>
                 Dos minutos de oído: escucha palabras de tu nivel y di sus tonos.
               </Text>
-              <Button label="Entrenar los tonos" variant="outline" onPress={() => openInTab('/practice/tones', router)} />
+              <Button label="Entrenar los tonos" variant="outline" onPress={() => router.push('/tones')} />
             </Card>
           </Reveal>
 
