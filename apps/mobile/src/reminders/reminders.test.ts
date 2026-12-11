@@ -1,0 +1,80 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as Notifications from 'expo-notifications';
+import { disableReminders, enableReminders, loadReminderPrefs, syncReminders } from './reminders';
+
+const mockGetSettings = jest.fn();
+
+jest.mock('../lib/data', () => ({
+  getData: () => ({ settings: { getSettings: () => mockGetSettings() } }),
+}));
+
+const notifications = Notifications as jest.Mocked<typeof Notifications>;
+const NOW = new Date(2026, 11, 10, 10, 0, 0);
+
+function permission(granted: boolean) {
+  return { granted } as Awaited<ReturnType<typeof Notifications.getPermissionsAsync>>;
+}
+
+describe('recordatorio diario', () => {
+  beforeEach(async () => {
+    await AsyncStorage.clear();
+    jest.clearAllMocks();
+    mockGetSettings.mockResolvedValue({ goal: 'learn' });
+    notifications.getPermissionsAsync.mockResolvedValue(permission(false));
+    notifications.requestPermissionsAsync.mockResolvedValue(permission(false));
+  });
+
+  it('empieza desactivado, a las 19:00', async () => {
+    expect(await loadReminderPrefs()).toEqual({ enabled: false, time: '19:00' });
+  });
+
+  it('si se niega el permiso, no queda activado ni programa nada', async () => {
+    expect(await enableReminders('21:30', NOW)).toBe('denied');
+    expect(await loadReminderPrefs()).toEqual({ enabled: false, time: '21:30' });
+    expect(notifications.scheduleNotificationAsync).not.toHaveBeenCalled();
+  });
+
+  it('con permiso, programa los avisos de la semana con lo último que supo Hoy', async () => {
+    notifications.getPermissionsAsync.mockResolvedValue(permission(true));
+    await syncReminders({ doneToday: false, streak: 4, due: 9 }, NOW);
+    expect(notifications.scheduleNotificationAsync).not.toHaveBeenCalled(); // aún desactivado
+
+    expect(await enableReminders('19:00', NOW)).toBe('enabled');
+    expect(notifications.cancelAllScheduledNotificationsAsync).toHaveBeenCalled();
+    expect(notifications.scheduleNotificationAsync).toHaveBeenCalledTimes(7);
+    const first = notifications.scheduleNotificationAsync.mock.calls[0][0];
+    expect(first.content.title).toBe('Llevas 4 días de racha');
+    expect(first.content.data).toEqual({ url: '/today' });
+  });
+
+  it('hecha la sesión de hoy, el primer aviso es mañana y con cuenta atrás si hay examen', async () => {
+    notifications.getPermissionsAsync.mockResolvedValue(permission(true));
+    mockGetSettings.mockResolvedValue({ goal: 'exam', exam_date: '2026-12-20', exam_level: 2 });
+    await enableReminders('19:00', NOW);
+    notifications.scheduleNotificationAsync.mockClear();
+
+    await syncReminders({ doneToday: true, streak: 5, due: 0 }, NOW);
+
+    const calls = notifications.scheduleNotificationAsync.mock.calls.map(([request]) => request);
+    expect(calls).toHaveLength(6);
+    expect((calls[0].trigger as { date: Date }).date).toEqual(new Date(2026, 11, 11, 19, 0, 0));
+    expect(calls[0].content.body).toBe('Quedan 9 días para tu examen de HSK 2.');
+  });
+
+  it('al desactivarlo, quita los avisos', async () => {
+    notifications.getPermissionsAsync.mockResolvedValue(permission(true));
+    await enableReminders('08:00', NOW);
+    await disableReminders();
+    expect(await loadReminderPrefs()).toEqual({ enabled: false, time: '08:00' });
+    expect(notifications.cancelAllScheduledNotificationsAsync).toHaveBeenCalled();
+  });
+
+  it('un fallo al programar no se propaga', async () => {
+    notifications.getPermissionsAsync.mockResolvedValue(permission(true));
+    await enableReminders('19:00', NOW);
+    notifications.scheduleNotificationAsync.mockRejectedValueOnce(new Error('boom'));
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+    await expect(syncReminders({ doneToday: false, streak: 0, due: 0 }, NOW)).resolves.toBeUndefined();
+    warn.mockRestore();
+  });
+});

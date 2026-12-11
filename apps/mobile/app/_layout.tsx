@@ -5,6 +5,7 @@ import { SessionProvider } from '../src/session/SessionProvider';
 import { OfflineReviewProvider } from '../src/offline/OfflineReviewProvider';
 import { ThemeProvider } from '../src/theme/ThemeProvider';
 import { AppErrorBoundary } from '../src/ui/AppErrorBoundary';
+import { ReminderTapHandler } from '../src/reminders/ReminderTapHandler';
 
 export default function RootLayout() {
   return (
@@ -14,6 +15,7 @@ export default function RootLayout() {
           <OfflineReviewProvider>
             <ThemeProvider>
               <StatusBar style="auto" />
+              <ReminderTapHandler />
               <Slot />
             </ThemeProvider>
           </OfflineReviewProvider>

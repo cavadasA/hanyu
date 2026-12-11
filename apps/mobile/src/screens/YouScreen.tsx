@@ -20,6 +20,7 @@ import { NumberRow } from '../ui/NumberRow';
 import { OptionRow } from '../ui/OptionRow';
 import { Screen } from '../ui/Screen';
 import { OFFERED_LEVELS } from '../onboarding/placement';
+import { ReminderRow } from '../reminders/ReminderRow';
 
 const THEMES: readonly ThemePreference[] = ['light', 'dark', 'system'];
 const ORDERS: readonly CardOrder[] = ['due', 'frequency'];
@@ -418,6 +419,8 @@ export default function YouScreen() {
           {/* Estudio diario */}
           <View style={styles.panelSection}>
             <Text style={[styles.sectionTitle, { color: colors.vermilion }]}>ESTUDIO DIARIO</Text>
+            <ReminderRow />
+            <View style={[styles.divider, { backgroundColor: colors.border }]} />
             <OptionRow
               label="Idioma de las glosas"
               value={settings.support_language}
