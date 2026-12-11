@@ -43,6 +43,7 @@ import { Screen } from '../ui/Screen';
 import { StatusBarChart } from '../ui/StatusBarChart';
 import { reasonToText, unavailableToText } from '../lib/planCopy';
 import { openPlanStep, openReading, planStepProgress, STEP_LABELS } from '../today/planSteps';
+import { resumeStudyHref } from '../lib/useRequestedStudyMode';
 
 type IconName = React.ComponentProps<typeof Ionicons>['name'];
 
@@ -492,7 +493,7 @@ export default function TodayScreen() {
 
           <ActiveSessionBanner
             snapshot={sessionSnapshot}
-            onContinue={() => router.push('/cards')}
+            onContinue={() => router.push(resumeStudyHref())}
             onDiscard={() => {
               void clearReviewSession().then(() => setSessionSnapshot(null));
             }}

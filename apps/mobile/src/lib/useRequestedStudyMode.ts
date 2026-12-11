@@ -14,6 +14,16 @@ export function studyModeHref(mode: StudyMode) {
   return { pathname: '/cards', params: { mode, at: String(Date.now()) } } as const;
 }
 
+/** Empieza la sesión del modo en un toque, sin pasar por el selector (el plan de Hoy). */
+export function startStudyHref(mode: StudyMode) {
+  return { pathname: '/cards', params: { mode, start: '1', at: String(Date.now()) } } as const;
+}
+
+/** Retoma la sesión guardada, con su modo, su habilidad y su mazo. */
+export function resumeStudyHref() {
+  return { pathname: '/cards', params: { resume: '1', at: String(Date.now()) } } as const;
+}
+
 export function useRequestedStudyMode(onRequest: (mode: StudyMode) => void): void {
   const { mode, at } = useLocalSearchParams<{ mode?: string; at?: string }>();
   const callback = useRef(onRequest);

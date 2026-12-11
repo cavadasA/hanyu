@@ -6,6 +6,7 @@ import { randomUUID } from 'expo-crypto';
 import {
   AccessibilityInfo,
   ActivityIndicator,
+  Alert,
   Animated,
   Easing,
   Platform,
@@ -115,7 +116,13 @@ export default function CardsScreen() {
   const { colors } = useTheme();
   const { service, ready, requestRetention, sync } = useOfflineReview();
   const router = useRouter();
-  const { deckId } = useLocalSearchParams<{ deckId?: string }>();
+  const { deckId, mode: requestedMode, start, resume, at } = useLocalSearchParams<{
+    deckId?: string;
+    mode?: string;
+    start?: string;
+    resume?: string;
+    at?: string;
+  }>();
   const focusedDeckId = typeof deckId === 'string' && deckId.length > 0 ? deckId : null;
 
   const [phase, setPhase] = useState<ScreenPhase>('pre-session');
@@ -144,6 +151,15 @@ export default function CardsScreen() {
   const [undoStack, setUndoStack] = useState<UndoEntry[]>([]);
   const [stats, setStats] = useState<SessionStats>({ reviewed: 0, correct: 0, again: 0 });
   const [resumable, setResumable] = useState<ReviewSessionSnapshot | null>(null);
+  // Un aviso que no es un error: «esa sesión ya no se puede retomar».
+  const [notice, setNotice] = useState('');
+  // Se llegó desde el plan de Hoy con «Empezar»: si no hay nada, se ofrece volver.
+  const [fromPlan, setFromPlan] = useState(false);
+  // El mazo de la sesión en curso. Al retomar es el de la sesión guardada, no el
+  // de la ruta: así se sigue guardando con su mazo.
+  const sessionDeckId = useRef<string | null>(focusedDeckId);
+  const phaseRef = useRef(phase);
+  phaseRef.current = phase;
 
   const timer = useSessionTimer();
   const sessionId = useRef<string | null>(null);
@@ -247,9 +263,30 @@ export default function CardsScreen() {
   }, [focusedDeckId, ready, service, skill, studyMode]);
 
   useEffect(() => {
+    // Empezar o retomar cambia el modo y la habilidad: eso no debe recargar la cola
+    // del selector y sacar de la sesión que acaba de empezar.
+    if (phaseRef.current === 'reviewing') return;
     void load();
   }, [load]);
   useRequestedStudyMode(setStudyMode);
+
+  // Hoy pide empezar el paso (`start`) o retomar la sesión guardada (`resume`), en
+  // un solo toque. `at` cambia en cada pulsación: cada petición se atiende una vez.
+  const handledRequest = useRef<string | null>(null);
+  useEffect(() => {
+    if (!service || !ready || !at || handledRequest.current === at) return;
+    if (resume === '1') {
+      handledRequest.current = at;
+      void loadReviewSession().then((snapshot) => {
+        if (snapshot) void resumeSaved(snapshot);
+      });
+    } else if (start === '1' && (requestedMode === 'learn' || requestedMode === 'review')) {
+      handledRequest.current = at;
+      void startFromPlan(requestedMode);
+    }
+    // Sólo cuando llega una petición nueva.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [service, ready, at, resume, start, requestedMode]);
   useReloadOnReturn(phase, load);
 
   useEffect(() => {
@@ -343,6 +380,11 @@ export default function CardsScreen() {
   }
 
   function beginSession(sessionCards: VersionedCard[], mode: StudyMode) {
+    // Una carga del selector que siga en marcha ya no manda: al llegar, devolvería
+    // la pantalla al selector con la sesión empezada.
+    loadSeq.current += 1;
+    sessionDeckId.current = focusedDeckId;
+    setNotice('');
     setSessionOverride(mode === studyMode ? null : mode);
     setActiveCards(sessionCards);
     setIndex(0);
@@ -360,7 +402,7 @@ export default function CardsScreen() {
     if (!isResumable(mode)) return;
     void saveReviewSession({
       session_id: sessionId.current,
-      deck_id: focusedDeckId,
+      deck_id: sessionDeckId.current,
       card_ids: sessionCards.map((card) => card.id),
       index: 0,
       mode,
@@ -399,19 +441,69 @@ export default function CardsScreen() {
     }
   }
 
-  function resumeSession(snapshot: ReviewSessionSnapshot) {
-    const byId = new Map(allDueCards.map((entry) => [entry.id, entry]));
+  // Desde Hoy: la cola del paso, y la primera tarjeta sin pasar por el selector.
+  async function startFromPlan(mode: StudyMode) {
+    if (!service) return;
+    loadSeq.current += 1;
+    setStudyMode(mode);
+    setFromPlan(true);
+    setLoading(true);
+    setError('');
+    setNotice('');
+    try {
+      const cards = await service.loadQueue(skill, focusedDeckId, mode);
+      if (service.lastQueueError) setError(toUserMessage(new Error(service.lastQueueError)));
+      setAllDueCards(cards);
+      // Con la cola vacía se queda en el selector, que explica qué hacer ahora.
+      if (cards.length > 0) beginSession(cards, mode);
+    } catch (caught) {
+      setError(toUserMessage(caught));
+    } finally {
+      setLoading(false);
+      setLoadedOnce(true);
+    }
+  }
+
+  // La cola se pide con el modo, la habilidad y el mazo de la sesión guardada. Con
+  // la del selector (Repasar / Entender al abrir), una sesión de Aprender o de
+  // Escuchar no encontraba sus tarjetas y se borraba.
+  async function resumeSaved(snapshot: ReviewSessionSnapshot) {
+    if (!service) return;
+    setLoading(true);
+    setError('');
+    try {
+      const available = await service.loadQueue(
+        savedSkillOf(snapshot),
+        snapshot.deck_id,
+        savedStudyModeOf(snapshot),
+      );
+      resumeSession(snapshot, available);
+    } catch (caught) {
+      setError(toUserMessage(caught));
+    } finally {
+      setLoading(false);
+      setLoadedOnce(true);
+    }
+  }
+
+  function resumeSession(snapshot: ReviewSessionSnapshot, available: VersionedCard[]) {
+    // Sólo lo que sigue pendiente: lo hecho en otro dispositivo ya no está en la cola.
+    const byId = new Map(available.map((entry) => [entry.id, entry]));
     const queue = snapshot.card_ids
       .map((id) => byId.get(id))
       .filter((entry): entry is VersionedCard => Boolean(entry));
 
     if (queue.length === 0) {
-      // Ninguna tarjeta de aquella cola sigue vencida: la sesión terminó por
-      // otro camino y reanudarla no tiene sentido.
       void clearReviewSession();
       setResumable(null);
+      setNotice('Esa sesión ya no se puede retomar: sus tarjetas ya no están pendientes, quizá porque las terminaste en otro dispositivo.');
       return;
     }
+
+    loadSeq.current += 1;
+    sessionDeckId.current = snapshot.deck_id;
+    setNotice('');
+    setSessionOverride(null);
 
     const savedNextCardId = snapshot.card_ids[snapshot.index];
     const nextIndex = savedNextCardId
@@ -422,15 +514,9 @@ export default function CardsScreen() {
     setIndex(nextIndex >= 0 ? nextIndex : 0);
     setReviewed(snapshot.reviewed);
     setStats(snapshot.stats);
-    const legacySkill = snapshot.mode === 'recognition' || snapshot.mode === 'recall' ||
-      snapshot.mode === 'listening' || snapshot.mode === 'reading'
-      ? snapshot.mode
-      : 'recognition';
-    const savedStudyMode: StudyMode = snapshot.mode === 'learn' || snapshot.mode === 'review' || snapshot.mode === 'exam'
-      ? snapshot.mode
-      : 'review';
+    const savedStudyMode = savedStudyModeOf(snapshot);
     setStudyMode(savedStudyMode);
-    setSkill(snapshot.skill ?? legacySkill);
+    setSkill(savedSkillOf(snapshot));
     setUndoStack([]);
     setRevealed(false);
     sessionId.current = snapshot.session_id;
@@ -499,7 +585,7 @@ export default function CardsScreen() {
 
     void saveReviewSession({
       session_id: sessionId.current ?? randomUUID(),
-      deck_id: focusedDeckId,
+      deck_id: sessionDeckId.current,
       card_ids: nextActiveCards.map((card) => card.id),
       index: lastEntry.previousIndex,
       mode: studyMode,
@@ -629,7 +715,7 @@ export default function CardsScreen() {
     if (!isResumable(sessionMode)) return;
     void saveReviewSession({
       session_id: sessionId.current ?? randomUUID(),
-      deck_id: focusedDeckId,
+      deck_id: sessionDeckId.current,
       card_ids: nextCards.map((card) => card.id),
       index: nextIndex,
       mode: sessionMode,
@@ -638,6 +724,39 @@ export default function CardsScreen() {
       reviewed: nextReviewed,
       stats: nextStats,
     });
+  }
+
+  // La ✕ explica qué pasa con la sesión. Sin nada hecho, se sale al momento.
+  function closeSession() {
+    const leave = (discard: boolean) => {
+      if (discard) {
+        void clearReviewSession();
+        setResumable(null);
+      } else {
+        void loadReviewSession().then(setResumable);
+      }
+      setPhase('pre-session');
+    };
+    if (reviewed === 0 && index === 0) {
+      leave(true);
+      return;
+    }
+    if (!isResumable(sessionMode)) {
+      Alert.alert('¿Salir de la práctica?', 'La práctica libre no se guarda: si sales, empezarás otra.', [
+        { text: 'Seguir', style: 'cancel' },
+        { text: 'Salir', style: 'destructive', onPress: () => leave(true) },
+      ]);
+      return;
+    }
+    Alert.alert(
+      '¿Salir del repaso?',
+      'Si la guardas, podrás seguir por esta tarjeta desde Hoy o desde Repasos. Lo que ya has calificado queda guardado en cualquier caso.',
+      [
+        { text: 'Seguir', style: 'cancel' },
+        { text: 'Guardar y salir', onPress: () => leave(false) },
+        { text: 'Descartar la sesión', style: 'destructive', onPress: () => leave(true) },
+      ],
+    );
   }
 
   if (loading && !loadedOnce && !allDueCards.length && deckSize === null) {
@@ -769,10 +888,16 @@ export default function CardsScreen() {
           <ErrorBanner message={error} onRetry={() => void load()} />
         ) : null}
 
+        {notice ? (
+          <Card>
+            <Text accessibilityRole="alert" style={{ color: colors.text }}>{notice}</Text>
+          </Card>
+        ) : null}
+
         {resumable ? (
           <ActiveSessionBanner
             snapshot={resumable}
-            onContinue={() => resumeSession(resumable)}
+            onContinue={() => void resumeSaved(resumable)}
             onDiscard={() => {
               void clearReviewSession();
               setResumable(null);
@@ -786,6 +911,7 @@ export default function CardsScreen() {
             options={STUDY_MODE_OPTIONS}
             value={studyMode}
             onChange={(selectedMode) => {
+              setFromPlan(false);
               setStudyMode(selectedMode);
             }}
           />
@@ -830,13 +956,18 @@ export default function CardsScreen() {
                 actionDisabled={loading}
               />
             ) : (
-              <NothingQueued
-                mode={studyMode}
-                loading={loading}
-                onPractice={() => void startExtraSession('practice')}
-                onLearnMore={() => void startExtraSession('learn')}
-                onGoToLearn={() => setStudyMode('learn')}
-              />
+              <>
+                <NothingQueued
+                  mode={studyMode}
+                  loading={loading}
+                  onPractice={() => void startExtraSession('practice')}
+                  onLearnMore={() => void startExtraSession('learn')}
+                  onGoToLearn={() => setStudyMode('learn')}
+                />
+                {fromPlan ? (
+                  <Button label="Volver a Hoy" variant="outline" onPress={() => router.push('/today')} />
+                ) : null}
+              </>
             )
           ) : (
             <>
@@ -882,10 +1013,7 @@ export default function CardsScreen() {
             accessibilityRole="button"
             accessibilityLabel="Cerrar la sesión de repaso"
             hitSlop={8}
-            onPress={() => {
-              void clearReviewSession();
-              setPhase('pre-session');
-            }}
+            onPress={closeSession}
           >
             <Ionicons name="close" size={24} color={colors.textMuted} />
           </Pressable>
@@ -985,6 +1113,21 @@ function isTimed(mode: StudyMode): boolean {
 }
 
 /** Lo que no sale de la cola del selector no se puede reconstruir al reanudar. */
+/** El modo de una sesión guardada; las antiguas guardaban la habilidad en `mode`. */
+function savedStudyModeOf(snapshot: ReviewSessionSnapshot): StudyMode {
+  return snapshot.mode === 'learn' || snapshot.mode === 'review' || snapshot.mode === 'exam'
+    ? snapshot.mode
+    : 'review';
+}
+
+function savedSkillOf(snapshot: ReviewSessionSnapshot): ReviewSkill {
+  if (snapshot.skill) return snapshot.skill;
+  return snapshot.mode === 'recognition' || snapshot.mode === 'recall' ||
+    snapshot.mode === 'listening' || snapshot.mode === 'reading'
+    ? snapshot.mode
+    : 'recognition';
+}
+
 function isResumable(mode: StudyMode): boolean {
   return mode !== 'practice';
 }

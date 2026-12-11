@@ -1,4 +1,5 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { Alert } from 'react-native';
 import {
   buildResponderGrantEvent,
   buildResponderReleaseEvent,
@@ -746,6 +747,132 @@ describe('CardsScreen', () => {
 
       expect(screen.getAllByText('al final de la sesión')).toHaveLength(1);
       expect(screen.queryByText(/\d min/)).toBeNull();
+    });
+  });
+
+  // UX-01: «Empezar a aprender» en Hoy abría el selector de Repasos y hacía falta
+  // un segundo toque en «Empezar sesión».
+  describe('empezar desde Hoy', () => {
+    it('abre la primera tarjeta en el modo del paso, sin pasar por el selector', async () => {
+      mockSearchParams = { mode: 'learn', start: '1', at: '1' };
+      mockLoadQueue.mockImplementation(async (_s: string, _d: string | null, mode?: string) =>
+        mode === 'learn' ? [card('c1', '你好'), card('c2', '谢谢')] : []);
+
+      await renderCards();
+
+      await waitFor(() => expect(screen.getByText('1/2')).toBeTruthy());
+      expect(screen.getByText('你好')).toBeTruthy();
+      expect(screen.queryByText('Empezar sesión')).toBeNull();
+    });
+
+    it('si no queda nada que aprender, lo explica y ofrece volver a Hoy', async () => {
+      mockSearchParams = { mode: 'learn', start: '1', at: '1' };
+      mockLoadQueue.mockResolvedValue([]);
+
+      await renderCards();
+
+      await waitFor(() => expect(screen.getByText('Ya tienes tus palabras nuevas de hoy')).toBeTruthy());
+      await fireEvent.press(screen.getByText('Volver a Hoy'));
+      expect(mockPush).toHaveBeenCalledWith('/today');
+    });
+  });
+
+  // UX-02: «Continuar» en Hoy abría Repasos en Repasar / Entender y la sesión
+  // guardada se comparaba con esa cola: una de Aprender o Escuchar no encontraba
+  // sus tarjetas y se borraba sin decir nada.
+  describe('retomar una sesión guardada', () => {
+    async function saveListeningLesson() {
+      await saveReviewSession({
+        session_id: 'saved-learn',
+        deck_id: 'd2',
+        card_ids: ['c1', 'c2'],
+        index: 1,
+        mode: 'learn',
+        skill: 'listening',
+        started_at: Date.now(),
+        reviewed: 1,
+        stats: { reviewed: 1, correct: 1, again: 0 },
+      });
+    }
+
+    it('desde Hoy, un toque la retoma con su modo, su habilidad y su mazo', async () => {
+      await saveListeningLesson();
+      mockSearchParams = { resume: '1', at: '1' };
+      mockLoadQueue.mockImplementation(async (skill: string, deck: string | null, mode?: string) =>
+        skill === 'listening' && deck === 'd2' && mode === 'learn' ? [card('c2', '谢谢')] : []);
+
+      await renderCards();
+
+      // En Escuchar la tarjeta no enseña el hanzi: se mira el contador de la sesión.
+      await waitFor(() => expect(screen.getByText('1/1')).toBeTruthy());
+      expect(mockLoadQueue).toHaveBeenCalledWith('listening', 'd2', 'learn');
+      await act(async () => {});
+      expect(screen.queryByText('Empezar sesión')).toBeNull();
+      expect(screen.getByText('1/1')).toBeTruthy();
+    });
+
+    it('si ya no se puede retomar, lo dice en vez de borrarla en silencio', async () => {
+      await saveListeningLesson();
+      mockLoadQueue.mockResolvedValue([]);
+
+      await renderCards();
+      await fireEvent.press(screen.getByText('Continuar'));
+
+      await waitFor(() => expect(screen.getByText(/ya no se puede retomar/)).toBeTruthy());
+      await expect(loadReviewSession()).resolves.toBeNull();
+    });
+  });
+
+  // UX-07: la ✕ borraba la sesión sin avisar.
+  describe('cerrar a mitad de sesión', () => {
+    let alert: jest.SpyInstance;
+    beforeEach(() => {
+      alert = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
+    });
+    afterEach(() => alert.mockRestore());
+
+    async function closeAfterOneCard() {
+      mockLoadQueue.mockResolvedValue([card('c1', '你好'), card('c2', '谢谢')]);
+      mockRateCard.mockResolvedValue({ card: card('c1', '你好'), reviewId: 'r1' });
+      await renderCards();
+      await fireEvent.press(screen.getByText('Empezar sesión'));
+      await fireEvent.press(screen.getByText('Mostrar respuesta'));
+      await fireEvent.press(screen.getByText('Bien'));
+      await fireEvent.press(screen.getByLabelText('Cerrar la sesión de repaso'));
+      return alert.mock.calls[0]?.[2] as { text: string; onPress?: () => void }[] | undefined;
+    }
+
+    it('pregunta si guardar o descartar, y «Guardar y salir» la deja para retomarla', async () => {
+      const buttons = await closeAfterOneCard();
+
+      expect(buttons?.map((button) => button.text)).toEqual(['Seguir', 'Guardar y salir', 'Descartar la sesión']);
+      await act(async () => {
+        buttons?.[1].onPress?.();
+      });
+
+      await waitFor(() => expect(screen.getByText('Continuar')).toBeTruthy());
+      await expect(loadReviewSession()).resolves.toMatchObject({ index: 1 });
+    });
+
+    it('«Descartar la sesión» la borra', async () => {
+      const buttons = await closeAfterOneCard();
+      expect(buttons?.[2]?.text).toBe('Descartar la sesión');
+      await act(async () => {
+        buttons?.[2].onPress?.();
+      });
+
+      await waitFor(() => expect(screen.getByText('Empezar sesión')).toBeTruthy());
+      await expect(loadReviewSession()).resolves.toBeNull();
+    });
+
+    it('en la primera tarjeta, sin nada hecho, sale sin preguntar', async () => {
+      mockLoadQueue.mockResolvedValue([card('c1', '你好'), card('c2', '谢谢')]);
+      await renderCards();
+      await fireEvent.press(screen.getByText('Empezar sesión'));
+      await fireEvent.press(screen.getByLabelText('Cerrar la sesión de repaso'));
+
+      expect(alert).not.toHaveBeenCalled();
+      expect(screen.getByText('Empezar sesión')).toBeTruthy();
     });
   });
 });

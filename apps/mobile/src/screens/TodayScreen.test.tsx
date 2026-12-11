@@ -230,8 +230,9 @@ describe('TodayScreen', () => {
     await renderToday();
 
     expect(screen.getByText(/Quedan 15 tarjetas/)).toBeTruthy();
+    // UX-02: un toque retoma la sesión; antes sólo abría Repasos, con otro «Continuar».
     await fireEvent.press(screen.getByText('Continuar'));
-    expect(mockPush).toHaveBeenLastCalledWith('/cards');
+    expect(mockPush).toHaveBeenLastCalledWith({ pathname: '/cards', params: { resume: '1', at: expect.any(String) } });
   });
 
   it('renders completed state with extra practice when all blocks are complete', async () => {
@@ -265,8 +266,9 @@ describe('TodayScreen', () => {
     expect(screen.getByText('1/4')).toBeTruthy();
   });
 
-  // «Start learning» abría Reviews en modo Review.
-  it('«Start learning» abre Reviews en modo Learn y «Start reviews» en modo Review', async () => {
+  // «Start learning» abría Reviews en modo Review. UX-01: y además en el selector,
+  // con un segundo «Empezar sesión»; ahora pide empezar la sesión del paso.
+  it('«Empezar a aprender» empieza la sesión de Aprender y «Empezar repasos» la de Repasar', async () => {
     mockGetToday.mockResolvedValue({
       ...payload,
       steps: [
@@ -279,10 +281,10 @@ describe('TodayScreen', () => {
     await renderToday();
 
     await fireEvent.press(screen.getByText('Empezar a aprender'));
-    expect(mockPush).toHaveBeenLastCalledWith({ pathname: '/cards', params: { mode: 'learn', at: expect.any(String) } });
+    expect(mockPush).toHaveBeenLastCalledWith({ pathname: '/cards', params: { mode: 'learn', start: '1', at: expect.any(String) } });
 
     await fireEvent.press(screen.getByText('Empezar repasos'));
-    expect(mockPush).toHaveBeenLastCalledWith({ pathname: '/cards', params: { mode: 'review', at: expect.any(String) } });
+    expect(mockPush).toHaveBeenLastCalledWith({ pathname: '/cards', params: { mode: 'review', start: '1', at: expect.any(String) } });
   });
 
   it('muestra el progreso de repasos del plan diario', async () => {

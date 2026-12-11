@@ -1,7 +1,7 @@
 import type { useRouter } from 'expo-router';
 import type { PlanStep } from '@hanyu/data';
 import { openInTab } from '../navigation/openInTab';
-import { studyModeHref } from '../lib/useRequestedStudyMode';
+import { startStudyHref } from '../lib/useRequestedStudyMode';
 
 type Router = ReturnType<typeof useRouter>;
 
@@ -85,7 +85,8 @@ export function openPlanStep(step: PlanStep, router: Router, currentLevel: numbe
   } else if (step.kind === 'reading') {
     openReading(router, typeof payload.id === 'string' ? payload.id : undefined, payload.assisted === true);
   } else {
-    // Reviews abre en el modo del paso: «Start learning» abría en modo Review.
-    router.push(studyModeHref(step.kind === 'new_items' ? 'learn' : 'review'));
+    // Repasos empieza la sesión del paso en un toque: «Empezar a aprender» abría
+    // antes el selector, con un segundo «Empezar sesión».
+    router.push(startStudyHref(step.kind === 'new_items' ? 'learn' : 'review'));
   }
 }
