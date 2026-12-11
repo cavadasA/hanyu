@@ -1,9 +1,31 @@
-import { daysBetween, planReminders, reminderText } from './plan';
+import { daysBetween, planReminders, reminderText, utcDay } from './plan';
 
 // Jueves 10 de diciembre de 2026, 10:00 hora local.
 const NOW = new Date(2026, 11, 10, 10, 0, 0);
 
 describe('planReminders', () => {
+  it('«hecho» de otro día del servidor (de madrugada, el de ayer) no quita el aviso de hoy', () => {
+    const yesterday = utcDay(new Date(NOW.getTime() - 24 * 60 * 60 * 1000));
+    const planned = planReminders('21:30', { doneToday: true, streak: 3, due: 0, statsDay: yesterday }, NOW);
+    expect(planned[0].date).toEqual(new Date(2026, 11, 10, 21, 30, 0));
+  });
+
+  it('«hecho» del día del servidor en que cae el aviso lo quita', () => {
+    const statsDay = utcDay(new Date(2026, 11, 10, 21, 30, 0));
+    const planned = planReminders('21:30', { doneToday: true, streak: 3, due: 0, statsDay }, NOW);
+    expect(planned[0].date).toEqual(new Date(2026, 11, 11, 21, 30, 0));
+  });
+
+  it('«hoy ya cuenta para la racha» sólo si la actividad es del día del aviso', () => {
+    const yesterday = utcDay(new Date(NOW.getTime() - 24 * 60 * 60 * 1000));
+    const [first] = planReminders(
+      '21:30',
+      { doneToday: false, activeToday: true, streak: 3, due: 0, statsDay: yesterday },
+      NOW,
+    );
+    expect(first.body).toBe('Haz la sesión de hoy para no perder la racha.');
+  });
+
   it('programa un aviso al día a la hora elegida durante la semana', () => {
     const planned = planReminders('19:00', { doneToday: false, streak: 0, due: 0 }, NOW);
     expect(planned).toHaveLength(7);

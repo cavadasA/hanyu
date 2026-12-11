@@ -9,6 +9,7 @@ import {
   sendTestReminder,
   syncReminders,
 } from './reminders';
+import { utcDay } from './plan';
 
 const mockGetSettings = jest.fn();
 
@@ -85,8 +86,12 @@ describe('recordatorio diario', () => {
     mockGetDashboard.mockResolvedValue({ streak: { current: 4 } });
 
     await refreshReminders(NOW);
-    const first = notifications.scheduleNotificationAsync.mock.calls[0][0];
-    expect((first.trigger as { date: Date }).date).toEqual(new Date(2026, 11, 11, 19, 0, 0));
+    // «Hecho» es del día del servidor (UTC) en que se preguntó: ningún aviso cae en él.
+    const dates = notifications.scheduleNotificationAsync.mock.calls.map(
+      ([request]) => (request.trigger as { date: Date }).date,
+    );
+    expect(dates.length).toBeGreaterThan(0);
+    expect(dates.filter((date) => utcDay(date) === utcDay(NOW))).toEqual([]);
   });
 
   it('salir de la app justo después de probar el aviso no lo cancela', async () => {
@@ -147,12 +152,65 @@ describe('recordatorio diario', () => {
     await enableReminders('19:00', NOW);
     notifications.scheduleNotificationAsync.mockClear();
 
-    await syncReminders({ doneToday: true, streak: 5, due: 0 }, NOW);
+    // Hecha en el día del servidor en que cae el aviso de esta tarde.
+    const statsDay = utcDay(new Date(2026, 11, 10, 19, 0, 0));
+    await syncReminders({ doneToday: true, streak: 5, due: 0, statsDay }, NOW);
 
     const calls = notifications.scheduleNotificationAsync.mock.calls.map(([request]) => request);
     expect(calls).toHaveLength(27); // 28 días menos hoy, que ya está hecho
     expect((calls[0].trigger as { date: Date }).date).toEqual(new Date(2026, 11, 11, 19, 0, 0));
     expect(calls[0].content.body).toBe('Quedan 9 días para tu examen de HSK 2.');
+  });
+
+  it('apagarlo mientras se sincroniza no deja avisos programados', async () => {
+    notifications.getPermissionsAsync.mockResolvedValue(permission(true));
+    await enableReminders('19:00', NOW);
+    const events: string[] = [];
+    notifications.cancelAllScheduledNotificationsAsync.mockImplementation(async () => {
+      events.push('cancelar');
+    });
+    notifications.scheduleNotificationAsync.mockImplementation(async () => {
+      events.push('programar');
+      return 'id';
+    });
+    let grant: ((value: ReturnType<typeof permission>) => void) | null = null;
+    notifications.getPermissionsAsync.mockImplementationOnce(() => new Promise((resolve) => (grant = resolve)));
+
+    // La sincronización ya leyó «activado» y espera al permiso cuando se apaga.
+    const sync = syncReminders(undefined, NOW);
+    while (!grant) await new Promise((resolve) => setTimeout(resolve, 0));
+    const off = disableReminders();
+    (grant as (value: ReturnType<typeof permission>) => void)(permission(true));
+    await Promise.all([sync, off]);
+
+    expect(events[events.length - 1]).toBe('cancelar');
+  });
+
+  it('no programa lo que ya ha pasado mientras esperaba', async () => {
+    notifications.getPermissionsAsync.mockResolvedValue(permission(true));
+    await enableReminders('19:00', NOW);
+    notifications.scheduleNotificationAsync.mockClear();
+    const realNow = Date.now();
+    // El permiso tarda: cuando por fin se programa, ya son 10 horas más tarde (20:00).
+    notifications.getPermissionsAsync.mockImplementationOnce(async () => {
+      jest.spyOn(Date, 'now').mockReturnValue(realNow + 10 * 60 * 60 * 1000);
+      return permission(true);
+    });
+
+    await syncReminders(undefined, NOW);
+    jest.restoreAllMocks();
+    const first = notifications.scheduleNotificationAsync.mock.calls[0][0];
+    expect((first.trigger as { date: Date }).date).toEqual(new Date(2026, 11, 11, 19, 0, 0));
+  });
+
+  it('un aviso que no se puede programar no impide los demás', async () => {
+    notifications.getPermissionsAsync.mockResolvedValue(permission(true));
+    await enableReminders('19:00', NOW);
+    notifications.scheduleNotificationAsync.mockClear();
+    notifications.scheduleNotificationAsync.mockRejectedValueOnce(new Error('lleno'));
+
+    await syncReminders(undefined, NOW);
+    expect(notifications.scheduleNotificationAsync).toHaveBeenCalledTimes(28);
   });
 
   it('al desactivarlo, quita los avisos', async () => {

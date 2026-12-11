@@ -15,6 +15,12 @@ export interface ReminderContext {
   doneToday: boolean;
   /** Ya hizo algo hoy (repasos, ejercicios o lectura): la racha de hoy ya cuenta. */
   activeToday?: boolean;
+  /**
+   * Día (AAAA-MM-DD, en UTC) al que se refieren `doneToday` y `activeToday`: el
+   * servidor cuenta los días en UTC. Sólo se dan por hechos los avisos que caen en
+   * ese día UTC. Sin él, el aviso de hoy.
+   */
+  statsDay?: string;
   /** Racha actual, en días. */
   streak: number;
   /** Tarjetas pendientes ahora. */
@@ -31,6 +37,11 @@ export interface PlannedReminder {
 }
 
 const DAY_MS = 24 * 60 * 60 * 1000;
+
+/** AAAA-MM-DD del día UTC de `date`, como guarda los días el servidor. */
+export function utcDay(date: Date): string {
+  return date.toISOString().slice(0, 10);
+}
 
 /** Días de calendario desde `from` hasta `isoDate` (AAAA-MM-DD), o null si no es fecha. */
 export function daysBetween(from: Date, isoDate: string): number | null {
@@ -101,10 +112,16 @@ export function planReminders(
   for (let offset = 0; offset < days; offset += 1) {
     const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset, hour, minute, 0, 0);
     if (date.getTime() <= now.getTime()) continue;
-    if (offset === 0 && context.doneToday) continue;
+    // «Hecho» vale para el día del servidor: de madrugada, lo de ayer no anula el aviso de hoy.
+    const covered = context.statsDay ? utcDay(date) === context.statsDay : offset === 0;
+    if (covered && context.doneToday) continue;
     // Pasado el examen, el aviso sigue (la persona sigue estudiando), sin cuenta atrás.
     const examDays = context.examDate ? daysBetween(date, context.examDate) : null;
-    const forDay = examDays !== null && examDays < 0 ? { ...context, examDate: null, examLevel: null } : context;
+    const forDay = {
+      ...context,
+      activeToday: covered && context.activeToday === true,
+      ...(examDays !== null && examDays < 0 ? { examDate: null, examLevel: null } : {}),
+    };
     planned.push({ date, ...reminderText(forDay, offset, date) });
   }
 

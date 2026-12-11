@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Notifications from 'expo-notifications';
 import { getData } from '../lib/data';
-import { planReminders, REMINDER_TIMES, reminderText, type ReminderContext, type ReminderTime } from './plan';
+import { planReminders, REMINDER_TIMES, reminderText, utcDay, type ReminderContext, type ReminderTime } from './plan';
 
 /**
  * Recordatorio diario con avisos locales (sin servidor ni push remoto).
@@ -24,18 +24,29 @@ const EMPTY_CONTEXT: ReminderContext = { doneToday: false, streak: 0, due: 0 };
  */
 const HORIZON_DAYS = 28;
 
-/** Lo último que supo Hoy, con el día en que lo supo: «ya hecha» sólo vale ese día. */
-type StoredContext = ReminderContext & { savedOn?: string };
-
-const pad = (n: number) => String(n).padStart(2, '0');
-const dayKey = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-
-async function storedContext(now: Date): Promise<ReminderContext> {
-  const stored = JSON.parse((await AsyncStorage.getItem(CONTEXT_KEY)) ?? 'null') as StoredContext | null;
+/**
+ * Lo último que supo Hoy. Se guarda con su `statsDay` (el día UTC del servidor), así
+ * «ya hecha» sólo cuenta para los avisos de ese día. Uno guardado sin él (versión
+ * anterior) no sabe de qué día es: no se da nada por hecho.
+ */
+async function storedContext(): Promise<ReminderContext> {
+  const stored = JSON.parse((await AsyncStorage.getItem(CONTEXT_KEY)) ?? 'null') as ReminderContext | null;
   if (!stored) return EMPTY_CONTEXT;
-  const { savedOn, ...context } = stored;
-  const sameDay = savedOn === dayKey(now);
-  return { ...context, doneToday: context.doneToday && sameDay, activeToday: context.activeToday === true && sameDay };
+  return stored.statsDay ? stored : { ...stored, doneToday: false, activeToday: false };
+}
+
+/** `now` corrido lo que ha pasado desde `since`: tras esperar a la red o a la cola, la hora real. */
+const advanced = (now: Date, since: number) => new Date(now.getTime() + Math.max(0, Date.now() - since));
+
+// Una sincronización detrás de otra: Hoy la lanza al enfocarse y al volver la app
+// a primer plano, y dos a la vez dejaban los avisos programados dos veces.
+let queue: Promise<void> = Promise.resolve();
+
+/** Pone una tarea de avisos en la cola, detrás de las que ya hay. Nunca rechaza. */
+function enqueue(task: () => Promise<void>): Promise<void> {
+  const run = queue.then(task).catch((error) => console.warn('[reminders]', error));
+  queue = run;
+  return run;
 }
 
 export async function loadReminderPrefs(): Promise<ReminderPrefs> {
@@ -75,20 +86,18 @@ async function examContext(): Promise<Pick<ReminderContext, 'examDate' | 'examLe
  * hecha, racha, repasos); sin contexto, usa el último que guardó Hoy.
  * Nunca lanza: un fallo aquí no puede romper la pantalla que lo llama.
  */
-// Una sincronización detrás de otra: Hoy la lanza al enfocarse y al volver la app
-// a primer plano, y dos a la vez dejaban los avisos programados dos veces.
-let queue: Promise<void> = Promise.resolve();
 
 export function syncReminders(context?: ReminderContext, now: Date = new Date()): Promise<void> {
-  const run = queue.then(() => syncNow(context, now));
-  queue = run;
-  return run;
+  const enqueuedAt = Date.now();
+  return enqueue(() => syncNow(context, advanced(now, enqueuedAt)));
 }
 
 async function syncNow(context: ReminderContext | undefined, now: Date): Promise<void> {
+  const startedAt = Date.now();
   try {
-    if (context) await AsyncStorage.setItem(CONTEXT_KEY, JSON.stringify({ ...context, savedOn: dayKey(now) }));
-    const known = context ?? (await storedContext(now));
+    const fresh = context ? { ...context, statsDay: context.statsDay ?? utcDay(now) } : undefined;
+    if (fresh) await AsyncStorage.setItem(CONTEXT_KEY, JSON.stringify(fresh));
+    const known = fresh ?? (await storedContext());
 
     // Todo lo que tarda (permiso, ajustes por red) antes de cancelar: así no queda
     // un rato sin ningún aviso programado.
@@ -97,11 +106,19 @@ async function syncNow(context: ReminderContext | undefined, now: Date): Promise
     const planned = allowed ? planReminders(prefs.time, { ...known, ...(await examContext()) }, now, HORIZON_DAYS) : [];
 
     await Notifications.cancelAllScheduledNotificationsAsync();
+    // Lo calculado puede llevar unos segundos de retraso: lo que ya ha pasado no se
+    // programa (iOS lo enseñaría al momento), y un aviso que falla no tumba los demás.
+    const cutoff = advanced(now, startedAt).getTime();
     for (const reminder of planned) {
-      await Notifications.scheduleNotificationAsync({
-        content: { title: reminder.title, body: reminder.body, data: { url: '/today' } },
-        trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: reminder.date },
-      });
+      if (reminder.date.getTime() <= cutoff) continue;
+      try {
+        await Notifications.scheduleNotificationAsync({
+          content: { title: reminder.title, body: reminder.body, data: { url: '/today' } },
+          trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: reminder.date },
+        });
+      } catch (error) {
+        console.warn('[reminders] no se pudo programar un aviso:', error);
+      }
     }
   } catch (error) {
     console.warn('[reminders] no se pudieron programar los avisos:', error);
@@ -134,7 +151,7 @@ export async function sendTestReminder(now: Date = new Date()): Promise<boolean>
     const permission = await Notifications.getPermissionsAsync();
     if (!permission.granted) return false;
     testSentAt = now.getTime();
-    const known = await storedContext(now);
+    const known = await storedContext();
     const { title, body } = reminderText({ ...known, doneToday: false, ...(await examContext()) }, 0, now);
     await Notifications.scheduleNotificationAsync({
       content: { title, body, data: { url: '/today' } },
@@ -177,12 +194,15 @@ export async function refreshReminders(now: Date = new Date()): Promise<void> {
     // Quien pulsa «Probar el aviso» suele salir de la app para verlo: no se cancela.
     if (now.getTime() - testSentAt < TEST_GRACE_MS) return;
     if (!(await loadReminderPrefs()).enabled) return;
+    const askedAt = Date.now();
     const data = getData();
     const [today, dashboard] = await Promise.all([
       data.today.getToday() as Promise<TodaySnapshot>,
       data.stats.getDashboard() as Promise<{ streak?: { current?: number } | null }>,
     ]);
-    await syncReminders(contextFromToday(today, dashboard.streak?.current ?? 0), now);
+    // El día de los datos es el del servidor en el momento de pedirlos.
+    const context = { ...contextFromToday(today, dashboard.streak?.current ?? 0), statsDay: utcDay(now) };
+    await syncReminders(context, advanced(now, askedAt));
   } catch (error) {
     console.warn('No se pudieron actualizar los recordatorios', error);
   }
@@ -201,13 +221,19 @@ export async function notificationsAllowed(): Promise<boolean> {
  * Al salir de la cuenta (o borrarla) los avisos y su preferencia dejan de ser de
  * nadie: se cancelan y se olvidan, para no seguir avisando con la racha de otro.
  */
-export async function resetReminders(): Promise<void> {
-  await Notifications.cancelAllScheduledNotificationsAsync().catch(() => undefined);
-  await AsyncStorage.multiRemove([PREFS_KEY, CONTEXT_KEY]).catch(() => undefined);
+// Por la cola, como las sincronizaciones: una que ya leyó «activado» no puede volver
+// a programar los avisos después de apagarlos o de salir de la cuenta.
+export function resetReminders(): Promise<void> {
+  return enqueue(async () => {
+    await Notifications.cancelAllScheduledNotificationsAsync().catch(() => undefined);
+    await AsyncStorage.multiRemove([PREFS_KEY, CONTEXT_KEY]).catch(() => undefined);
+  });
 }
 
-export async function disableReminders(): Promise<void> {
-  const prefs = await loadReminderPrefs();
-  await saveReminderPrefs({ ...prefs, enabled: false });
-  await Notifications.cancelAllScheduledNotificationsAsync().catch(() => undefined);
+export function disableReminders(): Promise<void> {
+  return enqueue(async () => {
+    const prefs = await loadReminderPrefs();
+    await saveReminderPrefs({ ...prefs, enabled: false });
+    await Notifications.cancelAllScheduledNotificationsAsync().catch(() => undefined);
+  });
 }
