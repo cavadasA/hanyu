@@ -1,10 +1,13 @@
 import { useEffect } from 'react';
+import { AppState } from 'react-native';
 import * as Notifications from 'expo-notifications';
 import { useRouter } from 'expo-router';
+import { refreshReminders } from './reminders';
 
 /**
  * Tocar el recordatorio lleva a Hoy (o a la ruta que traiga el aviso). Con la app
- * abierta el aviso también se enseña, sin sonido.
+ * abierta el aviso también se enseña, sin sonido. Al salir de la app los avisos se
+ * rehacen con lo hecho hoy, se haya terminado donde se haya terminado.
  */
 export function ReminderTapHandler() {
   const router = useRouter();
@@ -22,7 +25,13 @@ export function ReminderTapHandler() {
       const url = response.notification.request.content.data?.url;
       router.push(typeof url === 'string' && url.startsWith('/') ? (url as '/today') : '/today');
     });
-    return () => subscription.remove();
+    const appState = AppState.addEventListener('change', (state) => {
+      if (state === 'background') void refreshReminders();
+    });
+    return () => {
+      subscription.remove();
+      appState.remove();
+    };
   }, [router]);
 
   return null;

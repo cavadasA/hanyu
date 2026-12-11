@@ -141,6 +141,46 @@ export async function sendTestReminder(now: Date = new Date()): Promise<boolean>
   }
 }
 
+/** Lo que hace falta de Hoy y del panel para saber qué decir en el aviso. */
+export interface TodaySnapshot {
+  progress?: { total_blocks?: number; completed_blocks?: number } | null;
+  flashcards?: { due?: number; completed?: number } | null;
+  exercises?: { completed?: number } | null;
+  reading?: { completed?: number } | null;
+}
+
+export function contextFromToday(today: TodaySnapshot, streak: number): ReminderContext {
+  const blocksTotal = today.progress?.total_blocks ?? 0;
+  return {
+    doneToday: blocksTotal > 0 && (today.progress?.completed_blocks ?? 0) >= blocksTotal,
+    activeToday:
+      (today.flashcards?.completed ?? 0) > 0 ||
+      (today.exercises?.completed ?? 0) > 0 ||
+      (today.reading?.completed ?? 0) > 0,
+    streak,
+    due: today.flashcards?.due ?? 0,
+  };
+}
+
+/**
+ * Rehace los avisos preguntando al servidor cómo va hoy. Se lanza al salir de la
+ * app: quien termina el plan en Repasos o en una lectura y cierra sin volver a Hoy
+ * ya no recibe esa noche el aviso de «haz la sesión».
+ */
+export async function refreshReminders(now: Date = new Date()): Promise<void> {
+  try {
+    if (!(await loadReminderPrefs()).enabled) return;
+    const data = getData();
+    const [today, dashboard] = await Promise.all([
+      data.today.getToday() as Promise<TodaySnapshot>,
+      data.stats.getDashboard() as Promise<{ streak?: { current?: number } | null }>,
+    ]);
+    await syncReminders(contextFromToday(today, dashboard.streak?.current ?? 0), now);
+  } catch (error) {
+    console.warn('No se pudieron actualizar los recordatorios', error);
+  }
+}
+
 /** Si las notificaciones de Hanyu están permitidas (se pueden quitar en Ajustes en cualquier momento). */
 export async function notificationsAllowed(): Promise<boolean> {
   try {

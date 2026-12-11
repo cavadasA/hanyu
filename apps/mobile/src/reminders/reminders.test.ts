@@ -4,6 +4,7 @@ import {
   disableReminders,
   enableReminders,
   loadReminderPrefs,
+  refreshReminders,
   resetReminders,
   sendTestReminder,
   syncReminders,
@@ -11,8 +12,14 @@ import {
 
 const mockGetSettings = jest.fn();
 
+const mockGetToday = jest.fn();
+const mockGetDashboard = jest.fn();
 jest.mock('../lib/data', () => ({
-  getData: () => ({ settings: { getSettings: () => mockGetSettings() } }),
+  getData: () => ({
+    settings: { getSettings: () => mockGetSettings() },
+    today: { getToday: () => mockGetToday() },
+    stats: { getDashboard: () => mockGetDashboard() },
+  }),
 }));
 
 const notifications = Notifications as jest.Mocked<typeof Notifications>;
@@ -65,6 +72,26 @@ describe('recordatorio diario', () => {
     await enableReminders('19:00', nextMorning);
     const first = notifications.scheduleNotificationAsync.mock.calls[0][0];
     expect((first.trigger as { date: Date }).date).toEqual(new Date(2026, 11, 11, 19, 0, 0));
+  });
+
+  it('al salir de la app, si el plan ya está hecho, esta noche no avisa', async () => {
+    notifications.getPermissionsAsync.mockResolvedValue(permission(true));
+    await enableReminders('19:00', NOW);
+    notifications.scheduleNotificationAsync.mockClear();
+    mockGetToday.mockResolvedValue({
+      progress: { total_blocks: 3, completed_blocks: 3 },
+      flashcards: { due: 0, completed: 12 },
+    });
+    mockGetDashboard.mockResolvedValue({ streak: { current: 4 } });
+
+    await refreshReminders(NOW);
+    const first = notifications.scheduleNotificationAsync.mock.calls[0][0];
+    expect((first.trigger as { date: Date }).date).toEqual(new Date(2026, 11, 11, 19, 0, 0));
+  });
+
+  it('con el recordatorio apagado, salir de la app no pregunta al servidor', async () => {
+    await refreshReminders(NOW);
+    expect(mockGetToday).not.toHaveBeenCalled();
   });
 
   it('al salir de la cuenta se cancelan los avisos y se olvida la preferencia', async () => {

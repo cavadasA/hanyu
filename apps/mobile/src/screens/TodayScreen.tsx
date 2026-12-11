@@ -23,7 +23,7 @@ import {
 } from '@hanyu/data';
 import { LEVEL_UP_WORD_RATIO } from '@hanyu/domain';
 import { getData } from '../lib/data';
-import { syncReminders } from '../reminders/reminders';
+import { contextFromToday, syncReminders } from '../reminders/reminders';
 import { ExamCountdown } from '../today/ExamCountdown';
 import {
   clearReviewSession,
@@ -329,16 +329,7 @@ export default function TodayScreen() {
       setCards(dashboard.cards?.by_status ?? {});
       setCardTotal(dashboard.cards?.total ?? 0);
       // Los avisos de la semana se rehacen con lo que se sabe ahora: hecho hoy, racha, repasos.
-      const blocksTotal = payload.progress?.total_blocks ?? 0;
-      void syncReminders({
-        doneToday: blocksTotal > 0 && (payload.progress?.completed_blocks ?? 0) >= blocksTotal,
-        activeToday:
-          (payload.flashcards?.completed ?? 0) > 0 ||
-          (payload.exercises?.completed ?? 0) > 0 ||
-          (payload.reading?.completed ?? 0) > 0,
-        streak: dashboard.streak?.current ?? 0,
-        due: payload.flashcards?.due ?? 0,
-      });
+      void syncReminders(contextFromToday(payload, dashboard.streak?.current ?? 0));
     } catch {
       setStreak({ current: 0, longest: 0 });
     }
