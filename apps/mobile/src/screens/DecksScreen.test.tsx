@@ -57,6 +57,8 @@ describe('DecksScreen', () => {
     mockGetDecks.mockResolvedValue([deck]);
 
     await renderDecks();
+    // UX-06: una flecha visible sube al índice de la sección.
+    expect(await screen.findByRole('button', { name: 'Volver a Biblioteca' })).toBeTruthy();
 
     expect(screen.getByText('HSK 1')).toBeTruthy();
     expect(screen.getByText('150 palabras · 12 pendientes')).toBeTruthy();

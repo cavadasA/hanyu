@@ -9,6 +9,7 @@ import { Button } from '../ui/Button';
 import { Card } from '../ui/Card';
 import { ErrorBanner } from '../ui/ErrorBanner';
 import { Screen } from '../ui/Screen';
+import { BackLink } from '../navigation/BackLink';
 
 export function DeckCatalogScreen() {
   const { colors } = useTheme();
@@ -48,7 +49,7 @@ export function DeckCatalogScreen() {
   return (
     <Screen>
       <View>
-        <Text style={[styles.eyebrow, { color: colors.textMuted }]}>Mazos</Text>
+        <BackLink label="Mazos" href="/library/decks" />
         <Text style={[styles.title, { color: colors.text }]}>Catálogo</Text>
       </View>
 
@@ -77,11 +78,6 @@ export function DeckCatalogScreen() {
 }
 
 const styles = StyleSheet.create({
-  eyebrow: {
-    fontSize: tokens.fontSize.sm,
-    fontWeight: '700',
-    textTransform: 'uppercase',
-  },
   title: {
     fontSize: tokens.fontSize.xl,
     fontWeight: '800',

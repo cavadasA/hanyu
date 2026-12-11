@@ -67,6 +67,8 @@ describe('WordsScreen', () => {
     });
     mockAddCard.mockResolvedValue({ card_id: 'card-1' });
     const view = await render(<WordsScreen />);
+    // UX-06: una flecha visible sube al índice de la sección.
+    expect(await view.findByRole('button', { name: 'Volver a Biblioteca' })).toBeTruthy();
 
     await fireEvent.changeText(view.getByPlaceholderText('Buscar palabras'), 'ni');
     await fireEvent.press(view.getByRole('button', { name: 'HSK 2' }));

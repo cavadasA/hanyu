@@ -14,6 +14,7 @@ import { Badge } from '../ui/Badge';
 import { EmptyState } from '../ui/EmptyState';
 import { ErrorBanner } from '../ui/ErrorBanner';
 import { Screen } from '../ui/Screen';
+import { BackLink } from '../navigation/BackLink';
 
 const LEVELS: HskLevel[] = [1, 2, 3];
 // Los nueve temas del catálogo, de la misma lista que valida las series: una
@@ -58,7 +59,7 @@ export function ReadingsScreen() {
   return (
     <Screen>
       <View>
-        <Text style={[styles.eyebrow, { color: colors.textMuted }]}>Práctica</Text>
+        <BackLink label="Práctica" href="/practice" />
         <Text style={[styles.title, { color: colors.text }]}>Lecturas</Text>
       </View>
 
@@ -170,11 +171,6 @@ function coverageLabel(ratio: number) {
 }
 
 const styles = StyleSheet.create({
-  eyebrow: {
-    fontSize: tokens.fontSize.sm,
-    fontWeight: '700',
-    textTransform: 'uppercase',
-  },
   title: {
     fontSize: tokens.fontSize.xl,
     fontWeight: '800',

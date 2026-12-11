@@ -11,6 +11,7 @@ import { Card } from '../ui/Card';
 import { EmptyState } from '../ui/EmptyState';
 import { ErrorBanner } from '../ui/ErrorBanner';
 import { Screen } from '../ui/Screen';
+import { BackLink } from '../navigation/BackLink';
 
 interface DeckWord {
   word_id: number;
@@ -118,6 +119,7 @@ export function DeckDetailScreen() {
 
   return (
     <Screen>
+      <BackLink label="Mazos" href="/library/decks" />
       {error ? <ErrorBanner message={error} onRetry={load} /> : null}
 
       {deck === null ? <ActivityIndicator /> : null}

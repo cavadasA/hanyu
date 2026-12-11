@@ -52,6 +52,8 @@ describe('DeckCatalogScreen', () => {
     mockGetDeckTemplates.mockResolvedValue([template]);
 
     await renderCatalog();
+    // UX-06: una flecha visible sube al índice de la sección.
+    expect(await screen.findByRole('button', { name: 'Volver a Mazos' })).toBeTruthy();
 
     expect(screen.getByText('HSK 1')).toBeTruthy();
     expect(screen.getByText('Foundation vocabulary.')).toBeTruthy();

@@ -1,4 +1,4 @@
-import { fireEvent, render, waitFor } from '@testing-library/react-native';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { ReadingsScreen } from './ReadingsScreen';
 
 const mockGetReadings = jest.fn();
@@ -46,6 +46,8 @@ describe('ReadingsScreen', () => {
     mockGetReadings.mockResolvedValue([]);
     await render(<ReadingsScreen />);
     await waitFor(() => expect(mockGetReadings).toHaveBeenCalled());
+    // UX-06: una flecha visible sube al índice de la sección.
+    expect(await screen.findByRole('button', { name: 'Volver a Práctica' })).toBeTruthy();
     const before = mockGetReadings.mock.calls.length;
 
     mockFocus?.();

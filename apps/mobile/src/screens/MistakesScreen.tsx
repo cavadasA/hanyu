@@ -10,6 +10,7 @@ import { Button } from '../ui/Button';
 import { Card } from '../ui/Card';
 import { ErrorBanner } from '../ui/ErrorBanner';
 import { Screen } from '../ui/Screen';
+import { BackLink } from '../navigation/BackLink';
 
 export function MistakesScreen() {
   const { colors } = useTheme();
@@ -47,7 +48,7 @@ export function MistakesScreen() {
   return (
     <Screen>
       <View>
-        <Text style={[styles.eyebrow, { color: colors.textMuted }]}>Repaso</Text>
+        <BackLink label="Práctica" href="/practice" />
         <Text style={[styles.title, { color: colors.text }]}>Cuaderno de errores</Text>
         <Text style={[styles.subtitle, { color: colors.textMuted }]}>Vuelve a lo que todavía no está asentado.</Text>
       </View>
@@ -88,11 +89,6 @@ export function MistakesScreen() {
 }
 
 const styles = StyleSheet.create({
-  eyebrow: {
-    fontSize: tokens.fontSize.sm,
-    fontWeight: '700',
-    textTransform: 'uppercase',
-  },
   title: {
     fontSize: tokens.fontSize.xl,
     fontWeight: '800',

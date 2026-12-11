@@ -43,6 +43,8 @@ describe('MistakesScreen', () => {
   it('al volver de una ronda vuelve a pedir los errores', async () => {
     mockGetMistakes.mockResolvedValue([]);
     await renderMistakes();
+    // UX-06: una flecha visible sube al índice de la sección.
+    expect(await screen.findByRole('button', { name: 'Volver a Práctica' })).toBeTruthy();
     const before = mockGetMistakes.mock.calls.length;
 
     await act(async () => {

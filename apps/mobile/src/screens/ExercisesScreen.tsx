@@ -11,6 +11,7 @@ import { Button } from '../ui/Button';
 import { Card } from '../ui/Card';
 import { ErrorBanner } from '../ui/ErrorBanner';
 import { Screen } from '../ui/Screen';
+import { BackLink } from '../navigation/BackLink';
 
 /** «3 de la unidad y 2 de repaso», o null si todos son de la unidad. */
 function composition(session: ExerciseSessionData): string | null {
@@ -73,7 +74,7 @@ export function ExercisesScreen() {
   return (
     <Screen>
       <View>
-        <Text style={[styles.eyebrow, { color: colors.textMuted }]}>Práctica</Text>
+        <BackLink label="Práctica" href="/practice" />
         <Text style={[styles.title, { color: colors.text }]}>Ejercicios</Text>
       </View>
 
@@ -123,7 +124,6 @@ export function ExercisesScreen() {
 }
 
 const styles = StyleSheet.create({
-  eyebrow: { fontSize: tokens.fontSize.sm, fontWeight: '700', textTransform: 'uppercase' },
   title: { fontSize: tokens.fontSize.xl, fontWeight: '800', marginTop: tokens.spacing.xs },
   label: { fontSize: tokens.fontSize.sm, fontWeight: '700', textTransform: 'uppercase' },
   unitTitle: { fontSize: tokens.fontSize.lg, fontWeight: '800', marginTop: tokens.spacing.xs },

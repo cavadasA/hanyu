@@ -76,6 +76,8 @@ describe('DeckDetailScreen', () => {
     mockGetDeckCards.mockResolvedValue([word]);
 
     await renderDetail();
+    // UX-06: una flecha visible sube al índice de la sección.
+    expect(await screen.findByRole('button', { name: 'Volver a Mazos' })).toBeTruthy();
 
     expect(screen.getByText('你好')).toBeTruthy();
     await fireEvent.press(screen.getByText('Repasar este mazo'));

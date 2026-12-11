@@ -10,6 +10,7 @@ import { Card } from '../ui/Card';
 import { EmptyState } from '../ui/EmptyState';
 import { ErrorBanner } from '../ui/ErrorBanner';
 import { Screen } from '../ui/Screen';
+import { BackLink } from '../navigation/BackLink';
 
 export function DecksScreen() {
   const { colors } = useTheme();
@@ -65,7 +66,7 @@ export function DecksScreen() {
     <Screen>
       <View style={styles.header}>
         <View style={styles.headerCopy}>
-          <Text style={[styles.eyebrow, { color: colors.textMuted }]}>Biblioteca</Text>
+          <BackLink label="Biblioteca" href="/library" />
           <Text style={[styles.title, { color: colors.text }]}>Mazos</Text>
         </View>
         <Button
@@ -147,11 +148,6 @@ const styles = StyleSheet.create({
   },
   headerCopy: {
     flex: 1,
-  },
-  eyebrow: {
-    fontSize: tokens.fontSize.sm,
-    fontWeight: '700',
-    textTransform: 'uppercase',
   },
   title: {
     fontSize: tokens.fontSize.xl,

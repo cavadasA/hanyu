@@ -11,6 +11,7 @@ import { Button } from '../ui/Button';
 import { Card } from '../ui/Card';
 import { ErrorBanner } from '../ui/ErrorBanner';
 import { Screen } from '../ui/Screen';
+import { BackLink } from '../navigation/BackLink';
 
 export function GrammarDetailScreen() {
   const params = useLocalSearchParams<{ id?: string | string[]; level?: string | string[] }>();
@@ -89,7 +90,7 @@ export function GrammarDetailScreen() {
       {point ? (
         <>
           <View>
-            <Text style={[styles.eyebrow, { color: colors.textMuted }]}>Gramática</Text>
+            <BackLink label="Gramática" href="/library/grammar" />
             <Text style={[styles.title, { color: colors.text }]}>{point.title}</Text>
             {point.title_es ? (
               <Text style={[styles.subtitle, { color: colors.textMuted }]}>{point.title_es}</Text>
@@ -199,11 +200,6 @@ function parseLevel(value: string | undefined): HskLevel | null {
 }
 
 const styles = StyleSheet.create({
-  eyebrow: {
-    fontSize: tokens.fontSize.sm,
-    fontWeight: '700',
-    textTransform: 'uppercase',
-  },
   subtitle: {
     fontSize: tokens.fontSize.md,
     marginTop: 2,

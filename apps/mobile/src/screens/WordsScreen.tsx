@@ -14,6 +14,7 @@ import { EmptyState } from '../ui/EmptyState';
 import { ErrorBanner } from '../ui/ErrorBanner';
 import { Screen } from '../ui/Screen';
 import { partOfSpeechLabel } from '../lib/partOfSpeech';
+import { BackLink } from '../navigation/BackLink';
 
 const LEVELS: Array<{ label: string; value: HskLevel | undefined }> = [
   { label: 'Todos', value: undefined },
@@ -83,7 +84,7 @@ export function WordsScreen() {
   return (
     <Screen>
       <View>
-        <Text style={[styles.eyebrow, { color: colors.textMuted }]}>Biblioteca</Text>
+        <BackLink label="Biblioteca" href="/library" />
         <Text style={[styles.title, { color: colors.text }]}>Palabras</Text>
       </View>
 
@@ -226,11 +227,6 @@ export function WordsScreen() {
 }
 
 const styles = StyleSheet.create({
-  eyebrow: {
-    fontSize: tokens.fontSize.sm,
-    fontWeight: '700',
-    textTransform: 'uppercase',
-  },
   title: {
     fontSize: tokens.fontSize.xl,
     fontWeight: '800',

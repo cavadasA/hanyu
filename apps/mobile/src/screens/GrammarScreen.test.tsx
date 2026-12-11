@@ -52,6 +52,8 @@ describe('Grammar screens', () => {
       },
     ]);
     const view = await render(<GrammarScreen />);
+    // UX-06: una flecha visible sube al índice de la sección.
+    expect(await view.findByRole('button', { name: 'Volver a Biblioteca' })).toBeTruthy();
 
     await waitFor(() => expect(mockGetGrammar).toHaveBeenCalledWith(1));
     await fireEvent.press(view.getByRole('button', { name: 'HSK 2' }));
@@ -82,6 +84,8 @@ describe('Grammar screens', () => {
       ],
     });
     const view = await render(<GrammarDetailScreen />);
+    // UX-06: una flecha visible sube al índice de la sección.
+    expect(await view.findByRole('button', { name: 'Volver a Gramática' })).toBeTruthy();
 
     await waitFor(() => expect(view.getByText('因为...所以...')).toBeTruthy());
     expect(view.getByText('因为 + reason，所以 + result')).toBeTruthy();

@@ -11,6 +11,7 @@ import { Card } from '../ui/Card';
 import { EmptyState } from '../ui/EmptyState';
 import { ErrorBanner } from '../ui/ErrorBanner';
 import { Screen } from '../ui/Screen';
+import { BackLink } from '../navigation/BackLink';
 
 const LEVELS: HskLevel[] = [1, 2, 3];
 
@@ -42,7 +43,7 @@ export function GrammarScreen() {
   return (
     <Screen>
       <View>
-        <Text style={[styles.eyebrow, { color: colors.textMuted }]}>Biblioteca</Text>
+        <BackLink label="Biblioteca" href="/library" />
         <Text style={[styles.title, { color: colors.text }]}>Gramática</Text>
       </View>
 
@@ -107,11 +108,6 @@ export function GrammarScreen() {
 }
 
 const styles = StyleSheet.create({
-  eyebrow: {
-    fontSize: tokens.fontSize.sm,
-    fontWeight: '700',
-    textTransform: 'uppercase',
-  },
   title: {
     fontSize: tokens.fontSize.xl,
     fontWeight: '800',

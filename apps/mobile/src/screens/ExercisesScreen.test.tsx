@@ -60,6 +60,8 @@ describe('ExercisesScreen (portada)', () => {
     });
 
     await renderPortada();
+    // UX-06: una flecha visible sube al índice de la sección.
+    expect(await screen.findByRole('button', { name: 'Volver a Práctica' })).toBeTruthy();
 
     expect(screen.getByText('离合词')).toBeTruthy();
     expect(screen.getByText('Verbos separables')).toBeTruthy();
