@@ -38,6 +38,13 @@ const SessionContext = createContext<SessionValue>({
   signOut: async () => undefined,
 });
 
+/** De quién es lo guardado en el dispositivo (sesión de repaso, tonos, avisos). */
+const OWNER_KEY = 'hanyu.device.owner.v1';
+
+async function forgetDeviceData(): Promise<void> {
+  await Promise.all([clearReviewSession(), clearToneHistory(), resetReminders()]).catch(() => undefined);
+}
+
 export function SessionProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session>(null);
   const [sessionLoading, setSessionLoading] = useState(true);
@@ -52,11 +59,19 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const next = session?.user?.id ?? null;
     if (userIdRef.current && userIdRef.current !== next) {
-      void clearReviewSession();
-      void clearToneHistory();
-      void resetReminders();
+      void forgetDeviceData();
     }
     userIdRef.current = next;
+    // Al arrancar con una sesión que ya no vale no se pasa por el usuario anterior:
+    // el dueño guardado dice si lo que hay en el dispositivo es de otra persona.
+    if (next) {
+      void AsyncStorage.getItem(OWNER_KEY)
+        .then(async (owner) => {
+          if (owner && owner !== next) await forgetDeviceData();
+          await AsyncStorage.setItem(OWNER_KEY, next);
+        })
+        .catch(() => undefined);
+    }
   }, [session]);
 
   useEffect(() => {

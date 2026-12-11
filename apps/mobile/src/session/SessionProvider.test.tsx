@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { AppState, Pressable, Text } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { SessionProvider, useSession } from './SessionProvider';
@@ -169,6 +169,40 @@ describe('SessionProvider', () => {
     });
 
     expect(await AsyncStorage.getItem('hanyu.tones.history.v1')).toBeNull();
+  });
+
+  it('al arrancar con otra persona dentro, borra lo que dejó la anterior', async () => {
+    // A cerró la app sin salir y su sesión caducó: al abrir entra B directamente.
+    await AsyncStorage.setItem('hanyu.device.owner.v1', 'user-a');
+    await AsyncStorage.setItem('hanyu.tones.history.v1', '[{"at":"x","byTone":{}}]');
+    mockGetSession.mockResolvedValue({ user: { id: 'user-b' } });
+
+    await act(async () => {
+      render(
+        <SessionProvider>
+          <Probe />
+        </SessionProvider>,
+      );
+    });
+
+    await waitFor(async () => expect(await AsyncStorage.getItem('hanyu.device.owner.v1')).toBe('user-b'));
+    expect(await AsyncStorage.getItem('hanyu.tones.history.v1')).toBeNull();
+  });
+
+  it('la misma persona al volver conserva su histórico', async () => {
+    await AsyncStorage.setItem('hanyu.device.owner.v1', 'user-1');
+    await AsyncStorage.setItem('hanyu.tones.history.v1', '[{"at":"x","byTone":{}}]');
+    mockGetSession.mockResolvedValue({ user: { id: 'user-1' } });
+
+    await act(async () => {
+      render(
+        <SessionProvider>
+          <Probe />
+        </SessionProvider>,
+      );
+    });
+
+    expect(await AsyncStorage.getItem('hanyu.tones.history.v1')).not.toBeNull();
   });
 
   it('olvida la sesión de repaso guardada cuando entra otro usuario', async () => {
