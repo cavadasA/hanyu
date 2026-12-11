@@ -102,6 +102,24 @@ describe('ToneDrillScreen', () => {
     expect(screen.getByText('1/2')).toBeTruthy();
   });
 
+  it('al final deja repetir sólo las palabras falladas', async () => {
+    await renderDrill();
+    await waitFor(() => expect(screen.getByText('¿Qué tono oyes?')).toBeTruthy());
+
+    await fireEvent.press(screen.getByLabelText('2.º tono, sube'));
+    await fireEvent.press(screen.getByText('Comprobar'));
+    await fireEvent.press(screen.getByText('Siguiente'));
+    await fireEvent.press(screen.getByLabelText('1.er tono, alto y plano, sílaba 1'));
+    await fireEvent.press(screen.getByLabelText('2.º tono, sube, sílaba 2'));
+    await fireEvent.press(screen.getByText('Comprobar'));
+    await fireEvent.press(screen.getByText('Ver resultado'));
+
+    await fireEvent.press(screen.getByText('Repetir la que fallaste'));
+    expect(screen.getByText('¿Qué tonos oyes? Uno por sílaba.')).toBeTruthy();
+    expect(screen.getByText('1/1')).toBeTruthy();
+    expect(mockSpeak).toHaveBeenLastCalledWith('地图', 0.7);
+  });
+
   it('guarda cada ronda y, desde la segunda, enseña el acumulado por tono', async () => {
     await renderDrill();
     await waitFor(() => expect(screen.getByText('¿Qué tono oyes?')).toBeTruthy());

@@ -101,27 +101,33 @@ export function ToneDrillScreen() {
   const item = items[index];
   const scroll = useRef<ScrollView>(null);
 
+  const begin = useCallback((session: ToneItem[], focus: Tone | null) => {
+    setItems(session);
+    setIndex(0);
+    setAnswers([]);
+    setHistory(null);
+    setFocus(focus);
+    setPicked(session[0] ? session[0].tones.map(() => null) : []);
+    setPhase(session.length ? 'question' : 'empty');
+  }, []);
+
   const start = useCallback(async (focus?: Tone) => {
     setPhase('loading');
     setError('');
     try {
-      const session = buildToneSession(await loadToneWords(), { size: TONE_ROUND_SIZE, focus });
-      setItems(session);
-      setIndex(0);
-      setAnswers([]);
-      setHistory(null);
-      setFocus(focus ?? null);
-      setPicked(session[0] ? session[0].tones.map(() => null) : []);
-      setPhase(session.length ? 'question' : 'empty');
+      begin(buildToneSession(await loadToneWords(), { size: TONE_ROUND_SIZE, focus }), focus ?? null);
     } catch (caught) {
       setError(toUserMessage(caught));
       setPhase('error');
     }
-  }, []);
+  }, [begin]);
 
   useEffect(() => {
     void start();
   }, [start]);
+
+  /** Las palabras de la ronda que no salieron del todo bien. */
+  const missed = items.filter((it, i) => answers[i] && !gradeTones(it.tones, answers[i].given).correct);
 
   // Al corregir, la vista baja hasta la palabra y «Siguiente».
   useEffect(() => {
@@ -322,6 +328,8 @@ export function ToneDrillScreen() {
         <ToneSummaryView
           answers={answers}
           history={history}
+          missed={missed.length}
+          onRetry={() => begin(missed, null)}
           onAgain={() => void start()}
           onFocus={(tone) => void start(tone)}
           onClose={close}
@@ -360,12 +368,16 @@ export function historyLine(history: ToneHistory): string {
 function ToneSummaryView({
   answers,
   history,
+  missed,
+  onRetry,
   onAgain,
   onFocus,
   onClose,
 }: {
   answers: ToneAnswer[];
   history: ToneHistory | null;
+  missed: number;
+  onRetry: () => void;
   onAgain: () => void;
   onFocus: (tone: Tone) => void;
   onClose: () => void;
@@ -423,9 +435,15 @@ function ToneSummaryView({
         </View>
       ) : null}
 
+      {missed > 0 ? (
+        <Button
+          label={missed === 1 ? 'Repetir la que fallaste' : `Repetir las ${missed} que fallaste`}
+          onPress={onRetry}
+        />
+      ) : null}
       {weakest ? (
         <>
-          <Button label={`Entrenar el ${TONE_INFO[weakest].ordinal}`} onPress={() => onFocus(weakest)} />
+          <Button label={`Entrenar el ${TONE_INFO[weakest].ordinal}`} variant="outline" onPress={() => onFocus(weakest)} />
           <Button label="Otra ronda" variant="outline" onPress={onAgain} />
         </>
       ) : (
