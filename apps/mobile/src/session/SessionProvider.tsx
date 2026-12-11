@@ -5,6 +5,7 @@ import { getData } from '../lib/data';
 import { clearReviewSession } from '../lib/reviewSessionStore';
 import { clearAllExamProgress } from '../exam/examProgressStore';
 import { clearToneHistory } from '../tones/toneHistory';
+import { resetReminders } from '../reminders/reminders';
 
 type Session = { user?: { id: string; email?: string } } | null;
 
@@ -53,6 +54,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     if (userIdRef.current && userIdRef.current !== next) {
       void clearReviewSession();
       void clearToneHistory();
+      void resetReminders();
     }
     userIdRef.current = next;
   }, [session]);
@@ -177,6 +179,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         await clearAllExamProgress();
         // El histórico de tonos es del dispositivo, sin dueño: se va con quien sale.
         await clearToneHistory();
+        await resetReminders();
         setSession(null);
       },
     }),

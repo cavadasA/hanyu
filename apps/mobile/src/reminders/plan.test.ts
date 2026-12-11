@@ -22,13 +22,15 @@ describe('planReminders', () => {
     expect(planned[0].date).toEqual(new Date(2026, 11, 11, 8, 0, 0));
   });
 
-  it('no avisa después del día del examen', () => {
+  it('pasado el examen sigue avisando, sin la cuenta atrás', () => {
     const planned = planReminders(
       '21:30',
       { doneToday: false, streak: 0, due: 0, examDate: '2026-12-12', examLevel: 2 },
       NOW,
     );
-    expect(planned.map((item) => item.date.getDate())).toEqual([10, 11, 12]);
+    expect(planned.map((item) => item.date.getDate())).toEqual([10, 11, 12, 13, 14, 15, 16]);
+    const after = planned[3];
+    expect(after).toEqual({ date: after.date, ...reminderText({ doneToday: false, streak: 0, due: 0 }, 3, after.date) });
   });
 });
 

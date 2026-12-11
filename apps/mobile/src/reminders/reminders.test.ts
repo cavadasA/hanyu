@@ -1,6 +1,13 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Notifications from 'expo-notifications';
-import { disableReminders, enableReminders, loadReminderPrefs, sendTestReminder, syncReminders } from './reminders';
+import {
+  disableReminders,
+  enableReminders,
+  loadReminderPrefs,
+  resetReminders,
+  sendTestReminder,
+  syncReminders,
+} from './reminders';
 
 const mockGetSettings = jest.fn();
 
@@ -32,6 +39,42 @@ describe('recordatorio diario', () => {
     expect(await enableReminders('21:30', NOW)).toBe('denied');
     expect(await loadReminderPrefs()).toEqual({ enabled: false, time: '21:30' });
     expect(notifications.scheduleNotificationAsync).not.toHaveBeenCalled();
+  });
+
+  it('dos sincronizaciones a la vez no dejan los avisos programados dos veces', async () => {
+    notifications.getPermissionsAsync.mockResolvedValue(permission(true));
+    await enableReminders('19:00', NOW);
+    const events: string[] = [];
+    notifications.cancelAllScheduledNotificationsAsync.mockImplementation(async () => {
+      events.push('cancelar');
+    });
+    notifications.scheduleNotificationAsync.mockImplementation(async () => {
+      events.push('programar');
+      return 'id';
+    });
+
+    await Promise.all([syncReminders({ doneToday: false, streak: 1, due: 2 }, NOW), syncReminders(undefined, NOW)]);
+    const round = ['cancelar', ...Array(7).fill('programar')];
+    expect(events).toEqual([...round, ...round]);
+  });
+
+  it('«ya hecha» sólo vale el día en que se supo', async () => {
+    notifications.getPermissionsAsync.mockResolvedValue(permission(true));
+    await syncReminders({ doneToday: true, streak: 3, due: 0 }, NOW);
+    const nextMorning = new Date(2026, 11, 11, 10, 0, 0);
+    await enableReminders('19:00', nextMorning);
+    const first = notifications.scheduleNotificationAsync.mock.calls[0][0];
+    expect((first.trigger as { date: Date }).date).toEqual(new Date(2026, 11, 11, 19, 0, 0));
+  });
+
+  it('al salir de la cuenta se cancelan los avisos y se olvida la preferencia', async () => {
+    notifications.getPermissionsAsync.mockResolvedValue(permission(true));
+    await enableReminders('21:30', NOW);
+    notifications.cancelAllScheduledNotificationsAsync.mockClear();
+
+    await resetReminders();
+    expect(notifications.cancelAllScheduledNotificationsAsync).toHaveBeenCalled();
+    expect(await loadReminderPrefs()).toEqual({ enabled: false, time: '19:00' });
   });
 
   it('el aviso de prueba sale en segundos con el texto de hoy, sólo con permiso', async () => {

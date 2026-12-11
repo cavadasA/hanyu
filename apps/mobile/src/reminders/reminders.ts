@@ -18,6 +18,19 @@ const CONTEXT_KEY = 'hanyu.reminders.context.v1';
 const DEFAULT_PREFS: ReminderPrefs = { enabled: false, time: '19:00' };
 const EMPTY_CONTEXT: ReminderContext = { doneToday: false, streak: 0, due: 0 };
 
+/** Lo último que supo Hoy, con el día en que lo supo: «ya hecha» sólo vale ese día. */
+type StoredContext = ReminderContext & { savedOn?: string };
+
+const pad = (n: number) => String(n).padStart(2, '0');
+const dayKey = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+
+async function storedContext(now: Date): Promise<ReminderContext> {
+  const stored = JSON.parse((await AsyncStorage.getItem(CONTEXT_KEY)) ?? 'null') as StoredContext | null;
+  if (!stored) return EMPTY_CONTEXT;
+  const { savedOn, ...context } = stored;
+  return { ...context, doneToday: context.doneToday && savedOn === dayKey(now) };
+}
+
 export async function loadReminderPrefs(): Promise<ReminderPrefs> {
   try {
     const raw = await AsyncStorage.getItem(PREFS_KEY);
@@ -55,20 +68,28 @@ async function examContext(): Promise<Pick<ReminderContext, 'examDate' | 'examLe
  * hecha, racha, repasos); sin contexto, usa el último que guardó Hoy.
  * Nunca lanza: un fallo aquí no puede romper la pantalla que lo llama.
  */
-export async function syncReminders(context?: ReminderContext, now: Date = new Date()): Promise<void> {
+// Una sincronización detrás de otra: Hoy la lanza al enfocarse y al volver la app
+// a primer plano, y dos a la vez dejaban los avisos programados dos veces.
+let queue: Promise<void> = Promise.resolve();
+
+export function syncReminders(context?: ReminderContext, now: Date = new Date()): Promise<void> {
+  const run = queue.then(() => syncNow(context, now));
+  queue = run;
+  return run;
+}
+
+async function syncNow(context: ReminderContext | undefined, now: Date): Promise<void> {
   try {
-    if (context) await AsyncStorage.setItem(CONTEXT_KEY, JSON.stringify(context));
-    const known =
-      context ?? ((JSON.parse((await AsyncStorage.getItem(CONTEXT_KEY)) ?? 'null') as ReminderContext | null) ?? EMPTY_CONTEXT);
+    if (context) await AsyncStorage.setItem(CONTEXT_KEY, JSON.stringify({ ...context, savedOn: dayKey(now) }));
+    const known = context ?? (await storedContext(now));
 
+    // Todo lo que tarda (permiso, ajustes por red) antes de cancelar: así no queda
+    // un rato sin ningún aviso programado.
     const prefs = await loadReminderPrefs();
+    const allowed = prefs.enabled && (await Notifications.getPermissionsAsync()).granted;
+    const planned = allowed ? planReminders(prefs.time, { ...known, ...(await examContext()) }, now) : [];
+
     await Notifications.cancelAllScheduledNotificationsAsync();
-    if (!prefs.enabled) return;
-
-    const permission = await Notifications.getPermissionsAsync();
-    if (!permission.granted) return;
-
-    const planned = planReminders(prefs.time, { ...known, ...(await examContext()) }, now);
     for (const reminder of planned) {
       await Notifications.scheduleNotificationAsync({
         content: { title: reminder.title, body: reminder.body, data: { url: '/today' } },
@@ -101,8 +122,7 @@ export async function sendTestReminder(now: Date = new Date()): Promise<boolean>
   try {
     const permission = await Notifications.getPermissionsAsync();
     if (!permission.granted) return false;
-    const known =
-      (JSON.parse((await AsyncStorage.getItem(CONTEXT_KEY)) ?? 'null') as ReminderContext | null) ?? EMPTY_CONTEXT;
+    const known = await storedContext(now);
     const { title, body } = reminderText({ ...known, doneToday: false, ...(await examContext()) }, 0, now);
     await Notifications.scheduleNotificationAsync({
       content: { title, body, data: { url: '/today' } },
@@ -112,6 +132,24 @@ export async function sendTestReminder(now: Date = new Date()): Promise<boolean>
   } catch {
     return false;
   }
+}
+
+/** Si las notificaciones de Hanyu están permitidas (se pueden quitar en Ajustes en cualquier momento). */
+export async function notificationsAllowed(): Promise<boolean> {
+  try {
+    return (await Notifications.getPermissionsAsync()).granted;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Al salir de la cuenta (o borrarla) los avisos y su preferencia dejan de ser de
+ * nadie: se cancelan y se olvidan, para no seguir avisando con la racha de otro.
+ */
+export async function resetReminders(): Promise<void> {
+  await Notifications.cancelAllScheduledNotificationsAsync().catch(() => undefined);
+  await AsyncStorage.multiRemove([PREFS_KEY, CONTEXT_KEY]).catch(() => undefined);
 }
 
 export async function disableReminders(): Promise<void> {

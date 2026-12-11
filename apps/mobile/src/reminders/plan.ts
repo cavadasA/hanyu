@@ -96,10 +96,10 @@ export function planReminders(
     const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset, hour, minute, 0, 0);
     if (date.getTime() <= now.getTime()) continue;
     if (offset === 0 && context.doneToday) continue;
-    // Pasado el examen, los avisos con su cuenta atrás ya no tienen sentido.
+    // Pasado el examen, el aviso sigue (la persona sigue estudiando), sin cuenta atrás.
     const examDays = context.examDate ? daysBetween(date, context.examDate) : null;
-    if (examDays !== null && examDays < 0) continue;
-    planned.push({ date, ...reminderText(context, offset, date) });
+    const forDay = examDays !== null && examDays < 0 ? { ...context, examDate: null, examLevel: null } : context;
+    planned.push({ date, ...reminderText(forDay, offset, date) });
   }
 
   return planned;

@@ -4,7 +4,13 @@ import { tokens } from '../theme/tokens';
 import { useTheme } from '../theme/ThemeProvider';
 import { OptionRow } from '../ui/OptionRow';
 import { REMINDER_TIMES, type ReminderTime } from './plan';
-import { disableReminders, enableReminders, loadReminderPrefs, sendTestReminder } from './reminders';
+import {
+  disableReminders,
+  enableReminders,
+  loadReminderPrefs,
+  notificationsAllowed,
+  sendTestReminder,
+} from './reminders';
 
 type Choice = 'off' | ReminderTime;
 
@@ -21,8 +27,12 @@ export function ReminderRow() {
 
   useEffect(() => {
     let cancelled = false;
-    void loadReminderPrefs().then((prefs) => {
-      if (!cancelled) setChoice(prefs.enabled ? prefs.time : 'off');
+    void loadReminderPrefs().then(async (prefs) => {
+      // Activado pero sin permiso (se quitó en Ajustes): que no parezca que funciona.
+      const blocked = prefs.enabled && !(await notificationsAllowed());
+      if (cancelled) return;
+      setChoice(prefs.enabled ? prefs.time : 'off');
+      setDenied(blocked);
     });
     return () => {
       cancelled = true;
@@ -76,7 +86,7 @@ export function ReminderRow() {
       {choice !== 'off' && !denied ? (
         <Pressable
           accessibilityRole="button"
-          onPress={() => void sendTestReminder().then(setTested)}
+          onPress={() => void sendTestReminder().then((sent) => (sent ? setTested(true) : setDenied(true)))}
           hitSlop={8}
         >
           <Text style={[styles.note, styles.link, { color: colors.vermilion }]}>
