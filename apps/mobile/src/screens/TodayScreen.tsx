@@ -666,6 +666,11 @@ export default function TodayScreen() {
                 Escribe caracteres a mano y responde en situaciones. No cuenta para la racha.
               </Text>
               <Button label="Abrir Expresión" variant="outline" onPress={() => openInTab('/practice/expression', router)} />
+              <Text style={[styles.sectionTitle, { color: colors.text, marginTop: tokens.spacing.sm }]}>Tonos</Text>
+              <Text style={[styles.taskSub, { color: colors.textMuted }]}>
+                Dos minutos de oído: escucha palabras de tu nivel y di sus tonos.
+              </Text>
+              <Button label="Entrenar los tonos" variant="outline" onPress={() => openInTab('/practice/tones', router)} />
             </Card>
           </Reveal>
 

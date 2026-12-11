@@ -1,4 +1,5 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { ToneDrillScreen } from './ToneDrillScreen';
 
 const mockGetSettings = jest.fn();
@@ -32,7 +33,8 @@ async function renderDrill() {
 }
 
 describe('ToneDrillScreen', () => {
-  beforeEach(() => {
+  beforeEach(async () => {
+    await AsyncStorage.clear();
     mockGetSettings.mockReset().mockResolvedValue({ current_level: 2 });
     mockSpeak.mockReset();
     mockBack.mockReset();
@@ -92,6 +94,32 @@ describe('ToneDrillScreen', () => {
     expect(screen.getByText('1 de 2')).toBeTruthy();
     expect(screen.getByText('Suena el 2.º tono y eliges el 3.er tono.')).toBeTruthy();
     expect(screen.getByLabelText('2.º tono: 1 de 2')).toBeTruthy();
+  });
+
+  it('guarda cada ronda y, desde la segunda, enseña el acumulado por tono', async () => {
+    await renderDrill();
+    await waitFor(() => expect(screen.getByText('¿Qué tono oyes?')).toBeTruthy());
+
+    async function playRound() {
+      await fireEvent.press(screen.getByLabelText('2.º tono, sube'));
+      await fireEvent.press(screen.getByText('Comprobar'));
+      await fireEvent.press(screen.getByText('Siguiente'));
+      await fireEvent.press(screen.getByLabelText('4.º tono, cae, sílaba 1'));
+      await fireEvent.press(screen.getByLabelText('2.º tono, sube, sílaba 2'));
+      await fireEvent.press(screen.getByText('Comprobar'));
+      await fireEvent.press(screen.getByText('Ver resultado'));
+    }
+
+    await playRound();
+    await waitFor(() => expect(screen.getByText('2 de 2')).toBeTruthy());
+    expect(screen.queryByText(/rondas$/)).toBeNull();
+
+    await fireEvent.press(screen.getByText('Otra ronda'));
+    await waitFor(() => expect(screen.getByText('¿Qué tono oyes?')).toBeTruthy());
+    await playRound();
+
+    await waitFor(() => expect(screen.getByText('En tus 2 rondas')).toBeTruthy());
+    expect(screen.getByText('2.º 100 % · 4.º 100 %')).toBeTruthy();
   });
 
   it('las sílabas de referencia suenan al tocarlas', async () => {

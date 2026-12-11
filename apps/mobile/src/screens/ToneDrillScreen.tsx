@@ -20,6 +20,7 @@ import { tokens } from '../theme/tokens';
 import { useTheme } from '../theme/ThemeProvider';
 import { Button } from '../ui/Button';
 import { ErrorBanner } from '../ui/ErrorBanner';
+import { recordToneRound, type ToneHistory } from '../tones/toneHistory';
 
 export const TONE_ROUND_SIZE = 10;
 
@@ -94,6 +95,7 @@ export function ToneDrillScreen() {
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<(Tone | null)[]>([]);
   const [answers, setAnswers] = useState<ToneAnswer[]>([]);
+  const [history, setHistory] = useState<ToneHistory | null>(null);
 
   const item = items[index];
 
@@ -105,6 +107,7 @@ export function ToneDrillScreen() {
       setItems(session);
       setIndex(0);
       setAnswers([]);
+      setHistory(null);
       setPicked(session[0] ? session[0].tones.map(() => null) : []);
       setPhase(session.length ? 'question' : 'empty');
     } catch (caught) {
@@ -141,6 +144,8 @@ export function ToneDrillScreen() {
     const nextIndex = index + 1;
     if (nextIndex >= items.length) {
       setPhase('done');
+      // Se guarda aquí, al pulsar, y no en un efecto: una ronda cuenta una sola vez.
+      void recordToneRound(summarizeToneSession(answers).byTone).then(setHistory);
       return;
     }
     setIndex(nextIndex);
@@ -301,7 +306,9 @@ export function ToneDrillScreen() {
         </ScrollView>
       ) : null}
 
-      {phase === 'done' ? <ToneSummaryView answers={answers} onAgain={() => void start()} onClose={close} /> : null}
+      {phase === 'done' ? (
+        <ToneSummaryView answers={answers} history={history} onAgain={() => void start()} onClose={close} />
+      ) : null}
     </View>
   );
 }
@@ -325,12 +332,21 @@ function Reference({ speak }: { speak: (text: string, rate?: number) => Promise<
   );
 }
 
+/** «1.er 92 % · 3.er 61 %»: el acumulado de los tonos que han salido. */
+export function historyLine(history: ToneHistory): string {
+  return TONES.filter((tone) => history.rate[tone] !== undefined)
+    .map((tone) => `${TONE_INFO[tone].ordinal.replace(' tono', '')} ${history.rate[tone]} %`)
+    .join(' · ');
+}
+
 function ToneSummaryView({
   answers,
+  history,
   onAgain,
   onClose,
 }: {
   answers: ToneAnswer[];
+  history: ToneHistory | null;
   onAgain: () => void;
   onClose: () => void;
 }) {
@@ -378,6 +394,13 @@ function ToneSummaryView({
       ) : (
         <Text style={[styles.cardText, { color: colors.success }]}>Ningún tono confundido en esta ronda.</Text>
       )}
+
+      {history && history.rounds > 1 ? (
+        <View style={[styles.card, { borderColor: colors.border, backgroundColor: colors.surface }]}>
+          <Text style={[styles.cardTitle, { color: colors.text }]}>{`En tus ${history.rounds} rondas`}</Text>
+          <Text style={[styles.cardText, { color: colors.text }]}>{historyLine(history)}</Text>
+        </View>
+      ) : null}
 
       <Button label="Otra ronda" onPress={onAgain} />
       <Button label="Volver a Práctica" variant="outline" onPress={onClose} />
