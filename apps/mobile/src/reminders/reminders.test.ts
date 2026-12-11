@@ -54,7 +54,7 @@ describe('recordatorio diario', () => {
     });
 
     await Promise.all([syncReminders({ doneToday: false, streak: 1, due: 2 }, NOW), syncReminders(undefined, NOW)]);
-    const round = ['cancelar', ...Array(7).fill('programar')];
+    const round = ['cancelar', ...Array(28).fill('programar')];
     expect(events).toEqual([...round, ...round]);
   });
 
@@ -97,7 +97,7 @@ describe('recordatorio diario', () => {
 
     expect(await enableReminders('19:00', NOW)).toBe('enabled');
     expect(notifications.cancelAllScheduledNotificationsAsync).toHaveBeenCalled();
-    expect(notifications.scheduleNotificationAsync).toHaveBeenCalledTimes(7);
+    expect(notifications.scheduleNotificationAsync).toHaveBeenCalledTimes(28);
     const first = notifications.scheduleNotificationAsync.mock.calls[0][0];
     expect(first.content.title).toBe('Llevas 4 días de racha');
     expect(first.content.data).toEqual({ url: '/today' });
@@ -112,7 +112,7 @@ describe('recordatorio diario', () => {
     await syncReminders({ doneToday: true, streak: 5, due: 0 }, NOW);
 
     const calls = notifications.scheduleNotificationAsync.mock.calls.map(([request]) => request);
-    expect(calls).toHaveLength(6);
+    expect(calls).toHaveLength(27); // 28 días menos hoy, que ya está hecho
     expect((calls[0].trigger as { date: Date }).date).toEqual(new Date(2026, 11, 11, 19, 0, 0));
     expect(calls[0].content.body).toBe('Quedan 9 días para tu examen de HSK 2.');
   });

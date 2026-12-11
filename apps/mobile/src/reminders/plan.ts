@@ -13,6 +13,8 @@ export type ReminderTime = (typeof REMINDER_TIMES)[number];
 export interface ReminderContext {
   /** Ya completó el plan de hoy. */
   doneToday: boolean;
+  /** Ya hizo algo hoy (repasos, ejercicios o lectura): la racha de hoy ya cuenta. */
+  activeToday?: boolean;
   /** Racha actual, en días. */
   streak: number;
   /** Tarjetas pendientes ahora. */
@@ -65,7 +67,11 @@ export function reminderText(
     lines.push(`Tienes ${plural(context.due, 'tarjeta', 'tarjetas')} por repasar.`);
   }
   if (today && context.streak > 0) {
-    lines.push('Haz la sesión de hoy para no perder la racha.');
+    lines.push(
+      context.activeToday
+        ? 'Hoy ya cuenta para la racha: te queda terminar el plan.'
+        : 'Haz la sesión de hoy para no perder la racha.',
+    );
   }
 
   const examDays = context.examDate ? daysBetween(date, context.examDate) : null;

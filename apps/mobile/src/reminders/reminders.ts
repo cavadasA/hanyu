@@ -17,6 +17,12 @@ const PREFS_KEY = 'hanyu.reminders.v1';
 const CONTEXT_KEY = 'hanyu.reminders.context.v1';
 const DEFAULT_PREFS: ReminderPrefs = { enabled: false, time: '19:00' };
 const EMPTY_CONTEXT: ReminderContext = { doneToday: false, streak: 0, due: 0 };
+/**
+ * Días que se dejan programados. Sólo el de hoy habla de racha y repasos; los demás
+ * son genéricos, así que pueden ir lejos: quien deja de abrir la app (a quien más
+ * falta le hace) sigue recibiéndolo cuatro semanas. iOS admite 64 pendientes.
+ */
+const HORIZON_DAYS = 28;
 
 /** Lo último que supo Hoy, con el día en que lo supo: «ya hecha» sólo vale ese día. */
 type StoredContext = ReminderContext & { savedOn?: string };
@@ -28,7 +34,8 @@ async function storedContext(now: Date): Promise<ReminderContext> {
   const stored = JSON.parse((await AsyncStorage.getItem(CONTEXT_KEY)) ?? 'null') as StoredContext | null;
   if (!stored) return EMPTY_CONTEXT;
   const { savedOn, ...context } = stored;
-  return { ...context, doneToday: context.doneToday && savedOn === dayKey(now) };
+  const sameDay = savedOn === dayKey(now);
+  return { ...context, doneToday: context.doneToday && sameDay, activeToday: context.activeToday === true && sameDay };
 }
 
 export async function loadReminderPrefs(): Promise<ReminderPrefs> {
@@ -87,7 +94,7 @@ async function syncNow(context: ReminderContext | undefined, now: Date): Promise
     // un rato sin ningún aviso programado.
     const prefs = await loadReminderPrefs();
     const allowed = prefs.enabled && (await Notifications.getPermissionsAsync()).granted;
-    const planned = allowed ? planReminders(prefs.time, { ...known, ...(await examContext()) }, now) : [];
+    const planned = allowed ? planReminders(prefs.time, { ...known, ...(await examContext()) }, now, HORIZON_DAYS) : [];
 
     await Notifications.cancelAllScheduledNotificationsAsync();
     for (const reminder of planned) {

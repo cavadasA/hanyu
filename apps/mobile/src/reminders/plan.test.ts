@@ -35,6 +35,11 @@ describe('planReminders', () => {
 });
 
 describe('reminderText', () => {
+  it('si hoy ya hubo actividad, no dice que la racha esté en peligro', () => {
+    const { body } = reminderText({ doneToday: false, activeToday: true, streak: 6, due: 0 }, 0, NOW);
+    expect(body).toBe('Hoy ya cuenta para la racha: te queda terminar el plan.');
+  });
+
   it('hoy, con racha y repasos, dice qué se pierde y qué hay', () => {
     expect(reminderText({ doneToday: false, streak: 5, due: 12 }, 0, NOW)).toEqual({
       title: 'Llevas 5 días de racha',

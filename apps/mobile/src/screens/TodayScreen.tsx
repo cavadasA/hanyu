@@ -332,6 +332,10 @@ export default function TodayScreen() {
       const blocksTotal = payload.progress?.total_blocks ?? 0;
       void syncReminders({
         doneToday: blocksTotal > 0 && (payload.progress?.completed_blocks ?? 0) >= blocksTotal,
+        activeToday:
+          (payload.flashcards?.completed ?? 0) > 0 ||
+          (payload.exercises?.completed ?? 0) > 0 ||
+          (payload.reading?.completed ?? 0) > 0,
         streak: dashboard.streak?.current ?? 0,
         due: payload.flashcards?.due ?? 0,
       });
