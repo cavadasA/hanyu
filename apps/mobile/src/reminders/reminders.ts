@@ -125,10 +125,15 @@ export async function enableReminders(time: ReminderTime, now: Date = new Date()
  * Un aviso de prueba dentro de unos segundos, con el texto que tendría hoy, para ver
  * cómo llega sin esperar a la hora elegida. Devuelve si se pudo programar.
  */
+/** Cuándo salió el último aviso de prueba: hasta que llega, salir de la app no lo cancela. */
+let testSentAt = Number.NEGATIVE_INFINITY;
+const TEST_GRACE_MS = 15_000;
+
 export async function sendTestReminder(now: Date = new Date()): Promise<boolean> {
   try {
     const permission = await Notifications.getPermissionsAsync();
     if (!permission.granted) return false;
+    testSentAt = now.getTime();
     const known = await storedContext(now);
     const { title, body } = reminderText({ ...known, doneToday: false, ...(await examContext()) }, 0, now);
     await Notifications.scheduleNotificationAsync({
@@ -169,6 +174,8 @@ export function contextFromToday(today: TodaySnapshot, streak: number): Reminder
  */
 export async function refreshReminders(now: Date = new Date()): Promise<void> {
   try {
+    // Quien pulsa «Probar el aviso» suele salir de la app para verlo: no se cancela.
+    if (now.getTime() - testSentAt < TEST_GRACE_MS) return;
     if (!(await loadReminderPrefs()).enabled) return;
     const data = getData();
     const [today, dashboard] = await Promise.all([

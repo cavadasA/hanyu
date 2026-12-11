@@ -89,6 +89,17 @@ describe('recordatorio diario', () => {
     expect((first.trigger as { date: Date }).date).toEqual(new Date(2026, 11, 11, 19, 0, 0));
   });
 
+  it('salir de la app justo después de probar el aviso no lo cancela', async () => {
+    notifications.getPermissionsAsync.mockResolvedValue(permission(true));
+    await enableReminders('19:00', NOW);
+    const later = new Date(NOW.getTime() + 60 * 60 * 1000);
+    await sendTestReminder(later);
+    notifications.cancelAllScheduledNotificationsAsync.mockClear();
+
+    await refreshReminders(new Date(later.getTime() + 2000));
+    expect(notifications.cancelAllScheduledNotificationsAsync).not.toHaveBeenCalled();
+  });
+
   it('con el recordatorio apagado, salir de la app no pregunta al servidor', async () => {
     await refreshReminders(NOW);
     expect(mockGetToday).not.toHaveBeenCalled();
