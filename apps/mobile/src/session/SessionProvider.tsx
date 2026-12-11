@@ -4,6 +4,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getData } from '../lib/data';
 import { clearReviewSession } from '../lib/reviewSessionStore';
 import { clearAllExamProgress } from '../exam/examProgressStore';
+import { clearToneHistory } from '../tones/toneHistory';
 
 type Session = { user?: { id: string; email?: string } } | null;
 
@@ -51,6 +52,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     const next = session?.user?.id ?? null;
     if (userIdRef.current && userIdRef.current !== next) {
       void clearReviewSession();
+      void clearToneHistory();
     }
     userIdRef.current = next;
   }, [session]);
@@ -173,6 +175,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         await clearReviewSession();
         // El simulacro a medias va por usuario, pero no se queda en un dispositivo del que se salió.
         await clearAllExamProgress();
+        // El histórico de tonos es del dispositivo, sin dueño: se va con quien sale.
+        await clearToneHistory();
         setSession(null);
       },
     }),

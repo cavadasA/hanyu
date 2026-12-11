@@ -20,6 +20,11 @@ export interface ToneHistory {
   rate: Partial<Record<Tone, number>>;
 }
 
+/** Al salir de la cuenta (o entrar otra persona) el histórico deja de ser suyo y se borra. */
+export async function clearToneHistory(): Promise<void> {
+  await AsyncStorage.removeItem(KEY).catch(() => undefined);
+}
+
 export async function loadToneRounds(): Promise<ToneRound[]> {
   try {
     const parsed = JSON.parse((await AsyncStorage.getItem(KEY)) ?? '[]');

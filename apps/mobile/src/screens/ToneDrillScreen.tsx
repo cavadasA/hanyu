@@ -108,7 +108,11 @@ export function ToneDrillScreen() {
   const item = items[index];
   const scroll = useRef<ScrollView>(null);
 
-  const begin = useCallback((session: ToneItem[], focus: Tone | null) => {
+  // Repetir las falladas no es otra ronda: esas palabras ya contaron en la suya.
+  const [retry, setRetry] = useState(false);
+
+  const begin = useCallback((session: ToneItem[], focus: Tone | null, isRetry = false) => {
+    setRetry(isRetry);
     setItems(session);
     setIndex(0);
     setAnswers([]);
@@ -167,7 +171,7 @@ export function ToneDrillScreen() {
     if (nextIndex >= items.length) {
       setPhase('done');
       // Se guarda aquí, al pulsar, y no en un efecto: una ronda cuenta una sola vez.
-      void recordToneRound(summarizeToneSession(answers).byTone).then(setHistory);
+      if (!retry) void recordToneRound(summarizeToneSession(answers).byTone).then(setHistory);
       return;
     }
     setIndex(nextIndex);
@@ -336,7 +340,7 @@ export function ToneDrillScreen() {
           answers={answers}
           history={history}
           missed={missed.length}
-          onRetry={() => begin(missed, null)}
+          onRetry={() => begin(missed, null, true)}
           onAgain={() => void start()}
           onFocus={(tone) => void start(tone)}
           onClose={close}

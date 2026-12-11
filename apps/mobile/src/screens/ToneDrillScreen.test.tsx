@@ -141,6 +141,15 @@ describe('ToneDrillScreen', () => {
     expect(screen.getByText('¿Qué tonos oyes? Uno por sílaba.')).toBeTruthy();
     expect(screen.getByText('1/1')).toBeTruthy();
     expect(mockSpeak).toHaveBeenLastCalledWith('地图', 0.7);
+
+    // La repetición no cuenta como otra ronda en el histórico.
+    await fireEvent.press(screen.getByLabelText('4.º tono, cae, sílaba 1'));
+    await fireEvent.press(screen.getByLabelText('2.º tono, sube, sílaba 2'));
+    await fireEvent.press(screen.getByText('Comprobar'));
+    await fireEvent.press(screen.getByText('Ver resultado'));
+    await waitFor(() => expect(screen.getByText('Terminar')).toBeTruthy());
+    const stored = JSON.parse((await AsyncStorage.getItem('hanyu.tones.history.v1')) ?? '[]');
+    expect(stored).toHaveLength(1);
   });
 
   it('guarda cada ronda y, desde la segunda, enseña el acumulado por tono', async () => {

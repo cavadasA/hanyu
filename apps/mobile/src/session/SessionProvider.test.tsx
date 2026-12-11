@@ -153,6 +153,24 @@ describe('SessionProvider', () => {
     expect(mockClearAllExamProgress).toHaveBeenCalled();
   });
 
+  it('borra el histórico de tonos al cerrar sesión', async () => {
+    mockGetSession.mockResolvedValue({ user: { id: 'user-1' } });
+    await AsyncStorage.setItem('hanyu.tones.history.v1', '[{"at":"x","byTone":{}}]');
+
+    await act(async () => {
+      render(
+        <SessionProvider>
+          <Probe />
+        </SessionProvider>,
+      );
+    });
+    await act(async () => {
+      fireEvent.press(screen.getByText('signed-in'));
+    });
+
+    expect(await AsyncStorage.getItem('hanyu.tones.history.v1')).toBeNull();
+  });
+
   it('olvida la sesión de repaso guardada cuando entra otro usuario', async () => {
     let emit: (event: { session: unknown }) => void = () => undefined;
     mockSubscribeToAuthChanges.mockImplementation(((handler: typeof emit) => {
