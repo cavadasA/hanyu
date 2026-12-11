@@ -292,6 +292,17 @@ describe('CardsScreen', () => {
     expect(mockPush).not.toHaveBeenCalledWith('/diagnostic');
   });
 
+  // Los ajustes de las tarjetas y las tarjetas en pausa viven donde se repasa, no en Tú.
+  it('enlaza los ajustes de repaso y las tarjetas pausadas', async () => {
+    mockLoadQueue.mockResolvedValue([]);
+    await renderCards();
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Ajustes de repaso' }));
+    expect(mockPush).toHaveBeenLastCalledWith('/cards/settings');
+    await fireEvent.press(screen.getByRole('button', { name: 'Tarjetas pausadas' }));
+    expect(mockPush).toHaveBeenLastCalledWith('/cards/paused');
+  });
+
   it('shows no cards due state when deck exists but no cards are due', async () => {
     mockLoadQueue.mockResolvedValue([]);
 

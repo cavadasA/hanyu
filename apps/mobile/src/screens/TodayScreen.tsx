@@ -9,6 +9,7 @@ import {
   Animated,
   AppState,
   Easing,
+  Pressable,
   RefreshControl,
   StyleSheet,
   Text,
@@ -473,7 +474,15 @@ export default function TodayScreen() {
           <ExamCountdown refresh={today} />
         </View>
         {today ? (
-          <Badge label={`HSK ${today.profile.current_level ?? 1}`} />
+          // El nivel y la fecha del examen se cambian en el plan de estudio.
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`Plan de estudio: HSK ${today.profile.current_level ?? 1}`}
+            hitSlop={8}
+            onPress={() => openInTab('/you/plan', router)}
+          >
+            <Badge label={`HSK ${today.profile.current_level ?? 1}`} />
+          </Pressable>
         ) : null}
       </View>
 

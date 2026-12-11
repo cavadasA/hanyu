@@ -141,6 +141,16 @@ describe('TodayScreen', () => {
     expect(mockPush).toHaveBeenLastCalledWith('/you/progress', { withAnchor: true });
   });
 
+  // El nivel y la fecha del examen se cambian en el plan: Hoy da la puerta.
+  it('el nivel de la cabecera abre el plan de estudio', async () => {
+    mockGetToday.mockResolvedValue(payload);
+    mockGetDashboard.mockResolvedValue(dashboard);
+    await renderToday();
+
+    await fireEvent.press(screen.getByRole('button', { name: /Plan de estudio/ }));
+    expect(mockPush).toHaveBeenLastCalledWith('/you/plan', { withAnchor: true });
+  });
+
   // UX-09: la primera acción quedaba debajo de la racha y de filas sin botón.
   describe('siguiente paso', () => {
     const steps = [

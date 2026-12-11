@@ -7,7 +7,7 @@ import { useTheme } from '../theme/ThemeProvider';
 
 /**
  * Bajo la fecha de Hoy, para quien estudia para el examen: cuántos días quedan.
- * La fecha la pone la persona en Tú → Tu objetivo; sin examen, no se ve nada.
+ * La fecha la pone la persona en Tú → Plan de estudio; sin examen, no se ve nada.
  * `refresh` cambia cada vez que Hoy recarga, para releer el objetivo al volver de Tú.
  */
 export function ExamCountdown({ now, refresh }: { now?: Date; refresh?: unknown } = {}) {

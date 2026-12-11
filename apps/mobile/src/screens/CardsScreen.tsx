@@ -48,6 +48,7 @@ import { ErrorBanner } from '../ui/ErrorBanner';
 import { FlashCardView, type ReviewSkill } from '../ui/FlashCardView';
 import { ActiveSessionBanner } from '../ui/ActiveSessionBanner';
 import { Screen } from '../ui/Screen';
+import { LinkRow, SettingsGroup } from '../ui/SettingsGroup';
 import { Segmented, type SegmentedOption } from '../ui/Segmented';
 import { StatusBarChart } from '../ui/StatusBarChart';
 import { useReloadOnReturn } from '../lib/useReloadOnReturn';
@@ -1014,6 +1015,12 @@ export default function CardsScreen() {
             </>
           )}
         </Animated.View>
+
+        {/* Lo que cambia cómo entran las tarjetas vive donde se repasa (antes, en Tú). */}
+        <SettingsGroup>
+          <LinkRow label="Ajustes de repaso" onPress={() => router.push('/cards/settings')} />
+          <LinkRow label="Tarjetas pausadas" onPress={() => router.push('/cards/paused')} />
+        </SettingsGroup>
       </Screen>
     );
   }

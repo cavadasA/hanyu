@@ -17,7 +17,7 @@ type Choice = 'off' | ReminderTime;
 const CHOICES: readonly Choice[] = ['off', ...REMINDER_TIMES];
 const LABELS: Record<Choice, string> = { off: 'No', '08:00': '8:00', '13:00': '13:00', '19:00': '19:00', '21:30': '21:30' };
 
-/** «Recordatorio diario» en Tú: la hora del aviso, o ninguno. */
+/** «Recordatorio diario» en Tú → Ajustes: la hora del aviso, o ninguno. */
 export function ReminderRow() {
   const { colors } = useTheme();
   const [choice, setChoice] = useState<Choice | null>(null);
