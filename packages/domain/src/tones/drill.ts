@@ -81,7 +81,10 @@ function shuffle<T>(items: readonly T[], random: () => number): T[] {
 export interface ToneSessionOptions {
   size?: number;
   random?: () => number;
-  /** Tono a entrenar: entran primero las palabras que lo tienen y el resto completa la ronda. */
+  /**
+   * Tono a entrenar: 6 de cada 10 palabras lo llevan y el resto no, para que haya que
+   * distinguirlo y no baste con pulsar siempre el mismo botón.
+   */
   focus?: Tone;
 }
 
@@ -109,7 +112,7 @@ export function buildToneSession(
   if (!focus) return pickMix(singles, pairs, size, random);
 
   const has = (item: ToneItem) => item.tones.includes(focus);
-  const focused = pickMix(singles.filter(has), pairs.filter(has), size, random);
+  const focused = pickMix(singles.filter(has), pairs.filter(has), Math.ceil(size * 0.6), random);
   const rest = pickMix(
     singles.filter((item) => !has(item)),
     pairs.filter((item) => !has(item)),

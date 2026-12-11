@@ -96,6 +96,7 @@ export function ToneDrillScreen() {
   const [picked, setPicked] = useState<(Tone | null)[]>([]);
   const [answers, setAnswers] = useState<ToneAnswer[]>([]);
   const [history, setHistory] = useState<ToneHistory | null>(null);
+  const [focus, setFocus] = useState<Tone | null>(null);
 
   const item = items[index];
   const scroll = useRef<ScrollView>(null);
@@ -109,6 +110,7 @@ export function ToneDrillScreen() {
       setIndex(0);
       setAnswers([]);
       setHistory(null);
+      setFocus(focus ?? null);
       setPicked(session[0] ? session[0].tones.map(() => null) : []);
       setPhase(session.length ? 'question' : 'empty');
     } catch (caught) {
@@ -217,6 +219,9 @@ export function ToneDrillScreen() {
         <ScrollView ref={scroll} contentContainerStyle={[styles.body, { paddingBottom: insets.bottom + tokens.spacing.lg }]}>
           <Reference speak={speak} />
 
+          {focus ? (
+            <Text style={[styles.muted, { color: colors.vermilion }]}>{`Ronda del ${TONE_INFO[focus].ordinal}`}</Text>
+          ) : null}
           <Text style={[styles.prompt, { color: colors.text }]}>
             {item.tones.length === 1 ? '¿Qué tono oyes?' : '¿Qué tonos oyes? Uno por sílaba.'}
           </Text>

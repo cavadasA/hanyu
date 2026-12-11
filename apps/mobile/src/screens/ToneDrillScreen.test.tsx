@@ -98,6 +98,7 @@ describe('ToneDrillScreen', () => {
     // El tono más flojo tiene su propia ronda.
     await fireEvent.press(screen.getByText('Entrenar el 2.º tono'));
     await waitFor(() => expect(screen.getByText('¿Qué tono oyes?')).toBeTruthy());
+    expect(screen.getByText('Ronda del 2.º tono')).toBeTruthy();
     expect(screen.getByText('1/2')).toBeTruthy();
   });
 

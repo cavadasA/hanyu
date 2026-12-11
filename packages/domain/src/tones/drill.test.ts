@@ -106,11 +106,14 @@ describe('buildToneSession', () => {
     expect(lengths).toEqual([...lengths].sort((a, b) => a - b));
   });
 
-  it('si hay de sobra con el tono de foco, la ronda es sólo de ese tono', () => {
+  it('con foco, 6 de cada 10 llevan ese tono y el resto no, para que haya que distinguirlo', () => {
+    // 12 parejas 4-4 y 12 sílabas de 2.º tono: de sobra de las dos clases.
+    const fourth = Array.from({ length: 12 }, (_, i) => word(`肉${String.fromCharCode(0x4f00 + i)}`, 'ròuxià'));
+    const second = Array.from({ length: 12 }, (_, i) => word(String.fromCharCode(0x5000 + i), 'chá'));
     for (const seed of [1, 2, 3, 4]) {
-      const session = buildToneSession(pool, { size: 3, random: seeded(seed), focus: 4 });
-      expect(session).toHaveLength(3);
-      for (const item of session) expect(item.tones).toContain(4);
+      const session = buildToneSession([...fourth, ...second], { size: 10, random: seeded(seed), focus: 4 });
+      expect(session).toHaveLength(10);
+      expect(session.filter((item) => item.tones.includes(4))).toHaveLength(6);
     }
   });
 });
